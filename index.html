@@ -206,7 +206,7 @@ button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line
     <input class="w" id="fxName" placeholder="항목 이름 (예: 정수기 렌탈)" required>
     <select id="fxType"><option>공과금</option><option>주거</option><option>통신</option><option>보험</option><option>구독</option><option>차량</option><option>기타</option></select>
     <input id="fxDay" type="number" min="1" max="31" inputmode="numeric" placeholder="매달 며칠" required>
-    <input class="w" id="fxAmt" type="number" min="0" step="100" inputmode="numeric" placeholder="금액 (원)" required>
+    <input class="w" id="fxAmt" type="number" min="0" step="1" inputmode="numeric" placeholder="금액 (원)" required>
     <button class="go w" type="submit">매달 반복으로 등록</button>
   </form>
 </section>
@@ -235,7 +235,7 @@ button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line
     <select id="anMonth"></select>
     <select id="anKind"><option value="0">지출</option><option value="1">수입</option></select>
     <input class="w" id="anName" placeholder="항목 이름 (예: 결혼기념일)" required>
-    <input class="w" id="anAmt" type="number" min="0" step="1000" inputmode="numeric" placeholder="금액 (원)" required>
+    <input class="w" id="anAmt" type="number" min="0" step="1" inputmode="numeric" placeholder="금액 (원)" required>
     <button class="go w" type="submit">연간 항목 추가</button>
   </form>
   <h3>백업</h3>
@@ -262,7 +262,7 @@ button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line
 <div class="sheet" id="sheet" hidden>
   <form class="sbox" id="edForm" role="dialog" aria-modal="true" aria-labelledby="edTitle">
     <div class="row"><h3 id="edTitle" style="margin:0;color:var(--ink)">기록 수정</h3><button type="button" class="del" id="edClose" aria-label="닫기">×</button></div>
-    <label class="sub" for="edAmt">금액</label><input class="memo num" id="edAmt" type="number" inputmode="numeric" min="1" step="100" required style="margin-top:4px">
+    <label class="sub" for="edAmt">금액</label><input class="memo num" id="edAmt" type="text" inputmode="numeric" autocomplete="off" required style="margin-top:4px">
     <div class="f"><div><label class="sub" for="edCat">분류</label><select class="memo" id="edCat" style="margin-top:4px"></select></div>
     <div><label class="sub" for="edDate">날짜</label><input class="memo" id="edDate" type="date" required style="margin-top:4px"></div></div>
     <label class="sub" for="edMemo">메모</label><input class="memo" id="edMemo" autocomplete="off" style="margin-top:4px">
@@ -398,7 +398,7 @@ const openM=new Set([7]);
 $('months').addEventListener('toggle',e=>{const m=+e.target.dataset.m;if(m)e.target.open?openM.add(m):openM.delete(m)},true);
 
 /* 금액 입력 화면 */
-const inp=(k,v,lab,cls='')=>`<input class="ein num ${cls}" type="number" inputmode="numeric" min="0" step="1000" data-k="${k}" value="${v}" aria-label="${esc(lab)}">`;
+const inp=(k,v,lab,cls='')=>`<input class="ein num ${cls}" type="number" inputmode="numeric" min="0" step="1" data-k="${k}" value="${v}" aria-label="${esc(lab)}">`;
 function editView(){
  const row=(lab,k,v,extra='',del='')=>`<div class="er"><span class="el">${lab}</span>${extra}${inp(k,v,lab.replace(/<[^>]+>/g,''))}<span class="won">원</span>${del}</div>`;
  const delB=(k,n)=>`<button type="button" class="del" data-rm="${k}" aria-label="${esc(n)} 삭제">×</button>`;
@@ -499,9 +499,10 @@ function edPos(){const r=edRec();if(!r)return;const L=dayList(dk(r)),i=L.indexOf
  $('edUp').disabled=i<=0;$('edDown').disabled=i>=L.length-1}
 function openEd(id){const r=spends.find(x=>x.id===id);if(!r)return;edId=id;edArm=false;$('edDel').textContent='이 기록 삭제';
  $('edCat').innerHTML=(cats.includes(r.c)?cats:cats.concat(r.c)).map(c=>`<option${c===r.c?' selected':''}>${esc(c)}</option>`).join('');
- $('edAmt').value=r.a;$('edDate').value=r.y+'-'+z2(r.m)+'-'+z2(r.d);$('edDate').max=todayStr();$('edMemo').value=r.t||'';
+ $('edAmt').value=r.a.toLocaleString('ko-KR');$('edDate').value=r.y+'-'+z2(r.m)+'-'+z2(r.d);$('edDate').max=todayStr();$('edMemo').value=r.t||'';
  edPos();$('sheet').hidden=false;$('edAmt').focus({preventScroll:true})}
 const closeEd=()=>{$('sheet').hidden=true;const b=document.querySelector(`#spList [data-sp="${CSS.escape(edId||'')}"]`);edId=null;b&&b.focus()};
+$('edAmt').addEventListener('input',e=>{const v=parseInt(e.target.value.replace(/\D/g,''),10);e.target.value=v?v.toLocaleString('ko-KR'):''});
 $('spList').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b)openEd(b.dataset.sp)});
 $('edClose').addEventListener('click',closeEd);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeEd()});
@@ -510,7 +511,7 @@ const move=dir=>{const r=edRec();if(!r)return;const L=dayList(dk(r)),i=L.indexOf
  L.splice(i,1);L.splice(j,0,r);L.forEach((x,k)=>x.o=k);saveSp();spendView();edPos()};
 $('edUp').addEventListener('click',()=>move(-1));$('edDown').addEventListener('click',()=>move(1));
 $('edForm').addEventListener('submit',e=>{e.preventDefault();const r=edRec();if(!r)return;
- const a=Math.round(+$('edAmt').value);if(!(a>0)){toast('금액을 넣어 주세요');return}
+ const a=parseInt($('edAmt').value.replace(/\D/g,''),10)||0;if(!(a>0)){toast('금액을 넣어 주세요');return}
  const ds=$('edDate').value;if(!ds||ds>todayStr()){toast('날짜를 확인해 주세요');return}
  const [y,m,d]=ds.split('-').map(Number),moved=dk(r)!==y*10000+m*100+d;
  if(moved){r.o=topOf(y*10000+m*100+d)}
