@@ -111,7 +111,7 @@ nav{grid-template-columns:repeat(5,1fr)}nav a{font-size:12px}
 .eg .items{padding:0 12px 8px}
 .er{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
 .el{flex:1;font-size:15px}.el small{display:block;font-size:12px;color:var(--mut)}
-.ein{width:118px;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:16px;padding:9px 8px;text-align:right;min-height:44px}
+.ein{width:124px;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:16px;padding:9px 8px;text-align:right;min-height:44px}
 .ein.day{width:52px;text-align:center}
 .won{font-size:13px;color:var(--mut)}
 .er .del{width:34px;flex:none}
@@ -206,7 +206,7 @@ button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line
     <input class="w" id="fxName" placeholder="항목 이름 (예: 정수기 렌탈)" required>
     <select id="fxType"><option>공과금</option><option>주거</option><option>통신</option><option>보험</option><option>구독</option><option>차량</option><option>기타</option></select>
     <input id="fxDay" type="number" min="1" max="31" inputmode="numeric" placeholder="매달 며칠" required>
-    <input class="w" id="fxAmt" type="number" min="0" step="1" inputmode="numeric" placeholder="금액 (원)" required>
+    <input class="w money" id="fxAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액 (원)" required>
     <button class="go w" type="submit">매달 반복으로 등록</button>
   </form>
 </section>
@@ -235,7 +235,7 @@ button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line
     <select id="anMonth"></select>
     <select id="anKind"><option value="0">지출</option><option value="1">수입</option></select>
     <input class="w" id="anName" placeholder="항목 이름 (예: 결혼기념일)" required>
-    <input class="w" id="anAmt" type="number" min="0" step="1" inputmode="numeric" placeholder="금액 (원)" required>
+    <input class="w money" id="anAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액 (원)" required>
     <button class="go w" type="submit">연간 항목 추가</button>
   </form>
   <h3>백업</h3>
@@ -402,7 +402,10 @@ const openM=new Set([7]);
 $('months').addEventListener('toggle',e=>{const m=+e.target.dataset.m;if(m)e.target.open?openM.add(m):openM.delete(m)},true);
 
 /* 금액 입력 화면 */
-const inp=(k,v,lab,cls='')=>`<input class="ein num ${cls}" type="number" inputmode="numeric" min="0" step="1" data-k="${k}" value="${v}" aria-label="${esc(lab)}">`;
+const digits=v=>parseInt(String(v).replace(/\D/g,''),10)||0;
+const fmt=v=>{const n=digits(v);return n?n.toLocaleString('ko-KR'):(String(v).match(/0/)?'0':'')};
+document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('money')){const el=e.target,end=el.value.length-el.selectionEnd;el.value=fmt(el.value);try{const p=Math.max(0,el.value.length-end);el.setSelectionRange(p,p)}catch(_){}}});
+const inp=(k,v,lab,cls='')=>`<input class="ein num money ${cls}" type="text" inputmode="numeric" autocomplete="off" data-k="${k}" value="${(+v||0).toLocaleString('ko-KR')}" aria-label="${esc(lab)}">`;
 function editView(){
  const row=(lab,k,v,extra='',del='')=>`<div class="er"><span class="el">${lab}</span>${extra}${inp(k,v,lab.replace(/<[^>]+>/g,''))}<span class="won">원</span>${del}</div>`;
  const delB=(k,n)=>`<button type="button" class="del" data-rm="${k}" aria-label="${esc(n)} 삭제">×</button>`;
@@ -425,9 +428,9 @@ function setVal(k,v){const[g,id]=k.split('.');
  if(g==='plan')S.plan[id]=v;
  else if(g==='fday'){const x=S.fixed.find(x=>x.id===id);if(x)x.d=Math.min(31,Math.max(1,v||1))}
  else{const x=S[g].find(x=>x.id===id);if(x)x.a=v}}
-$('edit').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,Math.max(0,Math.round(+e.target.value||0)));persist();renderAll();toast('저장했습니다')});
+$('edit').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,digits(e.target.value));persist();renderAll();toast('저장했습니다')});
 $('edit').addEventListener('click',e=>{const k=e.target.dataset.rm;if(!k)return;const[g,id]=k.split('.');S[g]=S[g].filter(x=>x.id!==id);persist();renderAll();toast('삭제했습니다')});
-$('anForm').addEventListener('submit',e=>{e.preventDefault();S.annual.push({id:nid('a'),m:+$('anMonth').value,n:$('anName').value.trim(),a:+$('anAmt').value,in:+$('anKind').value});
+$('anForm').addEventListener('submit',e=>{e.preventDefault();S.annual.push({id:nid('a'),m:+$('anMonth').value,n:$('anName').value.trim(),a:digits($('anAmt').value),in:+$('anKind').value});
  S.annual.sort((a,b)=>a.m-b.m);persist();$('anName').value='';$('anAmt').value='';renderAll();toast('연간 항목을 추가했습니다')});
 let armed='';
 const confirmBtn=(id,label,fn)=>$(id).addEventListener('click',e=>{if(armed!==id){armed=id;e.target.textContent='한 번 더 누르면 실행합니다';setTimeout(()=>{armed='';e.target.textContent=label},3000);return}
@@ -527,7 +530,7 @@ $('edDel').addEventListener('click',e=>{if(!edArm){edArm=true;e.target.textConte
 $('byDate').addEventListener('click',()=>{mode='date';$('byDate').setAttribute('aria-pressed','true');$('byType').setAttribute('aria-pressed','false');fixedView()});
 $('byType').addEventListener('click',()=>{mode='type';$('byType').setAttribute('aria-pressed','true');$('byDate').setAttribute('aria-pressed','false');fixedView()});
 $('fixForm').addEventListener('submit',e=>{e.preventDefault();
- S.fixed.push({id:nid('f'),n:$('fxName').value.trim(),t:$('fxType').value,d:Math.min(31,Math.max(1,+$('fxDay').value)),a:+$('fxAmt').value});
+ S.fixed.push({id:nid('f'),n:$('fxName').value.trim(),t:$('fxType').value,d:Math.min(31,Math.max(1,+$('fxDay').value)),a:digits($('fxAmt').value)});
  persist();e.target.reset();renderAll();toast('매달 반복 지출로 등록했습니다')});
 $('fixList').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;S.fixed=S.fixed.filter(x=>x.id!==id);persist();renderAll()});
 
@@ -554,7 +557,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-7';$('appVer').textContent=VER;
+const VER='12.20-8';$('appVer').textContent=VER;
 $('updBtn').addEventListener('click',async()=>{$('updBtn').textContent='받는 중…';
  try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update();if(self.caches){for(const k of await caches.keys())await caches.delete(k)}}catch(e){}
  location.reload()});
