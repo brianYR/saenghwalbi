@@ -166,6 +166,8 @@ select[data-chips]{display:none!important}
 .essb.aki{border-color:var(--teal);color:var(--teal)}
 main,.sbox,.toast{zoom:var(--z,1)}
 .seg4{grid-template-columns:repeat(4,1fr)}.seg4 button{font-size:14px;padding:8px 2px}
+.ai{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:15px;padding:7px 0;text-align:left}
+details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
 .ptt{font-weight:600;border-top:2px solid var(--line)}
@@ -538,11 +540,16 @@ function annual(){
  for(let m=1;m<=12;m++){
   const it=A().filter(x=>x.m===m),i=it.filter(x=>x.in).reduce((s,x)=>s+x.a,0),o=it.filter(x=>!x.in).reduce((s,x)=>s+x.a,0);
   html+=`<details ${openM.has(m)?'open':''} data-m="${m}"><summary><span class="m">${m}월</span><span class="io">${i?`<b class="plus num">+${won(i)}</b> `:''}${o?`<b class="minus num">−${won(o)}</b>`:''}${!i&&!o?'적립만':''}</span><span class="num sub ${p.bal[m-1]<0?'minus':''}">${won(p.bal[m-1])}</span></summary>
-  <div class="items">${it.map(x=>`<div><span>${esc(x.n)}</span><span class="num ${x.in?'plus':'minus'}">${x.in?'+':'−'}${won(x.a)}</span></div>`).join('')}<div><span class="sub">월 적립 (월급에서)</span><span class="num plus">+${won(((kindEnv('annual')||{}).a||0))}</span></div></div></details>`;
+  <div class="items">${it.map(x=>`<button type="button" class="ai" data-ago="${x.id}"><span>${esc(x.n)}</span><span class="num ${x.in?'plus':'minus'}">${x.in?'+':'−'}${won(x.a)}</span></button>`).join('')}<div><span class="sub">월 적립 (월급에서)</span><span class="num plus">+${won(((kindEnv('annual')||{}).a||0))}</span></div><div class="alnk"><button type="button" class="link" data-agm="${m}">${m}월 항목 고치기·추가</button></div></div></details>`;
  }
  $('months').innerHTML=html;
 }
 const openM=new Set([7]);
+/* 연간 탭에서 항목을 누르면 월간수입 탭의 같은 항목(또는 그 달 추가 줄)으로 이동해 바로 고칠 수 있게 함 */
+$('months').addEventListener('click',e=>{const a=e.target.closest('[data-ago]'),mb=e.target.closest('[data-agm]');if(!a&&!mb)return;
+ const x=a&&S.annual.find(x=>x.id===a.dataset.ago),m=x?x.m:+mb.dataset.agm;location.hash='#edit';
+ setTimeout(()=>{const box=document.querySelector(`#edit [data-am="${m}"]`);if(!box)return;const d=box.closest('details');d.open=true;
+  const t=x?document.querySelector(`#edit [data-an="${x.id}"]`):document.querySelector(`#edit [data-nn="${m}"]`);(t||d).scrollIntoView({block:'center'});t&&t.focus({preventScroll:true})},30)});
 $('months').addEventListener('toggle',e=>{const m=+e.target.dataset.m;if(m)e.target.open?openM.add(m):openM.delete(m)},true);
 
 /* 금액 입력 화면 */
@@ -859,7 +866,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-52'
+const VER='12.20-53'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
