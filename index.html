@@ -592,6 +592,10 @@ function setVal(k,v){const[g,id]=k.split('.');
  else if(g==='env'){const e=envById(id);if(e)e.a=v}
  else if(g==='fday'){const x=S.fixed.find(x=>x.id===id);if(x)x.d=Math.min(31,Math.max(1,v||1))}
  else{const x=S[g].find(x=>x.id===id);if(x)x.a=v}}
+/* 금액은 칸에 숫자를 누르는 즉시 저장 (아이폰에서 칸을 벗어나지 않고 탭을 옮겨도 사라지지 않게) */
+let liveT=0;
+$('edit').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,digits(e.target.value));persist();
+ clearTimeout(liveT);liveT=setTimeout(()=>{spendView();month();fixedView();annual()},250)});
 $('edit').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,digits(e.target.value));persist();renderAll();toast('저장했습니다')});
 $('edit').addEventListener('change',e=>{const id=e.target.dataset.en;if(!id)return;const en=envById(id),nw=e.target.value.trim();
  if(!en)return;if(!nw){e.target.value=en.n;return}en.n=nw;persist();renderAll();toast('봉투 이름을 바꿨습니다')});
@@ -840,6 +844,7 @@ document.addEventListener('reset',()=>setTimeout(syncChips),true);
 function renderAll(){norm();ftSel();if(fsId)fsFill();spendView();month();fixedView();annual();editView();syncChips()}
 const views=['home','month','fixed','annual','edit','set'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+ const ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur)ae.blur();renderAll();
  views.forEach(x=>$('v-'+x).hidden=x!==v);
  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('main').scrollTop=0}
@@ -866,7 +871,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-53'
+const VER='12.20-54'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
