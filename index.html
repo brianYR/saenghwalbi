@@ -189,7 +189,7 @@ select[data-chips]{display:none!important}
     <div id="catEdit" hidden>
       <div id="catRows"></div>
       <div class="er"><input class="memo" id="catNew" placeholder="새 분류 이름 (예: 커피)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="catAdd">추가</button></div>
-      <p class="note" style="margin-top:6px">≡ 손잡이를 끌거나 ▲▼로 순서를 바꿀 수 있고, 이름을 고치면 지난 기록도 함께 바뀝니다. 분류를 지우면 그 분류의 기록은 기타로 옮겨집니다. 필수/조절 버튼을 누르면 합계에서 그 분류가 들어갈 칸이 바뀝니다.</p>
+      <p class="note" style="margin-top:6px">≡ 손잡이를 끌어서 순서를 바꿀 수 있고, 이름을 고치면 지난 기록도 함께 바뀝니다. 분류를 지우면 그 분류의 기록은 기타로 옮겨집니다. 필수/조절 버튼을 누르면 합계에서 그 분류가 들어갈 칸이 바뀝니다.</p>
     </div>
     <div class="drow"><label class="sub" for="spDate">날짜</label><input class="memo" id="spDate" type="date" style="margin:0"><button type="button" class="link" id="spToday">오늘</button></div>
     <span class="sub cl">결제 방법</span><select id="spPay" data-chips aria-label="결제 방법"></select>
@@ -629,7 +629,7 @@ const setAmt=v=>{$('spAmt').value=v?v.toLocaleString('ko-KR'):'';$('spGo').disab
 $('spAmt').addEventListener('input',()=>setAmt(amtVal()));
 $('quick').addEventListener('click',e=>{const q=e.target.dataset.q;if(q===undefined)return;setAmt(q==='0'?0:amtVal()+ +q)});
 $('chips').addEventListener('click',e=>{const i=e.target.dataset.ci;if(i!==undefined){cat=cats[+i];spendView()}});
-function catRows(){$('catRows').innerHTML=cats.map((c,i)=>`<div class="er"><button type="button" class="ord" data-mv="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-mv="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<cats.length-1?'':' disabled'}>▼</button><input class="memo cin" data-ri="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="essb" data-es="${i}" aria-pressed="${S.ess.includes(c)}" aria-label="${esc(c)} 필수·조절 바꾸기">${S.ess.includes(c)?'필수':'조절'}</button><button type="button" class="del" data-ci2="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
+function catRows(){$('catRows').innerHTML=cats.map((c,i)=>`<div class="er"><input class="memo cin" data-ri="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="essb" data-es="${i}" aria-pressed="${S.ess.includes(c)}" aria-label="${esc(c)} 필수·조절 바꾸기">${S.ess.includes(c)?'필수':'조절'}</button><button type="button" class="del" data-ci2="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 /* 손잡이(≡)를 눌러 끌어서 순서 바꾸기 */
 function dragSort(box,onMove){
  const root=box;root.addEventListener('pointerdown',e=>{const h=e.target.closest('.hdl');if(!h||!root.contains(h))return;e.preventDefault();
@@ -844,7 +844,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-45'
+const VER='12.20-46'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
