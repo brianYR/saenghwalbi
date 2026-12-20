@@ -169,6 +169,8 @@ select[data-chips]{display:none!important}
 .qpad button{border:0;background:var(--s2);color:var(--ink);font:500 22px Pretendard,sans-serif;border-radius:14px;min-height:52px;touch-action:manipulation}
 .qpad button:active{background:var(--line)}
 .qbox .go{margin-top:12px}
+.amon{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:14px;border-radius:10px;height:38px;padding:0 6px;margin-right:auto}
+.essb.aki{border-color:var(--teal);color:var(--teal)}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
 .ptt{font-weight:600;border-top:2px solid var(--line)}
@@ -592,8 +594,9 @@ function editView(){
  h+=`<details class="eg"><summary><span class="m" style="width:auto">고정지출</span><span class="io"></span><span class="num sub">${won(fixTotal())}</span></summary><div class="items">`+
   fixed().map(x=>row(`${esc(x.n)}<small>${esc(x.t)}</small>`,'fixed.'+x.id,x.a,`<input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-k="fday.${x.id}" value="${x.d}" aria-label="${esc(x.n)} 날짜"><span class="won">일</span>`,delB('fixed.'+x.id,x.n))).join('')+`</div></details>`;
  for(let m=1;m<=12;m++){const it=A().filter(x=>x.m===m);if(!it.length)continue;
-  h+=`<details class="eg"><summary><span class="m" style="width:auto">연간 · ${m}월</span><span class="io"></span><span class="num sub">${it.length}개</span></summary><div class="items">`+
-  it.map(x=>row(`${esc(x.n)}<small class="${x.in?'plus':'minus'}">${x.in?'수입':'지출'}</small>`,'annual.'+x.id,x.a,'',delB('annual.'+x.id,x.n))).join('')+`</div></details>`}
+  h+=`<details class="eg"><summary><span class="m" style="width:auto">연간 · ${m}월</span><span class="io"></span><span class="num sub">${it.length}개</span></summary><div class="items"><div class="esort" data-am="${m}">`+
+  it.map(x=>`<div class="epair"><div class="er"><input class="memo cin" data-an="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="연간 항목 이름" style="margin:0;flex:1"><button type="button" class="essb ${x.in?'aki':''}" data-ak="${x.id}" aria-label="${esc(x.n)} 수입·지출 바꾸기">${x.in?'수입':'지출'}</button><span class="hdl" aria-hidden="true">≡</span></div>
+   <div class="er esub"><select class="amon" data-amo="${x.id}" aria-label="${esc(x.n)} 달">${Array.from({length:12},(_,i)=>`<option value="${i+1}"${i+1===x.m?' selected':''}>${i+1}월</option>`).join('')}</select>${inp('annual.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annual.'+x.id,x.n)}</div></div>`).join('')+`</div><p class="note" style="margin:6px 0 4px">이름·금액을 눌러 고치고, 수입/지출 버튼으로 종류를, 달 칸으로 달을 바꿉니다. ≡ 를 끌어 순서를 바꿀 수 있습니다.</p></div></details>`}
  const open=[...document.querySelectorAll('#edit details')].map(d=>d.open);
  $('edit').innerHTML=h;
  if(open.length)document.querySelectorAll('#edit details').forEach((d,i)=>{if(open[i]!==undefined)d.open=open[i]});
@@ -608,6 +611,10 @@ function setVal(k,v){const[g,id]=k.split('.');
 $('edit').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,digits(e.target.value));persist();renderAll();toast('저장했습니다')});
 $('edit').addEventListener('change',e=>{const id=e.target.dataset.en;if(!id)return;const en=envById(id),nw=e.target.value.trim();
  if(!en)return;if(!nw){e.target.value=en.n;return}en.n=nw;persist();renderAll();toast('봉투 이름을 바꿨습니다')});
+/* 연간 항목 편집: 이름·수입/지출·달 */
+$('edit').addEventListener('change',e=>{const id=e.target.dataset.an;if(!id)return;const x=S.annual.find(x=>x.id===id),nw=e.target.value.trim();if(!x)return;if(!nw){e.target.value=x.n;return}x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
+$('edit').addEventListener('change',e=>{const id=e.target.dataset.amo;if(!id)return;const i=S.annual.findIndex(x=>x.id===id);if(i<0)return;const[x]=S.annual.splice(i,1);x.m=+e.target.value;S.annual.push(x);S.annual.sort((a,b)=>a.m-b.m);persist();renderAll();toast(x.n+' → '+x.m+'월로 옮겼습니다')});
+$('edit').addEventListener('click',e=>{const id=e.target.dataset.ak;if(!id)return;const x=S.annual.find(x=>x.id===id);if(!x)return;x.in=x.in?0:1;persist();renderAll();toast(x.n+' → '+(x.in?'수입':'지출'))});
 $('edit').addEventListener('click',e=>{if(e.target.id!=='envAdd')return;const n=$('envNewN').value.trim();if(!n){toast('봉투 이름을 넣어 주세요');$('envNewN').focus();return}
  const r=S.envs.findIndex(x=>x.k==='rest');S.envs.splice(r<0?S.envs.length:r,0,{id:nid('e'),n,k:'set',a:digits($('envNewA').value)});persist();renderAll();toast(n+' 봉투를 추가했습니다')});
 $('edit').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b)return;em+= +b.dataset.em;if(em<1){em=12;ey--}if(em>12){em=1;ey++}editView()});
@@ -663,10 +670,11 @@ function dragSort(box,onMove){
   const edge=()=>{const b=sc.getBoundingClientRect();const d=lastY<b.top+50?-8:lastY>b.bottom-50?8:0;if(d){sc.scrollTop+=d;place()}raf=requestAnimationFrame(edge)};raf=requestAnimationFrame(edge);
   const mv=ev=>{if(ev.pointerId!==pid)return;ev.preventDefault();lastY=ev.clientY;place()};
   const up=ev=>{if(ev.pointerId!==pid)return;cancelAnimationFrame(raf);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
-   row.classList.remove('drag');const to=[...box.children].indexOf(row);onMove(from,to)};
+   row.classList.remove('drag');const to=[...box.children].indexOf(row);onMove(from,to,box)};
   addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)});
 }
-dragSort($('edit'),(f,t)=>{if(f!==t){const[x]=S.envs.splice(f,1);S.envs.splice(t,0,x);persist();toast('순서를 바꿨습니다')}renderAll()});
+dragSort($('edit'),(f,t,box)=>{if(box&&box.dataset.am){const m=+box.dataset.am,it=S.annual.filter(x=>x.m===m);if(f!==t){const[x]=it.splice(f,1);it.splice(t,0,x);S.annual=S.annual.filter(x=>x.m!==m).concat(it).sort((a,b)=>a.m-b.m);persist();toast('순서를 바꿨습니다')}renderAll();return}
+ if(f!==t){const[x]=S.envs.splice(f,1);S.envs.splice(t,0,x);persist();toast('순서를 바꿨습니다')}renderAll()});
 dragSort($('catRows'),(f,t)=>{if(f!==t){const[c]=cats.splice(f,1);cats.splice(t,0,c);saveCats();spendView();toast('순서를 바꿨습니다')}catRows()});
 $('catEditBtn').addEventListener('click',e=>{const o=$('catEdit').hidden;$('catEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'편집 닫기':'분류 편집';if(o)catRows()});
 $('catRows').addEventListener('change',e=>{const i=e.target.dataset.ri;if(i===undefined)return;const old=cats[+i],nw=e.target.value.trim();
@@ -892,7 +900,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-47'
+const VER='12.20-48'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
