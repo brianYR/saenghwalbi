@@ -100,7 +100,7 @@ details .items div{display:flex;justify-content:space-between;gap:8px;padding:7p
 .toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-nav{grid-template-columns:repeat(5,1fr)}nav a{font-size:12px}
+nav{grid-template-columns:repeat(6,1fr)}nav a{font-size:12px}
 .mnav{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
 .mnav .del{font-size:26px;color:var(--ink)}.mnav .del:disabled{opacity:.25}
 .link{border:0;background:none;color:var(--rose);font:inherit;font-size:14px;min-height:44px;padding:0 4px}
@@ -263,7 +263,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 
 <section id="v-edit" hidden>
   <h2>월간 수입</h2>
-  <p class="sub" style="margin:-6px 0 10px">달을 고르고 그 달에 받은 금액을 칸에 넣으시면 바로 저장됩니다. 아래쪽에서 봉투 계획, 고정지출, 연간 항목 금액도 고칠 수 있습니다.</p>
+  <p class="sub" style="margin:-6px 0 10px">달을 고르고 그 달에 받은 금액을 칸에 넣으시면 바로 저장됩니다. 아래쪽에서 봉투 목록, 고정지출, 연간 항목 금액도 고칠 수 있습니다.</p>
   <div id="edit"></div>
   <h3>연간 항목 추가</h3>
   <form class="card f" id="anForm">
@@ -273,6 +273,12 @@ details .items .esub{justify-content:flex-end;gap:8px}
     <input class="w money" id="anAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액 (원)" required>
     <button class="go w" type="submit">연간 항목 추가</button>
   </form>
+  <button type="button" class="ghost" id="clearAll">예시 금액 모두 0원으로 비우기</button>
+  <button type="button" class="ghost" id="resetAll">처음 예시 상태로 되돌리기</button>
+  </section>
+
+<section id="v-set" hidden>
+  <h2>설정</h2>
   <h3>백업</h3>
   <div class="card">
     <p class="sub" style="margin:0 0 4px">기록과 금액을 파일 하나로 저장해 두었다가, 휴대폰을 바꾸거나 앱을 지웠을 때 되살릴 수 있습니다. 한 달에 한 번쯤 내보내 두시길 권합니다.</p>
@@ -290,8 +296,6 @@ details .items .esub{justify-content:flex-end;gap:8px}
   <div class="card"><div class="row"><span>지금 버전</span><span class="num" id="appVer"></span></div>
     <button type="button" class="ghost" id="updBtn">최신 버전 받기</button>
     <p class="note" style="margin-top:6px">고친 내용이 안 보이면 이 버튼을 눌러 주세요. 기록과 금액은 그대로 남습니다.</p></div>
-  <button type="button" class="ghost" id="clearAll">예시 금액 모두 0원으로 비우기</button>
-  <button type="button" class="ghost" id="resetAll">처음 예시 상태로 되돌리기</button>
   <p class="note">입력하신 내용은 이 휴대폰의 앱 안에만 저장되고 어디로도 전송되지 않습니다.</p>
 </section>
 
@@ -302,6 +306,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
   <a href="#fixed" data-v="fixed"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>월고정지출</a>
   <a href="#annual" data-v="annual"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>연간</a>
   <a href="#edit" data-v="edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>월간수입</a>
+  <a href="#set" data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</a>
 </nav>
 <div class="sheet" id="sheet" hidden>
   <form class="sbox" id="edForm" novalidate role="dialog" aria-modal="true" aria-labelledby="edTitle">
@@ -708,7 +713,7 @@ $('pyAdd').addEventListener('click',addPy);
 $('pyNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPy()}});
 
 function renderAll(){norm();ftSel();spendView();month();fixedView();annual();editView()}
-const views=['home','month','fixed','annual','edit'];
+const views=['home','month','fixed','annual','edit','set'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  views.forEach(x=>$('v-'+x).hidden=x!==v);
  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -730,7 +735,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-17'
+const VER='12.20-18'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
