@@ -118,6 +118,16 @@ nav{grid-template-columns:repeat(5,1fr)}nav a{font-size:12px}
 .addc{flex:none;border:0;border-radius:12px;background:var(--rose);color:#2a0f18;font:700 15px Pretendard,sans-serif;min-height:46px;padding:0 16px}
 #catEdit{margin-top:4px}#catEdit .er{border-top:0;padding:4px 0}
 .drow{display:flex;align-items:center;gap:10px;margin-top:12px}.drow .memo{flex:1}
+.sheet{position:absolute;inset:0;background:#0009;display:flex;align-items:flex-end;z-index:5}
+.sheet[hidden]{display:none}
+.sbox{width:100%;max-height:92%;overflow-y:auto;background:var(--s1);border-radius:22px 22px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.sbox .sub{display:block;margin-top:12px}
+.mv{display:flex;align-items:center;gap:8px;margin-top:14px}.mv .sub{flex:1;margin:0}
+.mvb,.ord{border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:14px;border-radius:10px;min-height:44px;padding:0 12px}
+.mvb:disabled,.ord:disabled{opacity:.3}
+.ord{min-width:40px;padding:0}
+button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
+#spList button.li:last-child{border-bottom:0}
 .ghost{width:100%;margin-top:10px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:15px;border-radius:14px;min-height:48px}
 </style>
 </head>
@@ -142,7 +152,7 @@ nav{grid-template-columns:repeat(5,1fr)}nav a{font-size:12px}
     <div id="catEdit" hidden>
       <div id="catRows"></div>
       <div class="er"><input class="memo" id="catNew" placeholder="새 분류 이름 (예: 커피)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="catAdd">추가</button></div>
-      <p class="note" style="margin-top:6px">이름을 고치면 지난 기록도 함께 바뀝니다. 분류를 지우면 그 분류의 기록은 기타로 옮겨집니다.</p>
+      <p class="note" style="margin-top:6px">▲▼로 순서를 바꿀 수 있고, 이름을 고치면 지난 기록도 함께 바뀝니다. 분류를 지우면 그 분류의 기록은 기타로 옮겨집니다.</p>
     </div>
     <div class="drow"><label class="sub" for="spDate">날짜</label><input class="memo" id="spDate" type="date" style="margin:0"><button type="button" class="link" id="spToday">오늘</button></div>
     <input class="memo" id="spMemo" placeholder="메모 (선택)" autocomplete="off">
@@ -249,6 +259,18 @@ nav{grid-template-columns:repeat(5,1fr)}nav a{font-size:12px}
   <a href="#annual" data-v="annual"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>연간</a>
   <a href="#edit" data-v="edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>금액</a>
 </nav>
+<div class="sheet" id="sheet" hidden>
+  <form class="sbox" id="edForm" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+    <div class="row"><h3 id="edTitle" style="margin:0;color:var(--ink)">기록 수정</h3><button type="button" class="del" id="edClose" aria-label="닫기">×</button></div>
+    <label class="sub" for="edAmt">금액</label><input class="memo num" id="edAmt" type="number" inputmode="numeric" min="1" step="100" required style="margin-top:4px">
+    <div class="f"><div><label class="sub" for="edCat">분류</label><select class="memo" id="edCat" style="margin-top:4px"></select></div>
+    <div><label class="sub" for="edDate">날짜</label><input class="memo" id="edDate" type="date" required style="margin-top:4px"></div></div>
+    <label class="sub" for="edMemo">메모</label><input class="memo" id="edMemo" autocomplete="off" style="margin-top:4px">
+    <div class="mv"><span class="sub" id="edPos"></span><button type="button" class="mvb" id="edUp">▲ 위로</button><button type="button" class="mvb" id="edDown">▼ 아래로</button></div>
+    <button class="go" type="submit">저장</button>
+    <button type="button" class="ghost" id="edDel">이 기록 삭제</button>
+  </form>
+</div>
 <div class="toast" id="toast"></div>
 </div>
 
@@ -306,6 +328,10 @@ if(!spends){
    .filter(x=>x[0]<=D).map((x,i)=>({id:'s'+i,y:Y,m:M,d:x[0],c:x[1],a:x[2],t:x[3]}));
 }
 spends.forEach(x=>{if(x.c==='식비(부서)')x.c='식비(회사)'});
+const dk=x=>x.y*10000+x.m*100+x.d;
+{const g={};spends.forEach(x=>{if(x.o===undefined)(g[dk(x)]=g[dk(x)]||[]).push(x)});Object.values(g).forEach(L=>L.sort((a,b)=>b.id>a.id?1:-1).forEach((x,i)=>x.o=i))}
+const dayList=k=>spends.filter(x=>dk(x)===k).sort((a,b)=>a.o-b.o);
+const topOf=k=>Math.min(0,...dayList(k).map(x=>x.o))-1;
 const saveSp=()=>save('sb-spend-v2',spends);saveSp();
 let vy=Y,vm=M;
 const inView=x=>x.y===vy&&x.m===vm;
@@ -423,9 +449,9 @@ function spendView(){
  $('selSum').textContent=won(sel.size?selSum:total);
  $('selAll').textContent=sel.size?'선택 해제':'전체 선택';
  $('catSums').innerHTML=cats.map((c,i)=>`<button type="button" class="cs" data-si="${i}" aria-pressed="${sel.has(c)}"><span class="ck"></span><span class="cn">${esc(c)}</span><span class="cb"><i style="width:${sums[i]/mx*100}%;background:${catColor(i)}"></i></span><span class="num">${won(sums[i])}</span></button>`).join('');
- const L=V.filter(x=>!sel.size||sel.has(x.c)).sort((a,b)=>b.d-a.d||(b.id>a.id?1:-1));
+ const L=V.filter(x=>!sel.size||sel.has(x.c)).sort((a,b)=>b.d-a.d||a.o-b.o);
  $('listLabel').textContent=sel.size?'선택한 분류 기록':'기록';
- $('spList').innerHTML=L.map(x=>`<div class="li"><div class="d">${x.m}월<b>${x.d}</b></div><div class="t">${esc(x.c)}<small>${esc(x.t||' ')}</small></div><div class="a num">−${won(x.a)}</div><button class="del" data-sp="${esc(x.id)}" aria-label="삭제">×</button></div>`).join('')||'<div class="li">기록이 없습니다</div>';
+ $('spList').innerHTML=L.map(x=>`<button type="button" class="li" data-sp="${esc(x.id)}"><div class="d">${x.m}월<b>${x.d}</b></div><div class="t">${esc(x.c)}<small>${esc(x.t||' ')}</small></div><div class="a num">−${won(x.a)}</div></button>`).join('')||'<div class="li">기록이 없습니다</div>';
 }
 $('quick').innerHTML=[1000,5000,10000,50000].map(v=>`<button type="button" data-q="${v}">+${v>=10000?v/10000+'만':v/1000+'천'}</button>`).join('')+'<button type="button" data-q="0">지우기</button>';
 const amtVal=()=>parseInt($('spAmt').value.replace(/\D/g,''),10)||0;
@@ -433,11 +459,13 @@ const setAmt=v=>{$('spAmt').value=v?v.toLocaleString('ko-KR'):'';$('spGo').disab
 $('spAmt').addEventListener('input',()=>setAmt(amtVal()));
 $('quick').addEventListener('click',e=>{const q=e.target.dataset.q;if(q===undefined)return;setAmt(q==='0'?0:amtVal()+ +q)});
 $('chips').addEventListener('click',e=>{const i=e.target.dataset.ci;if(i!==undefined){cat=cats[+i];spendView()}});
-function catRows(){$('catRows').innerHTML=cats.map((c,i)=>`<div class="er"><input class="memo cin" data-ri="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="del" data-ci2="${i}" aria-label="${esc(c)} 삭제">×</button></div>`).join('')}
+function catRows(){$('catRows').innerHTML=cats.map((c,i)=>`<div class="er"><button type="button" class="ord" data-mv="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-mv="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<cats.length-1?'':' disabled'}>▼</button><input class="memo cin" data-ri="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="del" data-ci2="${i}" aria-label="${esc(c)} 삭제">×</button></div>`).join('')}
 $('catEditBtn').addEventListener('click',e=>{const o=$('catEdit').hidden;$('catEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'편집 닫기':'분류 편집';if(o)catRows()});
 $('catRows').addEventListener('change',e=>{const i=e.target.dataset.ri;if(i===undefined)return;const old=cats[+i],nw=e.target.value.trim();
  if(!nw||nw===old||cats.includes(nw)){e.target.value=old;if(nw&&nw!==old)toast('이미 있는 분류입니다');return}
  cats[+i]=nw;spends.forEach(x=>{if(x.c===old)x.c=nw});if(sel.delete(old))sel.add(nw);if(cat===old)cat=nw;saveCats();saveSp();spendView();toast(old+' → '+nw+' 로 바꿨습니다')});
+$('catRows').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const i=+b.dataset.mv,j=i+ +b.dataset.dir;if(j<0||j>=cats.length)return;
+ [cats[i],cats[j]]=[cats[j],cats[i]];saveCats();catRows();spendView();const nb=document.querySelector(`[data-mv="${j}"][data-dir="${b.dataset.dir}"]`);(nb&&!nb.disabled?nb:document.querySelector(`[data-ri="${j}"]`)).focus()});
 $('catRows').addEventListener('click',e=>{const i=e.target.dataset.ci2;if(i===undefined)return;const c=cats[+i];
  if(c==='기타'&&cats.length===1){toast('분류가 하나는 있어야 합니다');return}
  const fb=c==='기타'?cats.find(x=>x!==c):'기타';
@@ -460,10 +488,36 @@ $('spToday').addEventListener('click',resetDate);
 $('spForm').addEventListener('submit',e=>{e.preventDefault();const a=amtVal();if(!a)return;
  let [y,m,d]=($('spDate').value||todayStr()).split('-').map(Number);
  if($('spDate').value>todayStr()){toast('앞으로의 날짜는 고를 수 없습니다');return}
- spends.push({id:nid('u'),y,m,d,c:cat,a,t:$('spMemo').value.trim()});saveSp();
+ spends.push({id:nid('u'),y,m,d,c:cat,a,t:$('spMemo').value.trim(),o:topOf(y*10000+m*100+d)});saveSp();
  vy=y;vm=m;setAmt(0);$('spMemo').value='';resetDate();spendView();month();
  toast((y===Y&&m===M&&d===D?'':m+'월 '+d+'일 ')+cat+' '+won(a)+' 기록했습니다')});
-$('spList').addEventListener('click',e=>{const id=e.target.dataset.sp;if(!id)return;spends=spends.filter(x=>x.id!==id);saveSp();spendView();month()});
+/* 기록 수정 시트 */
+let edId=null,edArm=false;
+const edRec=()=>spends.find(x=>x.id===edId);
+function edPos(){const r=edRec();if(!r)return;const L=dayList(dk(r)),i=L.indexOf(r);
+ $('edPos').textContent=L.length>1?`${r.m}월 ${r.d}일 기록 ${L.length}개 중 ${i+1}번째`:'같은 날 다른 기록이 없습니다';
+ $('edUp').disabled=i<=0;$('edDown').disabled=i>=L.length-1}
+function openEd(id){const r=spends.find(x=>x.id===id);if(!r)return;edId=id;edArm=false;$('edDel').textContent='이 기록 삭제';
+ $('edCat').innerHTML=(cats.includes(r.c)?cats:cats.concat(r.c)).map(c=>`<option${c===r.c?' selected':''}>${esc(c)}</option>`).join('');
+ $('edAmt').value=r.a;$('edDate').value=r.y+'-'+z2(r.m)+'-'+z2(r.d);$('edDate').max=todayStr();$('edMemo').value=r.t||'';
+ edPos();$('sheet').hidden=false;$('edAmt').focus({preventScroll:true})}
+const closeEd=()=>{$('sheet').hidden=true;const b=document.querySelector(`#spList [data-sp="${CSS.escape(edId||'')}"]`);edId=null;b&&b.focus()};
+$('spList').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b)openEd(b.dataset.sp)});
+$('edClose').addEventListener('click',closeEd);
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeEd()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeEd()});
+const move=dir=>{const r=edRec();if(!r)return;const L=dayList(dk(r)),i=L.indexOf(r),j=i+dir;if(j<0||j>=L.length)return;
+ L.splice(i,1);L.splice(j,0,r);L.forEach((x,k)=>x.o=k);saveSp();spendView();edPos()};
+$('edUp').addEventListener('click',()=>move(-1));$('edDown').addEventListener('click',()=>move(1));
+$('edForm').addEventListener('submit',e=>{e.preventDefault();const r=edRec();if(!r)return;
+ const a=Math.round(+$('edAmt').value);if(!(a>0)){toast('금액을 넣어 주세요');return}
+ const ds=$('edDate').value;if(!ds||ds>todayStr()){toast('날짜를 확인해 주세요');return}
+ const [y,m,d]=ds.split('-').map(Number),moved=dk(r)!==y*10000+m*100+d;
+ if(moved){r.o=topOf(y*10000+m*100+d)}
+ Object.assign(r,{y,m,d,a,c:$('edCat').value,t:$('edMemo').value.trim()});
+ saveSp();vy=y;vm=m;spendView();month();closeEd();toast('기록을 고쳤습니다')});
+$('edDel').addEventListener('click',e=>{if(!edArm){edArm=true;e.target.textContent='한 번 더 누르면 삭제합니다';setTimeout(()=>{edArm=false;e.target.textContent='이 기록 삭제'},3000);return}
+ spends=spends.filter(x=>x.id!==edId);saveSp();spendView();month();closeEd();toast('기록을 삭제했습니다')});
 
 $('byDate').addEventListener('click',()=>{mode='date';$('byDate').setAttribute('aria-pressed','true');$('byType').setAttribute('aria-pressed','false');fixedView()});
 $('byType').addEventListener('click',()=>{mode='type';$('byType').setAttribute('aria-pressed','true');$('byDate').setAttribute('aria-pressed','false');fixedView()});
