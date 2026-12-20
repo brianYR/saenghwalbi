@@ -156,7 +156,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 select[data-chips]{display:none!important}
 .cl{display:block;margin-top:14px}
 .chips.sc{margin-top:6px}.chips.sc button{padding:8px 12px;font-size:15px}
-.fr{text-align:right;flex:none;width:90px}#fixList .li{gap:8px}#fixList .li .d{width:34px}#fixList .fe{min-height:22px}.tn,.li .t small.tn{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tenv{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap;flex:0 1 auto;max-width:65%;overflow:hidden;text-overflow:ellipsis}.tn>span:first-child{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fe{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.fe span:not(.pill){font-size:13px;color:var(--mut)}
+.fr{text-align:right;flex:none;width:90px}#fixList .li{gap:8px}#fixList .t{margin-right:-38px}#fixList .fr{position:relative;z-index:1}#fixList .t .tn{position:relative}#fixList .li .d{width:34px}#fixList .fe{min-height:22px}.tn,.li .t small.tn{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tenv{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap;flex:0 1 auto;max-width:65%;overflow:hidden;text-overflow:ellipsis}.tn>span:first-child{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fe{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.fe span:not(.pill){font-size:13px;color:var(--mut)}
 .ghost{width:100%;margin-top:10px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:15px;border-radius:14px;min-height:48px}
 </style>
 </head>
@@ -804,7 +804,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-36'
+const VER='12.20-37'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
