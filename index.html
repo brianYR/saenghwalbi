@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>생활비 봉투</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -85,14 +85,14 @@ summary .io b{font-weight:600}
 .plus{color:var(--teal)}.minus{color:var(--rose)}
 details .items{padding:0 16px 10px}
 details .items div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
-.amt{width:100%;background:none;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:300 40px/1.2 "Inter Tight",Pretendard,sans-serif;padding:6px 0;text-align:right}
+.amt{width:100%;background:none;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:300 34px/1.2 "Inter Tight",Pretendard,sans-serif;padding:6px 0;text-align:right}
 .amt:focus{outline:none;border-color:var(--rose)}
 .quick,.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.quick button,.chips button{border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:15px;border-radius:12px;padding:9px 13px;min-height:44px}
+.quick button,.chips button{border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:15px;border-radius:12px;padding:6px 12px;min-height:38px}
 .chips button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--onrose);font-weight:700}
 .go{width:100%;margin-top:16px;border:0;border-radius:16px;background:var(--rose);color:var(--onrose);font:700 17px Pretendard,sans-serif;min-height:54px}
 .go:disabled{opacity:.4}
-.memo,.f input,.f select{width:100%;background:var(--s2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;padding:11px 12px;min-height:46px;margin-top:12px}
+.memo,.f input,.f select{width:100%;background:var(--s2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:7px 10px;min-height:38px;margin-top:10px}
 .f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px}
 .f .w{grid-column:1/-1}
 .del{border:0;background:none;color:var(--mut);font-size:20px;width:40px;height:40px;border-radius:10px}
@@ -116,11 +116,11 @@ nav{grid-template-columns:repeat(6,1fr)}nav a{font-size:12px}
 .eg .items{padding:0 12px 8px}
 .er{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)}
 .el{flex:1;font-size:15px}.el small{display:block;font-size:12px;color:var(--mut)}
-.ein{width:124px;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:16px;padding:9px 8px;text-align:right;min-height:44px}
+.ein{width:116px;background:var(--s2);border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:15px;padding:6px 8px;text-align:right;min-height:36px}
 .ein.day{width:52px;text-align:center}
 .won{font-size:13px;color:var(--mut)}
 .er .del{width:34px;flex:none}
-.addc{flex:none;border:0;border-radius:12px;background:var(--rose);color:var(--onrose);font:700 15px Pretendard,sans-serif;min-height:46px;padding:0 16px}
+.addc{flex:none;border:0;border-radius:12px;background:var(--rose);color:var(--onrose);font:700 15px Pretendard,sans-serif;min-height:38px;padding:0 14px}
 #catEdit{margin-top:4px}#catEdit .er{border-top:0;padding:4px 0}
 .drow{display:flex;align-items:center;gap:10px;margin-top:12px}.drow .memo{flex:1}
 .sheet{position:absolute;inset:0;background:#0009;display:flex;align-items:flex-end;z-index:5}
@@ -161,8 +161,8 @@ select[data-chips]{display:none!important}
 .ir{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.ir.ih{border-top:0;padding-top:0;color:var(--mut);font-size:13px}.ir.it{font-weight:600;border-top:2px solid var(--line)}.ir.ig{border-top:2px solid var(--line);font-weight:600;font-size:15px}
 .cg{border-top:1px solid var(--line);padding-top:6px;margin-top:6px}.cg:first-child{border-top:0;margin-top:0}
 .gh{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:600;padding:6px;border-radius:10px;min-height:32px;align-items:center}.gh[aria-pressed=true]{color:var(--rose)}
-.essb{flex:none;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:12px;border-radius:8px;padding:0 8px;height:34px;min-width:44px}.essb[aria-pressed=true]{border-color:var(--rose);color:var(--rose)}
-.amon{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:14px;border-radius:10px;height:38px;padding:0 6px;margin-right:auto}
+.essb{flex:none;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:12px;border-radius:8px;padding:0 8px;height:32px;min-width:44px}.essb[aria-pressed=true]{border-color:var(--rose);color:var(--rose)}
+.amon{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:14px;border-radius:10px;height:34px;padding:0 6px;margin-right:auto}
 .essb.aki{border-color:var(--teal);color:var(--teal)}
 main,.sbox,.toast{zoom:var(--z,1)}
 .seg4{grid-template-columns:repeat(4,1fr)}.seg4 button{font-size:14px;padding:8px 2px}
@@ -871,7 +871,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-54'
+const VER='12.20-55'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
