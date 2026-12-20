@@ -306,7 +306,7 @@ select[data-chips]{display:none!important}
   <h2>월간 수입</h2>
   <p class="sub" style="margin:-6px 0 10px">달을 고르고 그 달에 받은 금액을 칸에 넣으시면 바로 저장됩니다. 아래쪽에서 봉투 목록, 고정지출, 연간 항목 금액도 고칠 수 있습니다.</p>
   <div id="edit"></div>
-  <h3>연간 항목 추가</h3>
+  <h3>연간 항목 추가 (항목이 없는 달)</h3>
   <form class="card f" id="anForm">
     <span class="sub w cl">수입·지출</span><select class="w" id="anKind" data-chips aria-label="수입 또는 지출"><option value="0">지출</option><option value="1">수입</option></select>
     <span class="sub w cl">월</span><select class="w" id="anMonth" data-chips aria-label="월"></select>
@@ -596,7 +596,8 @@ function editView(){
  for(let m=1;m<=12;m++){const it=A().filter(x=>x.m===m);if(!it.length)continue;
   h+=`<details class="eg"><summary><span class="m" style="width:auto">연간 · ${m}월</span><span class="io"></span><span class="num sub">${it.length}개</span></summary><div class="items"><div class="esort" data-am="${m}">`+
   it.map(x=>`<div class="epair"><div class="er"><input class="memo cin" data-an="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="연간 항목 이름" style="margin:0;flex:1"><button type="button" class="essb ${x.in?'aki':''}" data-ak="${x.id}" aria-label="${esc(x.n)} 수입·지출 바꾸기">${x.in?'수입':'지출'}</button><span class="hdl" aria-hidden="true">≡</span></div>
-   <div class="er esub"><select class="amon" data-amo="${x.id}" aria-label="${esc(x.n)} 달">${Array.from({length:12},(_,i)=>`<option value="${i+1}"${i+1===x.m?' selected':''}>${i+1}월</option>`).join('')}</select>${inp('annual.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annual.'+x.id,x.n)}</div></div>`).join('')+`</div><p class="note" style="margin:6px 0 4px">이름·금액을 눌러 고치고, 수입/지출 버튼으로 종류를, 달 칸으로 달을 바꿉니다. ≡ 를 끌어 순서를 바꿀 수 있습니다.</p></div></details>`}
+   <div class="er esub"><select class="amon" data-amo="${x.id}" aria-label="${esc(x.n)} 달">${Array.from({length:12},(_,i)=>`<option value="${i+1}"${i+1===x.m?' selected':''}>${i+1}월</option>`).join('')}</select>${inp('annual.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annual.'+x.id,x.n)}</div></div>`).join('')+`</div><div class="er anew"><input class="memo" data-nn="${m}" placeholder="${m}월에 추가할 항목 이름" maxlength="20" autocomplete="off" style="margin:0;flex:1" aria-label="${m}월 새 항목 이름"><button type="button" class="essb" data-nk="${m}" data-v="0" aria-label="새 항목 수입·지출 바꾸기">지출</button></div>
+   <div class="er esub"><input class="ein num money" data-na="${m}" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="${m}월 새 항목 금액"><span class="won">원</span><button type="button" class="addc" data-nadd="${m}">추가</button></div><p class="note" style="margin:6px 0 4px">이름·금액을 눌러 고치고, 수입/지출 버튼으로 종류를, 달 칸으로 달을 바꿉니다. ≡ 를 끌어 순서를 바꿀 수 있습니다.</p></div></details>`}
  const open=[...document.querySelectorAll('#edit details')].map(d=>d.open);
  $('edit').innerHTML=h;
  if(open.length)document.querySelectorAll('#edit details').forEach((d,i)=>{if(open[i]!==undefined)d.open=open[i]});
@@ -611,7 +612,11 @@ function setVal(k,v){const[g,id]=k.split('.');
 $('edit').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,digits(e.target.value));persist();renderAll();toast('저장했습니다')});
 $('edit').addEventListener('change',e=>{const id=e.target.dataset.en;if(!id)return;const en=envById(id),nw=e.target.value.trim();
  if(!en)return;if(!nw){e.target.value=en.n;return}en.n=nw;persist();renderAll();toast('봉투 이름을 바꿨습니다')});
-/* 연간 항목 편집: 이름·수입/지출·달 */
+/* 연간 항목 편집: 이름·수입/지출·달, 달마다 바로 추가 */
+$('edit').addEventListener('click',e=>{const b=e.target.closest('[data-nk]');if(!b)return;const v=b.dataset.v==='1'?'0':'1';b.dataset.v=v;b.textContent=v==='1'?'수입':'지출';b.classList.toggle('aki',v==='1')});
+$('edit').addEventListener('click',e=>{const m=e.target.dataset.nadd;if(!m)return;const ni=document.querySelector(`[data-nn="${m}"]`),n=ni.value.trim(),a=digits(document.querySelector(`[data-na="${m}"]`).value),k=document.querySelector(`[data-nk="${m}"]`).dataset.v==='1'?1:0;
+ if(!n){toast('항목 이름을 넣어 주세요');ni.focus();return}
+ S.annual.push({id:nid('a'),m:+m,n,a,in:k});S.annual.sort((x,y)=>x.m-y.m);persist();renderAll();toast(m+'월에 '+n+' 항목을 추가했습니다')});
 $('edit').addEventListener('change',e=>{const id=e.target.dataset.an;if(!id)return;const x=S.annual.find(x=>x.id===id),nw=e.target.value.trim();if(!x)return;if(!nw){e.target.value=x.n;return}x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
 $('edit').addEventListener('change',e=>{const id=e.target.dataset.amo;if(!id)return;const i=S.annual.findIndex(x=>x.id===id);if(i<0)return;const[x]=S.annual.splice(i,1);x.m=+e.target.value;S.annual.push(x);S.annual.sort((a,b)=>a.m-b.m);persist();renderAll();toast(x.n+' → '+x.m+'월로 옮겼습니다')});
 $('edit').addEventListener('click',e=>{const id=e.target.dataset.ak;if(!id)return;const x=S.annual.find(x=>x.id===id);if(!x)return;x.in=x.in?0:1;persist();renderAll();toast(x.n+' → '+(x.in?'수입':'지출'))});
@@ -900,7 +905,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-48'
+const VER='12.20-49'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
