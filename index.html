@@ -162,7 +162,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 <section id="v-home">
   <h2 id="spTitle">지출입력</h2>
   <div class="card hero">
-    <div class="row"><span class="sub">이번 달 남은 용돈</span><span class="sub" id="spBudget"></span></div>
+    <div class="row"><span class="sub" id="spLbl">이번 달 남은 용돈</span><span class="sub" id="spBudget"></span></div>
     <div class="big num" id="spLeft"></div>
     <div class="bar"><i id="spBar" style="background:var(--pale)"></i></div>
   </div>
@@ -240,7 +240,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
       <div id="evRows"></div>
       <div class="er"><input class="memo" id="evNewN" placeholder="새 봉투 이름 (예: 자녀 교육비)" autocomplete="off" maxlength="14" style="margin:0"></div>
       <div class="er" style="border-top:0;padding-top:0"><input class="memo num money" id="evNewA" type="text" inputmode="numeric" autocomplete="off" placeholder="매달 금액 (원)" style="margin:0"><button type="button" class="addc" id="evAdd">추가</button></div>
-      <p class="note" style="margin-top:6px">≡ 를 끌거나 ▲▼로 순서를 바꾸고, 이름을 고칠 수 있습니다. 봉투 금액은 월간수입 탭에서 고칩니다. 공과금·고정지출, 연간 적립, 용돈, 저축·예비 봉투는 지울 수 없습니다.</p>
+      <p class="note" style="margin-top:6px">≡ 를 끌거나 ▲▼로 순서를 바꾸고, 이름을 고칠 수 있습니다. 봉투 금액은 월간수입 탭에서 고칩니다. 봉투를 지우면 그 봉투에 걸린 반복 지출은 공과금·고정지출 봉투(없으면 첫 봉투)로 옮겨집니다.</p>
     </div>
     <div class="w"><button type="button" class="link" id="pyEditBtn" aria-expanded="false">결제 방법 편집</button></div>
     <div class="w" id="pyEdit" hidden>
@@ -399,7 +399,9 @@ const fixTotal=()=>S.fixed.reduce((s,x)=>s+x.a,0);
 const envById=id=>S.envs.find(e=>e.id===id);
 const ea=id=>(envById(id)||{}).a||0;
 const envName=id=>(envById(id)||{}).n||'';
-const envOf=x=>{const e=envById(x.env);return e&&e.k!=='annual'?e.id:'fix'};
+const kindEnv=k=>S.envs.find(e=>e.k===k);
+/* 항목의 봉투가 지워졌으면 고정지출 봉투 → 첫 봉투 순으로 대신 씀 */
+const envOf=x=>{const e=envById(x.env)||kindEnv('fixed')||S.envs[0];return e?e.id:''};
 const envPal=['var(--rose)','var(--dusk)','var(--teal)','var(--pale)','var(--lilac)','#f4a6c0','#b3e5de','#a593b8'];
 /* 봉투별 고정지출 합계 (paid=true면 오늘까지 빠져나간 것만) */
 const fixEnv=(k,paid)=>S.fixed.filter(x=>envOf(x)===k&&(!paid||x.d<=D)).reduce((s,x)=>s+x.a,0);
@@ -442,7 +444,7 @@ function month(){
  const used=E.map(e=>{const fp=fixEnv(e.id,true),fall=fixEnv(e.id),sp=spentNow();
   if(e.k==='send')return[e.a,fall?`송금 ${won(e.a-fall)} · 고정지출 ${won(fall)}`:'1일 송금 완료'];
   if(e.k==='fixed')return[fp,'오늘까지 자동이체'];
-  if(e.k==='annual')return[e.a,'연간 봉투로 이체 완료'];
+  if(e.k==='annual')return[e.a,fall?`이체 ${won(e.a)} · 고정지출 ${won(fall)}`:'연간 봉투로 이체 완료'];
   if(e.k==='allow')return[sp+fp,fp?`사용 ${won(sp)} · 고정지출 ${won(fp)}`:'이번 달 사용'];
   if(e.k==='rest')return[fp,e.a<0?'수입보다 계획이 많습니다':fp?'고정지출 빠져나감':'남은 돈이 모이는 곳'];
   return[fp,fp?'고정지출 빠져나감':'아직 사용 없음']});
@@ -469,7 +471,7 @@ function fixedView(){
  const types=S.ftypes.filter(t=>F.some(x=>x.t===t)).map(t=>[t,F.filter(x=>x.t===t).reduce((s,x)=>s+x.a,0)]);
  const mx=Math.max(1,...types.map(x=>x[1]));
  $('typebars').innerHTML=types.map(([t,a])=>`<div><span>${esc(t)}</span><i style="width:${a/mx*100}%"></i><span class="num">${won(a)}</span></div>`).join('');
- const li=x=>`<button type="button" class="li ${x.d<=D?'done':'pl'}" data-fe="${x.id}"><div class="d">매달<b>${x.d}</b></div><div class="t">${esc(x.n)}<small>${esc(x.t)}${envOf(x)!=='fix'?' · '+esc(envName(envOf(x)))+' 봉투':''}</small></div><div style="text-align:right"><div class="a num">${won(x.a)}</div>${x.d<=D?`<span class="pill">${esc(x.pm||'이체')}</span>`:'<span class="pill plan">예정</span>'}</div></button>`;
+ const li=x=>`<button type="button" class="li ${x.d<=D?'done':'pl'}" data-fe="${x.id}"><div class="d">매달<b>${x.d}</b></div><div class="t">${esc(x.n)}<small>${esc(x.t)}${envOf(x)&&envById(envOf(x)).k!=='fixed'?' · '+esc(envName(envOf(x)))+' 봉투':''}</small></div><div style="text-align:right"><div class="a num">${won(x.a)}</div>${x.d<=D?`<span class="pill">${esc(x.pm||'이체')}</span>`:'<span class="pill plan">예정</span>'}</div></button>`;
  $('fixList').innerHTML=!F.length?'<div class="list"><div class="li">등록된 고정지출이 없습니다</div></div>':mode==='date'?`<div class="list">${F.map(li).join('')}</div>`
   :types.map(([t])=>`<h3 style="margin-top:14px">${esc(t)}</h3><div class="list">${F.filter(x=>x.t===t).map(li).join('')}</div>`).join('');
 }
@@ -477,7 +479,7 @@ function fixedView(){
 function proj(){
  let b=S.plan.annualNow-A().filter(x=>x.m===12&&!x.in).reduce((s,x)=>s+x.a,0);
  const start=b,bal=[];
- for(let m=1;m<=12;m++){A().filter(x=>x.m===m).forEach(x=>b+=x.in?x.a:-x.a);b+=ea('save');bal.push(b)}
+ for(let m=1;m<=12;m++){A().filter(x=>x.m===m).forEach(x=>b+=x.in?x.a:-x.a);b+=((kindEnv('annual')||{}).a||0);bal.push(b)}
  return{start,bal,end:b};
 }
 function annual(){
@@ -490,7 +492,7 @@ function annual(){
  for(let m=1;m<=12;m++){
   const it=A().filter(x=>x.m===m),i=it.filter(x=>x.in).reduce((s,x)=>s+x.a,0),o=it.filter(x=>!x.in).reduce((s,x)=>s+x.a,0);
   html+=`<details ${openM.has(m)?'open':''} data-m="${m}"><summary><span class="m">${m}월</span><span class="io">${i?`<b class="plus num">+${won(i)}</b> `:''}${o?`<b class="minus num">−${won(o)}</b>`:''}${!i&&!o?'적립만':''}</span><span class="num sub ${p.bal[m-1]<0?'minus':''}">${won(p.bal[m-1])}</span></summary>
-  <div class="items">${it.map(x=>`<div><span>${esc(x.n)}</span><span class="num ${x.in?'plus':'minus'}">${x.in?'+':'−'}${won(x.a)}</span></div>`).join('')}<div><span class="sub">월 적립 (월급에서)</span><span class="num plus">+${won(ea('save'))}</span></div></div></details>`;
+  <div class="items">${it.map(x=>`<div><span>${esc(x.n)}</span><span class="num ${x.in?'plus':'minus'}">${x.in?'+':'−'}${won(x.a)}</span></div>`).join('')}<div><span class="sub">월 적립 (월급에서)</span><span class="num plus">+${won(((kindEnv('annual')||{}).a||0))}</span></div></div></details>`;
  }
  $('months').innerHTML=html;
 }
@@ -512,13 +514,13 @@ function editView(){
   <div class="items" style="padding:0">`+S.income.map(x=>row(esc(x.n),'incm.'+x.id,r.v[x.id]||0)).join('')+`</div>
   <div class="row tag" style="margin-top:8px"><span>${ey}년 입력한 달 합계</span><span class="num">${won(ys)}</span></div></div>`;
  h+=`<details class="eg" open><summary><span class="m" style="width:auto">봉투 목록</span><span class="io"></span></summary><div class="items">`+
-  `<div class="esort">`+envs().map(e=>{const own=S.envs.find(x=>x.id===e.id),del=e.k==='send'||e.k==='set';
+  `<div class="esort">`+envs().map(e=>{const own=S.envs.find(x=>x.id===e.id),del=true;
    const amt=e.k==='fixed'?`<span class="num ecalc">${won(e.a)}</span><span class="won">고정지출 합계</span>`:e.k==='rest'?`<span class="num ecalc ${e.a<0?'minus':''}">${won(e.a)}</span><span class="won">자동 계산</span>`:inp('env.'+e.id,own.a||0,e.n)+'<span class="won">원</span>';
    return`<div class="epair"><div class="er"><b class="edot" style="background:${e.c}"></b><input class="memo cin" data-en="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="봉투 이름" style="margin:0;flex:1"><span class="hdl" aria-hidden="true">≡</span></div>
    <div class="er esub">${amt}${del?delB('envs.'+e.id,e.n):''}</div></div>`}).join('')+`</div>
   <div class="er"><input class="memo" id="envNewN" placeholder="새 봉투 이름 (예: 자녀 교육비)" maxlength="14" autocomplete="off" style="margin:0;flex:1"></div>
   <div class="er esub"><input class="ein num money" id="envNewA" type="text" inputmode="numeric" autocomplete="off" placeholder="매달 금액" aria-label="새 봉투 매달 금액"><span class="won">원</span><button type="button" class="addc" id="envAdd">봉투 추가</button></div>
-  <p class="note" style="margin:6px 0 4px">이름을 눌러 바꾸고, ≡ 를 끌어 순서를 바꿀 수 있습니다. 공과금·고정지출, 연간 적립, 용돈, 저축·예비 봉투는 앱 계산에 쓰여 이름만 바꿀 수 있습니다.</p>`+
+  <p class="note" style="margin:6px 0 4px">이름을 눌러 바꾸고, ≡ 를 끌어 순서를 바꿀 수 있습니다. 봉투를 지우면 그 봉투에 걸린 반복 지출은 공과금·고정지출 봉투(없으면 첫 봉투)로 옮겨집니다.</p>`+
   row('연간 봉투 현재 잔액','plan.annualNow',S.plan.annualNow)+`</div></details>`;
  h+=`<details class="eg"><summary><span class="m" style="width:auto">고정지출</span><span class="io"></span><span class="num sub">${won(fixTotal())}</span></summary><div class="items">`+
   fixed().map(x=>row(`${esc(x.n)}<small>${esc(x.t)}</small>`,'fixed.'+x.id,x.a,`<input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-k="fday.${x.id}" value="${x.d}" aria-label="${esc(x.n)} 날짜"><span class="won">일</span>`,delB('fixed.'+x.id,x.n))).join('')+`</div></details>`;
@@ -554,11 +556,12 @@ confirmBtn('resetAll','처음 예시 상태로 되돌리기',()=>{S=DEF();toast(
 /* 홈 · 용돈 */
 let cat=cats[0];
 function spendView(){
- const allow=ea('allow'),fa=fixEnv('allow',true),left=allow-spentNow()-fa;
+ const AE=kindEnv('allow'),allow=AE?AE.a||0:0,fa=AE?fixEnv(AE.id,true):0,left=AE?allow-spentNow()-fa:spentNow();
+ $('spLbl').textContent=AE?'이번 달 남은 '+AE.n:'이번 달 변동지출 합계';
  $('spTitle').textContent=M+'월 지출입력';
- $('spLeft').textContent=won(left);$('spLeft').classList.toggle('minus',left<0);
- $('spBudget').textContent='예산 '+won(allow)+(fa?` · 고정 ${won(fa)} 빠짐`:'');
- $('spBar').style.width=(allow>0?Math.max(0,left/allow*100):0)+'%';
+ $('spLeft').textContent=won(left);$('spLeft').classList.toggle('minus',!!AE&&left<0);
+ $('spBudget').textContent=AE?'예산 '+won(allow)+(fa?` · 고정 ${won(fa)} 빠짐`:''):'';
+ $('spBar').style.width=(AE&&allow>0?Math.max(0,left/allow*100):0)+'%';
  $('chips').innerHTML=cats.map(c=>`<button type="button" data-ci="${cats.indexOf(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
  $('mLabel').textContent=(vy!==Y?vy+'년 ':'')+vm+'월 분류별 합계';
  $('mNext').disabled=vy*12+vm>=maxM();
@@ -662,7 +665,7 @@ $('byDate').addEventListener('click',()=>{mode='date';$('byDate').setAttribute('
 $('byType').addEventListener('click',()=>{mode='type';$('byType').setAttribute('aria-pressed','true');$('byDate').setAttribute('aria-pressed','false');fixedView()});
 /* 월고정지출: 등록·수정, 분류 편집 */
 let fxEd=null;
-function envSel(){const v=$('fxEnv').value;$('fxEnv').innerHTML=S.envs.filter(e=>e.k!=='annual').map(e=>`<option value="${e.id}">봉투: ${esc(e.n)}</option>`).join('');$('fxEnv').value=envById(v)&&envById(v).k!=='annual'?v:'fix'}
+function envSel(){const v=$('fxEnv').value;$('fxEnv').innerHTML=S.envs.map(e=>`<option value="${e.id}">봉투: ${esc(e.n)}</option>`).join('');$('fxEnv').value=envById(v)?v:envOf({})}
 function ftSel(){envSel();{const v=$('fxPay').value;$('fxPay').innerHTML=S.pays.map(t=>`<option value="${esc(t)}">결제: ${esc(t)}</option>`).join('');if(S.pays.includes(v))$('fxPay').value=v}const v=$('fxType').value;$('fxType').innerHTML=S.ftypes.map(t=>`<option>${esc(t)}</option>`).join('');if(S.ftypes.includes(v))$('fxType').value=v}
 const fxMode=x=>{fxEd=x?x.id:null;$('fxHead').textContent=x?'반복 지출 수정':'반복 지출 추가';$('fxGo').textContent=x?'수정 내용 저장':'매달 반복으로 등록';$('fxCancel').hidden=!x;
  if(x){$('fxName').value=x.n;$('fxType').value=x.t;$('fxEnv').value=envOf(x);$('fxPay').value=x.pm;$('fxDay').value=x.d;$('fxAmt').value=x.a.toLocaleString('ko-KR');$('fxHead').scrollIntoView({block:'start'});}
@@ -677,7 +680,7 @@ $('fixForm').addEventListener('submit',e=>{e.preventDefault();
 let fsId=null,fsArm=false;
 function openFs(id){const x=S.fixed.find(x=>x.id===id);if(!x)return;fsId=id;fsArm=false;$('fsDel').textContent='이 항목 삭제';
  $('fsType').innerHTML=(S.ftypes.includes(x.t)?S.ftypes:S.ftypes.concat(x.t)).map(t=>`<option>${esc(t)}</option>`).join('');$('fsType').value=x.t;
- $('fsEnv').innerHTML=S.envs.filter(e=>e.k!=='annual').map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');$('fsEnv').value=envOf(x);
+ $('fsEnv').innerHTML=S.envs.map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');$('fsEnv').value=envOf(x);
  $('fsPay').innerHTML=(S.pays.includes(x.pm)?S.pays:S.pays.concat(x.pm)).map(t=>`<option>${esc(t)}</option>`).join('');$('fsPay').value=x.pm;
  $('fsName').value=x.n;$('fsDay').value=x.d;$('fsAmt').value=x.a.toLocaleString('ko-KR');$('fxSheet').hidden=false;$('fsForm').focus({preventScroll:true})}
 const closeFs=()=>{fsPark();$('fxSheet').hidden=true;const b=document.querySelector(`#fixList [data-fe="${fsId}"]`);fsId=null;b&&b.focus()};
@@ -693,7 +696,7 @@ $('fsFtBtn').addEventListener('click',e=>fsOpenEd('ftEdit',e.target,ftRows));
 $('fsPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows));
 $('fsEvBtn').addEventListener('click',e=>fsOpenEd('evEdit',e.target,evRows));
 /* 봉투 편집 (월고정지출 화면용) */
-const evDel=e=>e.k==='send'||e.k==='set';
+const evDel=e=>true;
 function evRows(){const L=S.envs;$('evRows').innerHTML=L.map((e,i)=>`<div class="er"><button type="button" class="ord" data-vm="${i}" data-dir="-1" aria-label="${esc(e.n)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-vm="${i}" data-dir="1" aria-label="${esc(e.n)} 아래로"${i<L.length-1?'':' disabled'}>▼</button><input class="memo cin" data-vr="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="봉투 이름" style="margin:0">${evDel(e)?`<button type="button" class="del" data-vd="${e.id}" aria-label="${esc(e.n)} 삭제">×</button>`:'<span class="del" aria-hidden="true"></span>'}<span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 dragSort($('evRows'),(f,t)=>{if(f!==t){const[x]=S.envs.splice(f,1);S.envs.splice(t,0,x);persist();renderAll();toast('순서를 바꿨습니다')}evRows()});
 $('evEditBtn').addEventListener('click',e=>{const o=$('evEdit').hidden;$('evEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'봉투 편집 닫기':'봉투 편집';if(o)evRows()});
@@ -705,7 +708,7 @@ $('evRows').addEventListener('click',e=>{const m=e.target.closest('[data-vm]');i
 $('evAdd').addEventListener('click',()=>{const n=$('evNewN').value.trim();if(!n){toast('봉투 이름을 넣어 주세요');return}
  const r=S.envs.findIndex(x=>x.k==='rest');const id=nid('e');S.envs.splice(r<0?S.envs.length:r,0,{id,n,k:'set',a:digits($('evNewA').value)});persist();$('evNewN').value='';$('evNewA').value='';evRows();renderAll();
  if(fsId)$('fsEnv').value=id;else $('fxEnv').value=id;toast(n+' 봉투를 추가했습니다')});
-function fsFill(){{const el=$('fsEnv'),v=el.value,L=S.envs.filter(e=>e.k!=='annual');el.innerHTML=L.map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');el.value=envById(v)&&envById(v).k!=='annual'?v:'fix'}
+function fsFill(){{const el=$('fsEnv'),v=el.value,L=S.envs;el.innerHTML=L.map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');el.value=envById(v)?v:envOf({})}
  for(const[id,L]of[['fsType',S.ftypes],['fsPay',S.pays]]){const el=$(id),v=el.value,i=el.selectedIndex;
  el.innerHTML=L.map(t=>`<option>${esc(t)}</option>`).join('');el.value=L.includes(v)?v:(L[i]??L[0])}}
 $('fxSheet').addEventListener('click',e=>{if(e.target===$('fxSheet'))closeFs()});
@@ -773,7 +776,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-21'
+const VER='12.20-22'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
