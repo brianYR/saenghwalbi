@@ -233,25 +233,25 @@ select[data-chips]{display:none!important}
   <form class="card f" id="fixForm">
     <input class="w" id="fxName" placeholder="항목 이름 (예: 정수기 렌탈)" required>
     <span class="sub w cl">분류</span><select class="w" id="fxType" data-chips aria-label="분류"></select>
-    <span class="sub w cl">봉투</span><select class="w" id="fxEnv" data-chips aria-label="봉투"></select>
     <span class="sub w cl">결제 방법</span><select class="w" id="fxPay" data-chips aria-label="결제 방법"></select>
+    <span class="sub w cl">봉투</span><select class="w" id="fxEnv" data-chips aria-label="봉투"></select>
     <div class="unit"><input id="fxDay" type="number" min="1" max="31" inputmode="numeric" placeholder="매달 며칠" aria-label="매달 며칠" required><span>일</span></div>
     <div class="unit w"><input class="money" id="fxAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="금액" required><span>원</span></div>
     <button class="go w" type="submit" id="fxGo">매달 반복으로 등록</button>
     <button type="button" class="ghost w" id="fxCancel" hidden>수정 취소</button>
     <div class="w"><button type="button" class="link" id="ftEditBtn" aria-expanded="false">분류 편집</button></div>
+    <div class="w"><button type="button" class="link" id="pyEditBtn" aria-expanded="false">결제 방법 편집</button></div>
+    <div class="w" id="pyEdit" hidden>
+      <div id="pyRows"></div>
+      <div class="er"><input class="memo" id="pyNew" placeholder="새 결제 방법 (예: 계좌 자동이체)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="pyAdd">추가</button></div>
+      <p class="note" style="margin-top:6px">≡ 를 끌거나 ▲▼로 순서를 바꾸고, 이름을 고치면 그 항목들도 함께 바뀝니다.</p>
+    </div>
     <div class="w"><button type="button" class="link" id="evEditBtn" aria-expanded="false">봉투 편집</button></div>
     <div class="w" id="evEdit" hidden>
       <div id="evRows"></div>
       <div class="er"><input class="memo" id="evNewN" placeholder="새 봉투 이름 (예: 자녀 교육비)" autocomplete="off" maxlength="14" style="margin:0"></div>
       <div class="er" style="border-top:0;padding-top:0"><input class="memo num money" id="evNewA" type="text" inputmode="numeric" autocomplete="off" placeholder="매달 금액 (원)" style="margin:0"><button type="button" class="addc" id="evAdd">추가</button></div>
       <p class="note" style="margin-top:6px">≡ 를 끌거나 ▲▼로 순서를 바꾸고, 이름을 고칠 수 있습니다. 봉투 금액은 월간수입 탭에서 고칩니다. 봉투를 지우면 그 봉투에 걸린 반복 지출은 공과금·고정지출 봉투(없으면 첫 봉투)로 옮겨집니다.</p>
-    </div>
-    <div class="w"><button type="button" class="link" id="pyEditBtn" aria-expanded="false">결제 방법 편집</button></div>
-    <div class="w" id="pyEdit" hidden>
-      <div id="pyRows"></div>
-      <div class="er"><input class="memo" id="pyNew" placeholder="새 결제 방법 (예: 계좌 자동이체)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="pyAdd">추가</button></div>
-      <p class="note" style="margin-top:6px">≡ 를 끌거나 ▲▼로 순서를 바꾸고, 이름을 고치면 그 항목들도 함께 바뀝니다.</p>
     </div>
     <div class="w" id="ftEdit" hidden>
       <div id="ftRows"></div>
@@ -343,8 +343,8 @@ select[data-chips]{display:none!important}
     <label class="sub" for="fsName">항목 이름</label><input class="memo" id="fsName" autocomplete="off" style="margin-top:4px">
     <label class="sub" for="fsDay">매달 며칠</label><div class="unit" style="margin-top:4px"><input class="memo num" id="fsDay" type="text" inputmode="numeric" autocomplete="off"><span>일</span></div>
     <span class="sub">분류</span><select class="memo" id="fsType" data-chips aria-label="분류"></select>
-    <span class="sub">봉투</span><select class="memo" id="fsEnv" data-chips aria-label="봉투"></select>
     <span class="sub">결제 방법</span><select class="memo" id="fsPay" data-chips aria-label="결제 방법"></select>
+    <span class="sub">봉투</span><select class="memo" id="fsEnv" data-chips aria-label="봉투"></select>
     <div class="fslinks"><button type="button" class="link" id="fsFtBtn" aria-expanded="false">분류 편집</button><button type="button" class="link" id="fsPyBtn" aria-expanded="false">결제 방법 편집</button><button type="button" class="link" id="fsEvBtn" aria-expanded="false">봉투 편집</button></div>
     <div id="fsEdHost"></div>
     <label class="sub" for="fsAmt">금액</label><div class="unit" style="margin-top:4px"><input class="memo num money" id="fsAmt" type="text" inputmode="numeric" autocomplete="off"><span>원</span></div>
@@ -790,7 +790,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-29'
+const VER='12.20-30'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
