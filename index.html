@@ -159,6 +159,9 @@ select[data-chips]{display:none!important}
 .fr{text-align:right;flex:none;width:90px}#fixList .li{gap:8px}#fixList .t{margin-right:-25px}#fixList .fr{position:relative;z-index:1}#fixList .t .tn{position:relative}#fixList .li .d{width:34px}#fixList .fe{min-height:22px}.tn,.li .t small.tn{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tenv{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap;flex:0 1 auto;max-width:65%;overflow:hidden;text-overflow:ellipsis}.tn>span:first-child{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fe{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.fe span:not(.pill){font-size:13px;color:var(--mut)}
 .pt{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);gap:2px 10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:14px;position:relative}
 .ir{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.ir.ih{border-top:0;padding-top:0;color:var(--mut);font-size:13px}.ir.it{font-weight:600;border-top:2px solid var(--line)}.ir.ig{border-top:2px solid var(--line);font-weight:600;font-size:15px}
+.cg{border-top:1px solid var(--line);padding-top:6px;margin-top:6px}.cg:first-child{border-top:0;margin-top:0}
+.gh{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:600;padding:6px;border-radius:10px;min-height:32px;align-items:center}.gh[aria-pressed=true]{color:var(--rose)}
+.essb{flex:none;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:12px;border-radius:8px;padding:0 8px;height:34px;min-width:44px}.essb[aria-pressed=true]{border-color:var(--rose);color:var(--rose)}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
 .ptt{font-weight:600;border-top:2px solid var(--line)}
@@ -186,7 +189,7 @@ select[data-chips]{display:none!important}
     <div id="catEdit" hidden>
       <div id="catRows"></div>
       <div class="er"><input class="memo" id="catNew" placeholder="새 분류 이름 (예: 커피)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="catAdd">추가</button></div>
-      <p class="note" style="margin-top:6px">≡ 손잡이를 끌거나 ▲▼로 순서를 바꿀 수 있고, 이름을 고치면 지난 기록도 함께 바뀝니다. 분류를 지우면 그 분류의 기록은 기타로 옮겨집니다.</p>
+      <p class="note" style="margin-top:6px">≡ 손잡이를 끌거나 ▲▼로 순서를 바꿀 수 있고, 이름을 고치면 지난 기록도 함께 바뀝니다. 분류를 지우면 그 분류의 기록은 기타로 옮겨집니다. 필수/조절 버튼을 누르면 합계에서 그 분류가 들어갈 칸이 바뀝니다.</p>
     </div>
     <div class="drow"><label class="sub" for="spDate">날짜</label><input class="memo" id="spDate" type="date" style="margin:0"><button type="button" class="link" id="spToday">오늘</button></div>
     <span class="sub cl">결제 방법</span><select id="spPay" data-chips aria-label="결제 방법"></select>
@@ -205,7 +208,7 @@ select[data-chips]{display:none!important}
     <div class="row"><span class="sub" id="selLabel">전체 합계</span><button type="button" class="link" id="selAll">전체 선택</button></div>
     <div class="big num" id="selSum" style="font-size:32px;margin:2px 0 2px"></div><p class="note" id="planNote" style="margin:0 0 8px;color:var(--gold)"></p>
     <div class="cats" id="catSums"></div>
-    <p class="note" style="margin-top:8px">분류를 누르면 그 분류만 더해서 보여 드립니다. 여러 개 고를 수 있습니다.</p>
+    <p class="note" style="margin-top:8px">분류를 누르면 그 분류만 더해서 보여 드립니다. 여러 개 고를 수 있고, 필수·조절 가능 제목을 누르면 그 묶음 전체를 고릅니다.</p>
   </div>
   <h3 id="listLabel">변동지출</h3>
   <div class="list" id="spList"></div>
@@ -402,6 +405,7 @@ if(!S){S=DEF();const old=load('sb-fixed-v1',[]);old.forEach(x=>S.fixed.push(x));
 const persist=()=>save('sb-state-v2',S);
 function norm(){S.incM=S.incM||{};
  if(!S.envs){const p=S.plan||{};S.envs=[{id:'wife',n:'아내 생활비',k:'send',a:p.wife||0},{id:'fix',n:'공과금·고정지출',k:'fixed'},{id:'save',n:'연간 비용 적립',k:'annual',a:p.save||0},{id:'allow',n:'개인 용돈',k:'allow',a:p.allow||0},{id:'rest',n:'저축·예비',k:'rest'}]}
+ S.ess=Array.isArray(S.ess)?S.ess:['식비(개별)','식비(회사)','주유','교통','경조사'];
  S.ftypes=S.ftypes||['공과금','주거','통신','보험','구독','차량','기타'];
  S.pays=S.pays||['이체','카드','현금'];S.fixed.forEach(x=>{if(!x.pm)x.pm=S.pays[0]||'이체';if(!S.pays.includes(x.pm))S.pays.push(x.pm)});
  S.fixed.forEach(x=>{if(!S.ftypes.includes(x.t))S.ftypes.push(x.t)})}
@@ -612,7 +616,9 @@ function spendView(){
  $('selLabel').textContent=sel.size?`선택한 분류 ${sel.size}개 합계`:'전체 합계';
  $('selSum').textContent=won(sel.size?selSum:total);$('planNote').textContent=planSum?`지출 예정 ${won(planSum)}은 합계에서 뺐습니다`:'';
  $('selAll').textContent=sel.size?'선택 해제':'전체 선택';
- $('catSums').innerHTML=cats.map((c,i)=>`<button type="button" class="cs" data-si="${i}" aria-pressed="${sel.has(c)}"><span class="ck"></span><span class="cn">${esc(c)}</span><span class="cb"><i style="width:${sums[i]/mx*100}%;background:${catColor(i)}"></i></span><span class="num">${won(sums[i])}</span></button>`).join('');
+ const csb=i=>{const c=cats[i];return`<button type="button" class="cs" data-si="${i}" aria-pressed="${sel.has(c)}"><span class="ck"></span><span class="cn">${esc(c)}</span><span class="cb"><i style="width:${sums[i]/mx*100}%;background:${catColor(i)}"></i></span><span class="num">${won(sums[i])}</span></button>`};
+ $('catSums').innerHTML=[[1,'필수'],[0,'조절 가능']].map(([g,nm])=>{const I=cats.map((c,i)=>i).filter(i=>S.ess.includes(cats[i])===!!g);if(!I.length)return'';const gs=I.reduce((s,i)=>s+sums[i],0),on=I.every(i=>sel.has(cats[i]));
+  return`<div class="cg"><button type="button" class="gh" data-g="${g}" aria-pressed="${on}"><span>${nm}</span><span class="num">${won(gs)}</span></button>${I.map(csb).join('')}</div>`}).join('');
  const L=VA.filter(x=>!sel.size||sel.has(x.c)).sort((a,b)=>b.d-a.d||a.o-b.o);
  $('listLabel').textContent=sel.size?'선택한 분류 변동지출':'변동지출';
  $('spList').innerHTML=L.map(x=>`<button type="button" class="li${x.p?' pl':''}" data-sp="${esc(x.id)}"><div class="d">${x.m}월<b>${x.d}</b></div><div class="t">${esc(x.c)}${x.p?' <span class="pill plan">예정</span>':''}<small>${esc(x.t||' ')}</small></div><div class="fr"><div class="a num">${x.p?'':'−'}${won(x.a)}</div><div class="fe">${x.pm?`<span class="pill">${esc(x.pm)}</span>`:''}</div></div></button>`).join('')||'<div class="li">기록이 없습니다</div>';
@@ -623,7 +629,7 @@ const setAmt=v=>{$('spAmt').value=v?v.toLocaleString('ko-KR'):'';$('spGo').disab
 $('spAmt').addEventListener('input',()=>setAmt(amtVal()));
 $('quick').addEventListener('click',e=>{const q=e.target.dataset.q;if(q===undefined)return;setAmt(q==='0'?0:amtVal()+ +q)});
 $('chips').addEventListener('click',e=>{const i=e.target.dataset.ci;if(i!==undefined){cat=cats[+i];spendView()}});
-function catRows(){$('catRows').innerHTML=cats.map((c,i)=>`<div class="er"><button type="button" class="ord" data-mv="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-mv="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<cats.length-1?'':' disabled'}>▼</button><input class="memo cin" data-ri="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="del" data-ci2="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
+function catRows(){$('catRows').innerHTML=cats.map((c,i)=>`<div class="er"><button type="button" class="ord" data-mv="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-mv="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<cats.length-1?'':' disabled'}>▼</button><input class="memo cin" data-ri="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="essb" data-es="${i}" aria-pressed="${S.ess.includes(c)}" aria-label="${esc(c)} 필수·조절 바꾸기">${S.ess.includes(c)?'필수':'조절'}</button><button type="button" class="del" data-ci2="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 /* 손잡이(≡)를 눌러 끌어서 순서 바꾸기 */
 function dragSort(box,onMove){
  const root=box;root.addEventListener('pointerdown',e=>{const h=e.target.closest('.hdl');if(!h||!root.contains(h))return;e.preventDefault();
@@ -643,20 +649,23 @@ dragSort($('catRows'),(f,t)=>{if(f!==t){const[c]=cats.splice(f,1);cats.splice(t,
 $('catEditBtn').addEventListener('click',e=>{const o=$('catEdit').hidden;$('catEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'편집 닫기':'분류 편집';if(o)catRows()});
 $('catRows').addEventListener('change',e=>{const i=e.target.dataset.ri;if(i===undefined)return;const old=cats[+i],nw=e.target.value.trim();
  if(!nw||nw===old||cats.includes(nw)){e.target.value=old;if(nw&&nw!==old)toast('이미 있는 분류입니다');return}
- cats[+i]=nw;spends.forEach(x=>{if(x.c===old)x.c=nw});if(sel.delete(old))sel.add(nw);if(cat===old)cat=nw;saveCats();saveSp();spendView();toast(old+' → '+nw+' 로 바꿨습니다')});
+ cats[+i]=nw;S.ess=S.ess.map(x=>x===old?nw:x);persist();spends.forEach(x=>{if(x.c===old)x.c=nw});if(sel.delete(old))sel.add(nw);if(cat===old)cat=nw;saveCats();saveSp();spendView();toast(old+' → '+nw+' 로 바꿨습니다')});
 $('catRows').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const i=+b.dataset.mv,j=i+ +b.dataset.dir;if(j<0||j>=cats.length)return;
  [cats[i],cats[j]]=[cats[j],cats[i]];saveCats();catRows();spendView();const nb=document.querySelector(`[data-mv="${j}"][data-dir="${b.dataset.dir}"]`);(nb&&!nb.disabled?nb:document.querySelector(`[data-ri="${j}"]`)).focus()});
+$('catRows').addEventListener('click',e=>{const i=e.target.dataset.es;if(i===undefined)return;const c=cats[+i];
+ S.ess=S.ess.includes(c)?S.ess.filter(x=>x!==c):S.ess.concat(c);persist();catRows();spendView();const nb=document.querySelector(`[data-es="${i}"]`);nb&&nb.focus();toast(c+' → '+(S.ess.includes(c)?'필수':'조절 가능'))});
 $('catRows').addEventListener('click',e=>{const i=e.target.dataset.ci2;if(i===undefined)return;const c=cats[+i];
  if(c==='기타'&&cats.length===1){toast('분류가 하나는 있어야 합니다');return}
  const fb=c==='기타'?cats.find(x=>x!==c):'기타';
  if(!cats.includes(fb))cats.push(fb);
- cats=cats.filter(x=>x!==c);spends.forEach(x=>{if(x.c===c)x.c=fb});sel.delete(c);if(cat===c)cat=cats[0];
+ cats=cats.filter(x=>x!==c);S.ess=S.ess.filter(x=>x!==c);persist();spends.forEach(x=>{if(x.c===c)x.c=fb});sel.delete(c);if(cat===c)cat=cats[0];
  saveCats();saveSp();catRows();spendView();toast(c+' 분류를 지웠습니다')});
 const addCat=()=>{const n=$('catNew').value.trim();if(!n)return;if(cats.includes(n)){toast('이미 있는 분류입니다');return}
  cats.push(n);saveCats();$('catNew').value='';catRows();spendView();toast(n+' 분류를 추가했습니다')};
 $('catAdd').addEventListener('click',addCat);
 $('catNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCat()}});
-$('catSums').addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(!b)return;const c=cats[+b.dataset.si];sel.has(c)?sel.delete(c):sel.add(c);spendView()});
+$('catSums').addEventListener('click',e=>{const h=e.target.closest('[data-g]');if(h){const L=cats.filter(c=>S.ess.includes(c)===(h.dataset.g==='1')),on=L.every(c=>sel.has(c));L.forEach(c=>on?sel.delete(c):sel.add(c));spendView();return}
+ const b=e.target.closest('[data-si]');if(!b)return;const c=cats[+b.dataset.si];sel.has(c)?sel.delete(c):sel.add(c);spendView()});
 $('selAll').addEventListener('click',()=>{sel=sel.size?new Set():new Set(cats);spendView()});
 $('mPrev').addEventListener('click',()=>{vm--;if(vm<1){vm=12;vy--}spendView()});
 const maxM=()=>Math.max(Y*12+M,...spends.map(x=>x.y*12+x.m));
@@ -835,7 +844,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-44'
+const VER='12.20-45'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
