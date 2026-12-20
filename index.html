@@ -130,7 +130,7 @@ nav{grid-template-columns:repeat(5,1fr)}nav a{font-size:12px}
 .mvb:disabled,.ord:disabled{opacity:.3}
 .ord{min-width:40px;padding:0}
 button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
-#spList button.li:last-child{border-bottom:0}
+#spList button.li:last-child,#fixList button.li:last-child{border-bottom:0}
 .tb{flex:1;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;min-height:44px;cursor:pointer}
 .hdl{flex:none;width:40px;height:44px;display:grid;place-items:center;font-size:24px;color:var(--mut);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .epair.drag{background:var(--s2);border-radius:12px;box-shadow:0 8px 24px var(--shade);position:relative;z-index:2}
@@ -236,7 +236,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
       <p class="note" style="margin-top:6px">≡ 손잡이를 끌거나 ▲▼로 순서를 바꾸고, 이름을 고치면 그 분류의 항목도 함께 바뀝니다. 분류를 지우면 그 항목은 기타로 옮겨집니다.</p>
     </div>
   </form>
-  <p class="note">목록에서 항목 이름을 누르면 위 칸에서 고칠 수 있습니다.</p>
+  
 </section>
 
 <section id="v-annual" hidden>
@@ -307,6 +307,18 @@ details .items .esub{justify-content:flex-end;gap:8px}
     <div class="mv"><span class="sub" id="edPos"></span><button type="button" class="mvb" id="edUp">▲ 위로</button><button type="button" class="mvb" id="edDown">▼ 아래로</button></div>
     <button class="go" type="submit">저장</button>
     <button type="button" class="ghost" id="edDel">이 기록 삭제</button>
+  </form>
+</div>
+<div class="sheet" id="fxSheet" hidden>
+  <form class="sbox" id="fsForm" novalidate role="dialog" aria-modal="true" aria-labelledby="fsTitle">
+    <div class="row"><h3 id="fsTitle" style="margin:0;color:var(--ink)">반복 지출 수정</h3><button type="button" class="del" id="fsClose" aria-label="닫기">×</button></div>
+    <label class="sub" for="fsName">항목 이름</label><input class="memo" id="fsName" autocomplete="off" style="margin-top:4px">
+    <div class="f"><div><label class="sub" for="fsType">분류</label><select class="memo" id="fsType" style="margin-top:4px"></select></div>
+    <div><label class="sub" for="fsDay">매달 며칠</label><input class="memo num" id="fsDay" type="text" inputmode="numeric" autocomplete="off" style="margin-top:4px"></div></div>
+    <label class="sub" for="fsEnv">봉투</label><select class="memo" id="fsEnv" style="margin-top:4px"></select>
+    <label class="sub" for="fsAmt">금액</label><input class="memo num money" id="fsAmt" type="text" inputmode="numeric" autocomplete="off" style="margin-top:4px">
+    <button class="go" type="submit">저장</button>
+    <button type="button" class="ghost" id="fsDel">이 항목 삭제</button>
   </form>
 </div>
 <div class="toast" id="toast"></div>
@@ -430,7 +442,7 @@ function fixedView(){
  const types=S.ftypes.filter(t=>F.some(x=>x.t===t)).map(t=>[t,F.filter(x=>x.t===t).reduce((s,x)=>s+x.a,0)]);
  const mx=Math.max(1,...types.map(x=>x[1]));
  $('typebars').innerHTML=types.map(([t,a])=>`<div><span>${esc(t)}</span><i style="width:${a/mx*100}%"></i><span class="num">${won(a)}</span></div>`).join('');
- const li=x=>`<div class="li ${x.d<=D?'done':''}"><div class="d">매달<b>${x.d}</b></div><button type="button" class="t tb" data-fe="${x.id}">${esc(x.n)}<small>${esc(x.t)}${envOf(x)!=='fix'?' · '+esc(envName(envOf(x)))+' 봉투':''}</small></button><div style="text-align:right"><div class="a num">${won(x.a)}</div>${x.d<=D?'<span class="pill">이체됨</span>':x.d-D<=5?'<span class="pill due">D-'+(x.d-D)+'</span>':''}</div><button class="del" data-del="${x.id}" aria-label="${esc(x.n)} 삭제">×</button></div>`;
+ const li=x=>`<button type="button" class="li ${x.d<=D?'done':''}" data-fe="${x.id}"><div class="d">매달<b>${x.d}</b></div><div class="t">${esc(x.n)}<small>${esc(x.t)}${envOf(x)!=='fix'?' · '+esc(envName(envOf(x)))+' 봉투':''}</small></div><div style="text-align:right"><div class="a num">${won(x.a)}</div>${x.d<=D?'<span class="pill">이체됨</span>':x.d-D<=5?'<span class="pill due">D-'+(x.d-D)+'</span>':''}</div></button>`;
  $('fixList').innerHTML=!F.length?'<div class="list"><div class="li">등록된 고정지출이 없습니다</div></div>':mode==='date'?`<div class="list">${F.map(li).join('')}</div>`
   :types.map(([t])=>`<h3 style="margin-top:14px">${esc(t)}</h3><div class="list">${F.filter(x=>x.t===t).map(li).join('')}</div>`).join('');
 }
@@ -634,8 +646,22 @@ $('fixForm').addEventListener('submit',e=>{e.preventDefault();
  const x=fxEd&&S.fixed.find(x=>x.id===fxEd);
  if(x)Object.assign(x,v);else S.fixed.push({id:nid('f'),...v});
  persist();fxMode(null);renderAll();toast(x?'수정했습니다':'매달 반복 지출로 등록했습니다')});
-$('fixList').addEventListener('click',e=>{const f=e.target.closest('[data-fe]');if(f){fxMode(S.fixed.find(x=>x.id===f.dataset.fe));return}
- const id=e.target.dataset.del;if(!id)return;S.fixed=S.fixed.filter(x=>x.id!==id);if(fxEd===id)fxMode(null);persist();renderAll()});
+/* 월고정지출 수정 창 */
+let fsId=null,fsArm=false;
+function openFs(id){const x=S.fixed.find(x=>x.id===id);if(!x)return;fsId=id;fsArm=false;$('fsDel').textContent='이 항목 삭제';
+ $('fsType').innerHTML=(S.ftypes.includes(x.t)?S.ftypes:S.ftypes.concat(x.t)).map(t=>`<option>${esc(t)}</option>`).join('');$('fsType').value=x.t;
+ $('fsEnv').innerHTML=S.envs.filter(e=>e.k!=='annual').map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');$('fsEnv').value=envOf(x);
+ $('fsName').value=x.n;$('fsDay').value=x.d;$('fsAmt').value=x.a.toLocaleString('ko-KR');$('fxSheet').hidden=false;$('fsName').focus({preventScroll:true})}
+const closeFs=()=>{$('fxSheet').hidden=true;const b=document.querySelector(`#fixList [data-fe="${fsId}"]`);fsId=null;b&&b.focus()};
+$('fixList').addEventListener('click',e=>{const f=e.target.closest('[data-fe]');if(f)openFs(f.dataset.fe)});
+$('fsClose').addEventListener('click',closeFs);
+$('fxSheet').addEventListener('click',e=>{if(e.target===$('fxSheet'))closeFs()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fxSheet').hidden)closeFs()});
+$('fsForm').addEventListener('submit',e=>{e.preventDefault();const x=S.fixed.find(x=>x.id===fsId);if(!x)return;
+ const n=$('fsName').value.trim(),d=digits($('fsDay').value);if(!n){toast('항목 이름을 넣어 주세요');return}if(d<1||d>31){toast('날짜는 1일부터 31일까지입니다');return}
+ Object.assign(x,{n,t:$('fsType').value,env:$('fsEnv').value,d,a:digits($('fsAmt').value)});persist();renderAll();closeFs();toast('수정했습니다')});
+$('fsDel').addEventListener('click',e=>{if(!fsArm){fsArm=true;e.target.textContent='한 번 더 누르면 삭제합니다';setTimeout(()=>{fsArm=false;e.target.textContent='이 항목 삭제'},3000);return}
+ S.fixed=S.fixed.filter(x=>x.id!==fsId);persist();renderAll();closeFs();toast('삭제했습니다')});
 function ftRows(){$('ftRows').innerHTML=S.ftypes.map((c,i)=>`<div class="er"><button type="button" class="ord" data-fm="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-fm="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<S.ftypes.length-1?'':' disabled'}>▼</button><input class="memo cin" data-fr="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="del" data-fd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 dragSort($('ftRows'),(f,t)=>{if(f!==t){const T=S.ftypes,[c]=T.splice(f,1);T.splice(t,0,c);persist();renderAll();toast('순서를 바꿨습니다')}ftRows()});
 $('ftEditBtn').addEventListener('click',e=>{const o=$('ftEdit').hidden;$('ftEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'분류 편집 닫기':'분류 편집';if(o)ftRows()});
@@ -677,7 +703,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-15'
+const VER='12.20-16'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
