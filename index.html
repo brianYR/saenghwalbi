@@ -17,7 +17,9 @@
 :root{color-scheme:dark;--bg:#1a0f1f;--s1:#24162b;--s2:#2f1f38;--line:#3d2a47;--ink:#fff;--mut:#c8b6d4;--rose:#ff8fa3;--dusk:#8f7aa8;--teal:#7fd1c7;--pale:#ffc2cf;--lilac:#e2d6ee;--nav:#1e1224;--h1:#3a2142;--h2:#24162b;--onrose:#2a0f18;--gold:#f6c177;--shade:#000a}
 @media(prefers-color-scheme:light){:root:not([data-mode=dark]){color-scheme:light;--bg:#ffffff;--s1:#f5f0f7;--s2:#ebe2ef;--line:#ddd0e3;--ink:#1a0f1f;--mut:#6b5878;--rose:#d63d63;--dusk:#7a63a0;--teal:#17897c;--pale:#f08aa6;--lilac:#b5a1cc;--nav:#fbf8fc;--h1:#fde7ee;--h2:#f5f0f7;--onrose:#fff;--gold:#a86a00;--shade:#0003}}
 :root[data-mode=light]{color-scheme:light;--bg:#ffffff;--s1:#f5f0f7;--s2:#ebe2ef;--line:#ddd0e3;--ink:#1a0f1f;--mut:#6b5878;--rose:#d63d63;--dusk:#7a63a0;--teal:#17897c;--pale:#f08aa6;--lilac:#b5a1cc;--nav:#fbf8fc;--h1:#fde7ee;--h2:#f5f0f7;--onrose:#fff;--gold:#a86a00;--shade:#0003}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+button,a,summary,label,select,input{touch-action:manipulation}
+.sbox:focus{outline:none}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center}
 .num{font-family:"Inter Tight",Pretendard,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
@@ -97,7 +99,7 @@ details .items div{display:flex;justify-content:space-between;gap:8px;padding:7p
 .note{font-size:13px;color:var(--mut);margin:14px 2px 0}
 .typebars div{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:8px 0}
 .typebars i{display:block;height:8px;border-radius:4px;background:var(--dusk)}
-.toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:none;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 nav{grid-template-columns:repeat(6,1fr)}nav a{font-size:12px}
@@ -311,7 +313,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
   <a href="#set" data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</a>
 </nav>
 <div class="sheet" id="sheet" hidden>
-  <form class="sbox" id="edForm" novalidate role="dialog" aria-modal="true" aria-labelledby="edTitle">
+  <form class="sbox" id="edForm" tabindex="-1" novalidate role="dialog" aria-modal="true" aria-labelledby="edTitle">
     <div class="row"><h3 id="edTitle" style="margin:0;color:var(--ink)">기록 수정</h3><button type="button" class="del" id="edClose" aria-label="닫기">×</button></div>
     <label class="sub" for="edAmt">금액</label><input class="memo num" id="edAmt" type="text" inputmode="numeric" autocomplete="off" required style="margin-top:4px">
     <div class="f"><div><label class="sub" for="edCat">분류</label><select class="memo" id="edCat" style="margin-top:4px"></select></div>
@@ -324,7 +326,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
   </form>
 </div>
 <div class="sheet" id="fxSheet" hidden>
-  <form class="sbox" id="fsForm" novalidate role="dialog" aria-modal="true" aria-labelledby="fsTitle">
+  <form class="sbox" id="fsForm" tabindex="-1" novalidate role="dialog" aria-modal="true" aria-labelledby="fsTitle">
     <div class="row"><h3 id="fsTitle" style="margin:0;color:var(--ink)">반복 지출 수정</h3><button type="button" class="del" id="fsClose" aria-label="닫기">×</button></div>
     <label class="sub" for="fsName">항목 이름</label><input class="memo" id="fsName" autocomplete="off" style="margin-top:4px">
     <div class="f"><div><label class="sub" for="fsType">분류</label><select class="memo" id="fsType" style="margin-top:4px"></select></div>
@@ -628,7 +630,7 @@ function edPos(){const r=edRec();if(!r)return;const L=dayList(dk(r)),i=L.indexOf
 function openEd(id){const r=spends.find(x=>x.id===id);if(!r)return;edId=id;edArm=false;$('edDel').textContent='이 기록 삭제';
  $('edCat').innerHTML=(cats.includes(r.c)?cats:cats.concat(r.c)).map(c=>`<option${c===r.c?' selected':''}>${esc(c)}</option>`).join('');
  $('edAmt').value=r.a.toLocaleString('ko-KR');$('edDate').value=r.y+'-'+z2(r.m)+'-'+z2(r.d);$('edPlan').checked=!!r.p;$('edDate').max=r.p?'':todayStr();$('edMemo').value=r.t||'';
- edPos();$('sheet').hidden=false;$('edAmt').focus({preventScroll:true})}
+ edPos();$('sheet').hidden=false;$('edForm').focus({preventScroll:true})}
 const closeEd=()=>{$('sheet').hidden=true;const b=document.querySelector(`#spList [data-sp="${CSS.escape(edId||'')}"]`);edId=null;b&&b.focus()};
 $('edAmt').addEventListener('input',e=>{const v=parseInt(e.target.value.replace(/\D/g,''),10);e.target.value=v?v.toLocaleString('ko-KR'):''});
 $('spList').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b)openEd(b.dataset.sp)});
@@ -656,7 +658,7 @@ let fxEd=null;
 function envSel(){const v=$('fxEnv').value;$('fxEnv').innerHTML=S.envs.filter(e=>e.k!=='annual').map(e=>`<option value="${e.id}">봉투: ${esc(e.n)}</option>`).join('');$('fxEnv').value=envById(v)&&envById(v).k!=='annual'?v:'fix'}
 function ftSel(){envSel();{const v=$('fxPay').value;$('fxPay').innerHTML=S.pays.map(t=>`<option value="${esc(t)}">결제: ${esc(t)}</option>`).join('');if(S.pays.includes(v))$('fxPay').value=v}const v=$('fxType').value;$('fxType').innerHTML=S.ftypes.map(t=>`<option>${esc(t)}</option>`).join('');if(S.ftypes.includes(v))$('fxType').value=v}
 const fxMode=x=>{fxEd=x?x.id:null;$('fxHead').textContent=x?'반복 지출 수정':'반복 지출 추가';$('fxGo').textContent=x?'수정 내용 저장':'매달 반복으로 등록';$('fxCancel').hidden=!x;
- if(x){$('fxName').value=x.n;$('fxType').value=x.t;$('fxEnv').value=envOf(x);$('fxPay').value=x.pm;$('fxDay').value=x.d;$('fxAmt').value=x.a.toLocaleString('ko-KR');$('fxHead').scrollIntoView({block:'start'});$('fxName').focus({preventScroll:true})}
+ if(x){$('fxName').value=x.n;$('fxType').value=x.t;$('fxEnv').value=envOf(x);$('fxPay').value=x.pm;$('fxDay').value=x.d;$('fxAmt').value=x.a.toLocaleString('ko-KR');$('fxHead').scrollIntoView({block:'start'});}
  else $('fixForm').reset()};
 $('fxCancel').addEventListener('click',()=>fxMode(null));
 $('fixForm').addEventListener('submit',e=>{e.preventDefault();
@@ -670,7 +672,7 @@ function openFs(id){const x=S.fixed.find(x=>x.id===id);if(!x)return;fsId=id;fsAr
  $('fsType').innerHTML=(S.ftypes.includes(x.t)?S.ftypes:S.ftypes.concat(x.t)).map(t=>`<option>${esc(t)}</option>`).join('');$('fsType').value=x.t;
  $('fsEnv').innerHTML=S.envs.filter(e=>e.k!=='annual').map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');$('fsEnv').value=envOf(x);
  $('fsPay').innerHTML=(S.pays.includes(x.pm)?S.pays:S.pays.concat(x.pm)).map(t=>`<option>${esc(t)}</option>`).join('');$('fsPay').value=x.pm;
- $('fsName').value=x.n;$('fsDay').value=x.d;$('fsAmt').value=x.a.toLocaleString('ko-KR');$('fxSheet').hidden=false;$('fsName').focus({preventScroll:true})}
+ $('fsName').value=x.n;$('fsDay').value=x.d;$('fsAmt').value=x.a.toLocaleString('ko-KR');$('fxSheet').hidden=false;$('fsForm').focus({preventScroll:true})}
 const closeFs=()=>{fsPark();$('fxSheet').hidden=true;const b=document.querySelector(`#fixList [data-fe="${fsId}"]`);fsId=null;b&&b.focus()};
 $('fixList').addEventListener('click',e=>{const f=e.target.closest('[data-fe]');if(f)openFs(f.dataset.fe)});
 $('fsClose').addEventListener('click',closeFs);
@@ -749,7 +751,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-19'
+const VER='12.20-20'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
