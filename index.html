@@ -149,7 +149,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 #spList button.li.pl,#fixList button.li.pl{background:#f6c17722;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
 .pill.plan{background:#f6c177;color:#2a1a05;font-weight:700}
 .seg3{grid-template-columns:repeat(3,1fr)}.seg3 button{font-size:14px;padding:8px 4px}
-.fslinks{display:flex;gap:16px;margin-top:6px}
+.fslinks{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}
 #fsEdHost{background:var(--s2);border-radius:12px;padding:0 10px}#fsEdHost:empty{display:none}#fsEdHost .memo{background:var(--s1)}
 .ghost{width:100%;margin-top:10px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:15px;border-radius:14px;min-height:48px}
 </style>
@@ -235,6 +235,13 @@ details .items .esub{justify-content:flex-end;gap:8px}
     <button class="go w" type="submit" id="fxGo">매달 반복으로 등록</button>
     <button type="button" class="ghost w" id="fxCancel" hidden>수정 취소</button>
     <div class="w"><button type="button" class="link" id="ftEditBtn" aria-expanded="false">분류 편집</button></div>
+    <div class="w"><button type="button" class="link" id="evEditBtn" aria-expanded="false">봉투 편집</button></div>
+    <div class="w" id="evEdit" hidden>
+      <div id="evRows"></div>
+      <div class="er"><input class="memo" id="evNewN" placeholder="새 봉투 이름 (예: 자녀 교육비)" autocomplete="off" maxlength="14" style="margin:0"></div>
+      <div class="er" style="border-top:0;padding-top:0"><input class="memo num money" id="evNewA" type="text" inputmode="numeric" autocomplete="off" placeholder="매달 금액 (원)" style="margin:0"><button type="button" class="addc" id="evAdd">추가</button></div>
+      <p class="note" style="margin-top:6px">≡ 를 끌거나 ▲▼로 순서를 바꾸고, 이름을 고칠 수 있습니다. 봉투 금액은 월간수입 탭에서 고칩니다. 공과금·고정지출, 연간 적립, 용돈, 저축·예비 봉투는 지울 수 없습니다.</p>
+    </div>
     <div class="w"><button type="button" class="link" id="pyEditBtn" aria-expanded="false">결제 방법 편집</button></div>
     <div class="w" id="pyEdit" hidden>
       <div id="pyRows"></div>
@@ -333,7 +340,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
     <div><label class="sub" for="fsDay">매달 며칠</label><input class="memo num" id="fsDay" type="text" inputmode="numeric" autocomplete="off" style="margin-top:4px"></div></div>
     <div class="f"><div><label class="sub" for="fsEnv">봉투</label><select class="memo" id="fsEnv" style="margin-top:4px"></select></div>
     <div><label class="sub" for="fsPay">결제 방법</label><select class="memo" id="fsPay" style="margin-top:4px"></select></div></div>
-    <div class="fslinks"><button type="button" class="link" id="fsFtBtn" aria-expanded="false">분류 편집</button><button type="button" class="link" id="fsPyBtn" aria-expanded="false">결제 방법 편집</button></div>
+    <div class="fslinks"><button type="button" class="link" id="fsFtBtn" aria-expanded="false">분류 편집</button><button type="button" class="link" id="fsPyBtn" aria-expanded="false">결제 방법 편집</button><button type="button" class="link" id="fsEvBtn" aria-expanded="false">봉투 편집</button></div>
     <div id="fsEdHost"></div>
     <label class="sub" for="fsAmt">금액</label><input class="memo num money" id="fsAmt" type="text" inputmode="numeric" autocomplete="off" style="margin-top:4px">
     <button class="go" type="submit">저장</button>
@@ -677,14 +684,29 @@ const closeFs=()=>{fsPark();$('fxSheet').hidden=true;const b=document.querySelec
 $('fixList').addEventListener('click',e=>{const f=e.target.closest('[data-fe]');if(f)openFs(f.dataset.fe)});
 $('fsClose').addEventListener('click',closeFs);
 /* 수정 창 안에서 분류·결제 방법 편집: 편집 칸을 창 안으로 옮겨 와서 보여 줌 */
-const homes={};['ftEdit','pyEdit'].forEach(id=>{const m=document.createComment(id);$(id).before(m);homes[id]=m});
-function fsPark(){['ftEdit','pyEdit'].forEach(id=>{const el=$(id);if(el.parentNode===$('fsEdHost')){homes[id].after(el);el.hidden=true}});
+const homes={};['ftEdit','pyEdit','evEdit'].forEach(id=>{const m=document.createComment(id);$(id).before(m);homes[id]=m});
+function fsPark(){['ftEdit','pyEdit','evEdit'].forEach(id=>{const el=$(id);if(el.parentNode===$('fsEdHost')){homes[id].after(el);el.hidden=true}});
  $('ftEditBtn').textContent='분류 편집';$('pyEditBtn').textContent='결제 방법 편집';$('ftEditBtn').setAttribute('aria-expanded',false);$('pyEditBtn').setAttribute('aria-expanded',false);
- $('fsFtBtn').setAttribute('aria-expanded',false);$('fsPyBtn').setAttribute('aria-expanded',false)}
+ $('fsFtBtn').setAttribute('aria-expanded',false);$('fsPyBtn').setAttribute('aria-expanded',false);$('fsEvBtn').setAttribute('aria-expanded',false);$('evEditBtn').textContent='봉투 편집';$('evEditBtn').setAttribute('aria-expanded',false)}
 function fsOpenEd(id,btn,rows){const open=$(id).parentNode===$('fsEdHost');fsPark();if(open)return;$('fsEdHost').append($(id));$(id).hidden=false;btn.setAttribute('aria-expanded',true);rows()}
 $('fsFtBtn').addEventListener('click',e=>fsOpenEd('ftEdit',e.target,ftRows));
 $('fsPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows));
-function fsFill(){for(const[id,L]of[['fsType',S.ftypes],['fsPay',S.pays]]){const el=$(id),v=el.value,i=el.selectedIndex;
+$('fsEvBtn').addEventListener('click',e=>fsOpenEd('evEdit',e.target,evRows));
+/* 봉투 편집 (월고정지출 화면용) */
+const evDel=e=>e.k==='send'||e.k==='set';
+function evRows(){const L=S.envs;$('evRows').innerHTML=L.map((e,i)=>`<div class="er"><button type="button" class="ord" data-vm="${i}" data-dir="-1" aria-label="${esc(e.n)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-vm="${i}" data-dir="1" aria-label="${esc(e.n)} 아래로"${i<L.length-1?'':' disabled'}>▼</button><input class="memo cin" data-vr="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="봉투 이름" style="margin:0">${evDel(e)?`<button type="button" class="del" data-vd="${e.id}" aria-label="${esc(e.n)} 삭제">×</button>`:'<span class="del" aria-hidden="true"></span>'}<span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
+dragSort($('evRows'),(f,t)=>{if(f!==t){const[x]=S.envs.splice(f,1);S.envs.splice(t,0,x);persist();renderAll();toast('순서를 바꿨습니다')}evRows()});
+$('evEditBtn').addEventListener('click',e=>{const o=$('evEdit').hidden;$('evEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'봉투 편집 닫기':'봉투 편집';if(o)evRows()});
+$('evRows').addEventListener('change',e=>{const id=e.target.dataset.vr;if(!id)return;const en=envById(id),nw=e.target.value.trim();if(!en)return;if(!nw){e.target.value=en.n;return}
+ en.n=nw;persist();renderAll();toast('봉투 이름을 바꿨습니다')});
+$('evRows').addEventListener('click',e=>{const m=e.target.closest('[data-vm]');if(m){const i=+m.dataset.vm,j=i+ +m.dataset.dir,L=S.envs;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];persist();evRows();renderAll();
+  const nb=document.querySelector(`[data-vm="${j}"][data-dir="${m.dataset.dir}"]`);if(nb&&!nb.disabled)nb.focus();return}
+ const d=e.target.dataset.vd;if(!d)return;const en=envById(d);if(!en||!evDel(en))return;S.envs=S.envs.filter(x=>x.id!==d);persist();evRows();renderAll();toast(en.n+' 봉투를 지웠습니다')});
+$('evAdd').addEventListener('click',()=>{const n=$('evNewN').value.trim();if(!n){toast('봉투 이름을 넣어 주세요');return}
+ const r=S.envs.findIndex(x=>x.k==='rest');const id=nid('e');S.envs.splice(r<0?S.envs.length:r,0,{id,n,k:'set',a:digits($('evNewA').value)});persist();$('evNewN').value='';$('evNewA').value='';evRows();renderAll();
+ if(fsId)$('fsEnv').value=id;else $('fxEnv').value=id;toast(n+' 봉투를 추가했습니다')});
+function fsFill(){{const el=$('fsEnv'),v=el.value,L=S.envs.filter(e=>e.k!=='annual');el.innerHTML=L.map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');el.value=envById(v)&&envById(v).k!=='annual'?v:'fix'}
+ for(const[id,L]of[['fsType',S.ftypes],['fsPay',S.pays]]){const el=$(id),v=el.value,i=el.selectedIndex;
  el.innerHTML=L.map(t=>`<option>${esc(t)}</option>`).join('');el.value=L.includes(v)?v:(L[i]??L[0])}}
 $('fxSheet').addEventListener('click',e=>{if(e.target===$('fxSheet'))closeFs()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fxSheet').hidden)closeFs()});
@@ -751,7 +773,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-20'
+const VER='12.20-21'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
