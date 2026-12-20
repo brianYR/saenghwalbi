@@ -151,6 +151,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 .seg3{grid-template-columns:repeat(3,1fr)}.seg3 button{font-size:14px;padding:8px 4px}
 .fslinks{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}
 #fsEdHost{background:var(--s2);border-radius:12px;padding:0 10px}#fsEdHost:empty{display:none}#fsEdHost .memo{background:var(--s1)}
+.unit{display:flex;align-items:center;gap:8px;margin-top:12px}.unit input{margin-top:0!important;flex:1;min-width:0}.unit span{flex:none;color:var(--mut);font-size:15px}
 .ghost{width:100%;margin-top:10px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:15px;border-radius:14px;min-height:48px}
 </style>
 </head>
@@ -230,8 +231,8 @@ details .items .esub{justify-content:flex-end;gap:8px}
     <select id="fxType" aria-label="분류"></select>
     <select class="w" id="fxEnv" aria-label="봉투"></select>
     <select class="w" id="fxPay" aria-label="결제 방법"></select>
-    <input id="fxDay" type="number" min="1" max="31" inputmode="numeric" placeholder="매달 며칠" required>
-    <input class="w money" id="fxAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액 (원)" required>
+    <div class="unit"><input id="fxDay" type="number" min="1" max="31" inputmode="numeric" placeholder="매달 며칠" aria-label="매달 며칠" required><span>일</span></div>
+    <div class="unit w"><input class="money" id="fxAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="금액" required><span>원</span></div>
     <button class="go w" type="submit" id="fxGo">매달 반복으로 등록</button>
     <button type="button" class="ghost w" id="fxCancel" hidden>수정 취소</button>
     <div class="w"><button type="button" class="link" id="ftEditBtn" aria-expanded="false">분류 편집</button></div>
@@ -337,12 +338,12 @@ details .items .esub{justify-content:flex-end;gap:8px}
     <div class="row"><h3 id="fsTitle" style="margin:0;color:var(--ink)">반복 지출 수정</h3><button type="button" class="del" id="fsClose" aria-label="닫기">×</button></div>
     <label class="sub" for="fsName">항목 이름</label><input class="memo" id="fsName" autocomplete="off" style="margin-top:4px">
     <div class="f"><div><label class="sub" for="fsType">분류</label><select class="memo" id="fsType" style="margin-top:4px"></select></div>
-    <div><label class="sub" for="fsDay">매달 며칠</label><input class="memo num" id="fsDay" type="text" inputmode="numeric" autocomplete="off" style="margin-top:4px"></div></div>
+    <div><label class="sub" for="fsDay">매달 며칠</label><div class="unit" style="margin-top:4px"><input class="memo num" id="fsDay" type="text" inputmode="numeric" autocomplete="off"><span>일</span></div></div></div>
     <div class="f"><div><label class="sub" for="fsEnv">봉투</label><select class="memo" id="fsEnv" style="margin-top:4px"></select></div>
     <div><label class="sub" for="fsPay">결제 방법</label><select class="memo" id="fsPay" style="margin-top:4px"></select></div></div>
     <div class="fslinks"><button type="button" class="link" id="fsFtBtn" aria-expanded="false">분류 편집</button><button type="button" class="link" id="fsPyBtn" aria-expanded="false">결제 방법 편집</button><button type="button" class="link" id="fsEvBtn" aria-expanded="false">봉투 편집</button></div>
     <div id="fsEdHost"></div>
-    <label class="sub" for="fsAmt">금액</label><input class="memo num money" id="fsAmt" type="text" inputmode="numeric" autocomplete="off" style="margin-top:4px">
+    <label class="sub" for="fsAmt">금액</label><div class="unit" style="margin-top:4px"><input class="memo num money" id="fsAmt" type="text" inputmode="numeric" autocomplete="off"><span>원</span></div>
     <button class="go" type="submit">저장</button>
     <button type="button" class="ghost" id="fsDel">이 항목 삭제</button>
   </form>
@@ -776,7 +777,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-23'
+const VER='12.20-24'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
