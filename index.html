@@ -162,13 +162,6 @@ select[data-chips]{display:none!important}
 .cg{border-top:1px solid var(--line);padding-top:6px;margin-top:6px}.cg:first-child{border-top:0;margin-top:0}
 .gh{display:flex;justify-content:space-between;width:100%;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:600;padding:6px;border-radius:10px;min-height:32px;align-items:center}.gh[aria-pressed=true]{color:var(--rose)}
 .essb{flex:none;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:12px;border-radius:8px;padding:0 8px;height:34px;min-width:44px}.essb[aria-pressed=true]{border-color:var(--rose);color:var(--rose)}
-.qkopen{border:1px solid var(--rose);background:none;color:var(--rose);font:inherit;font-size:14px;font-weight:600;border-radius:12px;padding:6px 12px;min-height:36px}
-.qbox{padding-top:12px}.qamt{font-size:34px;font-weight:300;text-align:right;margin:6px 2px 2px;min-height:46px}
-#qkPay button{font-size:14px;padding:6px 11px;min-height:38px}
-.qpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.qpad button{border:0;background:var(--s2);color:var(--ink);font:500 22px Pretendard,sans-serif;border-radius:14px;min-height:52px;touch-action:manipulation}
-.qpad button:active{background:var(--line)}
-.qbox .go{margin-top:12px}
 .amon{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:14px;border-radius:10px;height:38px;padding:0 6px;margin-right:auto}
 .essb.aki{border-color:var(--teal);color:var(--teal)}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
@@ -183,7 +176,7 @@ select[data-chips]{display:none!important}
 <main id="main">
 
 <section id="v-home">
-  <div class="row" style="align-items:center"><h2 id="spTitle">지출입력</h2><button type="button" class="qkopen" id="qkOpen">빠른 입력</button></div>
+  <h2 id="spTitle">지출입력</h2>
   <div class="card hero">
     <div class="row"><span class="sub" id="spLbl">이번 달 남은 용돈</span><span class="sub" id="spBudget"></span></div>
     <div class="big num" id="spLeft"></div>
@@ -328,11 +321,6 @@ select[data-chips]{display:none!important}
     <input type="file" id="bkIn" accept="application/json,.json" hidden>
     <p class="note" id="bkLast"></p>
   </div>
-  <h3>빠른 입력</h3>
-  <div class="seg" role="group" aria-label="앱을 열 때 빠른 입력">
-    <button type="button" data-qk="1">앱 열면 바로 띄우기</button><button type="button" data-qk="0">버튼으로만</button>
-  </div>
-  <p class="note" style="margin:-4px 2px 12px">카드 결제 알림을 보고 앱을 열면 숫자판이 바로 떠서 금액만 누르고 분류를 고른 뒤 기록하기를 누르면 됩니다. 앱이 잠깐(15초 넘게) 뒤로 가 있다가 다시 열릴 때도 뜹니다. 지출입력 화면의 '빠른 입력' 버튼으로도 열 수 있습니다.</p>
   <h3>화면 밝기</h3>
   <div class="seg seg3" role="group" aria-label="화면 밝기">
     <button type="button" data-th="auto">아이폰 따라가기</button><button type="button" data-th="light">늘 밝게</button><button type="button" data-th="dark">늘 어둡게</button>
@@ -354,16 +342,6 @@ select[data-chips]{display:none!important}
   <a href="#edit" data-v="edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>월간수입</a>
   <a href="#set" data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</a>
 </nav>
-<div class="sheet" id="qkSheet" hidden>
-  <div class="sbox qbox" id="qkBox" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="qkTitle">
-    <div class="row"><h3 id="qkTitle" style="margin:0;color:var(--ink)">빠른 입력</h3><button type="button" class="del" id="qkClose" aria-label="닫기">×</button></div>
-    <div class="qamt num" id="qkAmt" aria-live="polite">0원</div>
-    <div class="chips sc" id="qkCat" role="group" aria-label="분류"></div>
-    <div class="chips sc" id="qkPay" role="group" aria-label="결제 방법"></div>
-    <div class="qpad" id="qkPad"></div>
-    <button type="button" class="go" id="qkGo" disabled>기록하기</button>
-  </div>
-</div>
 <div class="sheet" id="sheet" hidden>
   <form class="sbox" id="edForm" tabindex="-1" novalidate role="dialog" aria-modal="true" aria-labelledby="edTitle">
     <div class="row"><h3 id="edTitle" style="margin:0;color:var(--ink)">기록 수정</h3><button type="button" class="del" id="edClose" aria-label="닫기">×</button></div>
@@ -865,32 +843,6 @@ function route(){const v=views.includes(location.hash.slice(1))?location.hash.sl
 addEventListener('hashchange',route);
 renderAll();route();
 
-/* 빠른 입력: 카드 결제 알림을 보고 앱을 열면 숫자판으로 바로 기록 */
-let qa=0,qc=null,qp=null,hidAt=0;
-const qkOn=()=>{try{return localStorage.getItem('sb-quick')!=='0'}catch(_){return true}};
-$('qkPad').innerHTML=['1','2','3','4','5','6','7','8','9','00','0','⌫'].map(k=>`<button type="button" data-k="${k}" aria-label="${k==='⌫'?'한 자리 지우기':k}">${k}</button>`).join('');
-function qkDraw(){$('qkAmt').textContent=won(qa);$('qkGo').disabled=!qa;
- if(!cats.includes(qc))qc=cats.includes(S.lastCat)?S.lastCat:cats[0];if(!S.pays.includes(qp))qp=S.pays.includes(S.lastPm)?S.lastPm:(S.pays.includes('카드')?'카드':S.pays[0]);
- $('qkCat').innerHTML=cats.map((c,i)=>`<button type="button" data-qc="${i}" aria-pressed="${c===qc}">${esc(c)}</button>`).join('');
- $('qkPay').innerHTML=S.pays.map((c,i)=>`<button type="button" data-qp="${i}" aria-pressed="${c===qp}">${esc(c)}</button>`).join('')}
-function qkShow(){if(!$('qkSheet').hidden)return;qa=0;qc=null;qp=null;qkDraw();$('qkSheet').hidden=false;$('qkBox').focus()}
-const qkHide=()=>{$('qkSheet').hidden=true};
-$('qkOpen').addEventListener('click',qkShow);
-$('qkClose').addEventListener('click',qkHide);
-$('qkSheet').addEventListener('click',e=>{if(e.target===$('qkSheet'))qkHide()});
-$('qkPad').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;const v=k.dataset.k;
- if(v==='⌫')qa=Math.floor(qa/10);else{const n=qa*(v==='00'?100:10)+(v==='00'?0:+v);if(n<1e10)qa=n}qkDraw()});
-$('qkCat').addEventListener('click',e=>{const b=e.target.closest('[data-qc]');if(b){qc=cats[+b.dataset.qc];qkDraw()}});
-$('qkPay').addEventListener('click',e=>{const b=e.target.closest('[data-qp]');if(b){qp=S.pays[+b.dataset.qp];qkDraw()}});
-$('qkGo').addEventListener('click',()=>{if(!qa)return;S.lastPm=qp;S.lastCat=qc;persist();
- const[y,m,d]=todayStr().split('-').map(Number);spends.push({id:nid('u'),y,m,d,c:qc,a:qa,pm:qp,t:'',o:topOf(y*10000+m*100+d)});saveSp();vy=y;vm=m;
- qkHide();if(location.hash&&location.hash!=='#home')location.hash='#home';renderAll();toast(qc+' '+won(qa)+' 기록했습니다')});
-const qkAuto=()=>{if(!qkOn()||!$('sheet').hidden||!$('fxSheet').hidden)return;if(location.hash&&location.hash!=='#home')location.hash='#home';qkShow()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>15000)qkAuto()});
-const qkSeg=()=>document.querySelectorAll('[data-qk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.qk===(qkOn()?'1':'0')));qkSeg();
-document.querySelector('[data-qk]').parentNode.addEventListener('click',e=>{const v=e.target.dataset.qk;if(!v)return;try{localStorage.setItem('sb-quick',v)}catch(_){}qkSeg();toast(v==='1'?'앱을 열면 빠른 입력이 바로 뜹니다':'빠른 입력은 버튼으로만 엽니다')});
-if(/[?&]quick/.test(location.search)||qkOn())qkAuto();
-
 /* 백업 */
 const stamp=()=>{const t=new Date(),z=n=>String(n).padStart(2,'0');return t.getFullYear()+z(t.getMonth()+1)+z(t.getDate())};
 const showLast=()=>{const l=load('sb-lastbackup',null);$('bkLast').textContent=l?'마지막 내보내기: '+l:'아직 내보낸 적이 없습니다.'};showLast();
@@ -905,7 +857,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-49'
+const VER='12.20-50'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
