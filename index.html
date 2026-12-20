@@ -144,7 +144,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 .plk{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px;border-radius:12px;background:var(--s2);cursor:pointer}
 .plk input{width:22px;height:22px;margin:2px 0 0;accent-color:#f6c177;flex:none}
 .plk small{display:block;color:var(--mut);font-size:13px}
-#spList button.li.pl{background:#f6c17722;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
+#spList button.li.pl,#fixList button.li.pl{background:#f6c17722;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
 .pill.plan{background:#f6c177;color:#2a1a05;font-weight:700}
 .seg3{grid-template-columns:repeat(3,1fr)}.seg3 button{font-size:14px;padding:8px 4px}
 .ghost{width:100%;margin-top:10px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:15px;border-radius:14px;min-height:48px}
@@ -225,11 +225,18 @@ details .items .esub{justify-content:flex-end;gap:8px}
     <input class="w" id="fxName" placeholder="항목 이름 (예: 정수기 렌탈)" required>
     <select id="fxType" aria-label="분류"></select>
     <select class="w" id="fxEnv" aria-label="봉투"></select>
+    <select class="w" id="fxPay" aria-label="결제 방법"></select>
     <input id="fxDay" type="number" min="1" max="31" inputmode="numeric" placeholder="매달 며칠" required>
     <input class="w money" id="fxAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액 (원)" required>
     <button class="go w" type="submit" id="fxGo">매달 반복으로 등록</button>
     <button type="button" class="ghost w" id="fxCancel" hidden>수정 취소</button>
     <div class="w"><button type="button" class="link" id="ftEditBtn" aria-expanded="false">분류 편집</button></div>
+    <div class="w"><button type="button" class="link" id="pyEditBtn" aria-expanded="false">결제 방법 편집</button></div>
+    <div class="w" id="pyEdit" hidden>
+      <div id="pyRows"></div>
+      <div class="er"><input class="memo" id="pyNew" placeholder="새 결제 방법 (예: 계좌 자동이체)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="pyAdd">추가</button></div>
+      <p class="note" style="margin-top:6px">≡ 를 끌거나 ▲▼로 순서를 바꾸고, 이름을 고치면 그 항목들도 함께 바뀝니다.</p>
+    </div>
     <div class="w" id="ftEdit" hidden>
       <div id="ftRows"></div>
       <div class="er"><input class="memo" id="ftNew" placeholder="새 분류 이름 (예: 대출)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="ftAdd">추가</button></div>
@@ -315,7 +322,8 @@ details .items .esub{justify-content:flex-end;gap:8px}
     <label class="sub" for="fsName">항목 이름</label><input class="memo" id="fsName" autocomplete="off" style="margin-top:4px">
     <div class="f"><div><label class="sub" for="fsType">분류</label><select class="memo" id="fsType" style="margin-top:4px"></select></div>
     <div><label class="sub" for="fsDay">매달 며칠</label><input class="memo num" id="fsDay" type="text" inputmode="numeric" autocomplete="off" style="margin-top:4px"></div></div>
-    <label class="sub" for="fsEnv">봉투</label><select class="memo" id="fsEnv" style="margin-top:4px"></select>
+    <div class="f"><div><label class="sub" for="fsEnv">봉투</label><select class="memo" id="fsEnv" style="margin-top:4px"></select></div>
+    <div><label class="sub" for="fsPay">결제 방법</label><select class="memo" id="fsPay" style="margin-top:4px"></select></div></div>
     <label class="sub" for="fsAmt">금액</label><input class="memo num money" id="fsAmt" type="text" inputmode="numeric" autocomplete="off" style="margin-top:4px">
     <button class="go" type="submit">저장</button>
     <button type="button" class="ghost" id="fsDel">이 항목 삭제</button>
@@ -356,6 +364,7 @@ const persist=()=>save('sb-state-v2',S);
 function norm(){S.incM=S.incM||{};
  if(!S.envs){const p=S.plan||{};S.envs=[{id:'wife',n:'아내 생활비',k:'send',a:p.wife||0},{id:'fix',n:'공과금·고정지출',k:'fixed'},{id:'save',n:'연간 비용 적립',k:'annual',a:p.save||0},{id:'allow',n:'개인 용돈',k:'allow',a:p.allow||0},{id:'rest',n:'저축·예비',k:'rest'}]}
  S.ftypes=S.ftypes||['공과금','주거','통신','보험','구독','차량','기타'];
+ S.pays=S.pays||['이체','카드','현금'];S.fixed.forEach(x=>{if(!x.pm)x.pm=S.pays[0]||'이체';if(!S.pays.includes(x.pm))S.pays.push(x.pm)});
  S.fixed.forEach(x=>{if(!S.ftypes.includes(x.t))S.ftypes.push(x.t)})}
 norm();
 const mk=(y,m)=>y+'-'+m;
@@ -442,7 +451,7 @@ function fixedView(){
  const types=S.ftypes.filter(t=>F.some(x=>x.t===t)).map(t=>[t,F.filter(x=>x.t===t).reduce((s,x)=>s+x.a,0)]);
  const mx=Math.max(1,...types.map(x=>x[1]));
  $('typebars').innerHTML=types.map(([t,a])=>`<div><span>${esc(t)}</span><i style="width:${a/mx*100}%"></i><span class="num">${won(a)}</span></div>`).join('');
- const li=x=>`<button type="button" class="li ${x.d<=D?'done':''}" data-fe="${x.id}"><div class="d">매달<b>${x.d}</b></div><div class="t">${esc(x.n)}<small>${esc(x.t)}${envOf(x)!=='fix'?' · '+esc(envName(envOf(x)))+' 봉투':''}</small></div><div style="text-align:right"><div class="a num">${won(x.a)}</div>${x.d<=D?'<span class="pill">이체됨</span>':x.d-D<=5?'<span class="pill due">D-'+(x.d-D)+'</span>':''}</div></button>`;
+ const li=x=>`<button type="button" class="li ${x.d<=D?'done':'pl'}" data-fe="${x.id}"><div class="d">매달<b>${x.d}</b></div><div class="t">${esc(x.n)}<small>${esc(x.t)}${envOf(x)!=='fix'?' · '+esc(envName(envOf(x)))+' 봉투':''}</small></div><div style="text-align:right"><div class="a num">${won(x.a)}</div>${x.d<=D?`<span class="pill">${esc(x.pm||'이체')}</span>`:'<span class="pill plan">예정</span>'}</div></button>`;
  $('fixList').innerHTML=!F.length?'<div class="list"><div class="li">등록된 고정지출이 없습니다</div></div>':mode==='date'?`<div class="list">${F.map(li).join('')}</div>`
   :types.map(([t])=>`<h3 style="margin-top:14px">${esc(t)}</h3><div class="list">${F.filter(x=>x.t===t).map(li).join('')}</div>`).join('');
 }
@@ -636,13 +645,13 @@ $('byType').addEventListener('click',()=>{mode='type';$('byType').setAttribute('
 /* 월고정지출: 등록·수정, 분류 편집 */
 let fxEd=null;
 function envSel(){const v=$('fxEnv').value;$('fxEnv').innerHTML=S.envs.filter(e=>e.k!=='annual').map(e=>`<option value="${e.id}">봉투: ${esc(e.n)}</option>`).join('');$('fxEnv').value=envById(v)&&envById(v).k!=='annual'?v:'fix'}
-function ftSel(){envSel();const v=$('fxType').value;$('fxType').innerHTML=S.ftypes.map(t=>`<option>${esc(t)}</option>`).join('');if(S.ftypes.includes(v))$('fxType').value=v}
+function ftSel(){envSel();{const v=$('fxPay').value;$('fxPay').innerHTML=S.pays.map(t=>`<option value="${esc(t)}">결제: ${esc(t)}</option>`).join('');if(S.pays.includes(v))$('fxPay').value=v}const v=$('fxType').value;$('fxType').innerHTML=S.ftypes.map(t=>`<option>${esc(t)}</option>`).join('');if(S.ftypes.includes(v))$('fxType').value=v}
 const fxMode=x=>{fxEd=x?x.id:null;$('fxHead').textContent=x?'반복 지출 수정':'반복 지출 추가';$('fxGo').textContent=x?'수정 내용 저장':'매달 반복으로 등록';$('fxCancel').hidden=!x;
- if(x){$('fxName').value=x.n;$('fxType').value=x.t;$('fxEnv').value=envOf(x);$('fxDay').value=x.d;$('fxAmt').value=x.a.toLocaleString('ko-KR');$('fxHead').scrollIntoView({block:'start'});$('fxName').focus({preventScroll:true})}
+ if(x){$('fxName').value=x.n;$('fxType').value=x.t;$('fxEnv').value=envOf(x);$('fxPay').value=x.pm;$('fxDay').value=x.d;$('fxAmt').value=x.a.toLocaleString('ko-KR');$('fxHead').scrollIntoView({block:'start'});$('fxName').focus({preventScroll:true})}
  else $('fixForm').reset()};
 $('fxCancel').addEventListener('click',()=>fxMode(null));
 $('fixForm').addEventListener('submit',e=>{e.preventDefault();
- const v={n:$('fxName').value.trim(),t:$('fxType').value,env:$('fxEnv').value,d:Math.min(31,Math.max(1,+$('fxDay').value||1)),a:digits($('fxAmt').value)};
+ const v={n:$('fxName').value.trim(),t:$('fxType').value,env:$('fxEnv').value,pm:$('fxPay').value,d:Math.min(31,Math.max(1,+$('fxDay').value||1)),a:digits($('fxAmt').value)};
  const x=fxEd&&S.fixed.find(x=>x.id===fxEd);
  if(x)Object.assign(x,v);else S.fixed.push({id:nid('f'),...v});
  persist();fxMode(null);renderAll();toast(x?'수정했습니다':'매달 반복 지출로 등록했습니다')});
@@ -651,6 +660,7 @@ let fsId=null,fsArm=false;
 function openFs(id){const x=S.fixed.find(x=>x.id===id);if(!x)return;fsId=id;fsArm=false;$('fsDel').textContent='이 항목 삭제';
  $('fsType').innerHTML=(S.ftypes.includes(x.t)?S.ftypes:S.ftypes.concat(x.t)).map(t=>`<option>${esc(t)}</option>`).join('');$('fsType').value=x.t;
  $('fsEnv').innerHTML=S.envs.filter(e=>e.k!=='annual').map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');$('fsEnv').value=envOf(x);
+ $('fsPay').innerHTML=(S.pays.includes(x.pm)?S.pays:S.pays.concat(x.pm)).map(t=>`<option>${esc(t)}</option>`).join('');$('fsPay').value=x.pm;
  $('fsName').value=x.n;$('fsDay').value=x.d;$('fsAmt').value=x.a.toLocaleString('ko-KR');$('fxSheet').hidden=false;$('fsName').focus({preventScroll:true})}
 const closeFs=()=>{$('fxSheet').hidden=true;const b=document.querySelector(`#fixList [data-fe="${fsId}"]`);fsId=null;b&&b.focus()};
 $('fixList').addEventListener('click',e=>{const f=e.target.closest('[data-fe]');if(f)openFs(f.dataset.fe)});
@@ -659,7 +669,7 @@ $('fxSheet').addEventListener('click',e=>{if(e.target===$('fxSheet'))closeFs()})
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fxSheet').hidden)closeFs()});
 $('fsForm').addEventListener('submit',e=>{e.preventDefault();const x=S.fixed.find(x=>x.id===fsId);if(!x)return;
  const n=$('fsName').value.trim(),d=digits($('fsDay').value);if(!n){toast('항목 이름을 넣어 주세요');return}if(d<1||d>31){toast('날짜는 1일부터 31일까지입니다');return}
- Object.assign(x,{n,t:$('fsType').value,env:$('fsEnv').value,d,a:digits($('fsAmt').value)});persist();renderAll();closeFs();toast('수정했습니다')});
+ Object.assign(x,{n,t:$('fsType').value,env:$('fsEnv').value,pm:$('fsPay').value,d,a:digits($('fsAmt').value)});persist();renderAll();closeFs();toast('수정했습니다')});
 $('fsDel').addEventListener('click',e=>{if(!fsArm){fsArm=true;e.target.textContent='한 번 더 누르면 삭제합니다';setTimeout(()=>{fsArm=false;e.target.textContent='이 항목 삭제'},3000);return}
  S.fixed=S.fixed.filter(x=>x.id!==fsId);persist();renderAll();closeFs();toast('삭제했습니다')});
 function ftRows(){$('ftRows').innerHTML=S.ftypes.map((c,i)=>`<div class="er"><button type="button" class="ord" data-fm="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-fm="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<S.ftypes.length-1?'':' disabled'}>▼</button><input class="memo cin" data-fr="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="del" data-fd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
@@ -679,6 +689,23 @@ const addFt=()=>{const n=$('ftNew').value.trim();if(!n)return;if(S.ftypes.includ
  S.ftypes.push(n);persist();$('ftNew').value='';ftRows();renderAll();$('fxType').value=n;toast(n+' 분류를 추가했습니다')};
 $('ftAdd').addEventListener('click',addFt);
 $('ftNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addFt()}});
+function pyRows(){$('pyRows').innerHTML=S.pays.map((c,i)=>`<div class="er"><button type="button" class="ord" data-pm="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-pm="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<S.pays.length-1?'':' disabled'}>▼</button><input class="memo cin" data-pr="${i}" value="${esc(c)}" maxlength="12" aria-label="결제 방법 이름" style="margin:0"><button type="button" class="del" data-pd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
+dragSort($('pyRows'),(f,t)=>{if(f!==t){const T=S.pays,[c]=T.splice(f,1);T.splice(t,0,c);persist();renderAll();toast('순서를 바꿨습니다')}pyRows()});
+$('pyEditBtn').addEventListener('click',e=>{const o=$('pyEdit').hidden;$('pyEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'결제 방법 편집 닫기':'결제 방법 편집';if(o)pyRows()});
+$('pyRows').addEventListener('change',e=>{const i=e.target.dataset.pr;if(i===undefined)return;const T=S.pays,old=T[+i],nw=e.target.value.trim();
+ if(!nw||nw===old||T.includes(nw)){e.target.value=old;if(nw&&nw!==old)toast('이미 있는 결제 방법입니다');return}
+ T[+i]=nw;S.fixed.forEach(x=>{if(x.pm===old)x.pm=nw});persist();renderAll();toast(old+' → '+nw+' 로 바꿨습니다')});
+$('pyRows').addEventListener('click',e=>{const T=S.pays;
+ const m=e.target.closest('[data-pm]');if(m){const i=+m.dataset.pm,j=i+ +m.dataset.dir;if(j<0||j>=T.length)return;[T[i],T[j]]=[T[j],T[i]];persist();pyRows();renderAll();
+  const nb=document.querySelector(`[data-pm="${j}"][data-dir="${m.dataset.dir}"]`);(nb&&!nb.disabled?nb:document.querySelector(`[data-pr="${j}"]`)).focus();return}
+ const d=e.target.dataset.pd;if(d===undefined)return;const c=T[+d];
+ if(T.length===1){toast('결제 방법이 하나는 있어야 합니다');return}
+ const fb=T.find(x=>x!==c);
+ S.pays=T.filter(x=>x!==c);S.fixed.forEach(x=>{if(x.pm===c)x.pm=fb});persist();pyRows();renderAll();toast(c+' 결제 방법을 지웠습니다')});
+const addPy=()=>{const n=$('pyNew').value.trim();if(!n)return;if(S.pays.includes(n)){toast('이미 있는 결제 방법입니다');return}
+ S.pays.push(n);persist();$('pyNew').value='';pyRows();renderAll();$('fxPay').value=n;toast(n+' 결제 방법을 추가했습니다')};
+$('pyAdd').addEventListener('click',addPy);
+$('pyNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPy()}});
 
 function renderAll(){norm();ftSel();spendView();month();fixedView();annual();editView()}
 const views=['home','month','fixed','annual','edit'];
@@ -703,7 +730,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-16'
+const VER='12.20-17'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
