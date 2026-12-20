@@ -148,7 +148,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 .plk small{display:block;color:var(--mut);font-size:13px}
 #spList button.li.pl,#fixList button.li.pl{background:#f6c17722;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
 .pill.plan{background:#f6c177;color:#2a1a05;font-weight:700}
-.li .t>.pill.plan{display:inline-block;font-size:.8em;line-height:1.25;padding:0 .4em;border-radius:.35em;vertical-align:.1em;margin-left:4px}
+.li .t>.pill.plan{display:inline-flex;align-items:center;justify-content:center;font-size:9px;line-height:1;height:12px;padding:0 4px;border-radius:3px;vertical-align:middle;position:relative;top:-1px;margin-left:4px}
 .seg3{grid-template-columns:repeat(3,1fr)}.seg3 button{font-size:14px;padding:8px 4px}
 .fslinks{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}
 .edhost{background:var(--s2);border-radius:12px;padding:0 10px}.edhost:empty{display:none}.edhost .memo{background:var(--s1)}#spForm .edhost{margin-top:6px}
@@ -804,7 +804,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-34'
+const VER='12.20-35'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
