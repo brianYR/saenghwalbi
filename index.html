@@ -722,8 +722,8 @@ $('fsClose').addEventListener('click',closeFs);
 const homes={};['ftEdit','pyEdit','evEdit'].forEach(id=>{const m=document.createComment(id);$(id).before(m);homes[id]=m});
 function fsPark(){['ftEdit','pyEdit','evEdit'].forEach(id=>{const el=$(id);if(el.parentNode.classList.contains('edhost')){homes[id].after(el);el.hidden=true}});$('spPyBtn').setAttribute('aria-expanded',false);$('edPyBtn').setAttribute('aria-expanded',false);
  $('ftEditBtn').textContent='분류 편집';$('pyEditBtn').textContent='결제 방법 편집';$('ftEditBtn').setAttribute('aria-expanded',false);$('pyEditBtn').setAttribute('aria-expanded',false);
- $('fsFtBtn').setAttribute('aria-expanded',false);$('fsPyBtn').setAttribute('aria-expanded',false);$('fsEvBtn').setAttribute('aria-expanded',false);$('evEditBtn').textContent='봉투 편집';$('evEditBtn').setAttribute('aria-expanded',false)}
-function fsOpenEd(id,btn,rows,host='fsEdHost'){const open=$(id).parentNode===$(host);fsPark();if(open)return;$(host).append($(id));$(id).hidden=false;btn.setAttribute('aria-expanded',true);rows()}
+ ['spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn'].forEach(id=>{const b=$(id);b.setAttribute('aria-expanded',false);if(b.dataset.l)b.textContent=b.dataset.l});$('evEditBtn').textContent='봉투 편집';$('evEditBtn').setAttribute('aria-expanded',false)}
+function fsOpenEd(id,btn,rows,host='fsEdHost'){const open=$(id).parentNode===$(host);fsPark();if(open)return;$(host).append($(id));$(id).hidden=false;btn.setAttribute('aria-expanded',true);btn.dataset.l=btn.dataset.l||btn.textContent;btn.textContent=btn.dataset.l+' 닫기';rows()}
 $('fsFtBtn').addEventListener('click',e=>fsOpenEd('ftEdit',e.target,ftRows));
 $('fsPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows));
 $('fsEvBtn').addEventListener('click',e=>fsOpenEd('evEdit',e.target,evRows));
@@ -820,7 +820,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-39'
+const VER='12.20-40'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
