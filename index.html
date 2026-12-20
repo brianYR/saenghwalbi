@@ -129,6 +129,9 @@ nav{grid-template-columns:repeat(5,1fr)}nav a{font-size:12px}
 button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
 #spList button.li:last-child{border-bottom:0}
 .tb{flex:1;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;min-height:44px;cursor:pointer}
+.hdl{flex:none;width:40px;height:44px;display:grid;place-items:center;font-size:24px;color:var(--mut);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.er.drag{background:var(--s2);border-radius:12px;box-shadow:0 8px 24px #000a;position:relative;z-index:2}
+.er.drag .hdl{color:var(--rose)}
 .ghost{width:100%;margin-top:10px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:15px;border-radius:14px;min-height:48px}
 </style>
 </head>
@@ -153,7 +156,7 @@ button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line
     <div id="catEdit" hidden>
       <div id="catRows"></div>
       <div class="er"><input class="memo" id="catNew" placeholder="새 분류 이름 (예: 커피)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="catAdd">추가</button></div>
-      <p class="note" style="margin-top:6px">▲▼로 순서를 바꿀 수 있고, 이름을 고치면 지난 기록도 함께 바뀝니다. 분류를 지우면 그 분류의 기록은 기타로 옮겨집니다.</p>
+      <p class="note" style="margin-top:6px">≡ 손잡이를 끌거나 ▲▼로 순서를 바꿀 수 있고, 이름을 고치면 지난 기록도 함께 바뀝니다. 분류를 지우면 그 분류의 기록은 기타로 옮겨집니다.</p>
     </div>
     <div class="drow"><label class="sub" for="spDate">날짜</label><input class="memo" id="spDate" type="date" style="margin:0"><button type="button" class="link" id="spToday">오늘</button></div>
     <input class="memo" id="spMemo" placeholder="메모 (선택)" autocomplete="off">
@@ -214,7 +217,7 @@ button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line
     <div class="w" id="ftEdit" hidden>
       <div id="ftRows"></div>
       <div class="er"><input class="memo" id="ftNew" placeholder="새 분류 이름 (예: 대출)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="ftAdd">추가</button></div>
-      <p class="note" style="margin-top:6px">▲▼로 순서를 바꾸고, 이름을 고치면 그 분류의 항목도 함께 바뀝니다. 분류를 지우면 그 항목은 기타로 옮겨집니다.</p>
+      <p class="note" style="margin-top:6px">≡ 손잡이를 끌거나 ▲▼로 순서를 바꾸고, 이름을 고치면 그 분류의 항목도 함께 바뀝니다. 분류를 지우면 그 항목은 기타로 옮겨집니다.</p>
     </div>
   </form>
   <p class="note">목록에서 항목 이름을 누르면 위 칸에서 고칠 수 있습니다.</p>
@@ -492,7 +495,22 @@ const setAmt=v=>{$('spAmt').value=v?v.toLocaleString('ko-KR'):'';$('spGo').disab
 $('spAmt').addEventListener('input',()=>setAmt(amtVal()));
 $('quick').addEventListener('click',e=>{const q=e.target.dataset.q;if(q===undefined)return;setAmt(q==='0'?0:amtVal()+ +q)});
 $('chips').addEventListener('click',e=>{const i=e.target.dataset.ci;if(i!==undefined){cat=cats[+i];spendView()}});
-function catRows(){$('catRows').innerHTML=cats.map((c,i)=>`<div class="er"><button type="button" class="ord" data-mv="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-mv="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<cats.length-1?'':' disabled'}>▼</button><input class="memo cin" data-ri="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="del" data-ci2="${i}" aria-label="${esc(c)} 삭제">×</button></div>`).join('')}
+function catRows(){$('catRows').innerHTML=cats.map((c,i)=>`<div class="er"><button type="button" class="ord" data-mv="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-mv="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<cats.length-1?'':' disabled'}>▼</button><input class="memo cin" data-ri="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="del" data-ci2="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
+/* 손잡이(≡)를 눌러 끌어서 순서 바꾸기 */
+function dragSort(box,onMove){
+ box.addEventListener('pointerdown',e=>{const h=e.target.closest('.hdl');if(!h||!box.contains(h))return;e.preventDefault();
+  const row=h.closest('.er'),from=[...box.children].indexOf(row),sc=$('main');let lastY=e.clientY,raf=0;
+  row.classList.add('drag');const pid=e.pointerId;
+  const place=()=>{const others=[...box.children].filter(r=>r!==row);let t=0;
+   for(const r of others){const b=r.getBoundingClientRect();if(lastY>b.top+b.height/2)t++}
+   const ref=others[t]||null;if(row.nextElementSibling!==ref||(!ref&&box.lastElementChild!==row))box.insertBefore(row,ref)};
+  const edge=()=>{const b=sc.getBoundingClientRect();const d=lastY<b.top+50?-8:lastY>b.bottom-50?8:0;if(d){sc.scrollTop+=d;place()}raf=requestAnimationFrame(edge)};raf=requestAnimationFrame(edge);
+  const mv=ev=>{if(ev.pointerId!==pid)return;ev.preventDefault();lastY=ev.clientY;place()};
+  const up=ev=>{if(ev.pointerId!==pid)return;cancelAnimationFrame(raf);removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+   row.classList.remove('drag');const to=[...box.children].indexOf(row);onMove(from,to)};
+  addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+}
+dragSort($('catRows'),(f,t)=>{if(f!==t){const[c]=cats.splice(f,1);cats.splice(t,0,c);saveCats();spendView();toast('순서를 바꿨습니다')}catRows()});
 $('catEditBtn').addEventListener('click',e=>{const o=$('catEdit').hidden;$('catEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'편집 닫기':'분류 편집';if(o)catRows()});
 $('catRows').addEventListener('change',e=>{const i=e.target.dataset.ri;if(i===undefined)return;const old=cats[+i],nw=e.target.value.trim();
  if(!nw||nw===old||cats.includes(nw)){e.target.value=old;if(nw&&nw!==old)toast('이미 있는 분류입니다');return}
@@ -569,7 +587,8 @@ $('fixForm').addEventListener('submit',e=>{e.preventDefault();
  persist();fxMode(null);renderAll();toast(x?'수정했습니다':'매달 반복 지출로 등록했습니다')});
 $('fixList').addEventListener('click',e=>{const f=e.target.closest('[data-fe]');if(f){fxMode(S.fixed.find(x=>x.id===f.dataset.fe));return}
  const id=e.target.dataset.del;if(!id)return;S.fixed=S.fixed.filter(x=>x.id!==id);if(fxEd===id)fxMode(null);persist();renderAll()});
-function ftRows(){$('ftRows').innerHTML=S.ftypes.map((c,i)=>`<div class="er"><button type="button" class="ord" data-fm="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-fm="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<S.ftypes.length-1?'':' disabled'}>▼</button><input class="memo cin" data-fr="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="del" data-fd="${i}" aria-label="${esc(c)} 삭제">×</button></div>`).join('')}
+function ftRows(){$('ftRows').innerHTML=S.ftypes.map((c,i)=>`<div class="er"><button type="button" class="ord" data-fm="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-fm="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<S.ftypes.length-1?'':' disabled'}>▼</button><input class="memo cin" data-fr="${i}" value="${esc(c)}" maxlength="12" aria-label="분류 이름" style="margin:0"><button type="button" class="del" data-fd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
+dragSort($('ftRows'),(f,t)=>{if(f!==t){const T=S.ftypes,[c]=T.splice(f,1);T.splice(t,0,c);persist();renderAll();toast('순서를 바꿨습니다')}ftRows()});
 $('ftEditBtn').addEventListener('click',e=>{const o=$('ftEdit').hidden;$('ftEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'분류 편집 닫기':'분류 편집';if(o)ftRows()});
 $('ftRows').addEventListener('change',e=>{const i=e.target.dataset.fr;if(i===undefined)return;const T=S.ftypes,old=T[+i],nw=e.target.value.trim();
  if(!nw||nw===old||T.includes(nw)){e.target.value=old;if(nw&&nw!==old)toast('이미 있는 분류입니다');return}
@@ -609,7 +628,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-10';$('appVer').textContent=VER;
+const VER='12.20-11';$('appVer').textContent=VER;
 $('updBtn').addEventListener('click',async()=>{$('updBtn').textContent='받는 중…';
  try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update();if(self.caches){for(const k of await caches.keys())await caches.delete(k)}}catch(e){}
  location.reload()});
