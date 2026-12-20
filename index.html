@@ -152,6 +152,9 @@ details .items .esub{justify-content:flex-end;gap:8px}
 .fslinks{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}
 #fsEdHost{background:var(--s2);border-radius:12px;padding:0 10px}#fsEdHost:empty{display:none}#fsEdHost .memo{background:var(--s1)}
 .unit{display:flex;align-items:center;gap:8px;margin-top:12px}.unit input{margin-top:0!important;flex:1;min-width:0}.unit span{flex:none;color:var(--mut);font-size:15px}
+select[data-chips]{display:none!important}
+.cl{display:block;margin-top:14px}
+.chips.sc{margin-top:6px}.chips.sc button{padding:8px 12px;font-size:15px}
 .ghost{width:100%;margin-top:10px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:15px;border-radius:14px;min-height:48px}
 </style>
 </head>
@@ -228,9 +231,9 @@ details .items .esub{justify-content:flex-end;gap:8px}
   <h3 id="fxHead">반복 지출 추가</h3>
   <form class="card f" id="fixForm">
     <input class="w" id="fxName" placeholder="항목 이름 (예: 정수기 렌탈)" required>
-    <select id="fxType" aria-label="분류"></select>
-    <select class="w" id="fxEnv" aria-label="봉투"></select>
-    <select class="w" id="fxPay" aria-label="결제 방법"></select>
+    <span class="sub w cl">분류</span><select class="w" id="fxType" data-chips aria-label="분류"></select>
+    <span class="sub w cl">봉투</span><select class="w" id="fxEnv" data-chips aria-label="봉투"></select>
+    <span class="sub w cl">결제 방법</span><select class="w" id="fxPay" data-chips aria-label="결제 방법"></select>
     <div class="unit"><input id="fxDay" type="number" min="1" max="31" inputmode="numeric" placeholder="매달 며칠" aria-label="매달 며칠" required><span>일</span></div>
     <div class="unit w"><input class="money" id="fxAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="금액" required><span>원</span></div>
     <button class="go w" type="submit" id="fxGo">매달 반복으로 등록</button>
@@ -337,10 +340,10 @@ details .items .esub{justify-content:flex-end;gap:8px}
   <form class="sbox" id="fsForm" tabindex="-1" novalidate role="dialog" aria-modal="true" aria-labelledby="fsTitle">
     <div class="row"><h3 id="fsTitle" style="margin:0;color:var(--ink)">반복 지출 수정</h3><button type="button" class="del" id="fsClose" aria-label="닫기">×</button></div>
     <label class="sub" for="fsName">항목 이름</label><input class="memo" id="fsName" autocomplete="off" style="margin-top:4px">
-    <div class="f"><div><label class="sub" for="fsType">분류</label><select class="memo" id="fsType" style="margin-top:4px"></select></div>
-    <div><label class="sub" for="fsDay">매달 며칠</label><div class="unit" style="margin-top:4px"><input class="memo num" id="fsDay" type="text" inputmode="numeric" autocomplete="off"><span>일</span></div></div></div>
-    <div class="f"><div><label class="sub" for="fsEnv">봉투</label><select class="memo" id="fsEnv" style="margin-top:4px"></select></div>
-    <div><label class="sub" for="fsPay">결제 방법</label><select class="memo" id="fsPay" style="margin-top:4px"></select></div></div>
+    <label class="sub" for="fsDay">매달 며칠</label><div class="unit" style="margin-top:4px"><input class="memo num" id="fsDay" type="text" inputmode="numeric" autocomplete="off"><span>일</span></div>
+    <span class="sub">분류</span><select class="memo" id="fsType" data-chips aria-label="분류"></select>
+    <span class="sub">봉투</span><select class="memo" id="fsEnv" data-chips aria-label="봉투"></select>
+    <span class="sub">결제 방법</span><select class="memo" id="fsPay" data-chips aria-label="결제 방법"></select>
     <div class="fslinks"><button type="button" class="link" id="fsFtBtn" aria-expanded="false">분류 편집</button><button type="button" class="link" id="fsPyBtn" aria-expanded="false">결제 방법 편집</button><button type="button" class="link" id="fsEvBtn" aria-expanded="false">봉투 편집</button></div>
     <div id="fsEdHost"></div>
     <label class="sub" for="fsAmt">금액</label><div class="unit" style="margin-top:4px"><input class="memo num money" id="fsAmt" type="text" inputmode="numeric" autocomplete="off"><span>원</span></div>
@@ -754,7 +757,16 @@ const addPy=()=>{const n=$('pyNew').value.trim();if(!n)return;if(S.pays.includes
 $('pyAdd').addEventListener('click',addPy);
 $('pyNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addPy()}});
 
-function renderAll(){norm();ftSel();if(fsId)fsFill();spendView();month();fixedView();annual();editView()}
+/* 선택 칸을 아이폰 기본 목록 대신 버튼으로 보여 줌 (번쩍임 없음). 실제 값은 숨긴 select에 그대로 둠 */
+function syncChips(){document.querySelectorAll('select[data-chips]').forEach(sel=>{let box=sel.nextElementSibling;
+ if(!box||!box.classList.contains('sc')){box=document.createElement('div');box.className='chips sc'+(sel.classList.contains('w')?' w':'');box.setAttribute('role','group');box.setAttribute('aria-label',sel.getAttribute('aria-label')||'');sel.after(box);
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;sel.selectedIndex=+b.dataset.i;sel.dispatchEvent(new Event('change',{bubbles:true}));syncChips()})}
+ const html=[...sel.options].map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sel.selectedIndex}">${esc(o.textContent.replace(/^(봉투|결제): /,''))}</button>`).join('');
+ if(box.innerHTML!==html)box.innerHTML=html})}
+document.addEventListener('click',()=>setTimeout(syncChips),true);
+document.addEventListener('submit',()=>setTimeout(syncChips),true);
+document.addEventListener('reset',()=>setTimeout(syncChips),true);
+function renderAll(){norm();ftSel();if(fsId)fsFill();spendView();month();fixedView();annual();editView();syncChips()}
 const views=['home','month','fixed','annual','edit','set'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  views.forEach(x=>$('v-'+x).hidden=x!==v);
@@ -777,7 +789,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-24'
+const VER='12.20-25'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
