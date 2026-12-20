@@ -264,7 +264,7 @@ button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line
   <a href="#edit" data-v="edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>금액</a>
 </nav>
 <div class="sheet" id="sheet" hidden>
-  <form class="sbox" id="edForm" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+  <form class="sbox" id="edForm" novalidate role="dialog" aria-modal="true" aria-labelledby="edTitle">
     <div class="row"><h3 id="edTitle" style="margin:0;color:var(--ink)">기록 수정</h3><button type="button" class="del" id="edClose" aria-label="닫기">×</button></div>
     <label class="sub" for="edAmt">금액</label><input class="memo num" id="edAmt" type="text" inputmode="numeric" autocomplete="off" required style="margin-top:4px">
     <div class="f"><div><label class="sub" for="edCat">분류</label><select class="memo" id="edCat" style="margin-top:4px"></select></div>
@@ -554,7 +554,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-6';$('appVer').textContent=VER;
+const VER='12.20-7';$('appVer').textContent=VER;
 $('updBtn').addEventListener('click',async()=>{$('updBtn').textContent='받는 중…';
  try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update();if(self.caches){for(const k of await caches.keys())await caches.delete(k)}}catch(e){}
  location.reload()});
