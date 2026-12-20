@@ -227,8 +227,8 @@ button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line
 </section>
 
 <section id="v-edit" hidden>
-  <h2>금액 입력</h2>
-  <p class="sub" style="margin:-6px 0 10px">칸을 눌러 금액을 바꾸시면 바로 저장되고, 모든 화면에 반영됩니다. 처음 들어 있는 값은 예시이니 실제 금액으로 바꿔 주세요.</p>
+  <h2>월간 수입</h2>
+  <p class="sub" style="margin:-6px 0 10px">달을 고르고 그 달에 받은 금액을 칸에 넣으시면 바로 저장됩니다. 아래쪽에서 봉투 계획, 고정지출, 연간 항목 금액도 고칠 수 있습니다.</p>
   <div id="edit"></div>
   <h3>연간 항목 추가</h3>
   <form class="card f" id="anForm">
@@ -261,7 +261,7 @@ button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line
   <a href="#month" data-v="month"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9v9z"/><path d="M12 3a9 9 0 0 1 9 9h-9"/></svg>월간지출</a>
   <a href="#fixed" data-v="fixed"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>고정지출</a>
   <a href="#annual" data-v="annual"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>연간</a>
-  <a href="#edit" data-v="edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>금액</a>
+  <a href="#edit" data-v="edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>월간수입</a>
 </nav>
 <div class="sheet" id="sheet" hidden>
   <form class="sbox" id="edForm" novalidate role="dialog" aria-modal="true" aria-labelledby="edTitle">
@@ -307,7 +307,15 @@ const DEF=()=>({
 let S=load('sb-state-v2',null);
 if(!S){S=DEF();const old=load('sb-fixed-v1',[]);old.forEach(x=>S.fixed.push(x));}
 const persist=()=>save('sb-state-v2',S);
-const incTotal=()=>S.income.reduce((s,x)=>s+x.a,0);
+S.incM=S.incM||{};
+const mk=(y,m)=>y+'-'+m;
+/* 그 달 수입: 입력한 달은 그 값, 아직 안 넣은 달은 가장 가까운 지난 입력값(없으면 기본값) */
+function incFor(y,m){const k=mk(y,m);if(S.incM[k])return{v:S.incM[k],own:true};
+ let best=null;for(const key of Object.keys(S.incM)){const[a,b]=key.split('-').map(Number);if(a*12+b<y*12+m&&(!best||a*12+b>best[0]))best=[a*12+b,key]}
+ const v={};S.income.forEach(x=>v[x.id]=best?(S.incM[best[1]][x.id]||0):x.a);return{v,own:false,from:best&&best[1]}}
+const incSum=(y,m)=>{const r=incFor(y,m);return S.income.reduce((s,x)=>s+(r.v[x.id]||0),0)};
+const incTotal=()=>incSum(Y,M);
+let ey=Y,em=M;
 const fixed=()=>S.fixed.slice().sort((a,b)=>a.d-b.d);
 const fixTotal=()=>S.fixed.reduce((s,x)=>s+x.a,0);
 const A=()=>S.annual;
@@ -409,8 +417,12 @@ const inp=(k,v,lab,cls='')=>`<input class="ein num money ${cls}" type="text" inp
 function editView(){
  const row=(lab,k,v,extra='',del='')=>`<div class="er"><span class="el">${lab}</span>${extra}${inp(k,v,lab.replace(/<[^>]+>/g,''))}<span class="won">원</span>${del}</div>`;
  const delB=(k,n)=>`<button type="button" class="del" data-rm="${k}" aria-label="${esc(n)} 삭제">×</button>`;
- let h=`<details class="eg" open><summary><span class="m" style="width:auto">월 수입</span><span class="io"></span><span class="num sub">${won(incTotal())}</span></summary><div class="items">`+
-  S.income.map(x=>row(esc(x.n),'income.'+x.id,x.a)).join('')+`</div></details>`;
+ const r=incFor(ey,em);let ys=0;for(let m=1;m<=12;m++)if(S.incM[mk(ey,m)])ys+=incSum(ey,m);
+ let h=`<div class="card" style="margin-bottom:10px"><div class="mnav" style="margin:0 0 6px"><button type="button" class="del" data-em="-1" aria-label="이전 달">‹</button><h3 style="margin:0;color:var(--ink)">${ey}년 ${em}월 수입</h3><button type="button" class="del" data-em="1" aria-label="다음 달">›</button></div>
+  <div class="big num" style="font-size:32px">${won(incSum(ey,em))}</div>
+  <p class="note" style="margin:4px 0 6px">${r.own?'입력한 금액입니다.':`아직 입력하지 않은 달이라 ${r.from?r.from.split('-')[1]+'월':'기본'} 금액을 보여 드립니다. 칸을 고치시면 이 달 금액으로 저장됩니다.`}</p>
+  <div class="items" style="padding:0">`+S.income.map(x=>row(esc(x.n),'incm.'+x.id,r.v[x.id]||0)).join('')+`</div>
+  <div class="row tag" style="margin-top:8px"><span>${ey}년 입력한 달 합계</span><span class="num">${won(ys)}</span></div></div>`;
  h+=`<details class="eg" open><summary><span class="m" style="width:auto">봉투 계획</span><span class="io"></span></summary><div class="items">`+
   row('아내 생활비 송금','plan.wife',S.plan.wife)+row('연간 비용 월 적립','plan.save',S.plan.save)+row('개인 용돈','plan.allow',S.plan.allow)+row('연간 봉투 현재 잔액','plan.annualNow',S.plan.annualNow)+
   `<div class="er"><span class="el sub">저축·예비 (자동 계산)</span><span class="num">${won(envs()[4].a)}</span></div></div></details>`;
@@ -425,10 +437,12 @@ function editView(){
 }
 $('anMonth').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}월</option>`).join('');
 function setVal(k,v){const[g,id]=k.split('.');
- if(g==='plan')S.plan[id]=v;
+ if(g==='incm'){const key=mk(ey,em);if(!S.incM[key])S.incM[key]={...incFor(ey,em).v};S.incM[key][id]=v}
+ else if(g==='plan')S.plan[id]=v;
  else if(g==='fday'){const x=S.fixed.find(x=>x.id===id);if(x)x.d=Math.min(31,Math.max(1,v||1))}
  else{const x=S[g].find(x=>x.id===id);if(x)x.a=v}}
 $('edit').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,digits(e.target.value));persist();renderAll();toast('저장했습니다')});
+$('edit').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b)return;em+= +b.dataset.em;if(em<1){em=12;ey--}if(em>12){em=1;ey++}editView()});
 $('edit').addEventListener('click',e=>{const k=e.target.dataset.rm;if(!k)return;const[g,id]=k.split('.');S[g]=S[g].filter(x=>x.id!==id);persist();renderAll();toast('삭제했습니다')});
 $('anForm').addEventListener('submit',e=>{e.preventDefault();S.annual.push({id:nid('a'),m:+$('anMonth').value,n:$('anName').value.trim(),a:digits($('anAmt').value),in:+$('anKind').value});
  S.annual.sort((a,b)=>a.m-b.m);persist();$('anName').value='';$('anAmt').value='';renderAll();toast('연간 항목을 추가했습니다')});
@@ -557,7 +571,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-8';$('appVer').textContent=VER;
+const VER='12.20-9';$('appVer').textContent=VER;
 $('updBtn').addEventListener('click',async()=>{$('updBtn').textContent='받는 중…';
  try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update();if(self.caches){for(const k of await caches.keys())await caches.delete(k)}}catch(e){}
  location.reload()});
