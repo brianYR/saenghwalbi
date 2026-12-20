@@ -155,7 +155,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 select[data-chips]{display:none!important}
 .cl{display:block;margin-top:14px}
 .chips.sc{margin-top:6px}.chips.sc button{padding:8px 12px;font-size:15px}
-.fr{text-align:right;flex:none;max-width:60%}.fe{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.fe span:not(.pill){font-size:13px;color:var(--mut)}
+.fr{text-align:right;flex:none;max-width:45%}.tn{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tenv{font-size:13px;color:var(--mut);text-align:right;white-space:nowrap;flex:none}.tn span:first-child{word-break:keep-all}.fe{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.fe span:not(.pill){font-size:13px;color:var(--mut)}
 .ghost{width:100%;margin-top:10px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:15px;border-radius:14px;min-height:48px}
 </style>
 </head>
@@ -476,7 +476,7 @@ function fixedView(){
  const types=S.ftypes.filter(t=>F.some(x=>x.t===t)).map(t=>[t,F.filter(x=>x.t===t).reduce((s,x)=>s+x.a,0)]);
  const mx=Math.max(1,...types.map(x=>x[1]));
  $('typebars').innerHTML=types.map(([t,a])=>`<div><span>${esc(t)}</span><i style="width:${a/mx*100}%"></i><span class="num">${won(a)}</span></div>`).join('');
- const li=x=>`<button type="button" class="li ${x.d<=D?'done':'pl'}" data-fe="${x.id}"><div class="d">매달<b>${x.d}</b></div><div class="t">${esc(x.n)}<small>${esc(x.t)}</small></div><div class="fr"><div class="a num">${won(x.a)}</div><div class="fe">${envOf(x)?`<span>${esc(envName(envOf(x)))}</span>`:''}${x.d<=D?`<span class="pill">${esc(x.pm||'이체')}</span>`:'<span class="pill plan">예정</span>'}</div></div></button>`;
+ const li=x=>`<button type="button" class="li ${x.d<=D?'done':'pl'}" data-fe="${x.id}"><div class="d">매달<b>${x.d}</b></div><div class="t"><div class="tn"><span>${esc(x.n)}</span>${envOf(x)?`<span class="tenv">${esc(envName(envOf(x)))}</span>`:''}</div><small>${esc(x.t)}</small></div><div class="fr"><div class="a num">${won(x.a)}</div><div class="fe">${x.d<=D?`<span class="pill">${esc(x.pm||'이체')}</span>`:'<span class="pill plan">예정</span>'}</div></div></button>`;
  $('fixList').innerHTML=!F.length?'<div class="list"><div class="li">등록된 고정지출이 없습니다</div></div>':mode==='date'?`<div class="list">${F.map(li).join('')}</div>`
   :types.map(([t])=>`<h3 style="margin-top:14px">${esc(t)}</h3><div class="list">${F.filter(x=>x.t===t).map(li).join('')}</div>`).join('');
 }
@@ -790,7 +790,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-27'
+const VER='12.20-28'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
