@@ -443,6 +443,8 @@ if(!spends){
    .filter(x=>x[0]<=D).map((x,i)=>({id:'s'+i,y:Y,m:M,d:x[0],c:x[1],a:x[2],t:x[3]}));
 }
 spends.forEach(x=>{if(x.c==='식비(부서)')x.c='식비(회사)'});
+/* 결제 방법은 편집 목록(S.pays) 하나로 관리: 목록에 없는 이름이 기록에 있으면 목록에 올려 편집할 수 있게 함 */
+spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});persist();
 const dk=x=>x.y*10000+x.m*100+x.d;
 {const g={};spends.forEach(x=>{if(x.o===undefined)(g[dk(x)]=g[dk(x)]||[]).push(x)});Object.values(g).forEach(L=>L.sort((a,b)=>b.id>a.id?1:-1).forEach((x,i)=>x.o=i))}
 const dayList=k=>spends.filter(x=>dk(x)===k).sort((a,b)=>a.o-b.o);
@@ -667,7 +669,7 @@ function edPos(){const r=edRec();if(!r)return;const L=dayList(dk(r)),i=L.indexOf
  $('edUp').disabled=i<=0;$('edDown').disabled=i>=L.length-1}
 function openEd(id){const r=spends.find(x=>x.id===id);if(!r)return;edId=id;edArm=false;$('edDel').textContent='이 기록 삭제';
  $('edCat').innerHTML=(cats.includes(r.c)?cats:cats.concat(r.c)).map(c=>`<option${c===r.c?' selected':''}>${esc(c)}</option>`).join('');
- $('edPay').innerHTML=['', ...(!r.pm||S.pays.includes(r.pm)?S.pays:S.pays.concat(r.pm))].map(t=>`<option value="${esc(t)}">${t?esc(t):'없음'}</option>`).join('');$('edPay').value=r.pm||'';
+ $('edPay').innerHTML=['',...S.pays].map(t=>`<option value="${esc(t)}">${t?esc(t):'없음'}</option>`).join('');$('edPay').value=S.pays.includes(r.pm)?r.pm:'';
  $('edAmt').value=r.a.toLocaleString('ko-KR');$('edDate').value=r.y+'-'+z2(r.m)+'-'+z2(r.d);$('edPlan').checked=!!r.p;$('edDate').max=r.p?'':todayStr();$('edMemo').value=r.t||'';
  edPos();$('sheet').hidden=false;$('edForm').focus({preventScroll:true})}
 const closeEd=()=>{fsPark();$('sheet').hidden=true;const b=document.querySelector(`#spList [data-sp="${CSS.escape(edId||'')}"]`);edId=null;b&&b.focus()};
@@ -774,15 +776,17 @@ $('spPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'spEd
 $('edPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'edEdHost'));
 $('pyEditBtn').addEventListener('click',e=>{const o=$('pyEdit').hidden;$('pyEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'결제 방법 편집 닫기':'결제 방법 편집';if(o)pyRows()});
 $('pyRows').addEventListener('change',e=>{const i=e.target.dataset.pr;if(i===undefined)return;const T=S.pays,old=T[+i],nw=e.target.value.trim();
- if(!nw||nw===old||T.includes(nw)){e.target.value=old;if(nw&&nw!==old)toast('이미 있는 결제 방법입니다');return}
- T[+i]=nw;S.fixed.forEach(x=>{if(x.pm===old)x.pm=nw});if(S.lastPm===old)S.lastPm=nw;spends.forEach(x=>{if(x.pm===old)x.pm=nw});saveSp();persist();renderAll();toast(old+' → '+nw+' 로 바꿨습니다')});
+ if(!nw||nw===old){e.target.value=old;return}
+ document.querySelectorAll('select').forEach(el=>{const o=el.selectedOptions[0];if(o&&o.value===old){o.value=nw}});
+ const merge=T.includes(nw);if(merge)T.splice(+i,1);else T[+i]=nw;
+ S.fixed.forEach(x=>{if(x.pm===old)x.pm=nw});if(S.lastPm===old)S.lastPm=nw;spends.forEach(x=>{if(x.pm===old)x.pm=nw});saveSp();persist();renderAll();if(merge)pyRows();toast(merge?old+' 기록을 '+nw+'(으)로 합쳤습니다':old+' → '+nw+' 로 바꿨습니다')});
 $('pyRows').addEventListener('click',e=>{const T=S.pays;
  const m=e.target.closest('[data-pm]');if(m){const i=+m.dataset.pm,j=i+ +m.dataset.dir;if(j<0||j>=T.length)return;[T[i],T[j]]=[T[j],T[i]];persist();pyRows();renderAll();
   const nb=document.querySelector(`[data-pm="${j}"][data-dir="${m.dataset.dir}"]`);(nb&&!nb.disabled?nb:document.querySelector(`[data-pr="${j}"]`)).focus();return}
  const d=e.target.dataset.pd;if(d===undefined)return;const c=T[+d];
  if(T.length===1){toast('결제 방법이 하나는 있어야 합니다');return}
  const fb=T.find(x=>x!==c);
- S.pays=T.filter(x=>x!==c);S.fixed.forEach(x=>{if(x.pm===c)x.pm=fb});persist();pyRows();renderAll();toast(c+' 결제 방법을 지웠습니다')});
+ S.pays=T.filter(x=>x!==c);S.fixed.forEach(x=>{if(x.pm===c)x.pm=fb});if(S.lastPm===c)S.lastPm=fb;spends.forEach(x=>{if(x.pm===c)delete x.pm});saveSp();persist();pyRows();renderAll();toast(c+' 결제 방법을 지웠습니다')});
 const addPy=()=>{const n=$('pyNew').value.trim();if(!n)return;if(S.pays.includes(n)){toast('이미 있는 결제 방법입니다');return}
  S.pays.push(n);persist();$('pyNew').value='';pyRows();renderAll();$('fxPay').value=n;toast(n+' 결제 방법을 추가했습니다')};
 $('pyAdd').addEventListener('click',addPy);
@@ -818,9 +822,9 @@ $('bkOut').addEventListener('click',async()=>{
  catch(e){if(e.name!=='AbortError')toast('내보내기에 실패했습니다')}});
 $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
-  S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
+  S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-41'
+const VER='12.20-42'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
