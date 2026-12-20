@@ -246,6 +246,10 @@ button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line
     <input type="file" id="bkIn" accept="application/json,.json" hidden>
     <p class="note" id="bkLast"></p>
   </div>
+  <h3>앱 버전</h3>
+  <div class="card"><div class="row"><span>지금 버전</span><span class="num" id="appVer"></span></div>
+    <button type="button" class="ghost" id="updBtn">최신 버전 받기</button>
+    <p class="note" style="margin-top:6px">고친 내용이 안 보이면 이 버튼을 눌러 주세요. 기록과 금액은 그대로 남습니다.</p></div>
   <button type="button" class="ghost" id="clearAll">예시 금액 모두 0원으로 비우기</button>
   <button type="button" class="ghost" id="resetAll">처음 예시 상태로 되돌리기</button>
   <p class="note">입력하신 내용은 이 휴대폰의 앱 안에만 저장되고 어디로도 전송되지 않습니다.</p>
@@ -550,9 +554,14 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;spends=d.spends;cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
+const VER='12.20-6';$('appVer').textContent=VER;
+$('updBtn').addEventListener('click',async()=>{$('updBtn').textContent='받는 중…';
+ try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update();if(self.caches){for(const k of await caches.keys())await caches.delete(k)}}catch(e){}
+ location.reload()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')navigator.serviceWorker?.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));</script>
 </body>
 </html>
