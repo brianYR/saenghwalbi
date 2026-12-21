@@ -185,6 +185,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .esub .ecalc,.esub .won{white-space:nowrap}
 .erole{margin-right:auto;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
 .eln.blu{color:#3b82f6}
+#quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#quick button{padding:6px 0;font-size:14px;min-width:0}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
 .ptt{font-weight:600;border-top:2px solid var(--line)}
@@ -719,7 +720,7 @@ function spendView(){
  $('listLabel').textContent=sel.size?'선택한 분류 변동지출':'변동지출';
  $('spList').innerHTML=L.map(x=>`<button type="button" class="li${x.p?' pl':''}" data-sp="${esc(x.id)}"><div class="d">${x.m}월<b>${x.d}</b></div><div class="t">${esc(x.c)}${x.p?' <span class="pill plan">예정</span>':''}<small>${esc(x.t||' ')}</small></div><div class="fr"><div class="a num">${x.p?'':'−'}${won(x.a)}</div><div class="fe">${x.pm?`<span class="pill">${esc(x.pm)}</span>`:''}</div></div></button>`).join('')||'<div class="li">기록이 없습니다</div>';
 }
-$('quick').innerHTML=[1000,5000,10000,50000].map(v=>`<button type="button" data-q="${v}">+${v>=10000?v/10000+'만':v/1000+'천'}</button>`).join('')+'<button type="button" data-q="0">지우기</button>';
+$('quick').innerHTML=[1000,5000,10000,50000,100000].map(v=>`<button type="button" data-q="${v}">+${v>=10000?v/10000+'만':v/1000+'천'}</button>`).join('');
 const amtVal=()=>parseInt($('spAmt').value.replace(/\D/g,''),10)||0;
 const setAmt=v=>{$('spAmt').value=v?v.toLocaleString('ko-KR'):'';$('spGo').disabled=!v};
 $('spAmt').addEventListener('input',()=>setAmt(amtVal()));
@@ -953,7 +954,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-73'
+const VER='12.20-74'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
