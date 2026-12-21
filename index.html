@@ -178,7 +178,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .ec{padding:0!important}.ec summary{display:block;padding:14px 16px;min-height:0}.ec summary::-webkit-details-marker{display:none}
 .ec .nm{display:flex;align-items:center;gap:8px}.ec .chev{color:var(--mut);font-size:18px;line-height:1;transition:none}.ec[open] .chev{transform:rotate(90deg)}
 .e3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:end;gap:4px;margin-top:8px}.e3>span{display:flex;flex-direction:column;min-width:0}.e3>span:nth-child(3){text-align:center}.e3>span:last-child{text-align:right}
-.erl{font-size:13px;font-weight:500;color:var(--mut);margin-left:3px}.e3 small{font-size:11px;color:var(--mut)}.e3 b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e3 .op{color:var(--mut);font-size:15px;padding-bottom:1px}
+.eln.xl .sub{font-size:12px;line-height:1.5}.erl{font-size:13px;font-weight:500;color:var(--mut);margin-left:3px}.e3 small{font-size:11px;color:var(--mut)}.e3 b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e3 .op{color:var(--mut);font-size:15px;padding-bottom:1px}
 .ec .bar{display:block;margin:10px 0 0}
 .edet{padding:0 16px 12px}.elh{font-size:12px;color:var(--mut);margin:10px 0 2px;font-weight:600}
 .eln{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-top:1px solid var(--line)}.eln.elt{font-weight:600;border-top:2px solid var(--line)}
@@ -709,8 +709,8 @@ function spendView(){
  $('spLbl').textContent='이번 달 가용 자금 잔액';
  $('spTitle').textContent=M+'월 지출입력';
  $('spLeft').textContent=won(left);$('spLeft').classList.toggle('minus',left<0);
- {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;const all=S.fixed.reduce((s,x)=>s+x.a,0),ex=all-av.fx,SE=spendEnvIds(),exN=S.envs.filter(e=>SE.has(e.id)&&S.fixed.some(x=>envOf(x)===e.id&&isTr(x))).map(e=>esc(e.n)).join('·');
- $('spBudget').innerHTML=ln('수입',av.inc)+ln('− 고정지출 (이번 달 전체)',av.fx)+(ex>0&&!S.avAll?`<div class="eln"><span class="sub" style="font-size:12px">월고정지출 합계 ${won(all)} 중 ${exN}(으)로 보내는 ${won(ex)}은 그 계좌에서 쓰는 변동지출로 셉니다</span></div>`:'')+ln('= 가용 자금',av.inc-av.fx,' elt blu')+ln('− 변동지출',av.vs)+ln('= 가용 자금 잔액',left,' elt'+(left<0?' minus':''))}
+ {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;const all=S.fixed.reduce((s,x)=>s+x.a,0),SE=spendEnvIds(),XL=S.avAll?[]:S.fixed.filter(x=>SE.has(envOf(x))&&isTr(x)).sort((p,q)=>p.d-q.d);
+ $('spBudget').innerHTML=ln('수입',av.inc)+ln('− 고정지출 (이번 달 전체)',av.fx)+(XL.length?`<div class="eln xl"><span class="sub">월고정지출 합계 ${won(all)}에서 아래 이체는 뺐습니다. 받는 계좌에서 쓴 돈이 변동지출로 빠지기 때문입니다.${XL.map(x=>`<br>· ${x.d}일 ${esc(x.n)} → ${esc(envName(envOf(x)))} ${won(x.a)}`).join('')}</span></div>`:'')+ln('= 가용 자금',av.inc-av.fx,' elt blu')+ln('− 변동지출',av.vs)+ln('= 가용 자금 잔액',left,' elt'+(left<0?' minus':''))}
  $('spBar').style.width=(av.inc-av.fx>0?Math.max(0,Math.min(100,left/(av.inc-av.fx)*100)):0)+'%';
  $('chips').innerHTML=splitCats(cats,c=>`<button type="button" data-ci="${cats.indexOf(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`);
  $('mLabel').textContent=(vy!==Y?vy+'년 ':'')+vm+'월 분류별 합계';
@@ -972,7 +972,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-91'
+const VER='12.20-92'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
