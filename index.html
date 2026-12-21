@@ -186,7 +186,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 #pyRows .er{flex-wrap:wrap;row-gap:2px}#pyRows .cin{flex:1;width:auto;min-width:0}#pyRows .brk{order:4;flex-basis:100%;height:0}#pyRows .pyl{order:5;font-size:12px;color:var(--mut);padding-left:4px}.pyenv{order:6;flex:1;margin:0 0 4px;min-width:0}
 .esub .ecalc,.esub .won{white-space:nowrap}
 .erole{margin-right:auto;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
-.eln.blu{color:#3b82f6}
+.eln.blu{color:#3b82f6}.eln.grn{color:var(--teal)}.eln.grn.minus{color:var(--rose)}
 #quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#quick button{padding:6px 0;font-size:14px;min-width:0}#quick button{white-space:nowrap}.chips.split .cgx button,.chips.pgrid button{font-size:14px;font-weight:600;line-height:1.5;min-height:0;padding-top:6px;padding-bottom:6px}.chips.split .cgh{font-size:12px}#spMemo{font-size:14px;font-weight:600;min-height:0;padding:6px 10px}#spMemo::placeholder{font-weight:400}#spGo{font:600 14px Pretendard,sans-serif;min-height:40px;margin-top:12px;border-radius:12px}@media (max-width:350px){#quick{gap:4px}#quick button{font-size:13px;letter-spacing:-.3px}}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
@@ -609,7 +609,7 @@ function month(){
     det=hd('① 이 계좌로 오는 돈 (계획)')+(m.OWN.length?`<div class="eln esub"><span>이 계좌에서 나갈 고정지출 ${m.OWN.length}건만큼 급여계좌에서 보냅니다</span></div>`+m.OWN.map(x=>sub(it(x),won(x.a))).join(''):sub('월고정지출에서 이 계좌를 고른 항목이 없습니다'))+li('= 계획',won(m.plan),' elt')+
      spentStep(m,'②')+leftStep(m,'③','고정지출을 다 내고 남는 돈')}
    return det};
-  const left=FT.in-FT.out,chk=left-FT.unp-av.keep,tin=FT.in||1;
+  const left=FT.in-FT.out,chk=left-FT.unp,tin=FT.in||1;
   $('acctHead').innerHTML=M+'월 계좌별 돈 흐름'+UNIT;
   $('acctBox').innerHTML=`<p class="sub af0">${M}월 수입 <b class="num">${won(inc)}</b>은 급여계좌로 들어와 아래 계좌로 나뉩니다. 들어올 돈은 그 계좌에서 이번 달 나갈 돈(${esc(eun(AE?AE.n:'개인 용돈 계좌'))} 나머지 전부), 나간 돈은 오늘까지 빠져나간 고정지출과 변동지출입니다. 연한 색 줄을 누르면 자세한 내용이 펼쳐집니다.</p>`+
    `<div class="pmg fl fit" style="--flf:${FIT.acctBox.f}px"><span class="h hn"><span>계좌</span><span>지분율</span></span><span class="h">들어올 돈</span><span class="h">나간 돈</span><span class="h">남은 돈</span>`+
@@ -619,7 +619,7 @@ function month(){
     `<div class="fdet" data-acd="${e.id}"${o?'':' hidden'}>${card(m)}</div>`}).join('')+
    `<span class="pmn t">합계${FT.lv?`<small class="lvn">(+${man(FT.lv)})</small>`:''}</span><span class="num t">${FT.in.toLocaleString('ko-KR')}</span><span class="num t">${FT.out.toLocaleString('ko-KR')}</span><span class="num t lc">${left.toLocaleString('ko-KR')}</span></div>`+
    `<p class="note" style="margin:6px 0 0">${FT.lv&&FT.in===inc-FT.lv?`들어올 돈 합계 = 수입 ${won(inc)} − 생활비 ${won(FT.lv)}(+${man(FT.lv)}, 받는 날 바로 보내는 돈). `:''}지분율은 들어올 돈 합계 중 비율입니다.</p>`+
-   `<p class="note" style="margin:4px 0 0">확인: 남은 돈 ${won(left)} − 아직 안 빠져나간 고정지출 ${won(FT.unp)}${av.keep?` − 충전하고 아직 안 쓴 돈 ${won(av.keep)}`:''} = <b class="num">${won(chk)}</b>${chk===av.left?'. 지출입력 탭의 가용 자금 잔액과 같습니다.':` <b style="color:var(--gold)">지출입력 탭의 가용 자금 잔액 ${won(av.left)}과 다릅니다.</b>`}</p>`+
+   `<p class="note" style="margin:4px 0 0">확인: 남은 돈 ${won(left)} − 아직 안 빠져나간 고정지출 ${won(FT.unp)} = <b class="num">${won(chk)}</b>${chk===av.left?'. 지출입력 탭의 가용 자금 잔액과 같습니다.':` <b style="color:var(--gold)">지출입력 탭의 가용 자금 잔액 ${won(av.left)}과 다릅니다.</b>`}</p>`+
    (annSp?`<p class="note" style="margin:4px 0 0">${esc(ANE.n)}에서 쓴 ${won(annSp)}은 연간 수입으로 내는 돈이라 이 표에 넣지 않았습니다. <a class="link" href="#annual">연간 탭</a> 맨 위에서 봅니다.</p>`:'')+
    (AE?'':`<p class="note" style="color:var(--gold)">개인 용돈 종류의 봉투가 없어서 지출입력 탭의 변동지출 ${won(sp)}이 어느 계좌에서도 빠지지 않고 있습니다.</p>`);fitT('acctBox')}
 /* 이번 달 수입 내역: 월간수입 탭의 그 달 입력값 + 그 달 연간 수입 */
@@ -840,34 +840,29 @@ function payPlan(){const r=incFor(Y,M),IN=S.income.map(x=>({d:x.d||1,n:x.n,a:r.v
  /* 개인 용돈(변동지출) 계좌: 수입이 들어올 때마다, 앞으로 낼 돈을 남기고 보낼 수 있는 만큼 */
  if(AE){let sent=0;const T=sim(L.map(e=>({...e})));[...new Set(IN.map(x=>x.d))].sort((p,q)=>K(p)-K(q)).forEach(c=>{const day=T.filter(e=>e.at===c),fut=[day[day.length-1],...T.filter(e=>K(e.at)>K(c))];const m=Math.min(...fut.map(e=>e.bal))-sent;if(m>0){L.push({k:'out',tr:1,at:c,a:m,to:AE.n,n:'변동지출에 쓸 돈 · 자동',aut:1,after:1});sent+=m}})}
  const ev=sim(L);ev.forEach(e=>{e.nx=e.at<st;e.short=e.k==='out'&&e.bal<0});return{ev,st,nod:IN.some(x=>x.nod)}}
-/* 이번 달 가용 자금 잔액 (12.20-124)
-   = 월수입 − 고정지출(월고정지출의 매달 자동 반복, 계좌 사이에 옮기는 돈 제외) = 가용 자금
-     − 충전 금액(옮긴 돈 항목으로 다른 계좌에 보내는 돈 중 그 계좌 고정지출을 내고 남는 몫, 고정지출처럼 이번 달 몫을 미리 뺌.
-       개인 용돈 계좌·급여계좌로 옮기는 돈은 아직 마음대로 쓸 수 있는 돈이라 넣지 않음)
-     − 변동지출(모든 계좌에서 쓴 돈 − 충전한 돈 안에서 쓴 돈. 충전보다 더 쓴 돈은 여기 남음)
-   충전하고 아직 안 쓴 돈(keep)은 그 계좌에 남아 있어 잔액에 넣지 않음. 연간 봉투 계좌에서 쓴 돈은 연간 수입으로 내므로 빼지 않음 */
+/* 이번 달 가용 자금 잔액 (12.20-125, 사용자 결정)
+   = 월수입 − 고정지출(월고정지출의 매달 자동 반복, 계좌 사이에 옮기는 돈 제외) = 가용 자금 − 변동지출(모든 계좌에서 쓴 돈) = 가용 자금 잔액.
+   충전 금액(결제 방법이 연결된 계좌로 옮기는 돈 중 그 계좌 고정지출을 내고 남는 몫. 개인 용돈·급여·연간 계좌 제외)은 그 돈으로 쓴 것이
+   변동지출에 들어 있다고 변동지출 밑에 적기만 함. 연간 봉투 계좌에서 쓴 돈은 연간 수입으로 내므로 빼지 않음 */
 function availNow(){const AN_=kindEnv('annual'),inc=incTotal(),fx=fixTotal(),L=spends.filter(x=>x.y===Y&&x.m===M&&!x.p),
  fv=AN_?L.filter(x=>pmEnv(x.pm)===AN_.id).reduce((s,x)=>s+x.a,0):0,vs=L.reduce((s,x)=>s+x.a,0)-fv;
  const CH=[];S.fixed.filter(isTr).forEach(x=>{const id=envOf(x);let c=CH.find(o=>o.id===id);if(!c)CH.push(c={id,n:(envById(id)||{}).n||'',a:0});c.a+=x.a});
  const EI=S.envs.map(e=>e.id);CH.sort((p,q)=>EI.indexOf(p.id)-EI.indexOf(q.id));
  CH.forEach(c=>{const e=envById(c.id);c.own=S.fixed.filter(x=>!isTr(x)&&envOf(x)===c.id).reduce((s,x)=>s+x.a,0);c.net=Math.max(0,c.a-c.own);
   c.s=e&&e.k!=='annual'?spentFor(c.id):0;c.cov=Math.min(c.s,c.net);c.keep=c.net-c.cov;c.over=c.s-c.cov});
- const CN=CH.filter(c=>{const e=envById(c.id);return c.net>0&&e&&e.k!=='allow'&&!isSalE(e)}),ch=CN.reduce((s,c)=>s+c.net,0),cov=CN.reduce((s,c)=>s+c.cov,0);
- return{inc,fx,vs,fv,mv:mvTotal(),CH:CN,ch,cov,keep:ch-cov,vsN:vs-cov,left:inc-fx-ch-(vs-cov)}}
+ const CN=CH.filter(c=>{const e=envById(c.id);return c.net>0&&e&&e.k!=='allow'&&e.k!=='annual'&&!isSalE(e)&&S.pays.some(p=>pmEnv(p)===c.id)}),ch=CN.reduce((s,c)=>s+c.net,0),cov=CN.reduce((s,c)=>s+c.cov,0);
+ return{inc,fx,vs,fv,mv:mvTotal(),CH:CN,ch,cov,keep:ch-cov,left:inc-fx-vs}}
 function spendView(){
  const av=availNow(),left=av.left;
  $('spLbl').textContent='이번 달 가용 자금 잔액';
  $('spTitle').textContent=M+'월 지출입력';
  $('spLeft').textContent=won(left);$('spLeft').classList.toggle('minus',left<0);
  {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;const fn=AN();
- const sb=(t,v)=>`<div class="eln esub"><span>└ ${t}</span>${v==null?'':`<span class="num">${v}</span>`}</div>`,cn=n=>esc(String(n).replace(/계좌$/,'')),nm=v=>v.toLocaleString('ko-KR'),mn=v=>(v/10000).toLocaleString('ko-KR',{maximumFractionDigits:2})+'만',OV=av.CH.filter(c=>c.over&&c.cov),KP=av.CH.filter(c=>c.keep);
+ const mn=v=>(v/10000).toLocaleString('ko-KR',{maximumFractionDigits:2})+'만 원';
  $('spBudget').innerHTML=ln('수입',av.inc)+ln('− 고정지출 (이번 달 전체)',av.fx)+ln('= 가용 자금',av.inc-av.fx,' elt blu')+
-  (av.ch?ln('− 충전 금액',av.ch)+sb(av.CH.map(c=>`${cn(c.n)} ${mn(c.net)}`).join(' · ')):'')+
-  ln(av.cov?'− 변동지출 (충전분 빼고)':'− 변동지출 (모든 계좌)',av.vsN)+
-  (av.cov?sb('모든 계좌에서 쓴 돈',nm(av.vs))+sb('충전한 돈으로 쓴 것','−'+nm(av.cov))+OV.map(c=>sb(`${eun(cn(c.n))} 충전보다 ${nm(c.over)} 더 씀`)).join(''):'')+
+  ln('− 변동지출 (모든 계좌)',av.vs)+(av.ch?`<div class="eln esub"><span>└ 충전 금액 ${mn(av.ch)}으로 쓴 돈 포함</span></div>`:'')+
   (av.fv?`<div class="eln xl"><span class="sub">${esc(fn)}에서 쓴 ${won(av.fv)}은 연간 수입으로 내는 돈이라 빼지 않았습니다.</span></div>`:'')+
-  ln('= 가용 자금 잔액',left,' elt'+(left<0?' minus':''))+
-  (av.keep?`<div class="eln xl"><span class="sub">충전하고 아직 안 쓴 ${won(av.keep)}(${KP.map(c=>`${cn(c.n)} ${nm(c.keep)}`).join(' · ')})은 그 계좌에 남아 있습니다.</span></div>`:'')}
+  ln('= 가용 자금 잔액',left,' elt grn'+(left<0?' minus':''))}
  $('spBar').style.width=(av.inc-av.fx>0?Math.max(0,Math.min(100,left/(av.inc-av.fx)*100)):0)+'%';
  $('chips').innerHTML=splitCats(cats,c=>`<button type="button" data-ci="${cats.indexOf(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`);
  $('mLabel').textContent=(vy!==Y?vy+'년 ':'')+vm+'월 분류별 합계';
@@ -1138,7 +1133,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-124'
+const VER='12.20-125'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
