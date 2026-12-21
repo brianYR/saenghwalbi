@@ -702,15 +702,18 @@ confirmBtn('resetAll','처음 예시 상태로 되돌리기',()=>{S=DEF();toast(
 
 /* 홈 · 용돈 */
 let cat=cats[0];
-/* 이번 달 남은 가용 자금 = 월수입 − 고정지출(개인 용돈 계좌로 보내는 이체는 S.avAll일 때만 포함) − 변동지출 */
-function availNow(){const SE=spendEnvIds(),inc=incTotal(),fx=S.fixed.filter(x=>S.avAll||!(SE.has(envOf(x))&&isTr(x))).reduce((s,x)=>s+x.a,0),vs=spentNow();return{inc,fx,vs,left:inc-fx-vs}}
+/* 이번 달 가용 자금 잔액 = 월수입 − 고정지출 전체(이체 포함) − 변동지출.
+   S.avDbl이 아니면: 이체로 돈을 받아 두는 계좌(개인 용돈·카드 연결 계좌)에서 쓴 변동지출은 이체로 이미 뺐으므로 다시 빼지 않음 */
+function availNow(){const SE=spendEnvIds(),FE=new Set(S.fixed.filter(x=>isTr(x)&&SE.has(envOf(x))).map(envOf)),inc=incTotal(),fx=S.fixed.reduce((s,x)=>s+x.a,0),
+ L=spends.filter(x=>x.y===Y&&x.m===M&&!x.p),fv=S.avDbl?0:L.filter(x=>FE.has(pmEnv(x.pm))).reduce((s,x)=>s+x.a,0),vs=L.reduce((s,x)=>s+x.a,0)-fv;
+ return{inc,fx,vs,fv,FE,left:inc-fx-vs}}
 function spendView(){
  const av=availNow(),left=av.left;
  $('spLbl').textContent='이번 달 가용 자금 잔액';
  $('spTitle').textContent=M+'월 지출입력';
  $('spLeft').textContent=won(left);$('spLeft').classList.toggle('minus',left<0);
- {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;const all=S.fixed.reduce((s,x)=>s+x.a,0),SE=spendEnvIds(),XL=S.avAll?[]:S.fixed.filter(x=>SE.has(envOf(x))&&isTr(x)).sort((p,q)=>p.d-q.d);
- $('spBudget').innerHTML=ln('수입',av.inc)+ln('− 고정지출 (이번 달 전체)',av.fx)+(XL.length?`<div class="eln xl"><span class="sub">월고정지출 합계 ${won(all)}에서 아래 이체는 뺐습니다. 받는 계좌에서 쓴 돈이 변동지출로 빠지기 때문입니다.${XL.map(x=>`<br>· ${x.d}일 ${esc(x.n)} → ${esc(envName(envOf(x)))} ${won(x.a)}`).join('')}</span></div>`:'')+ln('= 가용 자금',av.inc-av.fx,' elt blu')+ln('− 변동지출',av.vs)+ln('= 가용 자금 잔액',left,' elt'+(left<0?' minus':''))}
+ {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;const fn=S.envs.filter(e=>av.FE.has(e.id)).map(e=>esc(e.n)).join('·');
+ $('spBudget').innerHTML=ln('수입',av.inc)+ln('− 고정지출 (이번 달 전체)',av.fx)+ln('= 가용 자금',av.inc-av.fx,' elt blu')+ln(av.fv?'− 변동지출 (급여계좌 등에서 쓴 돈)':'− 변동지출',av.vs)+(av.fv?`<div class="eln xl"><span class="sub">${fn}에서 쓴 변동지출 ${won(av.fv)}은 그 계좌로 보낸 이체를 고정지출에서 이미 뺐으므로 다시 빼지 않습니다. 그 계좌의 남은 돈은 월간지출 봉투에서 봅니다.</span></div>`:'')+ln('= 가용 자금 잔액',left,' elt'+(left<0?' minus':''))}
  $('spBar').style.width=(av.inc-av.fx>0?Math.max(0,Math.min(100,left/(av.inc-av.fx)*100)):0)+'%';
  $('chips').innerHTML=splitCats(cats,c=>`<button type="button" data-ci="${cats.indexOf(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`);
  $('mLabel').textContent=(vy!==Y?vy+'년 ':'')+vm+'월 분류별 합계';
@@ -972,7 +975,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-92'
+const VER='12.20-93'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
