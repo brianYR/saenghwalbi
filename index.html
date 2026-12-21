@@ -197,7 +197,9 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .trk{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:4px}.trk b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .erol{font-size:13px!important;height:30px!important;max-width:52%}
 .guide{font-size:13.5px;line-height:1.55;margin-top:8px}.guide ul{margin:4px 0 10px;padding-left:18px}.guide li{margin:2px 0}.card.demo{margin-bottom:12px;border:1px solid var(--gold)}
-.eln.blu{color:#3b82f6}.eln.grn{color:var(--teal)}.hero{padding:14px}.hero .big{font-size:30.4px}.eln.grn.minus{color:var(--rose)}
+.eln.blu{color:#3b82f6}.eln.grn{color:var(--teal)}.hero{padding:14px}.hero .big{font-size:30.4px}
+#spBudget .eln{padding:2px 0;font-size:13.5px}#spBudget .eln.esub{padding:0 0 0 8px;font-size:12.5px}#v-home .hero .bar{margin:6px 0 2px}
+#incBox .ir{padding:3.5px 0}#incBox .ir.ih{padding-top:0}.eln.grn.minus{color:var(--rose)}
 #quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#quick button{padding:6px 0;font-size:14px;min-width:0}#quick button{white-space:nowrap}#edit .eg .items{padding:0 12px 6px}#edit .eg .items .er{padding:5px 0;gap:5px;font-size:14px}#edit .eg .items .epair>.er:first-child{padding:6px 0 4px}#edit .eg .items .er.esub{padding:0 0 6px!important;gap:5px;min-height:0}#edit .eg .memo{height:32px;min-height:0;font-size:14px;padding:0 10px;border-radius:10px}#edit .eg .ein{height:32px;min-height:0;font-size:14px;padding:0 8px;border-radius:10px;width:96px}#edit .eg .ein.day{width:40px;padding:0 2px}#edit .eg .ein.day{-moz-appearance:textfield;appearance:textfield}#edit .eg .ein.day::-webkit-inner-spin-button,#edit .eg .ein.day::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}#edit .eg #envNewA{width:150px}#edit .eg .won{font-size:12px}#edit .eg .hdl{width:34px;height:32px;font-size:20px}#edit .eg .del{width:34px;height:32px;font-size:18px;border-radius:8px}#edit .eg .esub .del{height:28px}#edit .eg .essb{height:32px;min-width:40px}#edit .eg .amon{height:32px;font-size:14px}#edit .eg .addc{min-height:0;height:32px;font-size:14px;padding:0 12px;border-radius:10px}#edit .eg .ecalc{font-size:14px}#edit .eg .el{font-size:14px;line-height:1.3}#edit .eg .el small{font-size:11px;margin-top:1px}#edit .eg .note{font-size:12px;line-height:1.5}.fxe{flex-wrap:wrap;row-gap:4px}.fxe .el{flex:1 0 auto;max-width:100%;min-width:0}.fxe .fxi{display:flex;align-items:center;gap:5px;margin-left:auto;flex:none}.fxe.two .el small{display:inline;margin:0 0 0 6px}.chips.split .cgx button,.chips.pgrid button{font-size:14px;font-weight:600;line-height:1.5;min-height:0;padding-top:6px;padding-bottom:6px}.chips.split .cgh{font-size:12px}#spMemo{font-size:14px;font-weight:600;min-height:0;padding:6px 10px}#spMemo::placeholder{font-weight:400}#spGo{font:600 14px Pretendard,sans-serif;min-height:40px;margin-top:12px;border-radius:12px}@media (max-width:350px){#quick{gap:4px}#quick button{font-size:13px;letter-spacing:-.3px}}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
@@ -419,10 +421,10 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 
 </main>
 <nav aria-label="화면">
+  <a href="#annual" data-v="annual"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>연간</a>
+  <a href="#fixed" data-v="fixed"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>고정지출</a>
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M16 15h2"/></svg>지출</a>
   <a href="#month" data-v="month"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9v9z"/><path d="M12 3a9 9 0 0 1 9 9h-9"/></svg>통계</a>
-  <a href="#fixed" data-v="fixed"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>고정지출</a>
-  <a href="#annual" data-v="annual"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>연간</a>
   <a href="#edit" data-v="edit"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>설정</a>
   <a href="#set" data-v="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>시스템</a>
 </nav>
@@ -706,7 +708,7 @@ function month(){
  {const r=incFor(Y,M),mi=S.income.map(x=>({n:x.n,a:r.v[x.id]||0})),ms=mi.reduce((s,x)=>s+x.a,0),ai=A().filter(x=>x.m===M&&x.in),as=ai.reduce((s,x)=>s+x.a,0);
   const ln=(n,a,c='')=>`<div class="ir${c}"><span>${n}</span><span class="num">${a.toLocaleString('ko-KR')}</span></div>`;
   $('incBox').innerHTML=`<div class="ir ih"><span>월 수입${r.own?'':' <small>(이번 달 입력 전이라 '+(r.from?r.from.split('-')[1]+'월':'기본')+' 값)</small>'}</span><span></span></div>`+mi.map(x=>ln(esc(x.n),x.a)).join('')+ln('월 수입 합계',ms,' it')+
-   `<div class="ir ih" style="margin-top:14px"><span>연간 수입 (${esc(ro(AN()))})</span><span></span></div>`+(ai.length?ai.map(x=>`<div class="ir"><span>${esc(x.n)}</span><span class="num plus">+${x.a.toLocaleString('ko-KR')}</span></div>`).join('')+ln('연간 수입 합계',as,' it'):'<div class="ir"><span class="sub">이번 달 연간 수입이 없습니다</span><span></span></div>')+
+   `<div class="ir ih" style="margin-top:8px"><span>연간 수입 (${esc(ro(AN()))})</span><span></span></div>`+(ai.length?ai.map(x=>`<div class="ir"><span>${esc(x.n)}</span><span class="num plus">+${x.a.toLocaleString('ko-KR')}</span></div>`).join('')+ln('연간 수입 합계',as,' it'):'<div class="ir"><span class="sub">이번 달 연간 수입이 없습니다</span><span></span></div>')+
    ln(M+'월 수입 총합',ms+as,' ig')}
 /* 결제 방법별 지출 (이번 달): 변동 = 지출 기록, 고정 = 오늘까지 빠져나간 고정지출.
    옮긴 돈(충전)은 쓴 돈이 아니라 빼고(그 돈은 옮긴 계좌의 카드·페이로 쓸 때 잡힘), 생활비는 금액에서 빼서 이름 옆에 (+250)처럼 따로 적음 */
@@ -1294,7 +1296,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-128'
+const VER='12.20-129'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
