@@ -199,7 +199,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 <section id="v-home">
   <h2 id="spTitle">지출입력</h2>
   <div class="card hero">
-    <div class="sub" id="spLbl">이번 달 남은 가용 자금</div>
+    <div class="sub" id="spLbl">이번 달 가용 자금 잔액</div>
     <div class="big num" id="spLeft"></div>
     <div class="bar"><i id="spBar" style="background:var(--pale)"></i></div>
     <div class="sub" id="spBudget" style="margin-top:4px"></div>
@@ -698,7 +698,7 @@ let cat=cats[0];
 function availNow(){const AE=kindEnv('allow'),inc=incTotal(),fx=S.fixed.filter(x=>S.avAll||!(AE&&envOf(x)===AE.id&&isTr(x))).reduce((s,x)=>s+x.a,0),vs=spentNow();return{inc,fx,vs,left:inc-fx-vs}}
 function spendView(){
  const av=availNow(),left=av.left;
- $('spLbl').textContent='이번 달 가용 자금';
+ $('spLbl').textContent='이번 달 가용 자금 잔액';
  $('spTitle').textContent=M+'월 지출입력';
  $('spLeft').textContent=won(left);$('spLeft').classList.toggle('minus',left<0);
  {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;$('spBudget').innerHTML=ln('수입',av.inc)+ln('− 고정지출',av.fx)+ln('= 가용 자금',av.inc-av.fx,' elt blu')+ln('− 변동지출',av.vs)+ln('= 가용 자금 잔액',left,' elt'+(left<0?' minus':''))}
@@ -953,7 +953,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-72'
+const VER='12.20-73'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
