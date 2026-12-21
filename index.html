@@ -563,7 +563,12 @@ function month(){$('annH').textContent=AN();
  $('envs').innerHTML=E.map((e,i)=>{const u=used[i][0],left=e.a-u,F=S.fixed.filter(x=>envOf(x)===e.id).sort((a,b)=>a.d-b.d);
   const li=(l,r,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${r}</span></div>`;
   let det='';
-  if(e.k==='allow')det+=`<div class="elh">계획 내역 (월고정+변동) 지출</div>`+li('이번 달 수입',won(incTotal()))+li('다른 계좌 고정지출','−'+won(S.fixed.filter(x=>envOf(x)!==e.id).reduce((s,x)=>s+x.a,0)))+F.map(x=>li(`└ 이 계좌 고정지출 · ${x.d}일 ${esc(x.n)}`,won(x.a))).join('')+li('계획',won(e.a),' elt');
+  if(e.k==='allow')det+=`<div class="elh">계획 내역 (월고정+변동) 지출</div>`+li('이번 달 수입',won(incTotal()))+(()=>{/* allowPlan과 같은 식: 다른 계좌마다 envIn(옮기는 돈 항목이 있으면 그 합, 없으면 고정지출 합, 급여계좌는 고정지출 합) */
+   const O=S.envs.filter(o=>o.id!==e.id).map(o=>{const v=envIn(o.id),tr=!isSalE(o)&&S.fixed.some(x=>envOf(x)===o.id&&isTr(x));return{n:o.n,v,tr}}).filter(o=>o.v),
+    fx=O.filter(o=>!o.tr),mv=O.filter(o=>o.tr),sm=L=>L.reduce((s,o)=>s+o.v,0),own=F.filter(x=>!isTr(x)).reduce((s,x)=>s+x.a,0);
+   return (fx.length?li('− 다른 계좌 고정지출','−'+won(sm(fx)))+fx.map(o=>li(`└ ${esc(o.n)}`,won(o.v))).join(''):'')+
+    (mv.length?li('− 다른 계좌로 옮기는 돈 (충전)','−'+won(sm(mv)))+mv.map(o=>li(`└ ${esc(o.n)}`,won(o.v))).join(''):'')+
+    li('= 계획',won(e.a),' elt')+(own?li('└ 이 중 이 계좌 고정지출',won(own))+li('└ 이 중 변동지출에 쓸 돈',won(e.a-own)):'')})();
   else if(e.k==='rest')det+=`<div class="elh">계획 내역</div>`+li('이번 달 수입',won(incTotal()))+li('다른 봉투 합계','−'+won(others))+li('계획',won(e.a),' elt');
   else det+=`<div class="elh">계획 내역 (월고정+변동) 지출</div>`+(F.length?F.map(x=>li(`${x.d}일 ${esc(x.n)}${x.d>D?' <span class="pill plan">예정</span>':''}`,won(x.a))).join('')+li('계획',won(e.a),' elt'):'<div class="eln"><span class="sub">월고정지출에서 이 봉투를 고른 항목이 없습니다</span></div>');
   det+=`<div class="elh">지출 내역 (오늘까지)</div>`;
@@ -750,7 +755,7 @@ function payPlan(){const r=incFor(Y,M),IN=S.income.map(x=>({d:x.d||1,n:x.n,a:r.v
  const ord=(p,q)=>K(p.at)-K(q.at)||(p.k==='in'?-1:q.k==='in'?1:0);
  const sim=L=>{let b=0;return[...L].sort(ord).map(e=>{b+=e.k==='in'?e.a:-e.a;return Object.assign(e,{bal:b})})};
  const AE=kindEnv('allow'),sal=S.envs.find(e=>e.k==='rest')||S.envs.find(e=>/급여/.test(e.n));
- const fromSal=x=>!sal||envOf(x)===sal.id;
+ const fromSal=x=>(!sal||envOf(x)===sal.id)&&!isTr(x);
  /* 급여계좌에서 바로 나가는 고정지출은 항목마다, 다른 계좌는 그 계좌의 한 달 고정지출을 한 번에 보냄 */
  let L=[...IN.map(x=>({...x,k:'in',at:x.d})),...S.fixed.filter(x=>x.a>0&&fromSal(x)).map(x=>({k:'out',d:x.d,at:x.d,n:x.n,a:x.a}))];
  S.envs.filter(e=>e!==sal&&e!==AE).forEach(e=>{const F0=S.fixed.filter(x=>envOf(x)===e.id&&x.a>0),TR=F0.filter(isTr);
@@ -1037,7 +1042,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-112'
+const VER='12.20-113'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
