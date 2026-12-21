@@ -610,8 +610,9 @@ function fixedView(){
  const types=S.ftypes.filter(t=>F.some(x=>x.t===t)).map(t=>[t,F.filter(x=>x.t===t&&!isTr(x)).reduce((s,x)=>s+x.a,0)]).filter(([,a])=>a>0);
  const mx=Math.max(1,...types.map(x=>x[1]));
  /* 날짜별 보기: 고정지출이 나가는 날마다 얼마인지 막대로. 유형별 보기: 분류별 */
- const days=[...new Set(F.map(x=>x.d))].sort((p,q)=>p-q).map(d=>[d,F.filter(x=>x.d===d&&!isTr(x)).reduce((s,x)=>s+x.a,0),F.filter(x=>x.d===d&&isTr(x)).reduce((s,x)=>s+x.a,0)]),dmx=Math.max(1,...days.map(x=>x[1]+x[2]));
- if(mode==='date')$('typebars').innerHTML=days.map(([d,a,m])=>`<div><span>${d}일</span><span class="tbw"><i style="width:${a/dmx*100}%"></i>${m?`<i class="tmv" style="width:${m/dmx*100}%"></i>`:''}</span><span class="num">${won(a)}${m?`<small> +옮김 ${won(m)}</small>`:''}</span></div>`).join('');
+ const isLv=x=>/생활비/.test((x.t||'')+x.n),DF=F.filter(x=>!isTr(x)&&!isLv(x)),lv=F.filter(x=>!isTr(x)&&isLv(x)).reduce((s,x)=>s+x.a,0);
+ const days=[...new Set(DF.map(x=>x.d))].sort((p,q)=>p-q).map(d=>[d,DF.filter(x=>x.d===d).reduce((s,x)=>s+x.a,0)]).filter(([,a])=>a>0),dmx=Math.max(1,...days.map(x=>x[1]));
+ if(mode==='date')$('typebars').innerHTML=days.map(([d,a])=>`<div><span>${d}일</span><i style="width:${a/dmx*100}%"></i><span class="num">${won(a)}</span></div>`).join('')+(lv?`<p class="note" style="margin:6px 0 0;font-size:12px">아내 생활비 등 생활비 ${won(lv)}은 그래프에서 뺐습니다. 날짜별 합계 ${won(days.reduce((s,x)=>s+x[1],0))}</p>`:'');
  else $('typebars').innerHTML=types.map(([t,a])=>`<div><span>${esc(t)}</span><i style="width:${a/mx*100}%"></i><span class="num">${won(a)}</span></div>`).join('');
  const li=x=>`<button type="button" class="li ${x.d<=D?'done':'pl'}" data-fe="${x.id}"><div class="d">매달<b>${x.d}</b></div><div class="t">${esc(x.n)}${x.d>D?' <span class="pill plan">예정</span>':''}${isTr(x)?' <span class="pill mvp">옮긴 돈</span>':''}<small class="tn"><span>${esc(x.t)}</span>${envOf(x)?`<span class="tenv">${esc(envName(envOf(x)))}</span>`:''}</small></div><div class="fr"><div class="a num">${won(x.a)}</div><div class="fe"><span class="pill">${esc(x.pm||'이체')}</span></div></div></button>`;
  /* 옮기는 날 (자동): 고정지출을 내는 계좌·개인 용돈 계좌로 급여계좌에서 언제 얼마 옮기는지. 직접 넣은 옮긴 돈 항목이 있는 계좌는 그 항목대로 */
@@ -1033,7 +1034,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-107'
+const VER='12.20-108'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
