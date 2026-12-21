@@ -739,8 +739,6 @@ confirmBtn('resetAll','처음 예시 상태로 되돌리기',()=>{S=DEF();toast(
 
 /* 홈 · 용돈 */
 let cat=cats[0];
-/* 이번 달 가용 자금 잔액 = 월수입 − 고정지출 전체(이체 포함) − 변동지출.
-   S.avDbl이 아니면: 이체로 돈을 받아 두는 계좌(개인 용돈·카드 연결 계좌)에서 쓴 변동지출은 이체로 이미 뺐으므로 다시 빼지 않음 */
 /* 급여계좌 날짜별 흐름: 수입이 들어오는 날과 고정지출·이체 날을 차례로 놓고, 잔액이 모자라는 이체는 넉넉해지는 수입일로 미룸 */
 function payPlan(){const r=incFor(Y,M),IN=S.income.map(x=>({d:x.d||1,n:x.n,a:r.v[x.id]||0,nod:!x.d})).filter(x=>x.a>0);
  /* 가장 큰 수입이 들어오는 날부터 다음 달 그 전날까지를 한 바퀴로 봄 (월급으로 다음 월급 전까지 냄) */
@@ -761,16 +759,18 @@ function payPlan(){const r=incFor(Y,M),IN=S.income.map(x=>({d:x.d||1,n:x.n,a:r.v
  /* 개인 용돈(변동지출) 계좌: 수입이 들어올 때마다, 앞으로 낼 돈을 남기고 보낼 수 있는 만큼 */
  if(AE){let sent=0;const T=sim(L.map(e=>({...e})));[...new Set(IN.map(x=>x.d))].sort((p,q)=>K(p)-K(q)).forEach(c=>{const day=T.filter(e=>e.at===c),fut=[day[day.length-1],...T.filter(e=>K(e.at)>K(c))];const m=Math.min(...fut.map(e=>e.bal))-sent;if(m>0){L.push({k:'out',tr:1,at:c,a:m,to:AE.n,n:'변동지출에 쓸 돈 · 자동',aut:1,after:1});sent+=m}})}
  const ev=sim(L);ev.forEach(e=>{e.nx=e.at<st;e.short=e.k==='out'&&e.bal<0});return{ev,st,nod:IN.some(x=>x.nod)}}
-function availNow(){const SE=spendEnvIds(),FE=new Set(S.fixed.filter(x=>isTr(x)&&SE.has(envOf(x))).map(envOf)),inc=incTotal(),fx=fixOut(),
- L=spends.filter(x=>x.y===Y&&x.m===M&&!x.p),fv=S.avDbl?0:L.filter(x=>FE.has(pmEnv(x.pm))).reduce((s,x)=>s+x.a,0),vs=L.reduce((s,x)=>s+x.a,0)-fv;
- return{inc,fx,vs,fv,FE,left:inc-fx-vs}}
+/* 이번 달 가용 자금 잔액 = 월수입 − 고정지출(월고정지출의 매달 자동 반복과 같은 금액, 계좌 사이에 옮기는 돈은 뺌) − 변동지출(모든 계좌에서 쓴 돈).
+   연간 봉투 계좌에서 쓴 돈은 월수입이 아니라 연간 수입으로 내므로 빼지 않음 */
+function availNow(){const AN_=kindEnv('annual'),inc=incTotal(),fx=fixTotal(),L=spends.filter(x=>x.y===Y&&x.m===M&&!x.p),
+ fv=AN_?L.filter(x=>pmEnv(x.pm)===AN_.id).reduce((s,x)=>s+x.a,0):0,vs=L.reduce((s,x)=>s+x.a,0)-fv;
+ return{inc,fx,vs,fv,mv:mvTotal(),left:inc-fx-vs}}
 function spendView(){
  const av=availNow(),left=av.left;
  $('spLbl').textContent='이번 달 가용 자금 잔액';
  $('spTitle').textContent=M+'월 지출입력';
  $('spLeft').textContent=won(left);$('spLeft').classList.toggle('minus',left<0);
- {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;const fn=S.envs.filter(e=>av.FE.has(e.id)).map(e=>esc(e.n)).join('·');
- $('spBudget').innerHTML=ln('수입',av.inc)+ln('− 고정지출 (이번 달 전체)',av.fx)+ln('= 가용 자금',av.inc-av.fx,' elt blu')+ln(av.fv?'− 변동지출 (급여계좌 등에서 쓴 돈)':'− 변동지출',av.vs)+(av.fv?`<div class="eln xl"><span class="sub">${fn}에서 쓴 변동지출 ${won(av.fv)}은 그 계좌로 보낸 이체를 고정지출에서 이미 뺐으므로 다시 빼지 않습니다. 그 계좌의 남은 돈은 월간지출 봉투에서 봅니다.</span></div>`:'')+ln('= 가용 자금 잔액',left,' elt'+(left<0?' minus':''))}
+ {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;const fn=AN();
+ $('spBudget').innerHTML=ln('수입',av.inc)+ln('− 고정지출 (이번 달 전체)',av.fx)+(av.mv?`<div class="eln xl"><span class="sub">월고정지출의 매달 자동 반복과 같은 금액입니다. 충전처럼 다른 계좌로 옮기는 돈 ${won(av.mv)}은 쓴 돈이 아니라서 뺐고, 그 돈으로 쓴 것은 변동지출로 셉니다.</span></div>`:'')+ln('= 가용 자금',av.inc-av.fx,' elt blu')+ln('− 변동지출 (모든 계좌)',av.vs)+(av.fv?`<div class="eln xl"><span class="sub">${esc(fn)}에서 쓴 ${won(av.fv)}은 연간 수입으로 내는 돈이라 빼지 않았습니다.</span></div>`:'')+ln('= 가용 자금 잔액',left,' elt'+(left<0?' minus':''))}
  $('spBar').style.width=(av.inc-av.fx>0?Math.max(0,Math.min(100,left/(av.inc-av.fx)*100)):0)+'%';
  $('chips').innerHTML=splitCats(cats,c=>`<button type="button" data-ci="${cats.indexOf(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`);
  $('mLabel').textContent=(vy!==Y?vy+'년 ':'')+vm+'월 분류별 합계';
@@ -1033,7 +1033,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-106'
+const VER='12.20-107'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
