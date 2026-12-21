@@ -168,6 +168,7 @@ main,.sbox,.toast{zoom:var(--z,1)}
 .seg4{grid-template-columns:repeat(4,1fr)}.seg4 button{font-size:14px;padding:8px 2px}
 .ai{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:15px;padding:7px 0;text-align:left}
 details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
+.row.tag>span:last-child{white-space:nowrap;flex:none}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
 .ptt{font-weight:600;border-top:2px solid var(--line)}
@@ -471,17 +472,20 @@ function month(){
  const E=envs(),pos=E.filter(e=>e.a>0),tot=pos.reduce((s,e)=>s+e.a,0)||1;
  $('flow').innerHTML=pos.map(e=>`<i style="width:${e.a/tot*100}%;background:${e.c}"></i>`).join('');
  $('legend').innerHTML=E.map(e=>`<span><b style="background:${e.c}"></b>${esc(e.n)} ${inc?Math.round(e.a/inc*100):0}%</span>`).join('');
- const used=E.map(e=>{const fp=fixEnv(e.id,true),fall=fixEnv(e.id),sp=spentNow();
-  const fx=fall?` · 고정지출 ${won(fp)}${fall>fp?` (예정 ${won(fall-fp)})`:''}`:'';
-  if(e.k==='send')return[e.a,`송금 ${won(e.a-fall)}${fx}`];
-  if(e.k==='fixed')return[fp,`빠져나감 ${won(fp)}${fall>fp?` · 남은 예정 ${won(fall-fp)}`:''}`];
-  if(e.k==='annual')return[e.a,`연간 봉투로 ${won(e.a-fall)}${fx}`];
-  if(e.k==='allow')return[sp+fp,`변동지출 ${won(sp)}${fx}`];
-  if(e.k==='rest')return[fp,e.a<0?'수입보다 계획이 많습니다':fall?`고정지출 ${won(fp)}${fall>fp?` (예정 ${won(fall-fp)})`:''}`:'남은 돈이 모이는 곳'];
-  return[fp,fall?`고정지출 ${won(fp)}${fall>fp?` (예정 ${won(fall-fp)})`:''}`:'아직 사용 없음']});
+ /* 봉투별 잔액: 큰 숫자 = 계획 − 이미 나간 돈. 작은 글씨 = 어디로 나갔는지 */
+ const sp=spentNow(),AE=kindEnv('allow');
+ const used=E.map(e=>{const fp=fixEnv(e.id,true),fall=fixEnv(e.id),fx=fall?`고정 ${won(fp)} 나감${fall>fp?` · ${won(fall-fp)} 예정`:''}`:'';
+  const j=(...p)=>p.filter(Boolean).join(' · ');
+  if(e.k==='send')return[e.a-fall+fp,j(`1일 송금 ${won(Math.max(0,e.a-fall))}`,fx)];
+  if(e.k==='annual')return[e.a-fall+fp,j(`연간 봉투로 ${won(Math.max(0,e.a-fall))}`,fx)];
+  if(e.k==='fixed')return[fp,fall?fx:'걸린 고정지출 없음'];
+  if(e.k==='allow')return[sp+fp,j(`변동지출 ${won(sp)}`,fx)];
+  if(e.k==='rest')return[fp,e.a<0?'수입보다 계획이 많습니다':j(fx)||'쓰고 남은 돈이 모이는 곳'];
+  return[fp,fx||'아직 나간 돈 없음']});
  $('envs').innerHTML=E.map((e,i)=>{const u=used[i][0],left=e.a-u;return`<div class="card"><div class="row"><span class="nm">${esc(e.n)}</span><span class="num ${left<0?'minus':''}">${won(left)}</span></div>
   <div class="bar"><i style="width:${e.a>0?Math.min(100,u/e.a*100):0}%;background:${e.c}"></i></div>
-  <div class="row tag"><span>${used[i][1]}${u&&!/원/.test(used[i][1])?' · '+won(u):''}</span><span>계획 ${won(e.a)}</span></div></div>`}).join('');
+  <div class="row tag"><span>${used[i][1]}</span><span>계획 ${won(e.a)}</span></div></div>`}).join('')+
+  `${AE?'':`<p class="note" style="color:var(--gold)">개인 용돈 종류의 봉투가 없어서 지출입력 탭의 변동지출 ${won(sp)}이 어느 봉투에서도 빠지지 않고 있습니다.</p>`}<p class="note">큰 숫자는 이번 달 남은 돈(계획 − 이미 나간 돈)입니다. 작은 글씨 왼쪽은 나간 곳, 오른쪽 '계획'은 월간수입 탭에서 정한 봉투 금액입니다. 고정은 월고정지출에서 그 봉투를 고른 항목으로 오늘까지 나간 것과 남은 예정, 변동지출은 지출입력 탭 기록(예정 제외)입니다.</p>`;
 /* 이번 달 수입 내역: 월간수입 탭의 그 달 입력값 + 그 달 연간 수입 */
  {const r=incFor(Y,M),mi=S.income.map(x=>({n:x.n,a:r.v[x.id]||0})),ms=mi.reduce((s,x)=>s+x.a,0),ai=A().filter(x=>x.m===M&&x.in),as=ai.reduce((s,x)=>s+x.a,0);
   const ln=(n,a,c='')=>`<div class="ir${c}"><span>${n}</span><span class="num">${won(a)}</span></div>`;
@@ -871,7 +875,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-58'
+const VER='12.20-59'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
