@@ -641,7 +641,7 @@ function editView(){
   <div class="er"><input class="memo" id="envNewN" placeholder="새 봉투 이름 (예: 자녀 교육비)" maxlength="14" autocomplete="off" style="margin:0;flex:1"></div>
   <div class="er esub"><input class="ein num money" id="envNewA" type="text" inputmode="numeric" autocomplete="off" placeholder="매달 1일 이체 금액" aria-label="새 봉투 매달 이체 금액"><span class="won">원</span><button type="button" class="addc" id="envAdd">봉투 추가</button></div>
   <p class="note" style="margin:6px 0 4px">이름을 눌러 바꾸고, ≡ 를 끌어 순서를 바꿀 수 있습니다. 봉투 금액은 월고정지출 탭에서 그 봉투를 고른 항목 합계로 자동 계산됩니다. 금액을 바꾸려면 월고정지출 탭에서 항목을 고치거나 추가해 주세요. 새 봉투에 금액을 넣으면 '1일 이체' 고정지출 항목이 함께 만들어집니다. 봉투를 지우면 걸린 항목은 공과금·고정지출 봉투(없으면 첫 봉투)로 옮겨집니다.</p>`+
-  row('연간 봉투 현재 잔액','plan.annualNow',S.plan.annualNow)+`</div></details>`;
+  row(`${esc((kindEnv('annual')||{n:'연간 봉투'}).n)} 지금 통장 잔액<small>매달 넣는 금액과 별개, 연간 탭 그래프의 출발점</small>`,'plan.annualNow',S.plan.annualNow)+`</div></details>`;
  h+=`<details class="eg"><summary><span class="m" style="width:auto">고정지출</span><span class="io"></span><span class="num sub">${won(fixTotal())}</span></summary><div class="items">`+
   fixed().map(x=>row(`${esc(x.n)}<small>${esc(x.t)}</small>`,'fixed.'+x.id,x.a,`<input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-k="fday.${x.id}" value="${x.d}" aria-label="${esc(x.n)} 날짜"><span class="won">일</span>`,delB('fixed.'+x.id,x.n))).join('')+`</div></details>`;
  for(let m=1;m<=12;m++){const it=A().filter(x=>x.m===m);
@@ -944,7 +944,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-65'
+const VER='12.20-66'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
