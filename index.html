@@ -154,7 +154,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 .edhost{background:var(--s2);border-radius:12px;padding:0 10px}.edhost:empty{display:none}.edhost .memo{background:var(--s1)}#spForm .edhost{margin-top:6px}
 .unit{display:flex;align-items:center;gap:8px;margin-top:12px}.unit input{margin-top:0!important;flex:1;min-width:0}.unit span{flex:none;color:var(--mut);font-size:15px}
 select[data-chips]{display:none!important}
-.chips.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.chips.split .cgx{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;border:1px solid var(--line);border-radius:12px;padding:6px 8px 8px;min-width:0}.cgh{width:100%;font-size:12px;font-weight:600;color:var(--mut)}.chips.split button{padding:6px 10px}
+.chips.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.chips.split .cgx{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;border:1px solid var(--line);border-radius:12px;padding:6px 8px 8px;min-width:0}.cgh{width:100%;font-size:12px;font-weight:600;color:var(--mut)}.chips.split .cgx{flex-direction:column;flex-wrap:nowrap}.chips.split .cgx button{display:block;width:100%;text-align:center;padding:8px 6px;border-radius:10px}.chips.split .cgh{text-align:center}
 
 .cl{display:block;margin-top:14px}
 .chips.sc{margin-top:6px}.chips.sc button{padding:8px 12px;font-size:15px}
@@ -960,7 +960,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-75'
+const VER='12.20-76'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
