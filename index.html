@@ -178,7 +178,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .ec{padding:0!important}.ec summary{display:block;padding:14px 16px;min-height:0}.ec summary::-webkit-details-marker{display:none}
 .ec .nm{display:flex;align-items:center;gap:8px}.ec .chev{color:var(--mut);font-size:18px;line-height:1;transition:none}.ec[open] .chev{transform:rotate(90deg)}
 .e3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:end;gap:4px;margin-top:8px}.e3>span{display:flex;flex-direction:column;min-width:0}.e3>span:nth-child(3){text-align:center}.e3>span:last-child{text-align:right}
-.eln.xl .sub{font-size:12px;line-height:1.5}.erl{font-size:13px;font-weight:500;color:var(--mut);margin-left:3px}.e3 small{font-size:11px;color:var(--mut)}.e3 b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e3 .op{color:var(--mut);font-size:15px;padding-bottom:1px}
+.eln.xl .sub{font-size:12px;line-height:1.5}.af{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:6px;row-gap:2px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;padding:8px 2px;text-align:right}.af>span:first-child{grid-column:1/-1;text-align:left;font-size:14px;font-weight:600}.af .afn small{font-weight:400;color:var(--mut)}.afh{font-size:11px;color:var(--mut);border-top:0;padding-top:2px}.afh>span:first-child{display:none}.aft{font-weight:700}.afn .edot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.af0{margin:0 0 8px;font-size:12px}.erl{font-size:13px;font-weight:500;color:var(--mut);margin-left:3px}.e3 small{font-size:11px;color:var(--mut)}.e3 b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e3 .op{color:var(--mut);font-size:15px;padding-bottom:1px}
 .ec .bar{display:block;margin:10px 0 0}
 .edet{padding:0 16px 12px}.elh{font-size:12px;color:var(--mut);margin:10px 0 2px;font-weight:600}
 .eln{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-top:1px solid var(--line)}.eln.elt{font-weight:600;border-top:2px solid var(--line)}
@@ -251,6 +251,8 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
   </div>
   <h3 id="incHead">수입 내역</h3>
   <div class="card" id="incBox"></div>
+  <h3 id="acctHead">계좌별 돈 흐름</h3>
+  <div class="card" id="acctBox"></div>
   <h3>봉투별 잔액</h3>
   <div class="env" id="envs"></div>
   <h3 id="payHead">결제 방법별 지출</h3>
@@ -528,6 +530,12 @@ function month(){$('annH').textContent=AN();
  /* 봉투 카드: 계획 − 지출 = 잔액 세 칸, 누르면 계획의 고정지출 내역과 지출 내역 */
  const wasOpen=new Set([...document.querySelectorAll('#envs details[open]')].map(d=>d.dataset.env));
  const others=E.filter(e=>e.k!=='rest').reduce((s,e)=>s+e.a,0);
+ /* 계좌별 돈 흐름: 수입이 급여계좌로 들어와 각 계좌로 얼마 가고, 얼마 나갔고, 얼마 남았는지 */
+ {const T=E.reduce((t,e,i)=>{t[0]+=e.a;t[1]+=used[i][0];return t},[0,0]);
+  $('acctHead').textContent=M+'월 계좌별 돈 흐름';
+  $('acctBox').innerHTML=`<p class="sub af0">수입 <b class="num">${won(incTotal())}</b>이 급여계좌로 들어와 아래 계좌로 나뉩니다. 줄을 누르면 그 봉투 내역으로 갑니다.</p><div class="af afh"><span>계좌</span><span>들어온 돈</span><span>나간 돈</span><span>남은 돈</span></div>`+
+   E.map((e,i)=>{const u=used[i][0],l=e.a-u;return`<button type="button" class="af" data-goenv="${e.id}"><span class="afn"><b class="edot" style="background:${e.c}"></b>${esc(e.n)}${e.k==='rest'?' <small>(급여계좌)</small>':''}</span><span class="num">${won(e.a)}</span><span class="num">${won(u)}</span><span class="num ${l<0?'minus':''}">${won(l)}</span></button>`}).join('')+
+   `<div class="af aft"><span>합계</span><span class="num">${won(T[0])}</span><span class="num">${won(T[1])}</span><span class="num">${won(T[0]-T[1])}</span></div>`}
  $('envs').innerHTML=E.map((e,i)=>{const u=used[i][0],left=e.a-u,F=S.fixed.filter(x=>envOf(x)===e.id).sort((a,b)=>a.d-b.d);
   const li=(l,r,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${r}</span></div>`;
   let det='';
@@ -915,6 +923,7 @@ $('pyRows').addEventListener('change',e=>{const i=e.target.dataset.pr;if(i===und
  {const sd=paySide(old);S.paySide=S.paySide||{};delete S.paySide[old];if(!merge)S.paySide[nw]=sd}
  S.fixed.forEach(x=>{if(x.pm===old)x.pm=nw});if(S.lastPm===old)S.lastPm=nw;spends.forEach(x=>{if(x.pm===old)x.pm=nw});saveSp();persist();renderAll();if(merge)pyRows();toast(merge?old+' 기록을 '+nw+'(으)로 합쳤습니다':old+' → '+nw+' 로 바꿨습니다')});
 $('pyRows').addEventListener('change',e=>{const i=e.target.dataset.pe;if(i===undefined)return;const c=S.pays[+i];S.payEnv=S.payEnv||{};S.payEnv[c]=e.target.value;persist();renderAll();toast(c+' → '+envName(e.target.value)+' 봉투에서 나갑니다')});
+$('acctBox').addEventListener('click',e=>{const b=e.target.closest('[data-goenv]');if(!b)return;const d=document.querySelector(`#envs details[data-env="${b.dataset.goenv}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}});
 $('pyRows').addEventListener('click',e=>{const T=S.pays;
  const ps=e.target.closest('[data-ps]');if(ps){const c=T[+ps.dataset.ps];S.paySide=S.paySide||{};S.paySide[c]=paySide(c)?0:1;persist();pyRows();renderAll();syncChips();const nb=document.querySelector(`[data-ps="${ps.dataset.ps}"]`);nb&&nb.focus();toast(c+' → 표 '+(S.paySide[c]?'오른쪽':'왼쪽'));return}
  const m=e.target.closest('[data-pm]');if(m){const i=+m.dataset.pm,j=i+ +m.dataset.dir;if(j<0||j>=T.length)return;[T[i],T[j]]=[T[j],T[i]];persist();pyRows();renderAll();
@@ -975,7 +984,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-93'
+const VER='12.20-94'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
