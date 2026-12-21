@@ -483,8 +483,11 @@ function migratePlan(){if(S.planV===2)return;if(!S.ftypes.includes(TRT))S.ftypes
   if(d>0)S.fixed.push({id:nid('f'),n:e.n+(e.k==='send'?' 송금':' 이체'),t:TRT,d:1,a:d,env:e.id,pm:S.pays.includes('이체')?'이체':S.pays[0]})});
  S.planV=2;persist()}
 /* 개인 용돈(변동지출) 계좌 계획 = 수입 − 다른 계좌의 고정지출 (계좌별 돈 흐름의 들어올 돈과 같음) */
-const allowPlan=id=>incTotal()-S.fixed.filter(x=>envOf(x)!==id).reduce((s,x)=>s+x.a,0);
-const envs=()=>{const L=S.envs.map((e,i)=>({id:e.id,k:e.k,n:e.n,c:envPal[i%envPal.length],a:e.k==='rest'?0:e.k==='allow'?allowPlan(e.id):fixEnv(e.id)}));
+/* 계좌로 들어올 돈: 그 계좌로 옮기는 항목(옮긴 돈)이 있으면 그 합계, 없으면 그 계좌에서 나갈 고정지출 합계. 둘 다 있을 때 두 번 세지 않음 */
+const envIn=id=>{const F=S.fixed.filter(x=>envOf(x)===id),T=F.filter(isTr);return(T.length?T:F).reduce((s,x)=>s+x.a,0)};
+const fixOut=()=>{const ids=new Set(S.fixed.map(envOf));return[...ids].reduce((s,id)=>s+envIn(id),0)};
+const allowPlan=id=>incTotal()-[...new Set(S.fixed.map(envOf))].filter(k=>k!==id).reduce((s,k)=>s+envIn(k),0);
+const envs=()=>{const L=S.envs.map((e,i)=>({id:e.id,k:e.k,n:e.n,c:envPal[i%envPal.length],a:e.k==='rest'?0:e.k==='allow'?allowPlan(e.id):envIn(e.id)}));
  const r=L.find(e=>e.k==='rest');if(r)r.a=incTotal()-L.filter(e=>e.k!=='rest').reduce((s,e)=>s+e.a,0);return L};
 
 /* 용돈 기록 */
@@ -541,7 +544,7 @@ function month(){$('annH').textContent=AN();
  const others=E.filter(e=>e.k!=='rest').reduce((s,e)=>s+e.a,0);
  /* 계좌별 돈 흐름: 수입이 급여계좌로 들어와 각 계좌로 얼마 가고, 얼마 나갔고, 얼마 남았는지 */
  {/* 들어올 돈: 각 계좌에서 한 달 동안 고정지출로 빠져나갈 돈. 개인 용돈 계좌는 변동지출에 쓸 돈(수입 − 그 계좌로 보내는 이체를 뺀 고정지출), 급여계좌는 나머지 */
-  const inc=incTotal(),AE=kindEnv('allow'),fxo=S.fixed.filter(x=>!(AE&&envOf(x)===AE.id)).reduce((s,x)=>s+x.a,0);
+  const inc=incTotal(),AE=kindEnv('allow'),fxo=AE?inc-allowPlan(AE.id):fixOut();
   const IA=E.map(e=>e.k==='allow'?inc-fxo:e.k==='rest'?null:e.a),ri=E.findIndex(e=>e.k==='rest');if(ri>=0)IA[ri]=inc-IA.reduce((s,v)=>s+(v||0),0);
   /* 급여계좌: 생활비(아내 생활비 송금 등)는 바로 보내는 돈이라 들어올 돈에서 뺌 */
   const isSal=e=>e.k==='rest'||/급여/.test(e.n),LX=E.map(e=>isSal(e)?S.fixed.filter(x=>envOf(x)===e.id&&/생활비/.test((x.t||'')+x.n)).reduce((s,x)=>s+x.a,0):0);const LP=E.map(e=>isSal(e)?S.fixed.filter(x=>envOf(x)===e.id&&/생활비/.test((x.t||'')+x.n)&&x.d<=D).reduce((s,x)=>s+x.a,0):0);E.forEach((e,i)=>{IA[i]-=LX[i]});const UU=E.map((e,i)=>used[i][0]-LP[i]);
@@ -606,8 +609,8 @@ function fixedView(){
  const mx=Math.max(1,...types.map(x=>x[1]));
  $('typebars').innerHTML=types.map(([t,a])=>`<div><span>${esc(t)}</span><i style="width:${a/mx*100}%"></i><span class="num">${won(a)}</span></div>`).join('');
  const li=x=>`<button type="button" class="li ${x.d<=D?'done':'pl'}" data-fe="${x.id}"><div class="d">매달<b>${x.d}</b></div><div class="t">${esc(x.n)}${x.d>D?' <span class="pill plan">예정</span>':''}${isTr(x)?' <span class="pill mvp">옮긴 돈</span>':''}<small class="tn"><span>${esc(x.t)}</span>${envOf(x)?`<span class="tenv">${esc(envName(envOf(x)))}</span>`:''}</small></div><div class="fr"><div class="a num">${won(x.a)}</div><div class="fe"><span class="pill">${esc(x.pm||'이체')}</span></div></div></button>`;
- /* 옮기는 날 (자동): 고정지출을 내는 계좌·개인 용돈 계좌로 급여계좌에서 언제 얼마 옮기는지. 직접 넣은 충전 항목이 있는 계좌는 그 항목으로 보여 줌 */
- {const V=payPlan().ev.filter(e=>e.k==='out'&&e.tr&&!e.allTr);$('mvAuto').innerHTML=V.length?`<h3 style="margin-top:4px">옮기는 날 · 자동 계산</h3><p class="note" style="margin:0 0 6px">급여계좌에서 각 계좌로 언제 얼마를 옮기면 되는지입니다. 금액은 그 계좌의 고정지출(케이뱅크는 변동지출에 쓸 돈)로 자동으로 맞춰집니다. 급여계좌는 수입이 들어오는 계좌라 옮길 필요가 없습니다.</p><div class="list">${V.map(e=>`<div class="li mva"><div class="d">매달<b>${e.at}</b></div><div class="t">${esc(e.to)}로 옮기기 <span class="pill mvp">옮긴 돈 · 자동</span><small class="tn"><span>${esc(e.n)}</span></small></div><div class="fr"><div class="a num">${won(e.a)}</div><div class="fe"><span class="pill">급여계좌에서</span></div></div></div>`).join('')}</div>`:''}
+ /* 옮기는 날 (자동): 고정지출을 내는 계좌·개인 용돈 계좌로 급여계좌에서 언제 얼마 옮기는지. 직접 넣은 옮긴 돈 항목이 있는 계좌는 그 항목대로 */
+ {const V=payPlan().ev.filter(e=>e.k==='out'&&e.tr);$('mvAuto').innerHTML=V.length?`<h3 style="margin-top:4px">옮기는 날 · 자동 계산</h3><p class="note" style="margin:0 0 6px">급여계좌에서 각 계좌로 언제 얼마를 옮기면 되는지입니다. 금액은 그 계좌의 고정지출(케이뱅크는 변동지출에 쓸 돈)로 자동으로 맞춰집니다. 급여계좌는 수입이 들어오는 계좌라 옮길 필요가 없습니다.</p><div class="list">${V.map(e=>`<div class="li mva"><div class="d">매달<b>${e.at}</b></div><div class="t">${esc(e.to)}로 옮기기 <span class="pill mvp">${e.own?'옮긴 돈 · 직접 넣은 항목':'옮긴 돈 · 자동'}</span><small class="tn"><span>${esc(e.n)}</span></small></div><div class="fr"><div class="a num">${won(e.a)}</div><div class="fe"><span class="pill">급여계좌에서</span></div></div></div>`).join('')}</div>`:''}
  $('fixList').innerHTML=!F.length?'<div class="list"><div class="li">등록된 고정지출이 없습니다</div></div>':mode==='date'?`<div class="list">${F.map(li).join('')}</div>`
   :types.map(([t])=>`<h3 style="margin-top:14px">${esc(t)}</h3><div class="list">${F.filter(x=>x.t===t).map(li).join('')}</div>`).join('');
 }
@@ -743,14 +746,17 @@ function payPlan(){const r=incFor(Y,M),IN=S.income.map(x=>({d:x.d||1,n:x.n,a:r.v
  const fromSal=x=>!sal||envOf(x)===sal.id;
  /* 급여계좌에서 바로 나가는 고정지출은 항목마다, 다른 계좌는 그 계좌의 한 달 고정지출을 한 번에 보냄 */
  let L=[...IN.map(x=>({...x,k:'in',at:x.d})),...S.fixed.filter(x=>x.a>0&&fromSal(x)).map(x=>({k:'out',d:x.d,at:x.d,n:x.n,a:x.a}))];
- S.envs.filter(e=>e!==sal&&e!==AE).forEach(e=>{const F=S.fixed.filter(x=>envOf(x)===e.id&&x.a>0),a=F.reduce((s,x)=>s+x.a,0);if(!a)return;
+ S.envs.filter(e=>e!==sal&&e!==AE).forEach(e=>{const F0=S.fixed.filter(x=>envOf(x)===e.id&&x.a>0),TR=F0.filter(isTr);
+  /* 직접 넣은 옮긴 돈 항목이 있으면 항목마다 그 날짜로, 없으면 그 계좌 고정지출 합계를 한 번에 */
+  if(TR.length){TR.forEach(x=>L.push({k:'out',tr:1,at:x.d,a:x.a,to:e.n,n:x.n,allTr:1,own:1}));return}
+  const F=F0,a=F.reduce((s,x)=>s+x.a,0);if(!a)return;
   const first=F.reduce((m,x)=>K(x.d)<K(m)?x.d:m,F[0].d),allTr=F.every(isTr),s0=allTr?first:st,c=[s0,...[...new Set(IN.map(x=>x.d))].filter(d=>K(d)>K(s0)).sort((p,q)=>K(p)-K(q))];
   const ok=at=>sim([...L.map(e=>({...e})),{k:'out',at,a}]).filter(e=>K(e.at)>=K(at)).every(e=>e.bal>=0);
   const at=c.find(ok);L.push({k:'out',tr:1,at:at===undefined?s0:at,a,to:e.n,n:F.map(x=>x.n).join(', '),first,allTr,late:!allTr&&at!==undefined&&K(at)>K(first)})});
  /* 개인 용돈(변동지출) 계좌: 수입이 들어올 때마다, 앞으로 낼 돈을 남기고 보낼 수 있는 만큼 */
  if(AE){let sent=0;const T=sim(L.map(e=>({...e})));[...new Set(IN.map(x=>x.d))].sort((p,q)=>K(p)-K(q)).forEach(c=>{const day=T.filter(e=>e.at===c),fut=[day[day.length-1],...T.filter(e=>K(e.at)>K(c))];const m=Math.min(...fut.map(e=>e.bal))-sent;if(m>0){L.push({k:'out',tr:1,at:c,a:m,to:AE.n,n:'변동지출에 쓸 돈 · 자동',aut:1,after:1});sent+=m}})}
  const ev=sim(L);ev.forEach(e=>{e.nx=e.at<st;e.short=e.k==='out'&&e.bal<0});return{ev,st,nod:IN.some(x=>x.nod)}}
-function availNow(){const SE=spendEnvIds(),FE=new Set(S.fixed.filter(x=>isTr(x)&&SE.has(envOf(x))).map(envOf)),inc=incTotal(),fx=S.fixed.reduce((s,x)=>s+x.a,0),
+function availNow(){const SE=spendEnvIds(),FE=new Set(S.fixed.filter(x=>isTr(x)&&SE.has(envOf(x))).map(envOf)),inc=incTotal(),fx=fixOut(),
  L=spends.filter(x=>x.y===Y&&x.m===M&&!x.p),fv=S.avDbl?0:L.filter(x=>FE.has(pmEnv(x.pm))).reduce((s,x)=>s+x.a,0),vs=L.reduce((s,x)=>s+x.a,0)-fv;
  return{inc,fx,vs,fv,FE,left:inc-fx-vs}}
 function spendView(){
@@ -1022,7 +1028,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-103'
+const VER='12.20-104'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
