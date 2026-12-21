@@ -925,7 +925,7 @@ function syncChips(){document.querySelectorAll('select[data-chips]').forEach(sel
   box.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;sel.selectedIndex=+b.dataset.i;sel.dispatchEvent(new Event('change',{bubbles:true}));syncChips()})}
  const O=[...sel.options],bt=(o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sel.selectedIndex}">${esc(o.textContent.replace(/^(봉투|결제): /,''))}</button>`,
   pg=sel.id==='spPay'||sel.id==='edPay',
-  html=sel.id==='edCat'?splitCats(O.map(o=>o.value),v=>{const i=O.findIndex(o=>o.value===v);return bt(O[i],i)}):pg?[0,1].map(c=>`<div class="pcol">${O.map((o,i)=>o.value&&/카드/.test(o.value)===!!c?bt(o,i).replace(/>([^<]*)<\/button>$/,'><span>$1</span></button>'):'').join('')}</div>`).join('')+O.map((o,i)=>o.value?'':bt(o,i).replace('<button ','<button class="pnone" ')).join(''):O.map(bt).join('');
+  html=sel.id==='edCat'?splitCats(O.map(o=>o.value),v=>{const i=O.findIndex(o=>o.value===v);return bt(O[i],i)}):pg?[0,1].map(c=>`<div class="pcol">${O.map((o,i)=>o.value&&/카드|페이/.test(o.value)===!!c?bt(o,i).replace(/>([^<]*)<\/button>$/,'><span>$1</span></button>'):'').join('')}</div>`).join('')+O.map((o,i)=>o.value?'':bt(o,i).replace('<button ','<button class="pnone" ')).join(''):O.map(bt).join('');
  box.classList.toggle('split',sel.id==='edCat');box.classList.toggle('pgrid',pg);
  if(box.innerHTML!==html)box.innerHTML=html;if(pg)alignPg(box)})}
 /* 결제 방법 표: 칸(열)마다 가장 긴 이름이 가운데 오는 자리에 모든 이름의 시작을 맞춤 */
@@ -964,7 +964,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-81'
+const VER='12.20-82'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
