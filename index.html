@@ -173,6 +173,14 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .ach{width:100%;height:auto;display:block;margin-top:6px;touch-action:manipulation}.ach text{font-size:10px;fill:var(--mut);font-family:inherit}.ach text.ax{font-size:10px;fill:var(--mut)}.ach text.bv{font-size:9px;fill:var(--ink)}.ach text.ng{fill:var(--rose)}
 .ach .hit{fill:transparent;cursor:pointer}.ach .sel{fill:var(--s2)}
 .cdet{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;margin-top:4px;min-height:20px}
+.ec{padding:0!important}.ec summary{display:block;padding:14px 16px;min-height:0}.ec summary::-webkit-details-marker{display:none}
+.ec .nm{display:flex;align-items:center;gap:8px}.ec .chev{color:var(--mut);font-size:18px;line-height:1;transition:none}.ec[open] .chev{transform:rotate(90deg)}
+.e3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:end;gap:4px;margin-top:8px}.e3>span{display:flex;flex-direction:column;min-width:0}.e3>span:nth-child(3){text-align:center}.e3>span:last-child{text-align:right}
+.e3 small{font-size:11px;color:var(--mut)}.e3 b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e3 .op{color:var(--mut);font-size:15px;padding-bottom:1px}
+.ec .bar{display:block;margin:10px 0 0}
+.edet{padding:0 16px 12px}.elh{font-size:12px;color:var(--mut);margin:10px 0 2px;font-weight:600}
+.eln{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-top:1px solid var(--line)}.eln.elt{font-weight:600;border-top:2px solid var(--line)}
+.eln .pill.plan{font-size:10px;padding:1px 5px;border-radius:4px;margin-left:4px}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
 .ptt{font-weight:600;border-top:2px solid var(--line)}
@@ -494,10 +502,22 @@ function month(){
    return[sp+fs,[ta?`이체 ${won(tp)}${ta>tp?` (예정 ${won(ta-tp)})`:''}`:'',`변동지출 ${won(sp)}`,fs?`고정 ${won(fs)}`:''].filter(Boolean).join(' · ')]}
   if(e.k==='rest')return[fp,e.a<0?'수입보다 고정지출이 많습니다':fall?`급여계좌에서 ${fx}`:'고정지출 빼고 남는 돈'];
   return[fp,fall?fx:'걸린 고정지출 없음']});
- $('envs').innerHTML=E.map((e,i)=>{const u=used[i][0],left=e.a-u;return`<div class="card"><div class="row"><span class="nm">${esc(e.n)}</span><span class="num ${left<0?'minus':''}">${won(left)}</span></div>
-  <div class="bar"><i style="width:${e.a>0?Math.min(100,u/e.a*100):0}%;background:${e.c}"></i></div>
-  <div class="row tag"><span>${used[i][1]}</span><span>계획 ${won(e.a)}</span></div></div>`}).join('')+
-  `${AE?'':`<p class="note" style="color:var(--gold)">개인 용돈 종류의 봉투가 없어서 지출입력 탭의 변동지출 ${won(sp)}이 어느 봉투에서도 빠지지 않고 있습니다.</p>`}<p class="note">'계획'은 월고정지출에서 그 봉투를 고른 항목 합계입니다(남는 돈 봉투는 수입 − 다른 봉투). 큰 숫자는 계획에서 오늘까지 나간 돈을 뺀 남은 돈입니다. 용돈 봉투는 이체 대신 변동지출(지출입력 탭)과 이체가 아닌 고정지출을 뺍니다.</p>`;
+ /* 봉투 카드: 계획 − 지출 = 잔액 세 칸, 누르면 계획의 고정지출 내역과 지출 내역 */
+ const wasOpen=new Set([...document.querySelectorAll('#envs details[open]')].map(d=>d.dataset.env));
+ const others=E.filter(e=>e.k!=='rest').reduce((s,e)=>s+e.a,0);
+ $('envs').innerHTML=E.map((e,i)=>{const u=used[i][0],left=e.a-u,F=S.fixed.filter(x=>envOf(x)===e.id).sort((a,b)=>a.d-b.d);
+  const li=(l,r,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${r}</span></div>`;
+  let det='';
+  if(e.k==='rest')det+=`<div class="elh">계획 내역</div>`+li('이번 달 수입',won(incTotal()))+li('다른 봉투 합계','−'+won(others))+li('계획',won(e.a),' elt');
+  else det+=`<div class="elh">계획 내역 (월고정지출)</div>`+(F.length?F.map(x=>li(`${x.d}일 ${esc(x.n)}${x.d>D?' <span class="pill plan">예정</span>':''}`,won(x.a))).join('')+li('계획',won(e.a),' elt'):'<div class="eln"><span class="sub">월고정지출에서 이 봉투를 고른 항목이 없습니다</span></div>');
+  det+=`<div class="elh">지출 내역 (오늘까지)</div>`;
+  if(e.k==='allow'){const fs=fixEnvSpend(e.id,true);det+=li('변동지출 (지출입력)',won(sp))+(fs?li('이체 아닌 고정지출',won(fs)):'')+li('지출',won(u),' elt')}
+  else if(e.k==='rest')det+=(F.length?F.filter(x=>x.d<=D).map(x=>li(`${x.d}일 ${esc(x.n)}`,won(x.a))).join(''):'')+li('지출',won(u),' elt');
+  else det+=li('빠져나간 고정지출',won(u))+(e.a>u?li('아직 안 나간 예정',won(e.a-u)):'');
+  return`<details class="card ec" data-env="${e.id}"${wasOpen.has(e.id)?' open':''}><summary><span class="row"><span class="nm"><b class="edot" style="background:${e.c}"></b>${esc(e.n)}</span><span class="chev" aria-hidden="true">›</span></span>
+   <span class="e3"><span><small>계획</small><b class="num">${won(e.a)}</b></span><span class="op">−</span><span><small>지출</small><b class="num">${won(u)}</b></span><span class="op">=</span><span><small>잔액</small><b class="num ${left<0?'minus':''}">${won(left)}</b></span></span>
+   <span class="bar"><i style="width:${e.a>0?Math.min(100,u/e.a*100):0}%;background:${e.c}"></i></span></summary><div class="edet">${det}</div></details>`}).join('')+
+  `${AE?'':`<p class="note" style="color:var(--gold)">개인 용돈 종류의 봉투가 없어서 지출입력 탭의 변동지출 ${won(sp)}이 어느 봉투에서도 빠지지 않고 있습니다.</p>`}<p class="note">봉투를 누르면 계획(월고정지출 항목)과 지출 내역이 펼쳐집니다. 지출은 오늘까지 나간 돈이고, 용돈 봉투는 지출입력 탭의 변동지출을 뺍니다.</p>`;
 /* 이번 달 수입 내역: 월간수입 탭의 그 달 입력값 + 그 달 연간 수입 */
  {const r=incFor(Y,M),mi=S.income.map(x=>({n:x.n,a:r.v[x.id]||0})),ms=mi.reduce((s,x)=>s+x.a,0),ai=A().filter(x=>x.m===M&&x.in),as=ai.reduce((s,x)=>s+x.a,0);
   const ln=(n,a,c='')=>`<div class="ir${c}"><span>${n}</span><span class="num">${won(a)}</span></div>`;
@@ -910,7 +930,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-62'
+const VER='12.20-63'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
