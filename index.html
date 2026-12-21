@@ -502,6 +502,8 @@ const inView=x=>x.y===vy&&x.m===vm;
 const spentNow=()=>spends.filter(x=>x.y===Y&&x.m===M&&!x.p).reduce((s,x)=>s+x.a,0);
 /* 결제 방법 → 나가는 봉투(통장). 정하지 않았거나 '없음'이면 개인 용돈 봉투 */
 const pmEnv=pm=>{const id=(S.payEnv||{})[pm||''];if(id&&envById(id))return id;const a=kindEnv('allow');return a?a.id:''};
+/* 변동지출이 빠지는 계좌(개인 용돈 + 결제 방법의 '나가는 봉투'로 고른 계좌). 이 계좌로 보내는 이체는 '쓴 돈'이 아니라 옮긴 돈 */
+const spendEnvIds=()=>{const a=kindEnv('allow'),R=new Set(a?[a.id]:[]);S.pays.forEach(p=>{const id=(S.payEnv||{})[p];const e=id&&envById(id);if(e&&e.k!=='rest')R.add(id)});return R};
 const spentFor=(id,y=Y,m=M)=>spends.filter(x=>x.y===y&&x.m===m&&!x.p&&pmEnv(x.pm)===id).reduce((s,x)=>s+x.a,0);
 const spentByPm=id=>{const g={};spends.filter(x=>x.y===Y&&x.m===M&&!x.p&&pmEnv(x.pm)===id).forEach(x=>{const k=x.pm||'없음';g[k]=(g[k]||0)+x.a});return Object.entries(g)};
 let sel=new Set();
@@ -514,9 +516,10 @@ function month(){$('annH').textContent=AN();
  $('legend').innerHTML=E.map(e=>`<span><b style="background:${e.c}"></b>${esc(e.n)} ${inc?Math.round(e.a/inc*100):0}%</span>`).join('');
  /* 봉투별 잔액: 큰 숫자 = 계획 − 이미 나간 돈. 작은 글씨 = 어디로 나갔는지 */
  const sp=spentNow(),AE=kindEnv('allow');
+ const SE=spendEnvIds(),isSp=e=>e.k==='allow'||(e.k!=='rest'&&SE.has(e.id));
  const used=E.map(e=>{const fp=fixEnv(e.id,true),fall=fixEnv(e.id),fx=fall?`${won(fp)} 나감${fall>fp?` · ${won(fall-fp)} 예정`:''}`:'';
   const vs=spentFor(e.id);
-  if(e.k==='allow'){const fs=fixEnvSpend(e.id,true),tr=S.fixed.filter(x=>envOf(x)===e.id&&isTr(x)),tp=tr.filter(x=>x.d<=D).reduce((s,x)=>s+x.a,0),ta=tr.reduce((s,x)=>s+x.a,0);
+  if(isSp(e)){const fs=fixEnvSpend(e.id,true),tr=S.fixed.filter(x=>envOf(x)===e.id&&isTr(x)),tp=tr.filter(x=>x.d<=D).reduce((s,x)=>s+x.a,0),ta=tr.reduce((s,x)=>s+x.a,0);
    return[vs+fs,[ta?`이체 ${won(tp)}${ta>tp?` (예정 ${won(ta-tp)})`:''}`:'',`변동지출 ${won(vs)}`,fs?`고정 ${won(fs)}`:''].filter(Boolean).join(' · ')]}
   if(e.k==='rest')return[fp+vs,e.a<0?'수입보다 고정지출이 많습니다':fall?`급여계좌에서 ${fx}`:'고정지출 빼고 남는 돈'];
   return[fp+vs,fall?fx:'걸린 고정지출 없음']});
@@ -530,7 +533,7 @@ function month(){$('annH').textContent=AN();
   else det+=`<div class="elh">계획 내역 (월고정+변동) 지출</div>`+(F.length?F.map(x=>li(`${x.d}일 ${esc(x.n)}${x.d>D?' <span class="pill plan">예정</span>':''}`,won(x.a))).join('')+li('계획',won(e.a),' elt'):'<div class="eln"><span class="sub">월고정지출에서 이 봉투를 고른 항목이 없습니다</span></div>');
   det+=`<div class="elh">지출 내역 (오늘까지)</div>`;
   const vl=spentByPm(e.id).map(([k,v])=>li(`변동지출 · ${esc(k)}`,won(v))).join('');
-  if(e.k==='allow'){const fs=fixEnvSpend(e.id,true);det+=(vl||li('변동지출','0원'))+(fs?li('이체 아닌 고정지출',won(fs)):'')+li('지출',won(u),' elt')}
+  if(isSp(e)){const fs=fixEnvSpend(e.id,true);det+=(vl||li('변동지출','0원'))+(fs?li('이체 아닌 고정지출',won(fs)):'')+li('지출',won(u),' elt')}
   else if(e.k==='rest')det+=F.filter(x=>x.d<=D).map(x=>li(`${x.d}일 ${esc(x.n)}`,won(x.a))).join('')+vl+li('지출',won(u),' elt');
   else{const fp=fixEnv(e.id,true);det+=li('빠져나간 고정지출',won(fp))+vl+(vl?li('지출',won(u),' elt'):'')+(e.a>fp?li('아직 안 나간 예정',won(e.a-fp)):'')}
   return`<details class="card ec" data-env="${e.id}"${wasOpen.has(e.id)?' open':''}><summary><span class="row"><span class="nm"><b class="edot" style="background:${e.c}"></b>${esc(e.n)}${e.k==='allow'?'<small class="erl">(개인 용돈 봉투)</small>':''}</span><span class="chev" aria-hidden="true">›</span></span>
@@ -698,7 +701,7 @@ confirmBtn('resetAll','처음 예시 상태로 되돌리기',()=>{S=DEF();toast(
 /* 홈 · 용돈 */
 let cat=cats[0];
 /* 이번 달 남은 가용 자금 = 월수입 − 고정지출(개인 용돈 계좌로 보내는 이체는 S.avAll일 때만 포함) − 변동지출 */
-function availNow(){const AE=kindEnv('allow'),inc=incTotal(),fx=S.fixed.filter(x=>S.avAll||!(AE&&envOf(x)===AE.id&&isTr(x))).reduce((s,x)=>s+x.a,0),vs=spentNow();return{inc,fx,vs,left:inc-fx-vs}}
+function availNow(){const SE=spendEnvIds(),inc=incTotal(),fx=S.fixed.filter(x=>S.avAll||!(SE.has(envOf(x))&&isTr(x))).reduce((s,x)=>s+x.a,0),vs=spentNow();return{inc,fx,vs,left:inc-fx-vs}}
 function spendView(){
  const av=availNow(),left=av.left;
  $('spLbl').textContent='이번 달 가용 자금 잔액';
@@ -964,7 +967,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-87'
+const VER='12.20-88'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
