@@ -534,7 +534,7 @@ function month(){$('annH').textContent=AN();
   else if(e.k==='rest')det+=F.filter(x=>x.d<=D).map(x=>li(`${x.d}일 ${esc(x.n)}`,won(x.a))).join('')+vl+li('지출',won(u),' elt');
   else{const fp=fixEnv(e.id,true);det+=li('빠져나간 고정지출',won(fp))+vl+(vl?li('지출',won(u),' elt'):'')+(e.a>fp?li('아직 안 나간 예정',won(e.a-fp)):'')}
   return`<details class="card ec" data-env="${e.id}"${wasOpen.has(e.id)?' open':''}><summary><span class="row"><span class="nm"><b class="edot" style="background:${e.c}"></b>${esc(e.n)}</span><span class="chev" aria-hidden="true">›</span></span>
-   <span class="e3"><span><small>계획</small><b class="num">${won(e.a)}</b></span><span class="op">−</span><span><small>지출</small><b class="num">${won(u)}</b></span><span class="op">=</span><span><small>잔액</small><b class="num ${left<0?'minus':''}">${won(left)}</b></span></span>
+   <span class="e3"><span><small>(고정+변동)<br>지출 계획</small><b class="num">${won(e.a)}</b></span><span class="op">−</span><span><small>실제 지출</small><b class="num">${won(u)}</b></span><span class="op">=</span><span><small>남은 금액</small><b class="num ${left<0?'minus':''}">${won(left)}</b></span></span>
    <span class="bar"><i style="width:${e.a>0?Math.min(100,u/e.a*100):0}%;background:${e.c}"></i></span></summary><div class="edet">${det}</div></details>`}).join('')+
   `${AE?'':`<p class="note" style="color:var(--gold)">개인 용돈 종류의 봉투가 없어서 지출입력 탭의 변동지출 ${won(sp)}이 어느 봉투에서도 빠지지 않고 있습니다.</p>`}<p class="note">봉투를 누르면 계획(월고정지출 항목)과 지출 내역이 펼쳐집니다. 지출은 오늘까지 나간 돈입니다. 지출입력 탭의 변동지출은 결제 방법에 연결한 봉투에서 빠집니다(결제 방법 편집에서 정함).</p>`;
 /* 이번 달 수입 내역: 월간수입 탭의 그 달 입력값 + 그 달 연간 수입 */
@@ -964,7 +964,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-84'
+const VER='12.20-85'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
