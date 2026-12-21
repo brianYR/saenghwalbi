@@ -170,7 +170,8 @@ main,.sbox,.toast{zoom:var(--z,1)}
 details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .row.tag>span:last-child{white-space:nowrap;flex:none}
 .cleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}.cleg span{display:flex;align-items:center;gap:5px}.cleg b{width:9px;height:9px;border-radius:2px}.cleg b.ln{width:14px;height:3px;border-radius:2px;background:var(--ink)}
-.ach{width:100%;height:auto;display:block;margin-top:6px;touch-action:manipulation}.ach text{font-size:10px;fill:var(--mut);font-family:inherit}.ach .hit{fill:transparent;cursor:pointer}.ach .sel{fill:var(--s2)}
+.ach{width:100%;height:auto;display:block;margin-top:6px;touch-action:manipulation}.ach text{font-size:10px;fill:var(--mut);font-family:inherit}.ach text.ax{font-size:10px;fill:var(--mut)}.ach text.bv{font-size:9px;fill:var(--ink)}.ach text.ng{fill:var(--rose)}
+.ach .hit{fill:transparent;cursor:pointer}.ach .sel{fill:var(--s2)}
 .cdet{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;margin-top:4px;min-height:20px}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
@@ -297,7 +298,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
   <div class="card" style="margin-top:10px">
     <div class="row"><span class="sub">수입·지출·월말 잔액</span><span class="sub" style="white-space:nowrap">연말 예상 <b class="num" id="aEnd" style="color:var(--ink)"></b></span></div>
     <div class="cleg"><span><b style="background:var(--teal)"></b>수입(적립 포함)</span><span><b style="background:var(--rose)"></b>지출</span><span><b class="ln"></b>월말 잔액</span></div>
-    <svg class="ach" id="chart" viewBox="0 0 340 190" role="img" aria-label="달마다 연간 봉투 수입, 지출, 월말 잔액 그래프"></svg>
+    <svg class="ach" id="chart" viewBox="0 0 340 248" role="img" aria-label="달마다 연간 봉투 수입, 지출, 월말 잔액 그래프"></svg>
     <div class="cdet" id="chartDet"></div>
   </div>
   <h3>월별 수입·지출</h3>
@@ -562,17 +563,23 @@ function annual(){
 const openM=new Set([7]);
 /* 연간 그래프: 막대 = 그 달 수입(초록)·지출(빨강), 선 = 월말 잔액. 달을 누르면 아래에 숫자 */
 let chartData=[],chartSel=new Date().getMonth()+1;
-function drawChart(){const W=340,T=12,B=166,L=4,cw=(W-L*2)/12,D=chartData;if(!D.length)return;
- const top=Math.max(1,...D.map(d=>Math.max(d.inc,d.out,d.bal))),bot=Math.min(0,...D.map(d=>d.bal)),y=v=>T+(top-v)/(top-bot)*(B-T),y0=y(0);
- let h='';D.forEach((d,i)=>{const x=L+i*cw,bw=cw*0.32;
-  if(d.m===chartSel)h+=`<rect class="sel" x="${x+1}" y="${T-8}" width="${cw-2}" height="${B-T+22}" rx="5"/>`;
-  h+=`<rect x="${x+cw/2-bw-1}" y="${y(d.inc)}" width="${bw}" height="${Math.max(0,y0-y(d.inc))}" rx="2" fill="var(--teal)"/>`;
-  h+=`<rect x="${x+cw/2+1}" y="${y(d.out)}" width="${bw}" height="${Math.max(0,y0-y(d.out))}" rx="2" fill="var(--rose)"/>`;
-  h+=`<text x="${x+cw/2}" y="${B+16}" text-anchor="middle">${d.m}</text>`});
- h+=`<line x1="${L}" x2="${W-L}" y1="${y0}" y2="${y0}" stroke="var(--line)"/>`;
- h+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" points="${D.map((d,i)=>(L+i*cw+cw/2)+','+y(d.bal)).join(' ')}"/>`;
- h+=D.map((d,i)=>`<circle cx="${L+i*cw+cw/2}" cy="${y(d.bal)}" r="${d.m===chartSel?4:2.5}" fill="${d.bal<0?'var(--rose)':'var(--ink)'}"/>`).join('');
- h+=D.map((d,i)=>`<rect class="hit" data-cm="${d.m}" x="${L+i*cw}" y="0" width="${cw}" height="190"><title>${d.m}월 수입 ${won(d.inc)}, 지출 ${won(d.out)}, 잔액 ${won(d.bal)}</title></rect>`).join('');
+function drawChart(){const W=340,L=4,cw=(W-L*2)/12,D=chartData;if(!D.length)return;
+ /* 위: 한 칸에 수입은 기준선 위(초록), 지출은 아래(빨강) — 한 막대에 두 색 */
+ const T1=16,B1=128,mi=Math.max(1,...D.map(d=>d.inc)),mo=Math.max(1,...D.map(d=>d.out)),z=T1+(B1-T1)*mi/(mi+mo),sc=(B1-T1)/(mi+mo);
+ /* 아래: 월말 잔액 선(자기 눈금), 점 위에 만원 단위 숫자 */
+ const T2=160,B2=212,bmax=Math.max(...D.map(d=>d.bal)),bmin=Math.min(0,...D.map(d=>d.bal)),yb=v=>B2-(v-bmin)/((bmax-bmin)||1)*(B2-T2);
+ const man=v=>{const m=Math.round(v/10000);return(m<0?'−':'')+Math.abs(m).toLocaleString('ko-KR')};
+ let h='';D.forEach((d,i)=>{const x=L+i*cw,cx=x+cw/2,bw=cw*0.62;
+  if(d.m===chartSel)h+=`<rect class="sel" x="${x+1}" y="2" width="${cw-2}" height="${B2+30}" rx="5"/>`;
+  if(d.inc)h+=`<rect x="${cx-bw/2}" y="${z-d.inc*sc}" width="${bw}" height="${d.inc*sc}" rx="2" fill="var(--teal)"/>`;
+  if(d.out)h+=`<rect x="${cx-bw/2}" y="${z}" width="${bw}" height="${d.out*sc}" rx="2" fill="var(--rose)"/>`;
+  h+=`<text x="${cx}" y="${B2+26}" text-anchor="middle">${d.m}</text>`});
+ h+=`<line x1="${L}" x2="${W-L}" y1="${z}" y2="${z}" stroke="var(--mut)" stroke-width="1"/>`;
+ h+=`<text x="${L}" y="${T1-5}" class="ax">수입 ↑ · 지출 ↓</text><text x="${L}" y="${T2-14}" class="ax">월말 잔액 (만원)</text>`;
+ if(bmin<0)h+=`<line x1="${L}" x2="${W-L}" y1="${yb(0)}" y2="${yb(0)}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
+ h+=`<polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" points="${D.map((d,i)=>(L+i*cw+cw/2)+','+yb(d.bal)).join(' ')}"/>`;
+ h+=D.map((d,i)=>{const cx=L+i*cw+cw/2,y=yb(d.bal),neg=d.bal<0;return`<circle cx="${cx}" cy="${y}" r="${d.m===chartSel?4:2.5}" fill="${neg?'var(--rose)':'var(--ink)'}"/><text x="${cx}" y="${y-7}" text-anchor="middle" class="bv${neg?' ng':''}">${man(d.bal)}</text>`}).join('');
+ h+=D.map((d,i)=>`<rect class="hit" data-cm="${d.m}" x="${L+i*cw}" y="0" width="${cw}" height="${B2+34}"><title>${d.m}월 수입 ${won(d.inc)}, 지출 ${won(d.out)}, 잔액 ${won(d.bal)}</title></rect>`).join('');
  $('chart').innerHTML=h;const d=D[chartSel-1];
  $('chartDet').innerHTML=`<b>${d.m}월</b><span class="num plus">+${won(d.inc)}</span><span class="num minus">−${won(d.out)}</span><span class="num">잔액 <b class="${d.bal<0?'minus':''}">${won(d.bal)}</b></span>`}
 $('chart').addEventListener('click',e=>{const r=e.target.closest('[data-cm]');if(r){chartSel=+r.dataset.cm;drawChart()}});
@@ -903,7 +910,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-61'
+const VER='12.20-62'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
