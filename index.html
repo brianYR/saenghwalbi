@@ -184,6 +184,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 #pyRows .er{flex-wrap:wrap;row-gap:2px}#pyRows .cin{flex:1;width:auto;min-width:0}#pyRows .brk{order:4;flex-basis:100%;height:0}#pyRows .pyl{order:5;font-size:12px;color:var(--mut);padding-left:4px}.pyenv{order:6;flex:1;margin:0 0 4px;min-width:0}
 .esub .ecalc,.esub .won{white-space:nowrap}
 .erole{margin-right:auto;font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.eln.blu{color:#3b82f6}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
 .ptt{font-weight:600;border-top:2px solid var(--line)}
@@ -700,7 +701,7 @@ function spendView(){
  $('spLbl').textContent='이번 달 가용 자금';
  $('spTitle').textContent=M+'월 지출입력';
  $('spLeft').textContent=won(left);$('spLeft').classList.toggle('minus',left<0);
- {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;$('spBudget').innerHTML=ln('수입',av.inc)+ln('− 고정지출',av.fx)+ln('= 가용 자금',av.inc-av.fx,' elt')+ln('− 변동지출',av.vs)+ln('= 가용 자금 잔액',left,' elt'+(left<0?' minus':''))}
+ {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;$('spBudget').innerHTML=ln('수입',av.inc)+ln('− 고정지출',av.fx)+ln('= 가용 자금',av.inc-av.fx,' elt blu')+ln('− 변동지출',av.vs)+ln('= 가용 자금 잔액',left,' elt'+(left<0?' minus':''))}
  $('spBar').style.width=(av.inc-av.fx>0?Math.max(0,Math.min(100,left/(av.inc-av.fx)*100)):0)+'%';
  $('chips').innerHTML=cats.map(c=>`<button type="button" data-ci="${cats.indexOf(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
  $('mLabel').textContent=(vy!==Y?vy+'년 ':'')+vm+'월 분류별 합계';
@@ -952,7 +953,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-71'
+const VER='12.20-72'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
