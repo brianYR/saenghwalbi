@@ -727,7 +727,11 @@ function payPlan(){const r=incFor(Y,M),IN=S.income.map(x=>({d:x.d||1,n:x.n,a:r.v
  const st=IN.length?IN.reduce((m,x)=>x.a>m.a?x:m).d:1,K=d=>(d-st+31)%31;
  const ord=(p,q)=>K(p.at)-K(q.at)||(p.k==='in'?-1:1)+(q.k==='in'?1:-1);
  const sim=L=>{let b=0;return[...L].sort(ord).map(e=>{b+=e.k==='in'?e.a:-e.a;return Object.assign(e,{bal:b})})};
- const fx=S.fixed.filter(x=>x.a>0).map(x=>({k:'out',d:x.d,at:x.d,n:x.n,a:x.a,to:isTr(x)?envName(envOf(x)):'',tr:isTr(x)}));
+ /* 개인 용돈(변동지출) 계좌로 보내는 돈은 자동: 수입 − 그 이체를 뺀 고정지출 (계좌별 돈 흐름의 '들어올 돈'과 같음) */
+ const AE=kindEnv('allow'),isA=x=>AE&&envOf(x)===AE.id&&isTr(x),inc=IN.reduce((s,x)=>s+x.a,0),aIn=Math.max(0,inc-S.fixed.filter(x=>!isA(x)).reduce((s,x)=>s+x.a,0));
+ const AF=S.fixed.filter(isA).sort((p,q)=>p.d-q.d)[0];
+ const fx=S.fixed.filter(x=>!isA(x)&&x.a>0).map(x=>({k:'out',d:x.d,at:x.d,n:x.n,a:x.a,to:isTr(x)?envName(envOf(x)):'',tr:isTr(x)}));
+ if(AE&&aIn>0)fx.push({k:'out',d:AF?AF.d:st,at:AF?AF.d:st,n:(AF?AF.n:AE.n+' 이체')+' · 자동(수입 − 고정지출)',a:aIn,to:AE.n,tr:true});
  let L=[...IN.map(x=>({...x,k:'in',at:x.d})),...fx.filter(x=>!x.tr)];const days=[...new Set(IN.map(x=>x.d))];
  fx.filter(x=>x.tr).sort((p,q)=>K(p.d)-K(q.d)).forEach(o=>{const c=[o.d,...days.filter(d=>K(d)>K(o.d)).sort((p,q)=>K(p)-K(q))];
   const ok=at=>{const T=sim([...L.map(e=>({...e})),{...o,at}]);return T.filter(e=>K(e.at)>=K(at)).every(e=>e.bal>=0)};
@@ -1005,7 +1009,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-96'
+const VER='12.20-97'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
