@@ -178,7 +178,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .ec{padding:0!important}.ec summary{display:block;padding:14px 16px;min-height:0}.ec summary::-webkit-details-marker{display:none}
 .ec .nm{display:flex;align-items:center;gap:8px}.ec .chev{color:var(--mut);font-size:18px;line-height:1;transition:none}.ec[open] .chev{transform:rotate(90deg)}
 .e3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:end;gap:4px;margin-top:8px}.e3>span{display:flex;flex-direction:column;min-width:0}.e3>span:nth-child(3){text-align:center}.e3>span:last-child{text-align:right}
-.e3 small{font-size:11px;color:var(--mut)}.e3 b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e3 .op{color:var(--mut);font-size:15px;padding-bottom:1px}
+.erl{font-size:13px;font-weight:500;color:var(--mut);margin-left:3px}.e3 small{font-size:11px;color:var(--mut)}.e3 b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e3 .op{color:var(--mut);font-size:15px;padding-bottom:1px}
 .ec .bar{display:block;margin:10px 0 0}
 .edet{padding:0 16px 12px}.elh{font-size:12px;color:var(--mut);margin:10px 0 2px;font-weight:600}
 .eln{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-top:1px solid var(--line)}.eln.elt{font-weight:600;border-top:2px solid var(--line)}
@@ -527,13 +527,13 @@ function month(){$('annH').textContent=AN();
   const li=(l,r,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${r}</span></div>`;
   let det='';
   if(e.k==='rest')det+=`<div class="elh">계획 내역</div>`+li('이번 달 수입',won(incTotal()))+li('다른 봉투 합계','−'+won(others))+li('계획',won(e.a),' elt');
-  else det+=`<div class="elh">계획 내역 (월고정지출)</div>`+(F.length?F.map(x=>li(`${x.d}일 ${esc(x.n)}${x.d>D?' <span class="pill plan">예정</span>':''}`,won(x.a))).join('')+li('계획',won(e.a),' elt'):'<div class="eln"><span class="sub">월고정지출에서 이 봉투를 고른 항목이 없습니다</span></div>');
+  else det+=`<div class="elh">계획 내역 (월고정+변동) 지출</div>`+(F.length?F.map(x=>li(`${x.d}일 ${esc(x.n)}${x.d>D?' <span class="pill plan">예정</span>':''}`,won(x.a))).join('')+li('계획',won(e.a),' elt'):'<div class="eln"><span class="sub">월고정지출에서 이 봉투를 고른 항목이 없습니다</span></div>');
   det+=`<div class="elh">지출 내역 (오늘까지)</div>`;
   const vl=spentByPm(e.id).map(([k,v])=>li(`변동지출 · ${esc(k)}`,won(v))).join('');
   if(e.k==='allow'){const fs=fixEnvSpend(e.id,true);det+=(vl||li('변동지출','0원'))+(fs?li('이체 아닌 고정지출',won(fs)):'')+li('지출',won(u),' elt')}
   else if(e.k==='rest')det+=F.filter(x=>x.d<=D).map(x=>li(`${x.d}일 ${esc(x.n)}`,won(x.a))).join('')+vl+li('지출',won(u),' elt');
   else{const fp=fixEnv(e.id,true);det+=li('빠져나간 고정지출',won(fp))+vl+(vl?li('지출',won(u),' elt'):'')+(e.a>fp?li('아직 안 나간 예정',won(e.a-fp)):'')}
-  return`<details class="card ec" data-env="${e.id}"${wasOpen.has(e.id)?' open':''}><summary><span class="row"><span class="nm"><b class="edot" style="background:${e.c}"></b>${esc(e.n)}</span><span class="chev" aria-hidden="true">›</span></span>
+  return`<details class="card ec" data-env="${e.id}"${wasOpen.has(e.id)?' open':''}><summary><span class="row"><span class="nm"><b class="edot" style="background:${e.c}"></b>${esc(e.n)}${e.k==='allow'?'<small class="erl">(개인 용돈 봉투)</small>':''}</span><span class="chev" aria-hidden="true">›</span></span>
    <span class="e3"><span><small>(고정+변동)<br>지출 계획</small><b class="num">${won(e.a)}</b></span><span class="op">−</span><span><small>실제 지출</small><b class="num">${won(u)}</b></span><span class="op">=</span><span><small>남은 금액</small><b class="num ${left<0?'minus':''}">${won(left)}</b></span></span>
    <span class="bar"><i style="width:${e.a>0?Math.min(100,u/e.a*100):0}%;background:${e.c}"></i></span></summary><div class="edet">${det}</div></details>`}).join('')+
   `${AE?'':`<p class="note" style="color:var(--gold)">개인 용돈 종류의 봉투가 없어서 지출입력 탭의 변동지출 ${won(sp)}이 어느 봉투에서도 빠지지 않고 있습니다.</p>`}<p class="note">봉투를 누르면 계획(월고정지출 항목)과 지출 내역이 펼쳐집니다. 지출은 오늘까지 나간 돈입니다. 지출입력 탭의 변동지출은 결제 방법에 연결한 봉투에서 빠집니다(결제 방법 편집에서 정함).</p>`;
@@ -964,7 +964,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-85'
+const VER='12.20-86'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
