@@ -181,6 +181,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .edet{padding:0 16px 12px}.elh{font-size:12px;color:var(--mut);margin:10px 0 2px;font-weight:600}
 .eln{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-top:1px solid var(--line)}.eln.elt{font-weight:600;border-top:2px solid var(--line)}
 .eln .pill.plan{font-size:10px;padding:1px 5px;border-radius:4px;margin-left:4px}
+#pyRows .er{flex-wrap:wrap;row-gap:2px}#pyRows .cin{flex:1;width:auto;min-width:0}#pyRows .brk{order:4;flex-basis:100%;height:0}#pyRows .pyl{order:5;font-size:12px;color:var(--mut);padding-left:4px}.pyenv{order:6;flex:1;margin:0 0 4px;min-width:0}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
 .ptt{font-weight:600;border-top:2px solid var(--line)}
@@ -487,6 +488,10 @@ const saveSp=()=>save('sb-spend-v2',spends);saveSp();
 let vy=Y,vm=M;
 const inView=x=>x.y===vy&&x.m===vm;
 const spentNow=()=>spends.filter(x=>x.y===Y&&x.m===M&&!x.p).reduce((s,x)=>s+x.a,0);
+/* 결제 방법 → 나가는 봉투(통장). 정하지 않았거나 '없음'이면 개인 용돈 봉투 */
+const pmEnv=pm=>{const id=(S.payEnv||{})[pm||''];if(id&&envById(id))return id;const a=kindEnv('allow');return a?a.id:''};
+const spentFor=(id,y=Y,m=M)=>spends.filter(x=>x.y===y&&x.m===m&&!x.p&&pmEnv(x.pm)===id).reduce((s,x)=>s+x.a,0);
+const spentByPm=id=>{const g={};spends.filter(x=>x.y===Y&&x.m===M&&!x.p&&pmEnv(x.pm)===id).forEach(x=>{const k=x.pm||'없음';g[k]=(g[k]||0)+x.a});return Object.entries(g)};
 let sel=new Set();
 
 function month(){
@@ -498,10 +503,11 @@ function month(){
  /* 봉투별 잔액: 큰 숫자 = 계획 − 이미 나간 돈. 작은 글씨 = 어디로 나갔는지 */
  const sp=spentNow(),AE=kindEnv('allow');
  const used=E.map(e=>{const fp=fixEnv(e.id,true),fall=fixEnv(e.id),fx=fall?`${won(fp)} 나감${fall>fp?` · ${won(fall-fp)} 예정`:''}`:'';
+  const vs=spentFor(e.id);
   if(e.k==='allow'){const fs=fixEnvSpend(e.id,true),tr=S.fixed.filter(x=>envOf(x)===e.id&&isTr(x)),tp=tr.filter(x=>x.d<=D).reduce((s,x)=>s+x.a,0),ta=tr.reduce((s,x)=>s+x.a,0);
-   return[sp+fs,[ta?`이체 ${won(tp)}${ta>tp?` (예정 ${won(ta-tp)})`:''}`:'',`변동지출 ${won(sp)}`,fs?`고정 ${won(fs)}`:''].filter(Boolean).join(' · ')]}
-  if(e.k==='rest')return[fp,e.a<0?'수입보다 고정지출이 많습니다':fall?`급여계좌에서 ${fx}`:'고정지출 빼고 남는 돈'];
-  return[fp,fall?fx:'걸린 고정지출 없음']});
+   return[vs+fs,[ta?`이체 ${won(tp)}${ta>tp?` (예정 ${won(ta-tp)})`:''}`:'',`변동지출 ${won(vs)}`,fs?`고정 ${won(fs)}`:''].filter(Boolean).join(' · ')]}
+  if(e.k==='rest')return[fp+vs,e.a<0?'수입보다 고정지출이 많습니다':fall?`급여계좌에서 ${fx}`:'고정지출 빼고 남는 돈'];
+  return[fp+vs,fall?fx:'걸린 고정지출 없음']});
  /* 봉투 카드: 계획 − 지출 = 잔액 세 칸, 누르면 계획의 고정지출 내역과 지출 내역 */
  const wasOpen=new Set([...document.querySelectorAll('#envs details[open]')].map(d=>d.dataset.env));
  const others=E.filter(e=>e.k!=='rest').reduce((s,e)=>s+e.a,0);
@@ -511,13 +517,14 @@ function month(){
   if(e.k==='rest')det+=`<div class="elh">계획 내역</div>`+li('이번 달 수입',won(incTotal()))+li('다른 봉투 합계','−'+won(others))+li('계획',won(e.a),' elt');
   else det+=`<div class="elh">계획 내역 (월고정지출)</div>`+(F.length?F.map(x=>li(`${x.d}일 ${esc(x.n)}${x.d>D?' <span class="pill plan">예정</span>':''}`,won(x.a))).join('')+li('계획',won(e.a),' elt'):'<div class="eln"><span class="sub">월고정지출에서 이 봉투를 고른 항목이 없습니다</span></div>');
   det+=`<div class="elh">지출 내역 (오늘까지)</div>`;
-  if(e.k==='allow'){const fs=fixEnvSpend(e.id,true);det+=li('변동지출 (지출입력)',won(sp))+(fs?li('이체 아닌 고정지출',won(fs)):'')+li('지출',won(u),' elt')}
-  else if(e.k==='rest')det+=(F.length?F.filter(x=>x.d<=D).map(x=>li(`${x.d}일 ${esc(x.n)}`,won(x.a))).join(''):'')+li('지출',won(u),' elt');
-  else det+=li('빠져나간 고정지출',won(u))+(e.a>u?li('아직 안 나간 예정',won(e.a-u)):'');
+  const vl=spentByPm(e.id).map(([k,v])=>li(`변동지출 · ${esc(k)}`,won(v))).join('');
+  if(e.k==='allow'){const fs=fixEnvSpend(e.id,true);det+=(vl||li('변동지출','0원'))+(fs?li('이체 아닌 고정지출',won(fs)):'')+li('지출',won(u),' elt')}
+  else if(e.k==='rest')det+=F.filter(x=>x.d<=D).map(x=>li(`${x.d}일 ${esc(x.n)}`,won(x.a))).join('')+vl+li('지출',won(u),' elt');
+  else{const fp=fixEnv(e.id,true);det+=li('빠져나간 고정지출',won(fp))+vl+(vl?li('지출',won(u),' elt'):'')+(e.a>fp?li('아직 안 나간 예정',won(e.a-fp)):'')}
   return`<details class="card ec" data-env="${e.id}"${wasOpen.has(e.id)?' open':''}><summary><span class="row"><span class="nm"><b class="edot" style="background:${e.c}"></b>${esc(e.n)}</span><span class="chev" aria-hidden="true">›</span></span>
    <span class="e3"><span><small>계획</small><b class="num">${won(e.a)}</b></span><span class="op">−</span><span><small>지출</small><b class="num">${won(u)}</b></span><span class="op">=</span><span><small>잔액</small><b class="num ${left<0?'minus':''}">${won(left)}</b></span></span>
    <span class="bar"><i style="width:${e.a>0?Math.min(100,u/e.a*100):0}%;background:${e.c}"></i></span></summary><div class="edet">${det}</div></details>`}).join('')+
-  `${AE?'':`<p class="note" style="color:var(--gold)">개인 용돈 종류의 봉투가 없어서 지출입력 탭의 변동지출 ${won(sp)}이 어느 봉투에서도 빠지지 않고 있습니다.</p>`}<p class="note">봉투를 누르면 계획(월고정지출 항목)과 지출 내역이 펼쳐집니다. 지출은 오늘까지 나간 돈이고, 용돈 봉투는 지출입력 탭의 변동지출을 뺍니다.</p>`;
+  `${AE?'':`<p class="note" style="color:var(--gold)">개인 용돈 종류의 봉투가 없어서 지출입력 탭의 변동지출 ${won(sp)}이 어느 봉투에서도 빠지지 않고 있습니다.</p>`}<p class="note">봉투를 누르면 계획(월고정지출 항목)과 지출 내역이 펼쳐집니다. 지출은 오늘까지 나간 돈입니다. 지출입력 탭의 변동지출은 결제 방법에 연결한 봉투에서 빠집니다(결제 방법 편집에서 정함).</p>`;
 /* 이번 달 수입 내역: 월간수입 탭의 그 달 입력값 + 그 달 연간 수입 */
  {const r=incFor(Y,M),mi=S.income.map(x=>({n:x.n,a:r.v[x.id]||0})),ms=mi.reduce((s,x)=>s+x.a,0),ai=A().filter(x=>x.m===M&&x.in),as=ai.reduce((s,x)=>s+x.a,0);
   const ln=(n,a,c='')=>`<div class="ir${c}"><span>${n}</span><span class="num">${won(a)}</span></div>`;
@@ -679,7 +686,7 @@ confirmBtn('resetAll','처음 예시 상태로 되돌리기',()=>{S=DEF();toast(
 /* 홈 · 용돈 */
 let cat=cats[0];
 function spendView(){
- const AE=kindEnv('allow'),allow=AE?fixEnv(AE.id):0,fa=AE?fixEnvSpend(AE.id,true):0,left=AE?allow-spentNow()-fa:spentNow();
+ const AE=kindEnv('allow'),allow=AE?fixEnv(AE.id):0,fa=AE?fixEnvSpend(AE.id,true):0,left=AE?allow-spentFor(AE.id)-fa:spentNow();
  $('spLbl').textContent=AE?'이번 달 남은 '+AE.n:'이번 달 변동지출 합계';
  $('spTitle').textContent=M+'월 지출입력';
  $('spLeft').textContent=won(left);$('spLeft').classList.toggle('minus',!!AE&&left<0);
@@ -868,7 +875,7 @@ const addFt=()=>{const n=$('ftNew').value.trim();if(!n)return;if(S.ftypes.includ
  S.ftypes.push(n);persist();$('ftNew').value='';ftRows();renderAll();$('fxType').value=n;toast(n+' 분류를 추가했습니다')};
 $('ftAdd').addEventListener('click',addFt);
 $('ftNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addFt()}});
-function pyRows(){$('pyRows').innerHTML=S.pays.map((c,i)=>`<div class="er"><button type="button" class="ord" data-pm="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-pm="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<S.pays.length-1?'':' disabled'}>▼</button><input class="memo cin" data-pr="${i}" value="${esc(c)}" maxlength="12" aria-label="결제 방법 이름" style="margin:0"><button type="button" class="del" data-pd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
+function pyRows(){$('pyRows').innerHTML=S.pays.map((c,i)=>`<div class="er"><input class="memo cin" data-pr="${i}" value="${esc(c)}" maxlength="12" aria-label="결제 방법 이름" style="margin:0"><i class="brk"></i><span class="pyl">나가는 봉투</span><select class="amon pyenv" data-pe="${i}" aria-label="${esc(c)}로 나가는 봉투">${S.envs.map(e=>`<option value="${e.id}"${pmEnv(c)===e.id?' selected':''}>${esc(e.n)}</option>`).join('')}</select><button type="button" class="del" data-pd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 dragSort($('pyRows'),(f,t)=>{if(f!==t){const T=S.pays,[c]=T.splice(f,1);T.splice(t,0,c);persist();renderAll();toast('순서를 바꿨습니다')}pyRows()});
 $('pyEditBtn').addEventListener('click',()=>{if($('pyEdit').parentNode.classList.contains('edhost'))fsPark()},true);
 $('spPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'spEdHost'));
@@ -878,14 +885,16 @@ $('pyRows').addEventListener('change',e=>{const i=e.target.dataset.pr;if(i===und
  if(!nw||nw===old){e.target.value=old;return}
  document.querySelectorAll('select').forEach(el=>{const o=el.selectedOptions[0];if(o&&o.value===old){o.value=nw}});
  const merge=T.includes(nw);if(merge)T.splice(+i,1);else T[+i]=nw;
+ if(S.payEnv&&S.payEnv[old]){if(!merge)S.payEnv[nw]=S.payEnv[old];delete S.payEnv[old]}
  S.fixed.forEach(x=>{if(x.pm===old)x.pm=nw});if(S.lastPm===old)S.lastPm=nw;spends.forEach(x=>{if(x.pm===old)x.pm=nw});saveSp();persist();renderAll();if(merge)pyRows();toast(merge?old+' 기록을 '+nw+'(으)로 합쳤습니다':old+' → '+nw+' 로 바꿨습니다')});
+$('pyRows').addEventListener('change',e=>{const i=e.target.dataset.pe;if(i===undefined)return;const c=S.pays[+i];S.payEnv=S.payEnv||{};S.payEnv[c]=e.target.value;persist();renderAll();toast(c+' → '+envName(e.target.value)+' 봉투에서 나갑니다')});
 $('pyRows').addEventListener('click',e=>{const T=S.pays;
  const m=e.target.closest('[data-pm]');if(m){const i=+m.dataset.pm,j=i+ +m.dataset.dir;if(j<0||j>=T.length)return;[T[i],T[j]]=[T[j],T[i]];persist();pyRows();renderAll();
   const nb=document.querySelector(`[data-pm="${j}"][data-dir="${m.dataset.dir}"]`);(nb&&!nb.disabled?nb:document.querySelector(`[data-pr="${j}"]`)).focus();return}
  const d=e.target.dataset.pd;if(d===undefined)return;const c=T[+d];
  if(T.length===1){toast('결제 방법이 하나는 있어야 합니다');return}
  const fb=T.find(x=>x!==c);
- S.pays=T.filter(x=>x!==c);S.fixed.forEach(x=>{if(x.pm===c)x.pm=fb});if(S.lastPm===c)S.lastPm=fb;spends.forEach(x=>{if(x.pm===c)delete x.pm});saveSp();persist();pyRows();renderAll();toast(c+' 결제 방법을 지웠습니다')});
+ S.pays=T.filter(x=>x!==c);if(S.payEnv)delete S.payEnv[c];S.fixed.forEach(x=>{if(x.pm===c)x.pm=fb});if(S.lastPm===c)S.lastPm=fb;spends.forEach(x=>{if(x.pm===c)delete x.pm});saveSp();persist();pyRows();renderAll();toast(c+' 결제 방법을 지웠습니다')});
 const addPy=()=>{const n=$('pyNew').value.trim();if(!n)return;if(S.pays.includes(n)){toast('이미 있는 결제 방법입니다');return}
  S.pays.push(n);persist();$('pyNew').value='';pyRows();renderAll();$('fxPay').value=n;toast(n+' 결제 방법을 추가했습니다')};
 $('pyAdd').addEventListener('click',addPy);
@@ -930,7 +939,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-63'
+const VER='12.20-64'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
