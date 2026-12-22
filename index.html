@@ -843,11 +843,11 @@ function month(){effDays();
    li('수시지출에 쓸 돈'+` <small>(${m.plan.toLocaleString('ko-KR')} − ${m.own.toLocaleString('ko-KR')})</small>`,won(m.plan-m.own),' elt');
   /* 계좌 잔액: 시작 시 통장에 있던 돈 + 들어온 돈 − 나간 돈 (시작 시 통장에 있던 돈을 넣은 계좌만). 위의 이번 달 계획과는 따로 셈 */
   const BF=S.bal&&salEnv()?balFlow():null,sgn=v=>(v<0?'−':v?'+':'')+won(Math.abs(v)),
-   balCard=m=>{const id=m.e.id;if(m.e.k==='annual'||!salEnv())return'';const n=balNow(id,BF),H=t=>`<div class="elh balh">${t}</div>`,s1=(l,v)=>v?sub(l,won(v)):'';
+   balCard=m=>{const id=m.e.id;if(m.e.k==='annual'||!salEnv())return'';const n=balNow(id,BF),/* 연간 탭처럼 기준일이 이번 달일 때만 */af=S.bal&&S.bal.d.slice(0,7)===todayStr().slice(0,7)?'기준일 뒤에 ':'',H=t=>`<div class="elh balh">${t}</div>`,s1=(l,v)=>v?sub(l,won(v)):'';
     if(!n)return H('계좌 잔액')+`<div class="eln esub"><span><a class="link" href="#edit">초기설정 탭</a> 계좌 목록에 시작 시 통장에 있던 돈을 넣으시면 지금 계좌 잔액이 여기에 나옵니다</span></div>`;
     return H('계좌 잔액 (자동 계산)')+li(`시작 시 통장에 있던 돈 <small style="display:inline-block">(${balDay()})</small>`,won(n.base))+(n.p0?li('± 지난달까지 드나든 돈',sgn(n.p0)):'')+
-     li(`+ ${M}월에 들어온 돈`,won(n.i))+s1('수입',n.in.inc)+s1(m.sal?'다른 계좌에서 옮겨 온 돈':`${esc(salN())}에서 옮겨 온 돈`,n.in.mv)+s1('채움으로 받은 돈',n.in.fl)+
-     li(`− ${M}월에 나간 돈`,won(n.o))+s1('고정지출',n.out.fx)+s1('수시지출',n.out.vs)+s1('다른 계좌로 옮긴 돈',n.out.mv)+s1('채움으로 보낸 돈',n.out.fl)+
+     li(`+ ${af}${M}월에 들어온 돈`,won(n.i))+s1('수입',n.in.inc)+s1(m.sal?'다른 계좌에서 옮겨 온 돈':`${esc(salN())}에서 옮겨 온 돈`,n.in.mv)+s1('채움으로 받은 돈',n.in.fl)+
+     li(`− ${af}${M}월에 나간 돈`,won(n.o))+s1('고정지출',n.out.fx)+s1('수시지출',n.out.vs)+s1('다른 계좌로 옮긴 돈',n.out.mv)+s1('채움으로 보낸 돈',n.out.fl)+
      (balFixes(id).length?`<div class="eln anl"><span>± 실제 잔액에 맞춘 금액</span><button type="button" class="essb anr" data-bun="${id}">되돌리기</button><span class="num">${sgn(n.fix)}</span></div>`:'')+
      li('= 지금 잔액',won(n.now),' elt'+ng(n.now))+
      `<button type="button" class="link" data-bfo="${id}" aria-expanded="${balFixOn===id}">실제 잔액과 맞추기</button>`+
@@ -1952,7 +1952,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('파일에서 기록을 되살렸습니다')}
  catch(err){toast('유돈노미에서 저장한 파일이 아닙니다')}});
-const VER='12.20-155'
+const VER='12.20-156'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
