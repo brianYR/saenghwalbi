@@ -451,7 +451,7 @@ details.gm{background:none;border-radius:0;margin:0}.shp{white-space:pre-line;ov
   <h2>시스템</h2>
   <h3>사용 설명서</h3>
   <div class="card">
-    <p class="brand"><b>유돈노미</b><span>유(流, 흐르는) · 돈 · 노(Know, 알면) · 미(Me, 나)</span><em>흐르는 돈을 알면, 내가 보인다</em></p>
+    <p class="brand"><b>유돈노미</b><span>유(流, 흐르는) · 돈 · 노(Know, 알다) · 미(Me, 나)</span><em>흐르는 돈으로 나를 알다</em></p>
     <p class="sub" style="margin:0 0 4px">수입은 모두 급여 계좌로 들어와, 정해 둔 계좌로 나뉘어 나가는 구조입니다. 아래를 한 번 읽고 초기설정 탭에서 내 상황에 맞게 바꿔 주세요.</p>
     <button type="button" class="link" id="guideBtn" aria-expanded="false">돈 흐름과 계산 방식 보기</button>
     <div id="guide" class="guide" hidden>
@@ -1921,7 +1921,7 @@ $('guideBtn').addEventListener('click',e=>{const g=$('guide');g.hidden=!g.hidden
    메뉴 이름은 Apple 'iPhone 사용 설명서'(iOS 26)와 Google 'Chrome 고객센터'(웹 앱 사용하기) 기준, 괄호는 예전 버전. 카카오톡·삼성 인터넷 메뉴는 사용법 글 기준 */
 const shareText=()=>{const u=location.origin+location.pathname;return`내 통장이 말했다. "유돈노미?"
 
-[유돈노미] 흐르는 돈을 알면, 내가 보인다
+[유돈노미] 흐르는 돈으로 나를 알다
 월급을 통장별로 나누고, 이번 달에 쓸 수 있는 돈을 바로 보여 주는 가계부 앱입니다. 앱스토어 없이 아래 순서대로 설치하시면 됩니다.
 
 ▶ 앱 주소
@@ -1952,7 +1952,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('유돈노미 백업 파일이 아닙니다')}});
-const VER='12.20-151'
+const VER='12.20-152'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
