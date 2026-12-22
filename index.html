@@ -132,7 +132,7 @@ nav{grid-template-columns:repeat(6,1fr)}nav a{font-size:12px}
 .mvb:disabled,.ord:disabled{opacity:.3}
 .ord{min-width:40px;padding:0}
 button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
-#spList button.li:last-child,#fixList button.li:last-child{border-bottom:0}
+:is(#spList,#flList) button.li:last-child,#fixList button.li:last-child{border-bottom:0}
 .tb{flex:1;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;min-height:44px;cursor:pointer}
 .hdl{flex:none;width:40px;height:44px;display:grid;place-items:center;font-size:24px;color:var(--mut);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .epair.drag{background:var(--s2);border-radius:12px;box-shadow:0 8px 24px var(--shade);position:relative;z-index:2}
@@ -146,7 +146,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 .plk{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px;border-radius:12px;background:var(--s2);cursor:pointer}
 .plk input{width:22px;height:22px;margin:2px 0 0;accent-color:#f6c177;flex:none}
 .plk small{display:block;color:var(--mut);font-size:13px}
-#spList button.li.pl,#fixList button.li.pl{background:#f6c17722;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
+:is(#spList,#flList) button.li.pl,#fixList button.li.pl{background:#f6c17722;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
 .pill.plan{background:#f6c177;color:#2a1a05;font-weight:700}
 .li .t>.pill.plan{display:inline-flex;align-items:center;justify-content:center;font-size:10px;line-height:1;height:14px;padding:2px 5px 0;border-radius:4px;vertical-align:middle;position:relative;top:-1px;margin-left:4px}
 .seg3{grid-template-columns:repeat(3,1fr)}.seg3 button{font-size:14px;padding:8px 4px}
@@ -178,7 +178,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .ec{padding:0!important}.ec summary{display:block;padding:14px 16px;min-height:0}.ec summary::-webkit-details-marker{display:none}
 .ec .nm{display:flex;align-items:center;gap:8px}.ec .chev{color:var(--mut);font-size:18px;line-height:1;transition:none}.ec[open] .chev{transform:rotate(90deg)}
 .e3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:end;gap:4px;margin-top:8px}.e3>span{display:flex;flex-direction:column;min-width:0}.e3>span:nth-child(3){text-align:center}.e3>span:last-child{text-align:right}
-.eln.xl .sub{font-size:12px;line-height:1.5}.af{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:6px;row-gap:2px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;padding:8px 2px;text-align:right}.af>span:first-child{grid-column:1/-1;text-align:left;font-size:14px;font-weight:600}.af .afn small{font-weight:400;color:var(--mut)}.afh{font-size:11px;color:var(--mut);border-top:0;padding-top:2px}.afh>span:first-child{display:none}.aft{font-weight:700}.pmg{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:stretch}.pmg>span{padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}.pmg>span.num{text-align:right;white-space:nowrap;padding-left:9px}.pmg>.h{padding-left:9px}.pmg>.h{border-top:0;padding:0 0 6px;font-size:11px;color:var(--mut);text-align:right}.pmg>.h:first-child{text-align:left;padding-left:0!important}.pmg .pmn{font-size:12px;line-height:1.35;min-width:0}.pmg .pmn em{font-style:normal;color:var(--teal);font-size:11px;font-weight:600;margin-left:4px;white-space:nowrap}.pmg .pmn small.lvn{font-size:10.5px;margin-left:3px}.pmg .z{color:var(--mut)}.pmg>.t{font-weight:700;border-top:2px solid var(--line)}.pmg>.pmn.t{font-size:13px}.fxc{padding:12px 10px}.fxg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:stretch}.fxg>span{padding:9px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35;display:flex;align-items:center;flex-wrap:wrap}.fxg>.fp,.fxg>.fa,.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){justify-content:flex-end}.fxg>.gh{grid-column:1/-1;justify-content:space-between;align-items:baseline;border-top:0;padding:16px 3px 6px;font-size:13.5px}.fxg>.gh:nth-child(5){padding-top:6px}.fxg>.gh b{font-weight:700}.fxg>.gh small{font-size:11.5px;color:var(--mut);font-weight:500}.fxg>.fd{color:var(--mut);font-size:12px;padding:9px 7px 9px 3px;white-space:nowrap}.fxg>.fn{min-width:0;padding-right:6px;font-size:12px;letter-spacing:-.2px;word-break:keep-all}.fxg>.fn.ftr{color:var(--teal);font-weight:600}.fxg>.fp{font-size:10.5px;color:var(--mut);white-space:nowrap;padding-right:8px;text-align:right;letter-spacing:-.2px}.fxg>.fa{text-align:right;white-space:nowrap;font-weight:600;padding-right:3px;font-size:12.5px}.fxg>.h{border-top:0;padding:0 0 6px;font-size:11px;color:var(--mut);font-weight:400}.fxg>.h:nth-child(1){padding-left:3px}.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){text-align:right}.fxg>.h:nth-child(4){padding-right:3px}.fxg>[data-fe]{cursor:pointer;-webkit-tap-highlight-color:transparent}.fxg>.dn{opacity:.6}.fxg>.pl{background:#f6c17722}.fxg>.pl.fd{border-radius:8px 0 0 8px}.fxg>.pl.fa{border-radius:0 8px 8px 0}.fxg .tg{font-style:normal;font-size:10px;line-height:1;padding:2px 5px;border-radius:4px;margin-left:4px;vertical-align:1px;white-space:nowrap;display:inline-block}.fxg .tp{background:#f6c177;color:#2a1a05;font-weight:700}.fxg .tm{background:var(--teal);color:#fff}.fxg>.t{font-weight:700;border-top:2px solid var(--line)}.fxg>.fd.t{color:var(--ink);font-size:13px}.fxg>.wk1{border-top:1.5px solid var(--lilac)}.hsub{font-size:12px;font-weight:400;color:var(--mut)}@media (max-width:380px){.fxg>.fn{font-size:11.2px}.fxg>.fp{font-size:10px}.fxg>.fa{font-size:12px}}#fxSw{touch-action:pan-y pinch-zoom}.link[aria-expanded]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.link[aria-expanded]::before,summary::before{content:"";display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.15em;margin-right:4px;background:currentColor;-webkit-mask:var(--chv) center/contain no-repeat;mask:var(--chv) center/contain no-repeat;transition:transform .18s}summary::before{background:var(--dusk);margin-right:-4px}.link[aria-expanded=true]::before,details[open]>summary::before{transform:rotate(180deg)}summary .m{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--lilac)}:root{--chv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.tbtn{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:14px;border-radius:12px;padding:6px 14px;min-height:38px}#spList{padding:2px 14px}#spList .li{font-size:14px;padding:9px 0;gap:8px}#spList .li.pl{padding-inline:10px}#spList .li .d{font-size:11px;width:32px}#spList .li .d b{font-size:15px}#spList .li .t{font-size:14px;line-height:1.35}#spList .li .t small{font-size:12px}#spList .li .a{font-size:14px}#spList .pill{font-size:11px;padding:1px 7px}#spList .fr{width:auto;max-width:120px}#spList .fe{min-height:0;margin-top:3px}#spList .fe span:not(.pill){font-size:12px}#v-fixed .fxg>.fn{font-size:14px;letter-spacing:0}#v-fixed .fxg>.fa{font-size:14px}#v-fixed .fxg>.fd{font-size:12.5px}#v-fixed .fxg>.fp{font-size:11px}#v-fixed .fxg>.gh{font-size:15px}#v-fixed .fxg>.fd.t{font-size:14px}#incHero{margin-bottom:12px}#acctBox{padding-left:6px;padding-right:6px}#acctBox>.af0,#acctBox>.note{padding:0 6px}.pmg.fl{row-gap:5px}.pmg.fit{--flf:12.5px}.pmg.fit>span.num,.pmg.fit>.h{padding-left:5px}.pmg.fl>span{border-top:0}.pmg.fl>.h{padding-bottom:3px}.pmg.fl>.h:first-child,.pmg.fl>.pmn{padding-left:8px!important}.pmg.fl>.lc,.pmg.fl>.h:nth-child(4){padding-right:8px}.pmg.fl>span[data-acr]{background:var(--s2);background:color-mix(in srgb,var(--dusk) 11%,transparent)}.pmg.fl>.pmn[data-acr]{border-radius:10px 0 0 10px}.pmg.fl>.lc[data-acr]{border-radius:0 10px 10px 0}.pmg.fl>span.on{background:color-mix(in srgb,var(--dusk) 19%,transparent)}.pmg.fl>.pmn.on{border-radius:10px 0 0 0}.pmg.fl>.lc.on{border-radius:0 10px 0 0}.pmg.fl .acn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none}.pmg.fl>span.t{border-top:2px solid var(--line);margin-top:3px}.pmg.fl>.fdet{margin:-5px 0 4px;border-radius:0 0 12px 12px;background:var(--s2);background:color-mix(in srgb,var(--dusk) 8%,transparent)}@keyframes swl{from{transform:translateX(28px);opacity:.35}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-28px);opacity:.35}to{transform:none;opacity:1}}.swl #typebars,.swl #fixList{animation:swl .22s ease-out}.swr #typebars,.swr #fixList{animation:swr .22s ease-out}.typebars div{font-size:13px}.pmg.fl>span[data-acr]{cursor:pointer;-webkit-tap-highlight-color:transparent}.pmg.fl .chv{font-style:normal;color:var(--dusk);margin-right:3px;display:inline-block;width:1em;height:1em;vertical-align:-.15em;transition:transform .18s}.pmg.fl .chv svg{display:block;width:100%;height:100%}.pmg.fl .pmn.on .chv{transform:rotate(180deg)}.pmg.fit>span{font-size:var(--flf);white-space:nowrap;line-height:1.35}.pmg.fit>.pmn.t{font-size:var(--flf)}.pmg.fit>.h{font-size:max(11px,calc(var(--flf)*.82))}.pmg.fit>.pmn{display:flex;align-items:baseline;padding-right:calc(var(--flf)*.7)}.pmg.fit>.hn{display:flex;justify-content:space-between;padding-right:calc(var(--flf)*.7)}.pmg.fit .pmn .chv,.pmg.fit .pmn .acn,.pmg.fit .pmn .pnm,.pmg.fit .pmn small.lvn{flex:none}.pmg.fl .pmn .chv{align-self:center}.pmg.fit .pmn em{margin-left:auto;padding-left:.5em;font-size:.9em;flex:none}.pmg.fit .pmn small.lvn{font-size:.82em;margin-left:.2em}.pmg.fit.wrap>span{white-space:normal}.pmg.fit.wrap>.pmn{flex-wrap:wrap}h3.hu{position:relative}.hunit{position:absolute;right:12px;bottom:-10px;font-size:13px;line-height:1.1;font-weight:400;color:var(--mut);white-space:nowrap}.pmg.fl>span[data-acr]{-webkit-user-select:none;user-select:none}.pmg>.fdet{grid-column:1/-1;background:var(--s2);border-radius:12px;padding:2px 12px 10px;margin:0 0 8px}.pmg>.fdet .eln{font-size:13px}.pmg>.fdet .elh{margin-top:8px}@media (max-width:370px){.pmg>span{font-size:11.5px}.pmg>span.num,.pmg>.h{padding-left:6px}.pmg .pmn{font-size:11px}.pmg .pmn em,.pmg .pmn small.lvn{font-size:10px}}.aft small.lvn{font-weight:400}.ann-end .num,.ann-end span{color:var(--teal);font-weight:700}#annualBox .eln{border-top-color:rgba(127,127,127,.25)}.figs .v{font-size:19px;white-space:nowrap}.aft small{font-weight:400;color:var(--mut);font-size:11px}.afn .edot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.af0{margin:0 0 8px;font-size:12px}.pp{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:start;border-top:1px solid var(--line);padding:8px 2px;font-size:14px}.ppd{color:var(--mut);font-weight:600}.ppd small{display:block;font-size:10px;font-weight:400}.ppn small,.ppa small{display:block;font-size:11px;color:var(--mut);font-weight:400}.ppa{text-align:right;white-space:nowrap}.ppin .ppn,.ppin .ppa{color:var(--teal);font-weight:600}.ppm{color:var(--gold)!important}.ppx .ppa{color:var(--rose)}.pill.mvp{background:var(--teal);color:#fff}.dh{display:flex;justify-content:space-between;align-items:baseline}.dh small{font-size:11px;font-weight:400;color:var(--mut)}.tbw{display:flex;gap:2px;min-width:0;align-items:center}.tbw i{flex:none}.typebars i.tmv{background:var(--teal);opacity:.55}.typebars small{display:block;font-size:11px;color:var(--mut);text-align:right}.typebars small.lvn{display:inline;flex:none;margin-left:4px;color:var(--mut);white-space:nowrap}.erl{font-size:13px;font-weight:500;color:var(--mut);margin-left:3px}.e3 small{font-size:11px;color:var(--mut)}.e3 b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e3 .op{color:var(--mut);font-size:15px;padding-bottom:1px}
+.eln.xl .sub{font-size:12px;line-height:1.5}.af{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:6px;row-gap:2px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;padding:8px 2px;text-align:right}.af>span:first-child{grid-column:1/-1;text-align:left;font-size:14px;font-weight:600}.af .afn small{font-weight:400;color:var(--mut)}.afh{font-size:11px;color:var(--mut);border-top:0;padding-top:2px}.afh>span:first-child{display:none}.aft{font-weight:700}.pmg{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:stretch}.pmg>span{padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}.pmg>span.num{text-align:right;white-space:nowrap;padding-left:9px}.pmg>.h{padding-left:9px}.pmg>.h{border-top:0;padding:0 0 6px;font-size:11px;color:var(--mut);text-align:right}.pmg>.h:first-child{text-align:left;padding-left:0!important}.pmg .pmn{font-size:12px;line-height:1.35;min-width:0}.pmg .pmn em{font-style:normal;color:var(--teal);font-size:11px;font-weight:600;margin-left:4px;white-space:nowrap}.pmg .pmn small.lvn{font-size:10.5px;margin-left:3px}.pmg .z{color:var(--mut)}.pmg>.t{font-weight:700;border-top:2px solid var(--line)}.pmg>.pmn.t{font-size:13px}.fxc{padding:12px 10px}.fxg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:stretch}.fxg>span{padding:9px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35;display:flex;align-items:center;flex-wrap:wrap}.fxg>.fp,.fxg>.fa,.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){justify-content:flex-end}.fxg>.gh{grid-column:1/-1;justify-content:space-between;align-items:baseline;border-top:0;padding:16px 3px 6px;font-size:13.5px}.fxg>.gh:nth-child(5){padding-top:6px}.fxg>.gh b{font-weight:700}.fxg>.gh small{font-size:11.5px;color:var(--mut);font-weight:500}.fxg>.fd{color:var(--mut);font-size:12px;padding:9px 7px 9px 3px;white-space:nowrap}.fxg>.fn{min-width:0;padding-right:6px;font-size:12px;letter-spacing:-.2px;word-break:keep-all}.fxg>.fn.ftr{color:var(--teal);font-weight:600}.fxg>.fp{font-size:10.5px;color:var(--mut);white-space:nowrap;padding-right:8px;text-align:right;letter-spacing:-.2px}.fxg>.fa{text-align:right;white-space:nowrap;font-weight:600;padding-right:3px;font-size:12.5px}.fxg>.h{border-top:0;padding:0 0 6px;font-size:11px;color:var(--mut);font-weight:400}.fxg>.h:nth-child(1){padding-left:3px}.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){text-align:right}.fxg>.h:nth-child(4){padding-right:3px}.fxg>[data-fe]{cursor:pointer;-webkit-tap-highlight-color:transparent}.fxg>.dn{opacity:.6}.fxg>.pl{background:#f6c17722}.fxg>.pl.fd{border-radius:8px 0 0 8px}.fxg>.pl.fa{border-radius:0 8px 8px 0}.fxg .tg{font-style:normal;font-size:10px;line-height:1;padding:2px 5px;border-radius:4px;margin-left:4px;vertical-align:1px;white-space:nowrap;display:inline-block}.fxg .tp{background:#f6c177;color:#2a1a05;font-weight:700}.fxg .tm{background:var(--teal);color:#fff}.fxg>.t{font-weight:700;border-top:2px solid var(--line)}.fxg>.fd.t{color:var(--ink);font-size:13px}.fxg>.wk1{border-top:1.5px solid var(--lilac)}.hsub{font-size:12px;font-weight:400;color:var(--mut)}@media (max-width:380px){.fxg>.fn{font-size:11.2px}.fxg>.fp{font-size:10px}.fxg>.fa{font-size:12px}}#fxSw{touch-action:pan-y pinch-zoom}.link[aria-expanded]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.link[aria-expanded]::before,summary::before{content:"";display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.15em;margin-right:4px;background:currentColor;-webkit-mask:var(--chv) center/contain no-repeat;mask:var(--chv) center/contain no-repeat;transition:transform .18s}summary::before{background:var(--dusk);margin-right:-4px}.link[aria-expanded=true]::before,details[open]>summary::before{transform:rotate(180deg)}summary .m{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--lilac)}:root{--chv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.tbtn{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:14px;border-radius:12px;padding:6px 14px;min-height:38px}:is(#spList,#flList){padding:2px 14px}:is(#spList,#flList) .li{font-size:14px;padding:9px 0;gap:8px}:is(#spList,#flList) .li.pl{padding-inline:10px}:is(#spList,#flList) .li .d{font-size:11px;width:32px}:is(#spList,#flList) .li .d b{font-size:15px}:is(#spList,#flList) .li .t{font-size:14px;line-height:1.35}:is(#spList,#flList) .li .t small{font-size:12px}:is(#spList,#flList) .li .a{font-size:14px}:is(#spList,#flList) .pill{font-size:11px;padding:1px 7px}:is(#spList,#flList) .fr{width:auto;max-width:120px}:is(#spList,#flList) .fe{min-height:0;margin-top:3px}:is(#spList,#flList) .fe span:not(.pill){font-size:12px}#v-fixed .fxg>.fn{font-size:14px;letter-spacing:0}#v-fixed .fxg>.fa{font-size:14px}#v-fixed .fxg>.fd{font-size:12.5px}#v-fixed .fxg>.fp{font-size:11px}#v-fixed .fxg>.gh{font-size:15px}#v-fixed .fxg>.fd.t{font-size:14px}#incHero{margin-bottom:12px}#acctBox{padding-left:6px;padding-right:6px}#acctBox>.af0,#acctBox>.note{padding:0 6px}.pmg.fl{row-gap:5px}.pmg.fit{--flf:12.5px}.pmg.fit>span.num,.pmg.fit>.h{padding-left:5px}.pmg.fl>span{border-top:0}.pmg.fl>.h{padding-bottom:3px}.pmg.fl>.h:first-child,.pmg.fl>.pmn{padding-left:8px!important}.pmg.fl>.lc,.pmg.fl>.h:nth-child(4){padding-right:8px}.pmg.fl>span[data-acr]{background:var(--s2);background:color-mix(in srgb,var(--dusk) 11%,transparent)}.pmg.fl>.pmn[data-acr]{border-radius:10px 0 0 10px}.pmg.fl>.lc[data-acr]{border-radius:0 10px 10px 0}.pmg.fl>span.on{background:color-mix(in srgb,var(--dusk) 19%,transparent)}.pmg.fl>.pmn.on{border-radius:10px 0 0 0}.pmg.fl>.lc.on{border-radius:0 10px 0 0}.pmg.fl .acn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none}.pmg.fl>span.t{border-top:2px solid var(--line);margin-top:3px}.pmg.fl>.fdet{margin:-5px 0 4px;border-radius:0 0 12px 12px;background:var(--s2);background:color-mix(in srgb,var(--dusk) 8%,transparent)}@keyframes swl{from{transform:translateX(28px);opacity:.35}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-28px);opacity:.35}to{transform:none;opacity:1}}.swl #typebars,.swl #fixList{animation:swl .22s ease-out}.swr #typebars,.swr #fixList{animation:swr .22s ease-out}.typebars div{font-size:13px}.pmg.fl>span[data-acr]{cursor:pointer;-webkit-tap-highlight-color:transparent}.pmg.fl .chv{font-style:normal;color:var(--dusk);margin-right:3px;display:inline-block;width:1em;height:1em;vertical-align:-.15em;transition:transform .18s}.pmg.fl .chv svg{display:block;width:100%;height:100%}.pmg.fl .pmn.on .chv{transform:rotate(180deg)}.pmg.fit>span{font-size:var(--flf);white-space:nowrap;line-height:1.35}.pmg.fit>.pmn.t{font-size:var(--flf)}.pmg.fit>.h{font-size:max(11px,calc(var(--flf)*.82))}.pmg.fit>.pmn{display:flex;align-items:baseline;padding-right:calc(var(--flf)*.7)}.pmg.fit>.hn{display:flex;justify-content:space-between;padding-right:calc(var(--flf)*.7)}.pmg.fit .pmn .chv,.pmg.fit .pmn .acn,.pmg.fit .pmn .pnm,.pmg.fit .pmn small.lvn{flex:none}.pmg.fl .pmn .chv{align-self:center}.pmg.fit .pmn em{margin-left:auto;padding-left:.5em;font-size:.9em;flex:none}.pmg.fit .pmn small.lvn{font-size:.82em;margin-left:.2em}.pmg.fit.wrap>span{white-space:normal}.pmg.fit.wrap>.pmn{flex-wrap:wrap}h3.hu{position:relative}.hunit{position:absolute;right:12px;bottom:-10px;font-size:13px;line-height:1.1;font-weight:400;color:var(--mut);white-space:nowrap}.pmg.fl>span[data-acr]{-webkit-user-select:none;user-select:none}.pmg>.fdet{grid-column:1/-1;background:var(--s2);border-radius:12px;padding:2px 12px 10px;margin:0 0 8px}.pmg>.fdet .eln{font-size:13px}.pmg>.fdet .elh{margin-top:8px}@media (max-width:370px){.pmg>span{font-size:11.5px}.pmg>span.num,.pmg>.h{padding-left:6px}.pmg .pmn{font-size:11px}.pmg .pmn em,.pmg .pmn small.lvn{font-size:10px}}.aft small.lvn{font-weight:400}.ann-end .num,.ann-end span{color:var(--teal);font-weight:700}#annualBox .eln{border-top-color:rgba(127,127,127,.25)}.figs .v{font-size:19px;white-space:nowrap}.aft small{font-weight:400;color:var(--mut);font-size:11px}.afn .edot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.af0{margin:0 0 8px;font-size:12px}.pp{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:start;border-top:1px solid var(--line);padding:8px 2px;font-size:14px}.ppd{color:var(--mut);font-weight:600}.ppd small{display:block;font-size:10px;font-weight:400}.ppn small,.ppa small{display:block;font-size:11px;color:var(--mut);font-weight:400}.ppa{text-align:right;white-space:nowrap}.ppin .ppn,.ppin .ppa{color:var(--teal);font-weight:600}.ppm{color:var(--gold)!important}.ppx .ppa{color:var(--rose)}.pill.mvp{background:var(--teal);color:#fff}.dh{display:flex;justify-content:space-between;align-items:baseline}.dh small{font-size:11px;font-weight:400;color:var(--mut)}.tbw{display:flex;gap:2px;min-width:0;align-items:center}.tbw i{flex:none}.typebars i.tmv{background:var(--teal);opacity:.55}.typebars small{display:block;font-size:11px;color:var(--mut);text-align:right}.typebars small.lvn{display:inline;flex:none;margin-left:4px;color:var(--mut);white-space:nowrap}.erl{font-size:13px;font-weight:500;color:var(--mut);margin-left:3px}.e3 small{font-size:11px;color:var(--mut)}.e3 b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.e3 .op{color:var(--mut);font-size:15px;padding-bottom:1px}
 .ec .bar{display:block;margin:10px 0 0}
 .edet{padding:0 16px 12px}.elh{font-size:12px;color:var(--mut);margin:10px 0 2px;font-weight:600}
 .eln{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-top:1px solid var(--line)}.eln.elt{font-weight:600;border-top:2px solid var(--line)}.eln>.num{white-space:nowrap;flex:none}.eln>span:first-child{min-width:0}.eln.esub{font-size:13px;color:var(--mut);border-top:0;padding:1px 0 1px 8px}.eln.esub small,.eln small{font-size:11px;color:var(--mut);font-weight:400}.eln.minus .num{color:var(--rose)}
@@ -205,6 +205,8 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
 .ptt{font-weight:600;border-top:2px solid var(--line)}
 .ghost{width:100%;margin-top:10px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:15px;border-radius:14px;min-height:48px}
+.spt{display:flex;align-items:center;justify-content:space-between;gap:8px}.sw2{display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border-radius:10px;padding:2px;flex:none}.sw2 button{border:0;background:none;color:var(--mut);font:inherit;font-size:14px;min-height:32px;padding:0 16px;border-radius:8px}.sw2 button[aria-pressed=true]{background:var(--rose);color:var(--onrose);font-weight:600}.sw2 [data-sm=fill][aria-pressed=true]{background:var(--teal);color:var(--bg)}
+.chips.split.flp{margin-top:10px}.chips.split.flp .cgx button[aria-pressed=true]{background:var(--teal);color:var(--bg)}.chips.split.flp .cgx button:disabled{opacity:.35}#flList .a,.flt{color:var(--teal)}#flList .t b{font-weight:600}
 </style>
 </head>
 <body>
@@ -222,10 +224,12 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
     <div class="sub" id="spBudget" style="margin-top:4px"></div>
   </div>
   <form class="card" id="spForm" style="margin-top:12px">
-    <label class="sub" for="spAmt">얼마 쓰셨어요?</label>
+    <div class="spt"><label class="sub" for="spAmt" id="spQ">얼마 쓰셨어요?</label><div class="sw2" id="spSw" role="group" aria-label="기록 종류"><button type="button" data-sm="spend" aria-pressed="true">지출</button><button type="button" data-sm="fill" aria-pressed="false">채움</button></div></div>
     <input class="amt num" id="spAmt" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
     <div class="quick" id="quick"></div>
     <div class="drow"><label class="sub" for="spDate">날짜</label><input class="memo" id="spDate" type="date" style="margin:0"><button type="button" class="tbtn" id="spToday">오늘</button></div>
+    <div id="flOnly" hidden><div class="chips split flp" id="flPick"></div><p class="note" id="flNote" style="margin:8px 2px 0"></p></div>
+    <div id="spOnly">
     <div class="chips split" id="chips" role="group" aria-label="분류"></div>
     <button type="button" class="link" id="catEditBtn" aria-expanded="false">분류 편집</button>
     <div id="catEdit" hidden>
@@ -236,6 +240,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
     <span class="sub cl">결제 방법</span><select id="spPay" data-chips aria-label="결제 방법"></select>
     <button type="button" class="link" id="spPyBtn" aria-expanded="false">결제 방법 편집</button>
     <div id="spEdHost" class="edhost"></div>
+    </div>
     <input class="memo" id="spMemo" placeholder="메모 (선택)" autocomplete="off">
     <button class="go" id="spGo" type="submit" disabled>기록하기</button>
   </form>
@@ -251,6 +256,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
     <div class="cats" id="catSums"></div>
     <p class="note" style="margin-top:8px">분류를 누르면 그 분류만 더해서 보여 드립니다. 여러 개 고를 수 있고, 필수·조절 가능 제목을 누르면 그 묶음 전체를 고릅니다.</p>
   </div>
+  <div id="flBox" hidden><h3 id="flLabel">채움 내역</h3><div class="list" id="flList"></div></div>
   <h3 id="listLabel">변동 지출</h3>
   <div class="list" id="spList"></div>
 </section>
@@ -367,15 +373,18 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
       <ul><li><b>쓴 돈</b>: 그 계좌에서 나가는 지출 (관리비, 보험 등)</li>
       <li><b>옮긴 돈</b>: 급여 계좌에서 내 다른 계좌로 보내는 충전·적립. 쓴 돈으로 세지 않고 받는 계좌의 들어올 돈이 됩니다.</li>
       <li><b>보내는 돈</b>: 가족 생활비처럼 받는 날 바로 남에게 보내는 돈. 쓴 돈으로 셉니다.</li></ul>
-      <b>3. 결제 방법과 나가는 계좌</b>
+      <b>3. 채움</b> (지출 탭 → 얼마 쓰셨어요? 옆의 채움)
+      <ul><li>월 중간에 내 계좌에서 내 다른 계좌로 한 번 옮긴 돈입니다. 쓴 돈으로 세지 않고, 보낸 계좌에서 빼서 받은 계좌에 더합니다.</li>
+      <li>매달 같은 날 옮기는 돈은 고정지출의 '옮긴 돈'으로 한 번만 넣어 두면 됩니다. 같은 돈을 채움에도 적으면 두 번 옮긴 것이 됩니다.</li></ul>
+      <b>4. 결제 방법과 나가는 계좌</b>
       <ul><li>지출 탭에 적은 변동지출은 그 결제 방법에 연결한 계좌에서 빠집니다 (결제 방법 편집 → 나가는 계좌). 연결하지 않으면 변동지출 계좌에서 빠집니다.</li>
       <li>'지출 예정'으로 적은 기록은 아직 쓴 돈이 아니라 합계에서 빠지고, 연간 계좌로 결제한 돈은 연간 수입으로 내는 돈이라 가용 자금에서 빼지 않습니다.</li></ul>
-      <b>4. 가용 자금</b> (지출 탭 맨 위)
+      <b>5. 가용 자금</b> (지출 탭 맨 위)
       <ul><li>수입 − 고정지출 = <b>가용 자금</b> + <b>충전 금액</b></li>
       <li>가용 자금 − 변동지출(나머지 계좌) = <b>가용 자금 잔액</b></li>
       <li>충전 금액 − 변동지출(충전 금액) = <b>충전 계좌 잔액</b></li>
-      <li>충전 금액은 충전 계좌로 옮기는 돈에서 그 계좌의 고정지출을 뺀 몫입니다.</li></ul>
-      <b>5. 달이 바뀌면</b>
+      <li>충전 금액은 충전 계좌로 옮기는 돈에서 그 계좌의 고정지출을 뺀 몫에, 월 중간에 채운 돈을 더한 것입니다.</li></ul>
+      <b>6. 달이 바뀌면</b>
       <ul><li>수입은 앞 달 금액이 이어서 쓰이고(회색·추정), 설정 탭에서 그 달 금액을 넣으면 그 달 값이 됩니다.</li>
       <li>고정지출은 매달 같은 날 나갑니다. 29~31일 항목은 짧은 달엔 그 달 말일로 봅니다.</li>
       <li>변동지출은 달마다 따로 모이고, 달마다 고정지출 합계도 기록되어 통계 탭 맨 아래 추이에서 여러 달을 비교합니다.</li>
@@ -441,7 +450,19 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
     <label class="plk" for="edPlan"><input type="checkbox" id="edPlan"><span><b>지출 예정</b><small>아직 쓰지 않은 돈이면 켜 주세요. 남은 가용 자금과 합계에서 빠지고, 앞으로의 날짜도 고를 수 있습니다.</small></span></label>
     <div class="mv"><span class="sub" id="edPos"></span><button type="button" class="mvb" id="edUp">▲ 위로</button><button type="button" class="mvb" id="edDown">▼ 아래로</button></div>
     <button class="go" type="submit">저장</button>
+    <button type="button" class="ghost" id="edToFl">지출이 아니라 채움(계좌 이체)으로 바꾸기</button>
     <button type="button" class="ghost" id="edDel">이 기록 삭제</button>
+  </form>
+</div>
+<div class="sheet" id="flSheet" hidden>
+  <form class="sbox" id="flForm" tabindex="-1" novalidate role="dialog" aria-modal="true" aria-labelledby="flTitle">
+    <div class="row"><h3 id="flTitle" style="margin:0;color:var(--ink)">채움 수정</h3><button type="button" class="del" id="flClose" aria-label="닫기">×</button></div>
+    <label class="sub" for="flAmt">금액</label><input class="memo num money" id="flAmt" type="text" inputmode="numeric" autocomplete="off" style="margin-top:4px">
+    <label class="sub" for="flDate">날짜</label><input class="memo" id="flDate" type="date" style="margin-top:4px">
+    <div class="chips split flp" id="flPick2"></div><p class="note" id="flNote2" style="margin:8px 2px 0"></p>
+    <label class="sub" for="flMemo">메모</label><input class="memo" id="flMemo" autocomplete="off" style="margin-top:4px">
+    <button class="go" type="submit">저장</button>
+    <button type="button" class="ghost" id="flDel">이 채움 삭제</button>
   </form>
 </div>
 <div class="sheet" id="fxSheet" hidden>
@@ -611,6 +632,16 @@ const spendEnvIds=()=>{const a=kindEnv('allow'),R=new Set(a?[a.id]:[]);S.pays.fo
 const spentFor=(id,y=Y,m=M)=>spends.filter(x=>x.y===y&&x.m===m&&!x.p&&pmEnv(x.pm)===id).reduce((s,x)=>s+x.a,0);
 const spentByPm=id=>{const g={};spends.filter(x=>x.y===Y&&x.m===M&&!x.p&&pmEnv(x.pm)===id).forEach(x=>{const k=x.pm||'없음';g[k]=(g[k]||0)+x.a});return Object.entries(g)};
 let sel=new Set();
+/* 채움(12.20-130): 월 중간에 내 계좌에서 내 다른 계좌로 한 번 옮긴 돈. S.fills = {id,y,m,d,a,from,to,t}. 지출 기록과 따로 두어 소비 합계에는 들어가지 않음.
+   지워진 계좌는 고정지출과 같이 급여 계좌로 봄 */
+const flEnv=id=>envById(id)?id:envOf({});
+const fillsOf=(y,m)=>(S.fills||[]).filter(x=>x.y===y&&x.m===m);
+/* 이번 달 채움으로 계좌마다 늘거나 준 돈(by, 합은 늘 0).
+   급여 계좌의 계획은 그 계좌 고정지출뿐이고 남는 돈은 모두 변동지출 계좌 몫이므로, 급여 계좌에서 내보낸 돈(sh)은 변동지출 계좌 몫에서 뺌.
+   그래서 급여 → 변동지출 계좌 채움은 이미 계획에 든 돈이라 숫자가 그대로임 */
+function fillAdj(){const by={},add=(id,a)=>by[id]=(by[id]||0)+a;fillsOf(Y,M).forEach(x=>{add(flEnv(x.from),-x.a);add(flEnv(x.to),x.a)});
+ const s=kindEnv('sal'),al=kindEnv('allow');let sh=0;if(s&&al&&by[s.id]<0){sh=-by[s.id];by[s.id]=0;add(al.id,-sh)}
+ return{by,sh}}
 
 /* 계좌별 돈 흐름·결제 방법별 지출 글자 크기: 표마다 모든 줄이 한 줄로 들어가는 가장 큰 크기(11~18px)를 화면 폭에 맞춰 찾음.
    탭이 숨어 있으면 폭이 0이라 못 재므로, 보일 때 ResizeObserver가 다시 맞춤 */
@@ -629,16 +660,18 @@ function month(){
  /* ── 계좌별 이번 달 숫자를 한 곳에서 계산: 계좌별 돈 흐름·계좌별 잔액·결제 방법별 확인이 모두 이 값을 씀 ──
     plan   = 이번 달 이 계좌로 들어올 돈 (급여계좌는 생활비를 뺀 고정지출, 충전 계좌는 옮기는 돈, 개인 용돈 계좌는 나머지 전부)
     spent  = 오늘까지 나간 돈 = 빠져나간 고정지출(옮긴 돈·생활비 제외) + 이 계좌로 쓴 변동지출
+    plan0  = 채움을 넣기 전 계획, fl = 월 중 채움으로 늘거나 준 돈 (plan = plan0 + fl)
     left   = plan − spent,  unpaid = 아직 안 빠져나간 고정지출 */
  const LVall=S.fixed.filter(isLvx),lvNm=LVall.length===1?LVall[0].n:'보내는 돈',sp=spentNow(),AE=kindEnv('allow'),ANE=kindEnv('annual'),sumA=L=>L.reduce((s,x)=>s+x.a,0);
  const man=a=>(a/10000).toLocaleString('ko-KR');
+ const FA=fillAdj(),FM=fillsOf(Y,M).sort((a,b)=>a.d-b.d);
  const MD=E.map(e=>{const F=S.fixed.filter(x=>envOf(x)===e.id).sort((a,b)=>a.d-b.d),sal=isSalE(e),
    LV=sal?F.filter(isLvx):[],OWN=F.filter(x=>!isTr(x)&&!LV.includes(x)),TR=sal?[]:F.filter(isTr),
-   own=sumA(OWN),ownP=sumA(OWN.filter(x=>fd(x)<=D)),lv=sumA(LV),vs=e.k==='annual'?0:spentFor(e.id),plan=e.a-lv,spent=ownP+vs;
-   return{e,F,LV,OWN,TR,sal,own,ownP,unpaid:own-ownP,lv,lvP:sumA(LV.filter(x=>fd(x)<=D)),vs,plan,spent,left:plan-spent}});
+   own=sumA(OWN),ownP=sumA(OWN.filter(x=>fd(x)<=D)),lv=sumA(LV),vs=e.k==='annual'?0:spentFor(e.id),plan0=e.a-lv,fl=FA.by[e.id]||0,plan=plan0+fl,spent=ownP+vs;
+   return{e,F,LV,OWN,TR,sal,own,ownP,unpaid:own-ownP,lv,lvP:sumA(LV.filter(x=>fd(x)<=D)),vs,plan0,fl,plan,spent,left:plan-spent}});
  const annSp=ANE?spentFor(ANE.id):0;
  /* 흐름표에 넣는 계좌: 연간 계좌는 월 적립(고정지출에서 그 계좌를 고른 항목)이 있을 때만. 연간 수입으로 쓰는 돈은 계좌별 잔액·연간 탭에서 */
- const FL=MD.filter(m=>m.e.k!=='annual'||m.plan>0);
+ const FL=MD.filter(m=>m.e.k!=='annual'||m.plan0>0||m.fl);
  const FT={in:FL.reduce((s,m)=>s+m.plan,0),out:FL.reduce((s,m)=>s+m.spent,0),unp:FL.reduce((s,m)=>s+m.unpaid,0),lv:MD.reduce((s,m)=>s+m.lv,0)};
  const av=availNow(),wasOpen=new Set([...document.querySelectorAll('#acctBox .fdet:not([hidden])')].map(d=>d.dataset.acd));
  /* 계좌별 돈 흐름: 결제 방법별 지출과 같은 한 줄 표(계좌 · 지분율 | 들어올 돈 | 나간 돈 | 남은 돈).
@@ -649,6 +682,11 @@ function month(){
    it=x=>`${x.d}일 ${esc(x.n)}${fd(x)>D?' <span class="pill plan">예정</span>':''}`,
    pmL=id=>spentByPm(id).sort((p,q)=>(S.pays.indexOf(p[0])+1||99)-(S.pays.indexOf(q[0])+1||99)),
    linked=id=>S.pays.filter(p=>pmEnv(p)===id);
+  /* 계획 줄 + 월 중 채움이 있으면 채움 내역과 들어올 돈 */
+  const planEnd=m=>{const id=m.e.id,L=FM.filter(x=>flEnv(x.from)!==flEnv(x.to)&&(flEnv(x.from)===id||flEnv(x.to)===id)),sh=FA.sh&&(m.e.k==='sal'?FA.sh:m.e.k==='allow'?-FA.sh:0),sg=v=>(v<0?'−':'+')+won(Math.abs(v));
+   return li('= 계획',won(m.plan0),' elt'+ng(m.plan0))+(L.length||sh?li('월 중 채움',m.fl?sg(m.fl):won(0))+
+    L.map(x=>{const out=flEnv(x.from)===id;return sub(`${x.d}일 ${out?esc(ro(envName(flEnv(x.to))))+' 보냄':esc(envName(flEnv(x.from)))+'에서 받음'}`,sg(out?-x.a:x.a))}).join('')+
+    (sh?sub(sh>0?`${esc(AE.n)} 몫에서 나감`:`${esc(salN())}에서 채운 돈 (이 계좌로 올 몫에서 나감)`,sg(sh)):'')+li('= 들어올 돈',won(m.plan),' elt'+ng(m.plan)):'')};
   /* 쓴 돈 단계: 빠져나간 고정지출 + 변동지출(결제 방법별) */
   const spentStep=(m,no)=>{const L=pmL(m.e.id),ln=linked(m.e.id);
    return hd(`${no} 쓴 돈 (오늘까지)`)+
@@ -657,43 +695,43 @@ function month(){
     li('= 쓴 돈',won(m.spent),' elt')+(m.lvP?sub(`(+${man(m.lvP)}) ${esc(lvNm)} 보냄 · 쓴 돈에서도 뺌`,won(m.lvP)):'')};
   /* 남은 돈 단계: 계획 − 쓴 돈, 아직 안 빠져나간 고정지출을 남겨 두고 남는 돈 */
   const leftStep=(m,no,last)=>hd(`${no} 남은 돈`)+
-   (m.unpaid?li('남은 금액 (계획 − 쓴 돈)',won(m.left),ng(m.left))+li('− 아직 안 빠져나간 고정지출','−'+won(m.unpaid))+m.OWN.filter(x=>fd(x)>D).map(x=>sub(`${x.d}일 ${esc(x.n)}`,won(x.a))).join('')+li('= '+last,won(m.left-m.unpaid),' elt'+ng(m.left-m.unpaid))
-    :li(`남은 금액 (계획 − 쓴 돈)`,won(m.left),' elt'+ng(m.left)))+
+   (m.unpaid?li(`남은 금액 (${m.fl?'들어올 돈':'계획'} − 쓴 돈)`,won(m.left),ng(m.left))+li('− 아직 안 빠져나간 고정지출','−'+won(m.unpaid))+m.OWN.filter(x=>fd(x)>D).map(x=>sub(`${x.d}일 ${esc(x.n)}`,won(x.a))).join('')+li('= '+last,won(m.left-m.unpaid),' elt'+ng(m.left-m.unpaid))
+    :li(`남은 금액 (${m.fl?'들어올 돈':'계획'} − 쓴 돈)`,won(m.left),' elt'+ng(m.left)))+
    (m.left-m.unpaid<0?`<div class="eln esub minus"><span>└ 계획보다 ${won(m.unpaid-m.left)} 더 썼습니다</span></div>`:'');
   /* 계획을 나누는 단계 (이 계좌 고정지출 + 변동지출에 쓸 돈) */
   const splitStep=(m,no)=>hd(`${no} 계획을 나누면`)+li('이 계좌 고정지출',won(m.own))+m.OWN.map(x=>sub(it(x),won(x.a))).join('')+
    li('변동지출에 쓸 돈'+` <small>(${m.plan.toLocaleString('ko-KR')} − ${m.own.toLocaleString('ko-KR')})</small>`,won(m.plan-m.own),' elt');
   const card=m=>{const e=m.e;let det='',hp=m.plan,hu=m.spent,lbl='(고정+변동)';
    if(e.k==='allow'){
-    const O=MD.filter(o=>o!==m&&o.plan+o.lv),fx=O.filter(o=>!o.TR.length),mv=O.filter(o=>o.TR.length),sm=L=>L.reduce((s,o)=>s+o.plan+o.lv,0);
+    const O=MD.filter(o=>o!==m&&o.plan0+o.lv),fx=O.filter(o=>!o.TR.length),mv=O.filter(o=>o.TR.length),sm=L=>L.reduce((s,o)=>s+o.plan0+o.lv,0);
     det=hd('① 이 계좌로 오는 돈 (계획)')+li(`${M}월 수입`,won(inc))+
-     (fx.length?li('− 다른 계좌 고정지출','−'+won(sm(fx)))+fx.map(o=>sub(esc(o.e.n)+(o.lv?` <small>(${esc(lvNm)} ${man(o.lv)} 포함)</small>`:o.e.k==='annual'?' <small>(월 적립)</small>':''),won(o.plan+o.lv))).join(''):'')+
-     (mv.length?li('− 다른 계좌로 옮기는 돈 (충전)','−'+won(sm(mv)))+mv.map(o=>sub(esc(o.e.n),won(o.plan))).join(''):'')+
-     li('= 계획',won(m.plan),' elt')+
+     (fx.length?li('− 다른 계좌 고정지출','−'+won(sm(fx)))+fx.map(o=>sub(esc(o.e.n)+(o.lv?` <small>(${esc(lvNm)} ${man(o.lv)} 포함)</small>`:o.e.k==='annual'?' <small>(월 적립)</small>':''),won(o.plan0+o.lv))).join(''):'')+
+     (mv.length?li('− 다른 계좌로 옮기는 돈 (충전)','−'+won(sm(mv)))+mv.map(o=>sub(esc(o.e.n),won(o.plan0))).join(''):'')+
+     planEnd(m)+
      (m.own?splitStep(m,'②')+spentStep(m,'③')+leftStep(m,'④','변동지출에 더 쓸 수 있는 돈')+(m.unpaid?`<div class="eln esub"><span>└ 변동지출에 쓸 돈 − 변동지출과 같습니다</span></div>`:''):spentStep(m,'②')+leftStep(m,'③','변동지출에 더 쓸 수 있는 돈'))}
    else if(e.k==='annual'){
-    det=hd('① 이 계좌로 오는 돈 (월 적립)')+m.F.map(x=>sub(it(x),won(x.a))).join('')+li('= 계획',won(m.plan),' elt')+
+    det=hd('① 이 계좌로 오는 돈 (월 적립)')+m.F.map(x=>sub(it(x),won(x.a))).join('')+planEnd(m)+
      hd('② 옮겨진 적립 (오늘까지)')+li('= 옮겨진 돈',won(m.spent),' elt')+hd('③ 남은 돈')+li('남은 금액 (계획 − 옮겨진 돈)',won(m.left),' elt'+ng(m.left))+
      `<div class="eln esub"><span>연간 수입으로 쓰는 돈은 <a class="link" href="#annual">연간 탭</a>에서 봅니다</span></div>`}
    else if(e.k==='rest'){
     const O=MD.filter(o=>o!==m&&o.e.k!=='annual');
-    det=hd('① 이 계좌로 오는 돈 (계획)')+li(`${M}월 수입`,won(inc))+li('− 다른 계좌 계획 합계','−'+won(O.reduce((s,o)=>s+o.plan,0)))+(m.lv?li('− '+esc(lvNm),'−'+won(m.lv)):'')+li('= 계획',won(m.plan),' elt'+ng(m.plan))+
+    det=hd('① 이 계좌로 오는 돈 (계획)')+li(`${M}월 수입`,won(inc))+li('− 다른 계좌 계획 합계','−'+won(O.reduce((s,o)=>s+o.plan0,0)))+(m.lv?li('− '+esc(lvNm),'−'+won(m.lv)):'')+planEnd(m)+
      spentStep(m,'②')+leftStep(m,'③','고정지출을 다 내고 남는 돈')}
    else if(m.sal){
     det=hd('① 이 계좌에서 내는 고정지출 (계획)')+`<div class="eln esub"><span>수입이 바로 들어오는 계좌라 따로 옮기지 않습니다</span></div>`+
-     m.OWN.map(x=>sub(it(x),won(x.a))).join('')+li('= 계획',won(m.plan),' elt')+
+     m.OWN.map(x=>sub(it(x),won(x.a))).join('')+planEnd(m)+
      m.LV.map(x=>sub(`(+${man(x.a)}) ${x.d}일 ${esc(x.n)} · 바로 보내는 돈이라 뺌`,won(x.a))).join('')+
      spentStep(m,'②')+leftStep(m,'③','고정지출을 다 내고 남는 돈')}
    else if(m.TR.length){
-    det=hd('① 이 계좌로 오는 돈 (계획)')+m.TR.map(x=>sub(it(x)+` <small>· ${esc(salN())}에서 옮김</small>`,won(x.a))).join('')+li('= 계획',won(m.plan),' elt')+
+    det=hd('① 이 계좌로 오는 돈 (계획)')+m.TR.map(x=>sub(it(x)+` <small>· ${esc(salN())}에서 옮김</small>`,won(x.a))).join('')+planEnd(m)+
      (m.own?splitStep(m,'②')+spentStep(m,'③')+leftStep(m,'④','변동지출에 더 쓸 수 있는 돈'):spentStep(m,'②')+leftStep(m,'③','변동지출에 더 쓸 수 있는 돈'))}
    else{
-    det=hd('① 이 계좌로 오는 돈 (계획)')+(m.OWN.length?`<div class="eln esub"><span>이 계좌에서 나갈 고정지출 ${m.OWN.length}건만큼 ${esc(salN())}에서 보냅니다</span></div>`+m.OWN.map(x=>sub(it(x),won(x.a))).join(''):sub('고정지출 탭에서 이 계좌를 고른 항목이 없습니다'))+li('= 계획',won(m.plan),' elt')+
+    det=hd('① 이 계좌로 오는 돈 (계획)')+(m.OWN.length?`<div class="eln esub"><span>이 계좌에서 나갈 고정지출 ${m.OWN.length}건만큼 ${esc(salN())}에서 보냅니다</span></div>`+m.OWN.map(x=>sub(it(x),won(x.a))).join(''):sub('고정지출 탭에서 이 계좌를 고른 항목이 없습니다'))+planEnd(m)+
      spentStep(m,'②')+leftStep(m,'③','고정지출을 다 내고 남는 돈')}
    return det};
   const left=FT.in-FT.out,chk=left-FT.unp,tin=FT.in||1;
   $('acctHead').innerHTML=M+'월 계좌별 돈 흐름'+UNIT;
-  $('acctBox').innerHTML=`<p class="sub af0">${M}월 수입 <b class="num">${won(inc)}</b>은 ${esc(ro(salN()))} 들어와 아래 계좌로 나뉩니다. 들어올 돈은 그 계좌에서 이번 달 나갈 돈(${esc(eun(AE?AE.n:'변동지출 계좌'))} 나머지 전부), 나간 돈은 오늘까지 빠져나간 고정지출과 변동지출입니다. 연한 색 줄을 누르면 자세한 내용이 펼쳐집니다.</p>`+
+  $('acctBox').innerHTML=`<p class="sub af0">${M}월 수입 <b class="num">${won(inc)}</b>은 ${esc(ro(salN()))} 들어와 아래 계좌로 나뉩니다. 들어올 돈은 그 계좌에서 이번 달 나갈 돈(${esc(eun(AE?AE.n:'변동지출 계좌'))} 나머지 전부), 나간 돈은 오늘까지 빠져나간 고정지출과 변동지출입니다. ${FM.length?'월 중에 채운 돈은 보낸 계좌에서 빼고 받은 계좌에 더했습니다. ':''}연한 색 줄을 누르면 자세한 내용이 펼쳐집니다.</p>`+
    `<div class="pmg fl fit" style="--flf:${FIT.acctBox.f}px"><span class="h hn"><span>계좌</span><span>지분율</span></span><span class="h">들어올 돈</span><span class="h">나간 돈</span><span class="h">남은 돈</span>`+
    FL.map(m=>{const e=m.e,o=wasOpen.has(e.id);return`<span class="pmn${o?' on':''}" data-acr="${e.id}" role="button" aria-expanded="${o}"><i class="chv" aria-hidden="true">${CHV}</i><u class="acn" style="text-decoration-color:${e.c}">${esc(e.n)}</u>${m.lv?`<small class="lvn">(+${man(m.lv)})</small>`:''}<em>${m.plan>0&&m.plan/tin<0.005?'1% 미만':Math.round(m.plan/tin*100)+'%'}</em></span>`+
     `<span class="num${m.plan<0?' minus':''}${m.plan?'':' z'}${o?' on':''}" data-acr="${e.id}">${m.plan.toLocaleString('ko-KR')}</span>`+
@@ -701,7 +739,7 @@ function month(){
     `<div class="fdet" data-acd="${e.id}"${o?'':' hidden'}>${card(m)}</div>`}).join('')+
    `<span class="pmn t">합계${FT.lv?`<small class="lvn">(+${man(FT.lv)})</small>`:''}</span><span class="num t">${FT.in.toLocaleString('ko-KR')}</span><span class="num t">${FT.out.toLocaleString('ko-KR')}</span><span class="num t lc">${left.toLocaleString('ko-KR')}</span></div>`+
    `<p class="note" style="margin:6px 0 0">${FT.lv&&FT.in===inc-FT.lv?`들어올 돈 합계 = 수입 ${won(inc)} − ${esc(lvNm)} ${won(FT.lv)}(+${man(FT.lv)}, 받는 날 바로 보내는 돈). `:''}지분율은 들어올 돈 합계 중 비율입니다.</p>`+
-   `<p class="note" style="margin:4px 0 0">확인: 남은 돈 ${won(left)} − 아직 안 빠져나간 고정지출 ${won(FT.unp)} = <b class="num">${won(chk)}</b>${chk===av.left?(av.ch?`. 지출 탭의 가용 자금 잔액 ${won(av.la)} + 충전 계좌 잔액 ${won(av.lc)}과 같습니다.`:'. 지출 탭의 가용 자금 잔액과 같습니다.'):` <b style="color:var(--gold)">지출 탭의 두 잔액 합 ${won(av.left)}과 다릅니다.</b>`}</p>`+
+   `<p class="note" style="margin:4px 0 0">확인: 남은 돈 ${won(left)} − 아직 안 빠져나간 고정지출 ${won(FT.unp)} = <b class="num">${won(chk)}</b>${chk===av.left?(av.CH.length||av.af?`. 지출 탭의 가용 자금 잔액 ${won(av.la)}${av.CH.length?` + 충전 계좌 잔액 ${won(av.lc)}`:''}${av.af?` ${av.af<0?'−':'+'} ${av.af<0?esc(ANE.n)+'에서 채워 온':esc(ro(ANE.n))+' 채운'} 돈 ${won(Math.abs(av.af))}`:''}과 같습니다.`:'. 지출 탭의 가용 자금 잔액과 같습니다.'):` <b style="color:var(--gold)">지출 탭의 두 잔액 합 ${won(av.left)}과 다릅니다.</b>`}</p>`+
    (annSp?`<p class="note" style="margin:4px 0 0">${esc(ANE.n)}에서 쓴 ${won(annSp)}은 연간 수입으로 내는 돈이라 이 표에 넣지 않았습니다. <a class="link" href="#annual">연간 탭</a> 맨 위에서 봅니다.</p>`:'')+
    (AE?'':`<p class="note" style="color:var(--gold)">역할이 '변동지출 계좌'인 계좌가 없어서, 결제 방법에 계좌를 연결하지 않은 변동지출은 ${esc(salN())}에서 빠지는 것으로 셉니다. 설정 탭 → 계좌 목록에서 역할을 골라 주세요.</p>`);fitT('acctBox')}
 /* 이번 달 수입 내역: 설정 탭의 그 달 입력값 + 그 달 연간 수입 */
@@ -791,7 +829,7 @@ function trend(){let n=+(load('sb-trend',6))||6;if(![3,6,9,12].includes(n))n=6;
   `<div class="trk"><span><b style="background:var(--teal)"></b>수입</span><span><b style="background:var(--rose)"></b>고정</span><span><b style="background:var(--pale)"></b>변동</span><span>막대 위 숫자: 남은 돈(만 원)</span></div>`+
   `<div class="trg"><span class="h tm">달</span><span class="h">수입</span><span class="h">고정</span><span class="h">변동</span><span class="h">남은 돈</span>${rows}</div>`+
   (cur?`<p class="note" style="margin:8px 0 0">${cur.m}월${prv?` · 지난달보다 ${dif('지출',cur.out,prv.out)}, ${dif('변동',cur.vs,prv.vs)}`:' · 앞 달 기록이 없어 비교할 수 없습니다'}.</p>`:'')+
-  `<p class="note" style="margin:4px 0 0">남은 돈 = 수입 − 고정 − 변동입니다. 이번 달은 지출 탭의 가용 자금 잔액과 충전 계좌 잔액을 더한 값과 같습니다. 고정은 옮긴 돈을 뺀 고정지출 전체, 변동은 지출 탭 기록(예정·${esc(AN())} 제외)입니다. 연간 항목은 연간 탭에서 봅니다.${est?' 회색 숫자는 그 달에 따로 기록이 없어 앞 달 수입이나 지금 고정지출로 채운 추정입니다.':''} 줄이나 막대를 누르면 앞 달과 비교합니다.</p>`}
+  `<p class="note" style="margin:4px 0 0">남은 돈 = 수입 − 고정 − 변동입니다. 이번 달은 지출 탭의 가용 자금 잔액과 충전 계좌 잔액을 더한 값과 같습니다(연간 계좌와 주고받은 채움은 따로). 고정은 옮긴 돈을 뺀 고정지출 전체, 변동은 지출 탭 기록(예정·${esc(AN())} 제외)입니다. 연간 항목은 연간 탭에서 봅니다.${est?' 회색 숫자는 그 달에 따로 기록이 없어 앞 달 수입이나 지금 고정지출로 채운 추정입니다.':''} 줄이나 막대를 누르면 앞 달과 비교합니다.</p>`}
 $('trSeg').addEventListener('click',e=>{const n=e.target.closest('[data-tn]');if(!n)return;save('sb-trend',+n.dataset.tn);trend()});
 $('trBox').addEventListener('click',e=>{const t=e.target.closest('[data-tm]');if(!t)return;trSel=+t.dataset.tm;trend()});
 /* 이번 달 고정지출 합계를 달별로 적어 둠 (지난 달 값은 그대로 남음) */
@@ -842,7 +880,8 @@ function annual(){const R0=RM[0],RE=RM[11],ym=r=>r.y+'년 '+r.m+'월';$('annTitl
    (dec.length?li(`− ${M}월 예정 지출 (연간 계획)`,'−'+won(sumA(dec)))+dec.map(x=>`<div class="eln esub"><span>└ ${esc(x.n)}</span><span class="num">${won(x.a)}</span></div>`).join(''):'')+
    li(`= ${ym(R0)} 출발 잔액`,won(p.start),' elt'+(p.start<0?' minus':''))+
    `<div class="eln elt ann-end"><span>${RE.m===12?RE.y+'년 연말 예상':ym(RE)+' 말 예상'}</span><span class="num">${won(p.end)}</span></div>`+
-   (sp?`<div class="eln esub"><span>참고: ${M}월에 이 계좌에서 쓴 돈</span><span class="num">${won(sp)}</span></div>`:'')}
+   (sp?`<div class="eln esub"><span>참고: ${M}월에 이 계좌에서 쓴 돈</span><span class="num">${won(sp)}</span></div>`:'')+
+   (()=>{const v=ANE&&fillAdj().by[ANE.id];return v?`<div class="eln esub"><span>참고: ${M}월에 ${v>0?'이 계좌로 채운':'이 계좌에서 채워 보낸'} 돈 (위 잔액은 실제 통장 잔액으로 고쳐 주세요)</span><span class="num">${won(Math.abs(v))}</span></div>`:''})()}
  const inc=A().filter(x=>x.in).reduce((s,x)=>s+x.a,0),out=A().filter(x=>!x.in).reduce((s,x)=>s+x.a,0);
  $('aIn').textContent='+'+won(inc);$('aOut').textContent='−'+won(out);
  const p=proj();$('aEnd').textContent=won(p.end);
@@ -996,15 +1035,19 @@ function payPlan(){const r=incFor(Y,M),IN=S.income.map(x=>({d:x.d||1,n:x.n,a:r.v
    변동지출에 들어 있다고 변동지출 밑에 적기만 함. 연간 계좌에서 쓴 돈은 연간 수입으로 내므로 빼지 않음 */
 function availNow(){const AN_=kindEnv('annual'),inc=incTotal(),fx=fixTotal(),L=spends.filter(x=>x.y===Y&&x.m===M&&!x.p),
  fv=AN_?L.filter(x=>pmEnv(x.pm)===AN_.id).reduce((s,x)=>s+x.a,0):0,vs=L.reduce((s,x)=>s+x.a,0)-fv;
+ const FL=fillAdj().by,af=AN_&&FL[AN_.id]||0;
  const CH=[];S.fixed.filter(isTr).forEach(x=>{const id=envOf(x);let c=CH.find(o=>o.id===id);if(!c)CH.push(c={id,n:(envById(id)||{}).n||'',a:0});c.a+=x.a});
+ /* 월 중 채움을 주고받은 계좌도 충전 계좌로 봄 */
+ Object.keys(FL).forEach(id=>{if(FL[id]&&!CH.some(o=>o.id===id))CH.push({id,n:envName(id),a:0})});
  const EI=S.envs.map(e=>e.id);CH.sort((p,q)=>EI.indexOf(p.id)-EI.indexOf(q.id));
- CH.forEach(c=>{const e=envById(c.id);c.own=S.fixed.filter(x=>!isTr(x)&&envOf(x)===c.id).reduce((s,x)=>s+x.a,0);c.net=Math.max(0,c.a-c.own);
-  c.s=e&&e.k!=='annual'?spentFor(c.id):0;c.cov=Math.min(c.s,c.net);c.keep=c.net-c.cov;c.over=c.s-c.cov});
- const CN=CH.filter(c=>{const e=envById(c.id);return c.net>0&&e&&e.k!=='allow'&&e.k!=='annual'&&!isSalE(e)&&S.pays.some(p=>pmEnv(p)===c.id)}),ch=CN.reduce((s,c)=>s+c.net,0),cov=CN.reduce((s,c)=>s+c.cov,0),vc=CN.reduce((s,c)=>s+c.s,0);
+ CH.forEach(c=>{const e=envById(c.id);c.own=S.fixed.filter(x=>!isTr(x)&&envOf(x)===c.id).reduce((s,x)=>s+x.a,0);c.f=FL[c.id]||0;c.base=S.pays.some(p=>pmEnv(p)===c.id)?Math.max(0,c.a-c.own):0;c.net=c.base+c.f;
+  c.s=e&&e.k!=='annual'?spentFor(c.id):0;c.cov=Math.min(c.s,Math.max(0,c.net));c.keep=c.net-c.cov;c.over=c.s-c.cov});
+ const CN=CH.filter(c=>{const e=envById(c.id);return(c.base>0||c.f)&&e&&e.k!=='allow'&&e.k!=='annual'&&!isSalE(e)}),ch=CN.reduce((s,c)=>s+c.net,0),cov=CN.reduce((s,c)=>s+c.cov,0),vc=CN.reduce((s,c)=>s+c.s,0);
  /* 12.20-127(사용자 결정): 가용 자금을 '가용 자금'과 '충전 금액'으로, 변동지출을 '충전 금액(충전 계좌에서 쓴 돈)'과 '나머지 계좌'로,
     잔액을 '가용 자금 잔액'과 '충전 계좌 잔액'으로 나눔. 두 잔액의 합 = 예전 가용 자금 잔액(left) */
- const fa=inc-fx-ch,vr=vs-vc;
- return{inc,fx,vs,fv,mv:mvTotal(),CH:CN,ch,cov,keep:ch-cov,left:inc-fx-vs,fa,vc,vr,la:fa-vr,lc:ch-vc}}
+ /* 채움: 충전 계좌로 채운 돈은 ch로, 연간 계좌로 채운 돈은 af로 가용 자금에서 옮겨 감. la + lc + af = left (소비가 아니라 전체는 그대로) */
+ const fa=inc-fx-ch-af,vr=vs-vc;
+ return{inc,fx,vs,fv,mv:mvTotal(),CH:CN,ch,cov,keep:ch-cov,left:inc-fx-vs,af,cf:CN.reduce((s,c)=>s+c.f,0),fa,vc,vr,la:fa-vr,lc:ch-vc}}
 function spendView(){
  $('demoNote').hidden=!S.demo;
  const av=availNow(),left=av.la;
@@ -1015,12 +1058,13 @@ function spendView(){
  const mn=v=>(v/10000).toLocaleString('ko-KR',{maximumFractionDigits:2})+'만 원';
  const sb=(l,v)=>`<div class="eln esub"><span>└ ${l}</span><span class="num">${won(v)}</span></div>`,C=av.CH;
  $('spBudget').innerHTML=ln('수입',av.inc)+ln('− 고정지출 (이번 달 전체)',av.fx)+
-  (av.ch?ln('= 가용 자금',av.fa,' elt blu')+ln('= 충전 금액',av.ch,' blu')+
+  (av.af?ln(av.af>0?`− ${esc(ro(fn))} 채운 돈`:`+ ${esc(fn)}에서 채워 온 돈`,Math.abs(av.af)):'')+
+  (C.length?ln('= 가용 자금',av.fa,' elt blu')+ln('= 충전 금액',av.ch,' blu')+(av.cf?sb(av.cf>0?'월 중 채움 포함':'월 중 채움으로 빠짐',Math.abs(av.cf)):'')+
    ln('− 변동지출 (나머지 계좌)',av.vr)+ln('− 변동지출 (충전 금액)',av.vc)
   :ln('= 가용 자금',av.fa,' elt blu')+ln('− 변동지출 (모든 계좌)',av.vs))+
   (av.fv?`<div class="eln xl"><span class="sub">${esc(fn)}에서 쓴 ${won(av.fv)}은 연간 수입으로 내는 돈이라 빼지 않았습니다.</span></div>`:'')+
   ln('= 가용 자금 잔액',left,' elt grn'+(left<0?' minus':''))+
-  (av.ch?ln('= 충전 계좌 잔액',av.lc,' grn'+(av.lc<0?' minus':''))+C.map(c=>sb(`${esc(c.n)} <small>${c.net.toLocaleString('ko-KR')} − ${c.s.toLocaleString('ko-KR')}</small>`,c.net-c.s)).join(''):'')}
+  (C.length?ln('= 충전 계좌 잔액',av.lc,' grn'+(av.lc<0?' minus':''))+C.map(c=>sb(`${esc(c.n)} <small>${c.net.toLocaleString('ko-KR')} − ${c.s.toLocaleString('ko-KR')}</small>`,c.net-c.s)).join(''):'')}
  $('spBar').style.width=(av.fa>0?Math.max(0,Math.min(100,left/av.fa*100)):0)+'%';
  $('chips').innerHTML=splitCats(cats,c=>`<button type="button" data-ci="${cats.indexOf(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`);
  $('mLabel').textContent=(vy!==Y?vy+'년 ':'')+vm+'월 분류별 합계';
@@ -1034,10 +1078,58 @@ function spendView(){
  const csb=i=>{const c=cats[i];return`<button type="button" class="cs" data-si="${i}" aria-pressed="${sel.has(c)}"><span class="ck"></span><span class="cn">${esc(c)}</span><span class="cb"><i style="width:${total?sums[i]/total*100:0}%;background:${catColor(i)}"></i></span><span class="num">${won(sums[i])}</span></button>`};
  $('catSums').innerHTML=[[1,'필수'],[0,'조절 가능']].map(([g,nm])=>{const I=cats.map((c,i)=>i).filter(i=>S.ess.includes(cats[i])===!!g);if(!I.length)return'';const gs=I.reduce((s,i)=>s+sums[i],0),on=I.every(i=>sel.has(cats[i]));
   return`<div class="cg"><button type="button" class="gh" data-g="${g}" aria-pressed="${on}"><span>${nm}</span><span class="num">${won(gs)}</span></button>${I.map(csb).join('')}</div>`}).join('');
+ fillView();
  const L=VA.filter(x=>!sel.size||sel.has(x.c)).sort((a,b)=>b.d-a.d||a.o-b.o);
  $('listLabel').textContent=sel.size?'선택한 분류 변동 지출':'변동 지출';
  $('spList').innerHTML=L.map(x=>`<button type="button" class="li${x.p?' pl':''}" data-sp="${esc(x.id)}"><div class="d">${x.m}월<b>${x.d}</b></div><div class="t">${esc(x.c)}${x.p?' <span class="pill plan">예정</span>':''}<small>${esc(x.t||' ')}</small></div><div class="fr"><div class="a num">${x.p?'':'−'}${won(x.a)}</div><div class="fe">${x.pm?`<span class="pill">${esc(x.pm)}</span>`:''}</div></div></button>`).join('')||'<div class="li">기록이 없습니다</div>';
 }
+/* ── 채움: 고르기 표(보내는 계좌 | 받는 계좌), 안내 줄, 내역, 입력·수정 ── */
+let smode='spend',flSt=null,flId=null,flSrc=null,flArm=false,flSt2=null;
+const flDef=()=>{const s=salEnv()||S.envs[0],ok=e=>e&&s&&e.id!==s.id,L=S.lastFill||{};
+ const from=envById(L.from)?L.from:s?s.id:'',to=envById(L.to)&&L.to!==from?L.to:(S.envs.find(e=>ok(e)&&e.id!==from&&S.fixed.some(x=>envOf(x)===e.id&&isTr(x)))||S.envs.find(e=>e.id!==from)||{}).id||'';return{from,to}};
+/* 지워진 계좌를 고르고 있으면 다시 고름 */
+const flOk=st=>st&&envById(st.from)&&envById(st.to)&&st.from!==st.to;
+function flDraw(st,pick,note){const col=(k,nm,c)=>`<div class="cgx ${c}" role="group" aria-label="${nm}"><span class="cgh">${nm}</span>${S.envs.map(e=>`<button type="button" data-fk="${k}" data-fi="${e.id}" aria-pressed="${st[k]===e.id}">${esc(e.n)}</button>`).join('')}</div>`;
+ const h=col('from','보내는 계좌','ln0')+col('to','받는 계좌','');if($(pick).innerHTML!==h)$(pick).innerHTML=h;
+ const a=envById(st.from),b=envById(st.to);
+ $(note).textContent=S.envs.length<2?'옮길 계좌가 없습니다. 설정 탭의 계좌 목록에서 계좌를 추가해 주세요.':!flOk(st)?'보내는 계좌와 받는 계좌를 서로 다르게 골라 주세요.':
+  `${a.n} → ${b.n}. 소비로 세지 않습니다. `+(a.k==='sal'&&b.k==='allow'?'남는 돈이 가는 계좌라 이미 계획에 들어 있어, 잔액 숫자는 그대로입니다.':S.fixed.some(x=>envOf(x)===b.id&&isTr(x))?'고정지출에 넣어 둔 매달 이체는 빼고, 따로 더 보낸 돈만 적어 주세요.':'')}
+/* 한쪽에서 고른 계좌가 반대쪽과 같으면 서로 맞바꿈 */
+const flTap=(st,e)=>{const b=e.target.closest('[data-fk]');if(!b)return false;const k=b.dataset.fk,o=k==='from'?'to':'from',v=b.dataset.fi;if(st[o]===v)st[o]=st[k];st[k]=v;return true};
+function fillView(){if(!flOk(flSt))flSt=flDef();
+ const f=smode==='fill';$('flOnly').hidden=!f;$('spOnly').hidden=f;$('spQ').textContent=f?'얼마 채우셨어요?':'얼마 쓰셨어요?';$('spGo').textContent=f?'채움 기록하기':'기록하기';
+ document.querySelectorAll('#spSw [data-sm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sm===smode)));
+ if(f)flDraw(flSt,'flPick','flNote');
+ const L=fillsOf(vy,vm).sort((a,b)=>b.d-a.d||(b.id>a.id?1:-1));$('flBox').hidden=!L.length;
+ $('flLabel').innerHTML=`채움 내역 <small class="hsub">(소비 아님 · 합계 ${won(L.reduce((s,x)=>s+x.a,0))})</small>`;
+ $('flList').innerHTML=L.map(x=>`<button type="button" class="li" data-fl="${esc(x.id)}"><div class="d">${x.m}월<b>${x.d}</b></div><div class="t"><b>${esc(envName(flEnv(x.from)))} → ${esc(envName(flEnv(x.to)))}</b>${x.t?`<small>${esc(x.t)}</small>`:''}</div><div class="a num">${won(x.a)}</div></button>`).join('')}
+$('spSw').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b)return;smode=b.dataset.sm;fillView();if(smode==='spend')document.querySelectorAll('.chips.pgrid').forEach(alignPg)});
+$('flPick').addEventListener('click',e=>{if(flTap(flSt,e))flDraw(flSt,'flPick','flNote')});
+$('flPick2').addEventListener('click',e=>{if(flTap(flSt2,e))flDraw(flSt2,'flPick2','flNote2')});
+const ymd=v=>{const[y,m,d]=v.split('-').map(Number);return{y,m,d}};
+/* 새 채움 기록 (지출 탭 입력 칸에서) */
+function addFill(a){const ds=$('spDate').value||todayStr();if(ds>todayStr()){toast('앞으로의 날짜는 고를 수 없습니다');return}
+ if(!flOk(flSt)){toast('보내는 계좌와 받는 계좌를 골라 주세요');return}
+ const x={id:nid('m'),...ymd(ds),a,from:flSt.from,to:flSt.to,t:$('spMemo').value.trim()};(S.fills=S.fills||[]).push(x);S.lastFill={from:x.from,to:x.to};persist();
+ vy=x.y;vm=x.m;setAmt(0);$('spMemo').value='';resetDate();renderAll();toast(`${envName(x.to)}에 ${won(a)} 채웠습니다`)}
+/* 채움 수정 창. src가 있으면 그 지출 기록을 채움으로 바꾸는 중 (저장할 때 지출 기록을 지움) */
+function openFl(x,src){flId=src?null:x.id;flSrc=src||null;flArm=false;flSt2={from:flEnv(x.from),to:x.to?flEnv(x.to):''};
+ $('flTitle').textContent=src?'채움으로 바꾸기':'채움 수정';$('flDel').hidden=!!src;$('flDel').textContent='이 채움 삭제';
+ $('flAmt').value=x.a?x.a.toLocaleString('ko-KR'):'';$('flDate').value=x.y+'-'+z2(x.m)+'-'+z2(x.d);$('flDate').max=todayStr();$('flMemo').value=x.t||'';
+ flDraw(flSt2,'flPick2','flNote2');$('flSheet').hidden=false;$('flForm').scrollTop=0;$('flForm').focus({preventScroll:true})}
+const closeFl=()=>{$('flSheet').hidden=true;const b=flId&&document.querySelector(`#flList [data-fl="${CSS.escape(flId)}"]`);flId=flSrc=null;b&&b.focus()};
+$('flList').addEventListener('click',e=>{const b=e.target.closest('[data-fl]'),x=b&&S.fills.find(x=>x.id===b.dataset.fl);if(x)openFl(x)});
+$('flClose').addEventListener('click',closeFl);
+$('flSheet').addEventListener('click',e=>{if(e.target===$('flSheet'))closeFl()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('flSheet').hidden)closeFl()});
+$('flForm').addEventListener('submit',e=>{e.preventDefault();const a=digits($('flAmt').value),ds=$('flDate').value,src=flSrc;
+ if(!a){toast('금액을 넣어 주세요');return}if(!ds||ds>todayStr()){toast(ds?'앞으로의 날짜는 고를 수 없습니다':'날짜를 확인해 주세요');return}
+ if(!flOk(flSt2)){toast('받는 계좌를 골라 주세요');return}
+ const v={...ymd(ds),a,from:flSt2.from,to:flSt2.to,t:$('flMemo').value.trim()};
+ if(src){(S.fills=S.fills||[]).push({id:nid('m'),...v});spends=spends.filter(x=>x.id!==src);saveSp()}else{const x=S.fills.find(x=>x.id===flId);if(!x)return;Object.assign(x,v)}
+ persist();vy=v.y;vm=v.m;renderAll();closeFl();toast(src?'채움으로 바꿨습니다. 소비 합계에서 빠졌습니다':'채움을 고쳤습니다')});
+$('flDel').addEventListener('click',e=>{if(!flArm){flArm=true;e.target.textContent='한 번 더 누르면 삭제합니다';setTimeout(()=>{flArm=false;e.target.textContent='이 채움 삭제'},3000);return}
+ S.fills=S.fills.filter(x=>x.id!==flId);persist();renderAll();closeFl();toast('채움을 삭제했습니다')});
 $('quick').innerHTML=[5000,10000,50000,100000,1000000].map(v=>`<button type="button" data-q="${v}">+${v>=10000?v/10000+'만':v/1000+'천'}</button>`).join('');
 const amtVal=()=>parseInt($('spAmt').value.replace(/\D/g,''),10)||0;
 const setAmt=v=>{$('spAmt').value=v?v.toLocaleString('ko-KR'):'';$('spGo').disabled=!v};
@@ -1084,14 +1176,14 @@ $('catSums').addEventListener('click',e=>{const h=e.target.closest('[data-g]');i
  const b=e.target.closest('[data-si]');if(!b)return;const c=cats[+b.dataset.si];sel.has(c)?sel.delete(c):sel.add(c);spendView()});
 $('selAll').addEventListener('click',()=>{sel=sel.size?new Set():new Set(cats);spendView()});
 $('mPrev').addEventListener('click',()=>{vm--;if(vm<1){vm=12;vy--}spendView()});
-const maxM=()=>Math.max(Y*12+M,...spends.map(x=>x.y*12+x.m));
+const maxM=()=>Math.max(Y*12+M,...spends.map(x=>x.y*12+x.m),...(S.fills||[]).map(x=>x.y*12+x.m));
 $('mNext').addEventListener('click',()=>{if(vy*12+vm>=maxM())return;vm++;if(vm>12){vm=1;vy++}spendView()});
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1600)};
 const z2=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+z2(t.getMonth()+1)+'-'+z2(t.getDate())};
 const resetDate=()=>{$('spDate').value=todayStr();$('spDate').max=todayStr()};resetDate();
 $('spToday').addEventListener('click',resetDate);
-$('spForm').addEventListener('submit',e=>{e.preventDefault();const a=amtVal();if(!a)return;
+$('spForm').addEventListener('submit',e=>{e.preventDefault();const a=amtVal();if(!a)return;if(smode==='fill'){addFill(a);return}
  let [y,m,d]=($('spDate').value||todayStr()).split('-').map(Number);
  if($('spDate').value>todayStr()){toast('앞으로의 날짜는 고를 수 없습니다');return}
  const pm=$('spPay').value;S.lastPm=pm;persist();spends.push({id:nid('u'),y,m,d,c:cat,a,pm,t:$('spMemo').value.trim(),o:topOf(y*10000+m*100+d)});saveSp();
@@ -1118,6 +1210,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeEd()
 const move=dir=>{const r=edRec();if(!r)return;const L=dayList(dk(r)),i=L.indexOf(r),j=i+dir;if(j<0||j>=L.length)return;
  L.splice(i,1);L.splice(j,0,r);L.forEach((x,k)=>x.o=k);saveSp();spendView();edPos()};
 $('edUp').addEventListener('click',()=>move(-1));$('edDown').addEventListener('click',()=>move(1));
+$('edToFl').addEventListener('click',()=>{const r=edRec();if(!r)return;const v=$('edDate').value;
+ const x={...ymd(v||todayStr()),a:digits($('edAmt').value),from:pmEnv($('edPay').value),to:'',t:$('edMemo').value.trim()},id=r.id;closeEd();openFl(x,id)});
 $('edForm').addEventListener('submit',e=>{e.preventDefault();const r=edRec();if(!r)return;
  const a=parseInt($('edAmt').value.replace(/\D/g,''),10)||0;if(!(a>0)){toast('금액을 넣어 주세요');return}
  const pl=$('edPlan').checked,ds=$('edDate').value;if(!ds||(!pl&&ds>todayStr())){toast(ds?'앞으로의 날짜는 지출 예정으로만 넣을 수 있습니다':'날짜를 확인해 주세요');return}
@@ -1296,7 +1390,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-129'
+const VER='12.20-130'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
