@@ -237,13 +237,23 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .chg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:.6em;align-items:baseline;font-size:12.5px;color:var(--mut);padding-left:8px}.chg>.num{text-align:right}.chg small{font-size:11px;font-variant-numeric:tabular-nums}
 .plk[hidden]{display:none}.edh{align-items:center}.edh h3{flex:1}
 #spList{user-select:none;-webkit-user-select:none}#spList .li{-webkit-touch-callout:none}#spList .li.drag{background:var(--s2);border-radius:12px;box-shadow:0 8px 24px var(--shade);position:relative;z-index:2;opacity:1;will-change:transform}.lbe .sub{margin:0!important}.lbe .link{min-height:36px}.f .lbe+select+.chips.sc,.sbox .lbe+select+.chips.sc{margin-top:0}
-.dayamt{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 12px}.note.tip{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:var(--s2);line-height:1.5}.edhost .note.tip{background:var(--s1)}
+.dayamt{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:0 12px}.note.tip{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:var(--s2);line-height:1.5}.edhost .note.tip{background:var(--s1)}
 .gseg{background:var(--s2);margin:10px 0 6px}.gseg button{font-size:13px;min-height:36px;padding:6px 2px;white-space:nowrap;letter-spacing:-.2px}.gseg button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}
 .gpk{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;padding:8px 2px;text-align:left}.gpk .ck{flex:none}.gpk .gpn{flex:1}.gpk[aria-pressed=true] .ck{background:var(--rose);border-color:var(--rose);box-shadow:inset 0 0 0 3px var(--s1)}
 #v-fixed .fxg{--fx:14px}#v-fixed .fxg>span{white-space:nowrap;flex-wrap:nowrap}#v-fixed .fxg>.fn,#v-fixed .fxg>.fa,#v-fixed .fxg>.fd.t{font-size:var(--fx)}#v-fixed .fxg>.fd{font-size:calc(var(--fx)*.9);padding-right:6px}#v-fixed .fxg>.fp,#v-fixed .fxg>.ft{font-size:max(9.5px,calc(var(--fx)*.79))}
 .fxg.fx5{grid-template-columns:auto minmax(0,1fr) auto auto auto}.fxg.fx5>.h:nth-child(3){justify-content:flex-start}.fxg.fx5>.h:nth-child(4){padding-right:8px}.fxg.fx5>.h:nth-child(5){justify-content:flex-end;padding-right:3px}.fxg>.ft{color:var(--mut);padding-right:8px;letter-spacing:-.2px}
 .fnt{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}.fxg.ms .fnt{flex:none;overflow:visible}
 #edit .eg .fxe.sm .ein{width:80px;padding:0 6px}#edit .eg .fxe.sm .ein.day{width:32px}#edit .eg .fxe.sm .fxi{gap:3px}#edit .eg .fxe.sm .del{width:26px}
+/* 날짜별·유형별 구분 색 */
+:root{--cdt:#7db4ff;--cty:#f6c177}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--cdt:#1d5fd0;--cty:#a05a00}}:root[data-mode=light]{--cdt:#1d5fd0;--cty:#a05a00}
+.seg .cdt,.seg .cdt[aria-pressed=true],.typebars .cdt{color:var(--cdt)}.seg .cty,.seg .cty[aria-pressed=true],.typebars .cty{color:var(--cty)}.typebars .cdt,.typebars .cty{font-weight:600}
+/* 고정 지출 목록: 한 줄에 최대한 크게 */
+#fixList .fxc{padding:12px 6px;margin:0 -10px}#v-fixed .fxg.fx5>.fn.ftr{font-weight:500}#v-fixed .fxg.fx5>.ft,#v-fixed .fxg.fx5>.fp{font-size:calc(var(--fx)*.9);letter-spacing:-.03em;padding-right:6px}#v-fixed .fxg.fx5>.fn{letter-spacing:-.03em}#v-fixed .fxg.fx5>.fd{font-size:calc(var(--fx)*.92);letter-spacing:-.03em;padding-left:2px;padding-right:5px}#v-fixed .fxg.fx5>.fa{padding-right:2px;letter-spacing:-.02em}#v-fixed .fxg.fx5>.h{font-size:12px;letter-spacing:-.03em}
+/* 고정지출 고르기 표: 지출 탭의 지출 유형(가운데 굵은 선·글자 가운데)·결제 방법 표와 같은 모양 */
+.chips.pgrid.pty button{text-align:center;padding-left:6px}.chips.pgrid.pty .pcol+.pcol{border-left:3px solid #9ca3af}
+.chips.pgrid.pmv{grid-template-columns:repeat(3,1fr)}.chips.pgrid.pmv button{text-align:center;padding:6px 2px!important;margin:0;border-bottom:0}.chips.pgrid.pmv button+button{border-left:1px solid var(--line)}.pmv small{display:block;font-size:12px;letter-spacing:-.05em;font-weight:400;opacity:.8}
+:is(#fixForm,#fsForm) .lbr{--lb:1}:is(#fixForm,#fsForm) .lbr>*{white-space:nowrap;flex:none;font-size:calc(14px*var(--lb))}:is(#fixForm,#fsForm) .lbr{min-height:36px}#fixForm>.edhost{grid-column:1/-1}
+#fxGo{font:600 14px Pretendard,sans-serif;min-height:40px;margin-top:12px;border-radius:12px}#fxCancel{font-size:14px;min-height:40px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -319,12 +329,12 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
   <h2>고정지출</h2>
   <div id="fxSw">
   <div class="seg" role="group" aria-label="보기 방식">
-    <button type="button" id="byDate" aria-pressed="true">날짜별</button>
-    <button type="button" id="byType" aria-pressed="false">유형별</button>
+    <button type="button" id="byDate" class="cdt" aria-pressed="true">날짜별</button>
+    <button type="button" id="byType" class="cty" aria-pressed="false">유형별</button>
   </div>
   <p class="note" style="margin:-6px 0 10px;text-align:center;font-size:11px">좌우로 밀어도 바뀝니다 · 아래 목록은 늘 일자순입니다</p>
   <div class="card" style="margin-bottom:12px">
-    <div class="row"><span class="sub">매달 자동 반복</span><span class="num" id="fixTotal" style="font-weight:600"></span></div><p class="note" id="fixMvNote" style="margin:2px 0 0;font-size:12px"></p>
+    <div class="row"><span class="sub">매달 자동 반복되는 고정지출</span><span class="num" id="fixTotal" style="font-weight:600"></span></div><p class="note" id="fixMvNote" style="margin:2px 0 0;font-size:12px"></p>
     <div class="seg gseg" id="gSeg" role="group" aria-label="그래프에 넣을 돈"><button type="button" data-ga="0">직접 운용하는 돈만</button><button type="button" data-ga="1">전체</button></div>
     <div class="typebars" id="typebars"></div>
     <p class="note" id="gNote" style="margin:4px 0 0;font-size:12px"></p>
@@ -340,14 +350,24 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
     <input class="w" id="fxName" placeholder="항목 이름 (예: 정수기 렌탈)" required>
     <div class="w dayamt"><div class="unit"><input id="fxDay" type="number" min="1" max="31" inputmode="numeric" placeholder="매달 며칠" aria-label="매달 며칠" required><span>일</span></div>
     <div class="unit"><input class="money" id="fxAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="금액" required><span>원</span></div></div>
-    <div class="w lbe"><span class="sub" id="fxEnvL">돈이 빠져나가는 계좌</span><button type="button" class="link" id="evEditBtn" aria-expanded="false" aria-label="계좌 편집">편집</button></div><select class="w" id="fxEnv" data-chips aria-label="계좌"></select>
+    <div class="w lbe lbr"><span class="sub" id="fxEnvL">돈이 빠져나가는 계좌</span><button type="button" class="link" id="evEditBtn" aria-expanded="false">돈이 빠져나가는 계좌 편집</button></div>
+    <div class="w edhost" id="fxEvHost"></div>
+    <select class="w" id="fxEnv" data-chips aria-label="계좌"></select>
+    <div class="w lbe lbr"><span class="sub">결제 방법</span><button type="button" class="link" id="pyEditBtn" aria-expanded="false">결제 방법 편집</button></div>
+    <div class="w edhost" id="fxPyHost"></div>
+    <select class="w" id="fxPay" data-chips aria-label="결제 방법"></select>
+    <div class="w lbe lbr"><span class="sub">지출 유형</span><button type="button" class="link" id="ftEditBtn" aria-expanded="false">지출 유형 편집</button></div>
+    <div class="w edhost" id="fxFtHost"></div>
+    <select class="w" id="fxType" data-chips aria-label="지출 유형"></select>
+    <div class="w lbe lbr"><span class="sub">돈의 성격</span></div><select class="w" id="fxMv" data-chips aria-label="돈의 성격"><option value="0">쓴 돈 (지출)</option><option value="1">옮긴 돈 (충전·이체)</option><option value="2">보내는 돈 (가족 생활비 등)</option></select><p class="note w" style="margin:8px 0 0">쓴 돈은 그 계좌에서 나가는 지출입니다. 옮긴 돈은 급여 계좌에서 내 다른 계좌로 보내는 충전·이체라 받는 계좌의 들어올 돈에만 넣고 쓴 돈으로 세지 않습니다. 보내는 돈은 가족 생활비처럼 받는 날 바로 남에게 보내는 돈으로, 쓴 돈에 넣되 급여 계좌 흐름에서는 이름 옆에 (+만 원 단위 금액)으로 따로 적습니다.</p>
+    <button class="go w" type="submit" id="fxGo">고정 지출 항목으로 등록</button>
+    <button type="button" class="ghost w" id="fxCancel" hidden>수정 취소</button>
     <div class="w" id="evEdit" hidden>
       <div id="evRows"></div>
       <div class="er"><input class="memo" id="evNewN" placeholder="새 계좌 이름 (예: 충전 계좌)" autocomplete="off" maxlength="14" style="margin:0"></div>
       <div class="er" style="border-top:0;padding-top:0"><input class="memo num money" id="evNewA" type="text" inputmode="numeric" autocomplete="off" placeholder="매월 1일 이체 금액 (없으면 비워 두기)" style="margin:0"><button type="button" class="addc" id="evAdd">추가</button></div>
       <p class="note" style="margin-top:6px">≡ 를 끌어 순서를 바꾸고, 이름을 고칠 수 있습니다. 계좌 금액은 고정지출 탭에서 그 계좌를 고른 항목으로 정해집니다. 계좌의 역할(급여·변동지출·연간)은 설정 탭 → 계좌 목록에서 고릅니다. 계좌를 지우면 해당 계좌의 금액은 급여 계좌(없으면 첫 계좌)로 옮겨집니다.</p>
     </div>
-    <div class="w lbe"><span class="sub">결제 방법</span><button type="button" class="link" id="pyEditBtn" aria-expanded="false" aria-label="결제 방법 편집">편집</button></div><select class="w" id="fxPay" data-chips aria-label="결제 방법"></select>
     <div class="w" id="pyEdit" hidden>
       <p class="note tip">이체되는 계좌별로 표시하면 구분이 쉽고, 카드도 회사나 종류별로 표시하면 구분이 쉬워집니다. (예: 이체 (급여), 카드 (지역사랑))</p>
       <div id="pyRows"></div>
@@ -356,15 +376,11 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
       <button type="button" class="link" id="pyEvBtn" aria-expanded="false">계좌 목록 편집</button>
       <div class="edhost" id="pyEvHost"></div>
     </div>
-    <div class="w lbe"><span class="sub">지출 유형</span><button type="button" class="link" id="ftEditBtn" aria-expanded="false" aria-label="지출 유형 편집">편집</button></div><select class="w" id="fxType" data-chips aria-label="지출 유형"></select>
     <div class="w" id="ftEdit" hidden>
       <div id="ftRows"></div>
       <div class="er"><input class="memo" id="ftNew" placeholder="새 지출 유형 이름 (예: 대출)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="ftAdd">추가</button></div>
       <p class="note" style="margin-top:6px">≡ 손잡이를 끌거나 ▲▼로 순서를 바꾸고, 이름을 고치면 그 유형의 항목도 함께 바뀝니다. 유형을 지우면 그 항목은 기타로 옮겨집니다.</p>
     </div>
-    <span class="sub w cl">돈의 성격</span><select class="w" id="fxMv" data-chips aria-label="돈의 성격"><option value="0">쓴 돈 (지출)</option><option value="1">옮긴 돈 (충전·이체)</option><option value="2">보내는 돈 (가족 생활비 등)</option></select><p class="note w" style="margin:8px 0 0">쓴 돈은 그 계좌에서 나가는 지출입니다. 옮긴 돈은 급여 계좌에서 내 다른 계좌로 보내는 충전·이체라 받는 계좌의 들어올 돈에만 넣고 쓴 돈으로 세지 않습니다. 보내는 돈은 가족 생활비처럼 받는 날 바로 남에게 보내는 돈으로, 쓴 돈에 넣되 급여 계좌 흐름에서는 이름 옆에 (+만 원 단위 금액)으로 따로 적습니다.</p>
-    <button class="go w" type="submit" id="fxGo">고정 지출 항목으로 등록</button>
-    <button type="button" class="ghost w" id="fxCancel" hidden>수정 취소</button>
   </form>
   <h3 class="hu" id="upHead">다가오는 지출<small class="hunit">금액 단위: 원</small></h3>
   <div id="upcoming"></div>
@@ -513,10 +529,16 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
     <label class="sub" for="fsDay">매달 며칠</label><div class="unit" style="margin-top:4px"><input class="memo num" id="fsDay" type="text" inputmode="numeric" autocomplete="off"><span>일</span></div>
     <p class="note" id="fsMvDay" style="margin:6px 2px 0" hidden></p>
     <label class="sub" for="fsAmt">금액</label><div class="unit" style="margin-top:4px"><input class="memo num money" id="fsAmt" type="text" inputmode="numeric" autocomplete="off"><span>원</span></div>
-    <div class="lbe"><span class="sub" id="fsEnvL">돈이 빠져나가는 계좌</span><button type="button" class="link" id="fsEvBtn" aria-expanded="false" aria-label="계좌 편집">편집</button></div><select class="memo" id="fsEnv" data-chips aria-label="계좌"></select><div id="fsEvHost" class="edhost"></div>
-    <div class="lbe"><span class="sub">결제 방법</span><button type="button" class="link" id="fsPyBtn" aria-expanded="false" aria-label="결제 방법 편집">편집</button></div><select class="memo" id="fsPay" data-chips aria-label="결제 방법"></select><div id="fsPyHost" class="edhost"></div>
-    <div class="lbe"><span class="sub">지출 유형</span><button type="button" class="link" id="fsFtBtn" aria-expanded="false" aria-label="지출 유형 편집">편집</button></div><select class="memo" id="fsType" data-chips aria-label="지출 유형"></select><div id="fsFtHost" class="edhost"></div>
-    <span class="sub">돈의 성격</span><select class="memo" id="fsMv" data-chips aria-label="돈의 성격"><option value="0">쓴 돈 (지출)</option><option value="1">옮긴 돈 (충전·이체)</option><option value="2">보내는 돈 (가족 생활비 등)</option></select>
+    <div class="lbe lbr"><span class="sub" id="fsEnvL">돈이 빠져나가는 계좌</span><button type="button" class="link" id="fsEvBtn" aria-expanded="false">돈이 빠져나가는 계좌 편집</button></div>
+    <div class="edhost" id="fsEvHost"></div>
+    <select class="memo" id="fsEnv" data-chips aria-label="계좌"></select>
+    <div class="lbe lbr"><span class="sub">결제 방법</span><button type="button" class="link" id="fsPyBtn" aria-expanded="false">결제 방법 편집</button></div>
+    <div class="edhost" id="fsPyHost"></div>
+    <select class="memo" id="fsPay" data-chips aria-label="결제 방법"></select>
+    <div class="lbe lbr"><span class="sub">지출 유형</span><button type="button" class="link" id="fsFtBtn" aria-expanded="false">지출 유형 편집</button></div>
+    <div class="edhost" id="fsFtHost"></div>
+    <select class="memo" id="fsType" data-chips aria-label="지출 유형"></select>
+    <div class="lbe lbr"><span class="sub">돈의 성격</span></div><select class="memo" id="fsMv" data-chips aria-label="돈의 성격"><option value="0">쓴 돈 (지출)</option><option value="1">옮긴 돈 (충전·이체)</option><option value="2">보내는 돈 (가족 생활비 등)</option></select>
     <button class="go" type="submit">저장</button>
     <button type="button" class="ghost" id="fsDel">이 항목 삭제</button>
   </form>
@@ -952,17 +974,17 @@ const gOut=x=>Array.isArray(S.gx)?S.gx.includes(x.id):isLvx(x);
 function gRows(){$('gRowsB').innerHTML=fixed().filter(x=>!isTr(x)).map(x=>`<button type="button" class="gpk" data-gx="${x.id}" aria-pressed="${gOut(x)}"><span class="ck"></span><span class="gpn">${x.d}일 ${esc(x.n)}</span><span class="num">${x.a.toLocaleString('ko-KR')}</span></button>`).join('')||'<p class="note">등록된 고정지출이 없습니다</p>'}
 function fixedView(){effDays();
  const F=fixed();
- $('fixTotal').textContent=won(fixTotal());$('fixMvNote').textContent=mvTotal()?`다른 계좌로 옮기는 돈 ${won(mvTotal())}은 뺐습니다 (옮기는 날 목록 참고)`:'';
+ $('fixTotal').textContent=won(fixTotal());$('fixMvNote').textContent=mvTotal()?`다른 계좌로 옮기는 돈 ${won(mvTotal())}은 뺐습니다 (아래 옮기는 날 · 자동 계산의 목록 참고)`:'';
  /* 그래프에서 따로 빼서 볼 항목: S.gx(고른 항목 id)가 없으면 '보내는 돈'. S.gAll이면 빼지 않고 전체를 막대로. 그래프에만 쓰고 다른 계산에는 영향 없음 */
  const NT=F.filter(x=>!isTr(x)),out=x=>!S.gAll&&gOut(x),sm=L=>L.reduce((s,x)=>s+x.a,0),man=v=>(v/10000).toLocaleString('ko-KR',{maximumFractionDigits:1});
  /* 날짜별 보기: 고정지출이 나가는 날마다 얼마인지 막대로. 유형별 보기: 지출 유형별 */
  const rows=(mode==='date'?[...new Set(NT.map(x=>x.d))].map(d=>[d+'일',NT.filter(x=>x.d===d)]):S.ftypes.map(t=>[t,NT.filter(x=>x.t===t)])).map(([n,L])=>[n,sm(L.filter(x=>!out(x))),sm(L.filter(out))]).filter(r=>r[1]+r[2]>0),mx=Math.max(1,...rows.map(r=>r[1]));
- $('typebars').innerHTML=rows.map(([n,a,l])=>`<div><span>${esc(n)}</span><span class="tbw"><i style="width:${a/mx*100}%;flex:0 1 auto;min-width:4px"></i>${l?`<small class="lvn">(+${man(l)})</small>`:''}</span><span class="num">${won(a)}</span></div>`).join('');
+ $('typebars').innerHTML=rows.map(([n,a,l])=>`<div><span class="${mode==='date'?'cdt':'cty'}">${esc(n)}</span><span class="tbw"><i style="width:${a/mx*100}%;flex:0 1 auto;min-width:4px"></i>${l?`<small class="lvn">(+${man(l)})</small>`:''}</span><span class="num">${won(a)}</span></div>`).join('');
  {const O=NT.filter(gOut),so=sm(O);document.querySelectorAll('#gSeg [data-ga]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.ga==='1')===!!S.gAll)));
   $('gNote').textContent=S.gAll?'따로 볼 돈까지 모두 막대에 넣었습니다.':so?`직접 운용하는 돈 ${won(sm(NT)-so)}. (+숫자)는 따로 뺀 돈(만 원)입니다: ${O.length>3?O.slice(0,3).map(x=>x.n).join(', ')+` 외 ${O.length-3}건`:O.map(x=>x.n).join(', ')}`:'가족에게 보내는 돈, 적금처럼 따로 볼 항목을 고르면 막대에서 빼고 (+숫자)로 적습니다.';
   if(!$('gPick').hidden)gRows()}
  /* 목록은 늘 일자순 한 줄 표(한 grid라 칸이 맞음): 날짜 | 항목 | 분류 | 결제 방법 | 금액. 줄을 누르면 고치기 */
- const fr=x=>{const c=fd(x)>D?' pl':' dn',a=`data-fe="${x.id}"`;return`<span class="fd${c}" ${a}>${xd(x)}일</span><span class="fn${c}${isTr(x)?' ftr':''}" ${a}><span class="fnt">${esc(x.n)}</span></span><span class="ft${c}" ${a}>${esc(x.t||'')}</span><span class="fp${c}" ${a}>${esc(x.pm||'이체')}</span><span class="fa num${c}" ${a}>${x.a.toLocaleString('ko-KR')}</span>`};
+ const fr=x=>{const c=fd(x)>D?' pl':' dn',a=`data-fe="${x.id}"`;return`<span class="fd${c}" ${a}>${xd(x)}일</span><span class="fn${c}${isTr(x)?' ftr':''}" ${a}><span class="fnt">${esc(x.n)}</span></span><span class="ft${c}" ${a}><span class="fnt">${esc(x.t||'')}</span></span><span class="fp${c}" ${a}><span class="fnt">${esc(x.pm||'이체')}</span></span><span class="fa num${c}" ${a}><span class="fnt">${x.a.toLocaleString('ko-KR')}</span></span>`};
  /* 옮기는 날 (자동): 급여계좌에서 각 계좌로 언제 얼마 옮기는지. 직접 넣은 옮긴 돈 항목이 있는 계좌는 그 항목대로(1일에 쓰는 계좌는 전날까지로 당김) */
  {const V=payPlan().ev.filter(e=>e.k==='out'&&e.tr).sort((p,q)=>p.at-q.at),AE=kindEnv('allow'),P=V.filter(e=>e.d0&&e.at!==e.d0),W=P.filter(e=>e.lack);
   $('mvAuto').innerHTML=V.length?`<h3 style="margin-top:4px">옮기는 날 · 자동 계산 <small class="hsub">(${esc(salN())}에서 해당 계좌로)</small></h3><p class="note" style="margin:0 0 6px">금액은 그 계좌의 고정지출${AE?`(${esc(eun(AE.n))} 변동지출에 쓸 돈)`:''}로 자동으로 맞춰집니다.</p>`+
@@ -1251,17 +1273,29 @@ function editView(){incHero();
 }
 /* 월간수입 고정지출: 제목이 길어 (일·원) 칸이 다음 줄로 넘어간 줄은 'two' — 분류를 제목 옆에 작게 붙여 두 줄(제목 / 입력칸)로 */
 function fitFxe(){document.querySelectorAll('#edit .fxe').forEach(r=>{r.classList.remove('two','sm');if(!r.offsetWidth)return;const el=r.querySelector('.el'),fi=r.querySelector('.fxi'),two=()=>fi.getBoundingClientRect().top>=el.getBoundingClientRect().bottom-2;if(two()){r.classList.add('sm');if(two()){r.classList.remove('sm');r.classList.add('two')}}})}
-/* 고정지출 탭의 표 3개: 화면 폭·화면 크기가 바뀌어도 모든 줄이 한 줄. 표마다 들어가는 가장 큰 글자(10.5~14px)를 찾고,
+/* 고정지출 탭의 표 3개: 화면 폭·화면 크기가 바뀌어도 모든 줄이 한 줄. 표마다 들어가는 가장 큰 글자를 찾고(고정 지출 목록은 fitFix),
    유난히 긴 이름은 그 이름만 조금(80%까지) 더 줄이고, 그래도 넘치면 끝을 …로 줄임 */
 const FXW={fixList:-1,mvAuto:-1,upcoming:-1};
-function fitFx(id){const g=document.querySelector('#'+id+' .fxg');if(!g||!g.clientWidth)return;FXW[id]=g.clientWidth;
+/* 고정 지출 목록(다섯 칸) 글자 맞춤: 유난히 긴 글자 몇 개 때문에 목록 전체가 작아지지 않게,
+   칸마다 보통 길이(4개 중 3개가 들어가는 폭)를 기준으로 가장 큰 글자를 찾고 그보다 긴 글자만 줄여(r배까지) 칸에 맞춤.
+   글자 폭은 크기에 비례하므로 한 번만 재고 계산으로 찾음 */
+function fitFix(g){g.style.gridTemplateColumns='';g.style.setProperty('--fx','14px');g.classList.add('ms');const C=[...g.children].slice(5),z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1,
+  k=g.getBoundingClientRect().width/g.offsetWidth,W=g.clientWidth;
+ const col=[0,1,2,3,4].map(i=>C.filter((_,j)=>j%5===i).map(c=>{const t=c.querySelector('.fnt');if(t){t.style.fontSize='';return[t,t.getBoundingClientRect().width/k/14]}const R=document.createRange();R.selectNodeContents(c);return[null,R.getBoundingClientRect().width/k/14]}));
+ const pad=[0,1,2,3,4].map(i=>{const q=getComputedStyle(C[i]);return parseFloat(q.paddingLeft)+parseFloat(q.paddingRight)}),max=col.map(L=>Math.max(...L.map(x=>x[1]))),typ=col.map(L=>L.map(x=>x[1]).sort((a,b)=>a-b)[Math.ceil(L.length*.75)-1]);
+ typ[0]=max[0];const min=z>1?.7:.76,hw=[24,24,24,48,24],wid=(f,r)=>max.map((m,i)=>Math.max(hw[i],Math.max(typ[i],m*Math.max(r,[1,0,.86,.86,.86][i]))*f*1.015)+pad[i]),fits=(f,r)=>wid(f,r).reduce((a,b)=>a+b,0)<=W;
+ const top=(lo,hi,ok)=>{if(ok(hi))return hi;for(let i=0;i<14;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}return lo};
+ const f=Math.floor(top(8,16,f=>fits(f,min))*20)/20,r=top(min,1,r=>fits(f,r)),w=wid(f,r);
+ g.style.setProperty('--fx',f+'px');g.style.gridTemplateColumns=w.map((x,i)=>i===1?'minmax(0,1fr)':x.toFixed(2)+'px').join(' ');w[1]=W-w[0]-w[2]-w[3]-w[4];
+ col.forEach((L,i)=>L.forEach(([t,m])=>{const q=(w[i]-pad[i])/(m*f*1.01);if(t&&q<1)t.style.fontSize=(Math.floor(q*100)/100)+'em'}));g.classList.remove('ms')}
+function fitFx(id){const g=document.querySelector('#'+id+' .fxg');if(!g||!g.clientWidth)return;FXW[id]=g.clientWidth;if(id==='fixList'){fitFix(g);return}
  const T=[...g.querySelectorAll('.fnt')],set=f=>g.style.setProperty('--fx',f+'px');
  g.classList.add('ms');T.forEach(t=>t.style.fontSize='');
  /* 이름마다 (칸 폭 ÷ 이름 폭) */
  const ratio=()=>T.map(t=>{const c=t.parentNode,k=c.getBoundingClientRect(),w=t.getBoundingClientRect().width;return w?(k.width-parseFloat(getComputedStyle(c).paddingRight)*(k.width/(c.offsetWidth||1)))/w:9}),ok=()=>ratio().every(r=>r>=.8);
  let lo=10.5,hi=14;set(hi);if(!ok()){set(lo);if(ok()){while(hi-lo>.1){const m=(lo+hi)/2;set(m);if(ok())lo=m;else hi=m}set(lo)}}
  const Q=ratio();g.classList.remove('ms');T.forEach((t,i)=>{if(Q[i]<1)t.style.fontSize=Math.max(.8,Math.floor(Q[i]*98)/100)+'em'})}
-const fitFxAll=()=>Object.keys(FXW).forEach(fitFx);
+const fitFxAll=()=>{Object.keys(FXW).forEach(fitFx);fitLbr();document.querySelectorAll('#v-fixed .chips.pgrid').forEach(alignPg)};
 if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(()=>Object.keys(FXW).forEach(id=>{const g=document.querySelector('#'+id+' .fxg');if(g&&g.clientWidth&&g.clientWidth!==FXW[id])fitFx(id)})));Object.keys(FXW).forEach(id=>o.observe($(id)))}
 $('edit').addEventListener('toggle',()=>fitFxe(),true);
 /* 고정지출 제목 옆 '설명': 목록이 접혀 있으면 펼치면서 함께 보여 주고, 펼쳐져 있으면 설명만 여닫음 */
@@ -1654,7 +1688,7 @@ const fxMode=x=>{fxEd=x?x.id:null;$('fxHead').textContent=x?'고정 지출 수�
  else{$('fixForm').reset();$('fxMv').value='0'}envLab()};
 $('fxCancel').addEventListener('click',()=>fxMode(null));
 /* 옮긴 돈 항목에서 고르는 계좌는 돈을 받는 계좌라 이름을 바꿔 보여 줌 */
-function envLab(){[['fxMv','fxEnvL'],['fsMv','fsEnvL']].forEach(([m,l])=>{const t=$(m).value==='1'?'돈을 받는 계좌 (옮긴 돈)':'돈이 빠져나가는 계좌';if($(l).textContent!==t)$(l).textContent=t})}
+function envLab(){[['fxMv','fxEnvL','evEditBtn'],['fsMv','fsEnvL','fsEvBtn']].forEach(([m,l,b])=>{const t=$(m).value==='1'?'돈을 받는 계좌':'돈이 빠져나가는 계좌',B=$(b),o=B.getAttribute('aria-expanded')==='true';B.dataset.l=t+' 편집';if($(l).textContent!==t){$(l).textContent=t;B.textContent=B.dataset.l+(o?' 닫기':'')}})}
 $('fxMv').addEventListener('change',envLab);$('fsMv').addEventListener('change',envLab);
 $('fixForm').addEventListener('submit',e=>{e.preventDefault();
  const v={n:$('fxName').value.trim(),t:$('fxType').value,env:$('fxEnv').value,pm:$('fxPay').value,mv:+$('fxMv').value,d:Math.min(31,Math.max(1,+$('fxDay').value||1)),a:digits($('fxAmt').value)};
@@ -1673,9 +1707,8 @@ $('fixList').addEventListener('click',e=>{const f=e.target.closest('[data-fe]');
 $('fsClose').addEventListener('click',closeFs);
 /* 수정 창 안에서 분류·결제 방법 편집: 편집 칸을 창 안으로 옮겨 와서 보여 줌 */
 const homes={};['ftEdit','pyEdit','evEdit','catEdit'].forEach(id=>{const m=document.createComment(id);$(id).before(m);homes[id]=m});
-function fsPark(){{const b=$('pyEvBtn');b.setAttribute('aria-expanded',false);b.textContent='계좌 목록 편집'}['ftEdit','pyEdit','evEdit','catEdit'].forEach(id=>{const el=$(id);if(el.parentNode.classList.contains('edhost')){homes[id].after(el);el.hidden=true}});$('spPyBtn').setAttribute('aria-expanded',false);$('edPyBtn').setAttribute('aria-expanded',false);
- $('ftEditBtn').textContent='편집';$('pyEditBtn').textContent='편집';$('ftEditBtn').setAttribute('aria-expanded',false);$('pyEditBtn').setAttribute('aria-expanded',false);
- ['catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn'].forEach(id=>{const b=$(id);b.setAttribute('aria-expanded',false);if(b.dataset.l)b.textContent=b.dataset.l});$('evEditBtn').textContent='편집';$('evEditBtn').setAttribute('aria-expanded',false)}
+function fsPark(){{const b=$('pyEvBtn');b.setAttribute('aria-expanded',false);b.textContent='계좌 목록 편집'}['ftEdit','pyEdit','evEdit','catEdit'].forEach(id=>{const el=$(id);if(el.parentNode.classList.contains('edhost')){homes[id].after(el);el.hidden=true}});
+ ['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn'].forEach(id=>{const b=$(id);b.setAttribute('aria-expanded',false);if(b.dataset.l)b.textContent=b.dataset.l})}
 $('pyEvBtn').addEventListener('click',e=>{const ev=$('evEdit');if(ev.parentNode===$('pyEvHost')){homes.evEdit.after(ev);ev.hidden=true;e.target.setAttribute('aria-expanded',false);e.target.textContent='계좌 목록 편집';return}
  $('pyEvHost').append(ev);ev.hidden=false;e.target.setAttribute('aria-expanded',true);e.target.textContent='계좌 목록 편집 닫기';evRows()});
 function fsOpenEd(id,btn,rows,host){const open=$(id).parentNode===$(host);fsPark();if(open)return;$(host).append($(id));$(id).hidden=false;btn.setAttribute('aria-expanded',true);btn.dataset.l=btn.dataset.l||btn.textContent;btn.textContent=btn.dataset.l+' 닫기';rows()}
@@ -1686,7 +1719,7 @@ $('fsEvBtn').addEventListener('click',e=>fsOpenEd('evEdit',e.target,evRows,'fsEv
 const evDel=e=>true;
 function evRows(){const L=S.envs;$('evRows').innerHTML=L.map((e,i)=>`<div class="er"><input class="memo cin" data-vr="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="계좌 이름" style="margin:0">${evDel(e)?`<button type="button" class="del" data-vd="${e.id}" aria-label="${esc(e.n)} 삭제">×</button>`:'<span class="del" aria-hidden="true"></span>'}<span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 dragSort($('evRows'),(f,t)=>{if(f!==t){const[x]=S.envs.splice(f,1);S.envs.splice(t,0,x);persist();renderAll();toast('순서를 바꿨습니다')}evRows()});
-$('evEditBtn').addEventListener('click',e=>{const o=$('evEdit').hidden;$('evEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'편집 닫기':'편집';if(o)evRows()});
+$('evEditBtn').addEventListener('click',e=>fsOpenEd('evEdit',e.target,evRows,'fxEvHost'));
 $('evRows').addEventListener('change',e=>{const id=e.target.dataset.vr;if(!id)return;const en=envById(id),nw=e.target.value.trim();if(!en)return;if(!nw){e.target.value=en.n;return}
  en.n=nw;persist();renderAll();toast('계좌 이름을 바꿨습니다')});
 $('evRows').addEventListener('click',e=>{const m=e.target.closest('[data-vm]');if(m){const i=+m.dataset.vm,j=i+ +m.dataset.dir,L=S.envs;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];persist();evRows();renderAll();
@@ -1708,7 +1741,7 @@ $('fsDel').addEventListener('click',e=>{if(!fsArm){fsArm=true;e.target.textConte
  S.fixed=S.fixed.filter(x=>x.id!==fsId);persist();renderAll();closeFs();toast('삭제했습니다')});
 function ftRows(){$('ftRows').innerHTML=S.ftypes.map((c,i)=>`<div class="er"><button type="button" class="ord" data-fm="${i}" data-dir="-1" aria-label="${esc(c)} 위로"${i?'':' disabled'}>▲</button><button type="button" class="ord" data-fm="${i}" data-dir="1" aria-label="${esc(c)} 아래로"${i<S.ftypes.length-1?'':' disabled'}>▼</button><input class="memo cin" data-fr="${i}" value="${esc(c)}" maxlength="12" aria-label="지출 유형 이름" style="margin:0"><button type="button" class="del" data-fd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 dragSort($('ftRows'),(f,t)=>{if(f!==t){const T=S.ftypes,[c]=T.splice(f,1);T.splice(t,0,c);persist();renderAll();toast('순서를 바꿨습니다')}ftRows()});
-$('ftEditBtn').addEventListener('click',e=>{const o=$('ftEdit').hidden;$('ftEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'편집 닫기':'편집';if(o)ftRows()});
+$('ftEditBtn').addEventListener('click',e=>fsOpenEd('ftEdit',e.target,ftRows,'fxFtHost'));
 $('ftRows').addEventListener('change',e=>{const i=e.target.dataset.fr;if(i===undefined)return;const T=S.ftypes,old=T[+i],nw=e.target.value.trim();
  if(!nw||nw===old||T.includes(nw)){e.target.value=old;if(nw&&nw!==old)toast('이미 있는 지출 유형입니다');return}
  T[+i]=nw;S.fixed.forEach(x=>{if(x.t===old)x.t=nw});persist();renderAll();toast(old+' → '+nw+' 로 바꿨습니다')});
@@ -1725,10 +1758,9 @@ $('ftAdd').addEventListener('click',addFt);
 $('ftNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addFt()}});
 function pyRows(){$('pyRows').innerHTML=S.pays.map((c,i)=>`<div class="er"><input class="memo cin" data-pr="${i}" value="${esc(c)}" maxlength="16" aria-label="결제 방법 이름" style="margin:0"><button type="button" class="essb" data-ps="${i}" aria-label="${esc(c)} 표에서 왼쪽·오른쪽 바꾸기">${paySide(c)?'오른쪽':'왼쪽'}</button><i class="brk"></i><span class="pyl">돈이 빠져나가는 계좌</span><select class="amon pyenv" data-pe="${i}" aria-label="${esc(c)}로 나가는 계좌">${S.envs.map(e=>`<option value="${e.id}"${pmEnv(c)===e.id?' selected':''}>${esc(e.n)}</option>`).join('')}</select><button type="button" class="del" data-pd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 dragSort($('pyRows'),(f,t)=>{if(f!==t){const T=S.pays,[c]=T.splice(f,1);T.splice(t,0,c);persist();renderAll();toast('순서를 바꿨습니다')}pyRows()});
-$('pyEditBtn').addEventListener('click',()=>{if($('pyEdit').parentNode.classList.contains('edhost'))fsPark()},true);
 $('spPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'spEdHost'));
 $('edPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'edEdHost'));
-$('pyEditBtn').addEventListener('click',e=>{const o=$('pyEdit').hidden;$('pyEdit').hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'편집 닫기':'편집';if(o)pyRows()});
+$('pyEditBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'fxPyHost'));
 $('pyRows').addEventListener('change',e=>{const i=e.target.dataset.pr;if(i===undefined)return;const T=S.pays,old=T[+i],nw=e.target.value.trim();
  if(!nw||nw===old){e.target.value=old;return}
  document.querySelectorAll('select').forEach(el=>{const o=el.selectedOptions[0];if(o&&o.value===old){o.value=nw}});
@@ -1765,12 +1797,22 @@ function syncChips(){document.querySelectorAll('select[data-chips]').forEach(sel
  if(!box||!box.classList.contains('sc')){box=document.createElement('div');box.className='chips sc'+(sel.classList.contains('w')?' w':'');box.setAttribute('role','group');box.setAttribute('aria-label',sel.getAttribute('aria-label')||'');sel.after(box);
   box.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;sel.selectedIndex=+b.dataset.i;sel.dispatchEvent(new Event('change',{bubbles:true}));syncChips()})}
  const O=[...sel.options],bt=(o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sel.selectedIndex}">${esc(o.textContent.replace(/^(계좌|결제): /,''))}</button>`,
-  pg=sel.id==='spPay'||sel.id==='edPay',
-  html=sel.id==='edCat'?splitCats(O.map(o=>o.value),v=>{const i=O.findIndex(o=>o.value===v);return bt(O[i],i)}):pg?[0,1].map(c=>`<div class="pcol">${O.map((o,i)=>o.value&&paySide(o.value)===c?bt(o,i).replace(/>([^<]*)<\/button>$/,'><span>$1</span></button>'):'').join('')}</div>`).join('')+O.map((o,i)=>o.value?'':bt(o,i).replace('<button ','<button class="pnone" ')).join(''):O.map(bt).join('');
- box.classList.toggle('split',sel.id==='edCat');box.classList.toggle('ct',sel.id==='edCat');box.classList.toggle('pgrid',pg);
- if(box.innerHTML!==html)box.innerHTML=html;if(pg)alignPg(box)});apSync('sp');if(edId)apSync('ed')}
+  sp=t=>t.replace(/>([^<]*)<\/button>$/,'><span>$1</span></button>'),
+  /* 고정지출의 고르기 표도 지출 탭과 같은 모양: 결제 방법은 왼쪽·오른쪽 줄, 계좌·지출 유형은 순서대로 두 칸씩, 돈의 성격은 세 칸 */
+  py=/^(sp|ed|fx|fs)Pay$/.test(sel.id),two=/^f[xs](Env|Type)$/.test(sel.id),ty=/^f[xs]Type$/.test(sel.id),mv=/^f[xs]Mv$/.test(sel.id),pg=py||two||mv,
+  html=sel.id==='edCat'?splitCats(O.map(o=>o.value),v=>{const i=O.findIndex(o=>o.value===v);return bt(O[i],i)}):
+   mv?O.map((o,i)=>{const[,n,m]=o.textContent.match(/^(.*?) \((.*)\)$/);return`<button type="button" data-i="${i}" aria-pressed="${i===sel.selectedIndex}">${n}<small>${m}</small></button>`}).join(''):
+   pg?[0,1].map(c=>`<div class="pcol">${O.map((o,i)=>o.value&&(py?paySide(o.value):i%2)===c?sp(bt(o,i)):'').join('')}</div>`).join('')+O.map((o,i)=>o.value?'':bt(o,i).replace('<button ','<button class="pnone" ')).join(''):O.map(bt).join('');
+ box.classList.toggle('split',sel.id==='edCat');box.classList.toggle('ct',sel.id==='edCat');box.classList.toggle('pgrid',pg);box.classList.toggle('pty',ty);box.classList.toggle('pmv',mv);
+ if(box.innerHTML!==html)box.innerHTML=html;if(pg&&!ty&&!mv)alignPg(box)});fitLbr();apSync('sp');if(edId)apSync('ed')}
+/* 제목과 편집 단추가 한 줄에 다 들어가지 않으면(화면 크기 확대) 그 줄 글자만 들어갈 만큼 줄임 */
+function fitLbr(){document.querySelectorAll('#fixForm .lbr,#fsForm .lbr').forEach(r=>{const b=r.querySelector('.link');if(!b||!r.clientWidth)return;r.style.removeProperty('--lb');
+ const k=r.getBoundingClientRect().width/r.offsetWidth,w=(r.firstElementChild.getBoundingClientRect().width+b.getBoundingClientRect().width)/k+8;if(w>r.clientWidth)r.style.setProperty('--lb',Math.floor(r.clientWidth/w*98)/100)})}
 /* 결제 방법 표: 칸(열)마다 가장 긴 이름이 가운데 오는 자리에 모든 이름의 시작을 맞춤 */
-function alignPg(box){if(!box.offsetWidth)return;box.querySelectorAll('.pcol').forEach(col=>{const C=[...col.querySelectorAll('button')];if(!C.length)return;const mw=Math.max(...C.map(b=>b.firstChild.getBoundingClientRect().width)),bw=C[0].getBoundingClientRect().width,pl=Math.max(6,(bw-mw)/2);C.forEach(b=>b.style.paddingLeft=pl+'px')})}
+function alignPg(box){if(!box.offsetWidth||box.matches('.pty,.pmv'))return;box.querySelectorAll('.pcol').forEach(col=>{const C=[...col.querySelectorAll('button')];if(!C.length)return;const bw=C[0].getBoundingClientRect().width;
+ /* 화면 크기를 키워 칸보다 긴 이름은 그 이름만 줄여 …로 잘리지 않게 함 */
+ C.forEach(b=>{const t=b.firstChild;t.style.fontSize='';const w=t.getBoundingClientRect().width,k=bw/(b.offsetWidth||1),m=bw-14*k;if(w>m)t.style.fontSize=Math.max(.7,Math.floor(m/w*100)/100)+'em'});
+ const mw=Math.max(...C.map(b=>b.firstChild.getBoundingClientRect().width)),k=bw/(C[0].offsetWidth||1),pl=Math.max(6,(bw-mw)/2/k);C.forEach(b=>b.style.paddingLeft=pl+'px')})}
 addEventListener('resize',()=>document.querySelectorAll('.chips.pgrid').forEach(alignPg));
 document.addEventListener('click',()=>setTimeout(syncChips),true);
 document.addEventListener('submit',()=>setTimeout(syncChips),true);
@@ -1810,7 +1852,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-144'
+const VER='12.20-145'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
