@@ -1038,15 +1038,15 @@ function annual(){const R0=RM[0],RE=RM[11],ym=r=>r.y+'년 '+r.m+'월';$('annTitl
  {const li=(l,r,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${r}</span></div>`,sub=(l,v,c='')=>v?li('└ '+l,(v<0?'−':'')+won(Math.abs(v)),' esub'+c):'',sg=v=>(v<0?'−':v?'+':'')+won(Math.abs(v)),
    btn=(x,on)=>`<button type="button" class="essb anr" data-anr="${x.id}" aria-pressed="${on}" aria-label="${esc(x.n)} ${on?'받음 취소':'받음으로 표시'}">${on?'받음 취소':'받음'}</button>`,
    inL=(x,on)=>`<div class="eln esub anl"><span>└ ${esc(x.n)}</span>${btn(x,on)}<span class="num">${won(x.a)}</span></div>`,
-   n=annNow(),p=proj(),dec=A().filter(x=>x.m===M&&!x.in),mi=n.got+n.sv+n.fi,mo=n.sp+n.fo,Q=n.Q,wi=n.waitL.reduce((s,x)=>s+x.a,0)+n.svLeft,bl=(n.by===Y?'':n.by+'년 ')+n.bm+'월 1일';
+   n=annNow(),p=proj(),dec=A().filter(x=>x.m===M&&!x.in),mi=n.got+n.sv+n.fi,mo=n.sp+n.fo,Q=n.Q,/* 기준일이 이번 달이면 그 뒤에 드나든 돈만 나오므로 제목에 밝힘 */af=n.has&&!n.past?'기준일 뒤에 ':'',wi=n.waitL.reduce((s,x)=>s+x.a,0)+n.svLeft,bl=(n.by===Y?'':n.by+'년 ')+n.bm+'월 1일';
   $('annualBox').innerHTML=`<div class="sub">지금 ${esc(annBk())} 잔액 (자동 계산)</div><div class="big num${n.now<0?' minus':''}">${won(n.now)}</div>
    <p class="sub" style="font-size:12px;margin:6px 0 10px">${n.has?`설정 탭 계좌 목록에 넣은 시작 금액에 ${balFrom()} 들어오고 나간 돈을 더하고 뺀 금액입니다.`:`<a class="link" href="#edit">설정 탭</a> 계좌 목록에서 ${esc(AN())}에도 '시작 금액'을 넣어 주세요. 그 전까지는 ${n.base?'예전에 넣으신 앱 설치 전 잔액에':'0원에서'} ${bl}부터 드나든 돈으로 계산합니다.`}</p>`+
    li(n.has?`시작 금액 <small>(${balDay()})</small>`:`앱 설치 전 잔액 <small>(${bl} 전)</small>`,won(n.base))+
    (n.has&&Q.L.length?`<button type="button" class="link" id="annPreBtn" aria-expanded="${annPreOn}">시작 금액에 이미 든 ${n.bm}월 항목 (${Q.PR.length}개)</button>`+(annPreOn?`<p class="sub" style="font-size:12px;margin:0 0 4px">${balDay()}까지 이미 받았거나 낸 항목은 '포함'으로 바꿔 주세요. 시작 금액에 들어 있으므로 다시 더하거나 빼지 않습니다.${Q.rec?` 그때까지 이 계좌로 쓴 기록 ${won(Q.rec)}은 자동으로 포함했습니다.`:''}</p>`+
      Q.L.map(x=>{const on=Q.PR.includes(x);return`<div class="eln esub anl"><span>└ ${esc(x.n)} <small>${x.in?'수입':'지출'}</small></span><button type="button" class="essb anr" data-anp="${x.id}" aria-pressed="${on}" aria-label="${esc(x.n)} 시작 금액에 포함">${on?'포함':'아님'}</button><span class="num">${won(x.a)}</span></div>`}).join(''):''):'')+
    (n.past?li('± 지난달까지 드나든 돈',sg(n.pin-n.pout))+sub('들어온 돈',n.pin)+sub('나간 돈',n.pout):'')+
-   li(`+ ${M}월에 들어온 돈`,sg(mi))+n.gotL.map(x=>inL(x,true)).join('')+sub('월 적립',n.sv)+sub('채움으로 받은 돈',n.fi)+
-   li(`− ${M}월에 나간 돈`,sg(-mo))+sub('이 계좌로 쓴 지출 기록',n.sp)+sub('다른 계좌로 채워 보낸 돈',n.fo)+
+   li(`+ ${af}${M}월에 들어온 돈`,sg(mi))+n.gotL.map(x=>inL(x,true)).join('')+sub('월 적립',n.sv)+sub('채움으로 받은 돈',n.fi)+
+   li(`− ${af}${M}월에 나간 돈`,sg(-mo))+sub('이 계좌로 쓴 지출 기록',n.sp)+sub('다른 계좌로 채워 보낸 돈',n.fo)+
    (n.fixN?`<div class="eln anl"><span>± 실제 잔액에 맞춘 금액</span><button type="button" class="essb anr" id="annFixUndo">되돌리기</button><span class="num">${sg(n.fix)}</span></div>`:'')+
    li(`= 지금 ${esc(annBk())} 잔액`,won(n.now),' elt'+(n.now<0?' minus':''))+
    `<button type="button" class="link" id="annFixBtn" aria-expanded="${annFixOn}">실제 잔액과 맞추기</button>`+
@@ -1712,7 +1712,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-140'
+const VER='12.20-141'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
