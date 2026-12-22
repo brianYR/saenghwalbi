@@ -199,7 +199,11 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .guide{font-size:13.5px;line-height:1.55;margin-top:8px}.guide ul{margin:4px 0 10px;padding-left:18px}.guide li{margin:2px 0}.card.demo{margin-bottom:12px;border:1px solid var(--gold)}
 .eln.blu{color:#3b82f6}.eln.grn{color:var(--teal)}.hero{padding:14px}.hero .big{font-size:30.4px}
 #spBudget .eln{padding:2px 0;font-size:13.5px}#spBudget .eln.esub{padding:0 0 0 8px;font-size:12.5px}#v-home .hero .bar{margin:6px 0 2px}
-#incBox .ir{padding:3.5px 0}#incBox .ir.ih{padding-top:0}.eln.grn.minus{color:var(--rose)}
+:is(#incBox,#outBox) .ir{padding:3.5px 0}:is(#incBox,#outBox) .ir.ih{padding-top:0}
+#outBox .ir>.num{white-space:nowrap;flex:none}#outBox .ir>span:first-child{min-width:0}#outBox .ir.is{border-top:0;color:var(--mut);font-size:13px;padding:1px 0 1px 8px}
+#outBox details{background:none;border-radius:0;margin:0}#outBox summary{min-height:0;gap:4px;cursor:pointer}#outBox summary::before{margin:0;align-self:center}#outBox summary .m{width:auto;font-weight:400;flex:1;min-width:0;text-decoration-thickness:1.5px}
+#outBox .od{background:var(--s2);background:color-mix(in srgb,var(--dusk) 8%,transparent);border-radius:10px;padding:4px 10px;margin:0 0 5px}#outBox .od .ir{border-top:0;font-size:13px;padding:2px 0}
+.eln.grn.minus{color:var(--rose)}
 #quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#quick button{padding:6px 0;font-size:14px;min-width:0}#quick button{white-space:nowrap}#edit .eg .items{padding:0 12px 6px}#edit .eg .items .er{padding:5px 0;gap:5px;font-size:14px}#edit .eg .items .epair>.er:first-child{padding:6px 0 4px}#edit .eg .items .er.esub{padding:0 0 6px!important;gap:5px;min-height:0}#edit .eg .memo{height:32px;min-height:0;font-size:14px;padding:0 10px;border-radius:10px}#edit .eg .ein{height:32px;min-height:0;font-size:14px;padding:0 8px;border-radius:10px;width:96px}#edit .eg .ein.day{width:40px;padding:0 2px}#edit .eg .ein.day{-moz-appearance:textfield;appearance:textfield}#edit .eg .ein.day::-webkit-inner-spin-button,#edit .eg .ein.day::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}#edit .eg #envNewA{width:150px}#edit .eg .won{font-size:12px}#edit .eg .hdl{width:34px;height:32px;font-size:20px}#edit .eg .del{width:34px;height:32px;font-size:18px;border-radius:8px}#edit .eg .esub .del{height:28px}#edit .eg .essb{height:32px;min-width:40px}#edit .eg .amon{height:32px;font-size:14px}#edit .eg .addc{min-height:0;height:32px;font-size:14px;padding:0 12px;border-radius:10px}#edit .eg .ecalc{font-size:14px}#edit .eg .el{font-size:14px;line-height:1.3}#edit .eg .el small{font-size:11px;margin-top:1px}#edit .eg .note{font-size:12px;line-height:1.5}.fxe{flex-wrap:wrap;row-gap:4px}.fxe .el{flex:1 0 auto;max-width:100%;min-width:0}.fxe .fxi{display:flex;align-items:center;gap:5px;margin-left:auto;flex:none}.fxe.two .el small{display:inline;margin:0 0 0 6px}.chips.split .cgx button,.chips.pgrid button{font-size:14px;font-weight:600;line-height:1.5;min-height:0;padding-top:6px;padding-bottom:6px}.chips.split .cgh{font-size:12px}#spMemo{font-size:14px;font-weight:600;min-height:0;padding:6px 10px}#spMemo::placeholder{font-weight:400}#spGo{font:600 14px Pretendard,sans-serif;min-height:40px;margin-top:12px;border-radius:12px}@media (max-width:350px){#quick{gap:4px}#quick button{font-size:13px;letter-spacing:-.3px}}
 .pt.ph{border-top:0;color:var(--mut);font-size:13px;padding-top:0}.pt span:not(:first-child){text-align:right;min-width:62px}
 .pt i{grid-column:1/-1;display:block;height:4px;border-radius:2px;background:var(--dusk);margin-top:4px}
@@ -265,6 +269,8 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
   <h2 id="homeTitle">통계</h2>
   <h3 id="incHead" class="hu">수입 내역<small class="hunit">금액 단위: 원</small></h3>
   <div class="card" id="incBox"></div>
+  <h3 id="outHead" class="hu">지출 내역<small class="hunit">금액 단위: 원</small></h3>
+  <div class="card" id="outBox"></div>
   <h3 id="acctHead" class="hu">계좌별 돈 흐름</h3>
   <div class="card" id="acctBox"></div>
   <h3 id="payHead" class="hu">결제 방법별 지출</h3>
@@ -754,6 +760,26 @@ function month(){
   $('incBox').innerHTML=`<div class="ir ih"><span>월 수입${r.own?'':' <small>(이번 달 입력 전이라 '+(r.from?r.from.split('-')[1]+'월':'기본')+' 값)</small>'}</span><span></span></div>`+mi.map(x=>ln(x.n,x.a)).join('')+ln('월 수입 합계',ms,' it')+
    `<div class="ir ih" style="margin-top:8px"><span>연간 수입 (${esc(ro(AN()))})</span><span></span></div>`+(ai.length?ai.map(x=>`<div class="ir"><span>${esc(x.n)}</span><span class="num plus">+${x.a.toLocaleString('ko-KR')}</span></div>`).join('')+ln('연간 수입 합계',as,' it'):'<div class="ir"><span class="sub">이번 달 연간 수입이 없습니다</span><span></span></div>')+
    ln(M+'월 수입 총합',ms+as,' ig')}
+/* 이번 달 지출 내역 (12.20-132): 수입 내역과 같은 표. 줄을 누르면 그 유형·분류의 항목이 펼쳐짐.
+   고정지출 = 이번 달 전체(fixTotal), 변동지출 = 지출 기록(예정·연간 계좌 제외) → 둘의 합은 지출 탭·추이의 이번 달 고정 + 변동과 같음.
+   연간 지출 = 이번 달 연간 계획. 연간 계좌에서 실제로 쓴 돈은 그 계획을 쓴 것으로 보고, 계획을 넘은 만큼만 더함(두 번 세지 않음).
+   옮긴 돈·채움은 소비가 아니라 넣지 않음 */
+ {const f=v=>v.toLocaleString('ko-KR'),opened=new Set([...document.querySelectorAll('#outBox details[open]')].map(d=>d.dataset.ok)),
+   ln=(n,a,c='')=>`<div class="ir${c}"><span>${n}</span><span class="num">${f(a)}</span></div>`,hd=(t,c='')=>`<div class="ir ih"${c}><span>${t}</span><span></span></div>`,GAP=' style="margin-top:8px"',
+   none=t=>`<div class="ir"><span class="sub">${t}</span><span></span></div>`,
+   grp=(k,n,L,row)=>`<details data-ok="${esc(k)}"${opened.has(k)?' open':''}><summary class="ir"><span class="m">${esc(n)}</span><span class="num">${f(sumA(L))}</span></summary><div class="od">${L.map(row).join('')}</div></details>`,
+   uniq=(base,L,k)=>[...new Set([...base,...L.map(x=>x[k])])].map(t=>[t,L.filter(x=>x[k]===t)]).filter(([,l])=>sumA(l)>0),
+   FX=fixed().filter(x=>!isTr(x)&&x.a),SP=spends.filter(x=>x.y===Y&&x.m===M),isAn=x=>!!ANE&&pmEnv(x.pm)===ANE.id,byD=(a,b)=>a.d-b.d||b.o-a.o,
+   VS=SP.filter(x=>!x.p&&!isAn(x)).sort(byD),AS=SP.filter(x=>!x.p&&isAn(x)).sort(byD),PL=SP.filter(x=>x.p),AP=A().filter(x=>x.m===M&&!x.in&&x.a),
+   fx=sumA(FX),vs=sumA(VS),ap=sumA(AP),as=sumA(AS),an=Math.max(ap,as),done=sumA(FX.filter(x=>fd(x)<=D))+vs+as,all=fx+vs+an,
+   fr=x=>ln(`${x.d}일 ${esc(x.n)}${fd(x)>D?' <span class="pill plan">예정</span>':''}`,x.a),vr=x=>ln(`${x.d}일 ${esc(x.t||x.c)}`,x.a);
+  const ex=[mvTotal()?`계좌끼리 옮기는 돈 ${won(mvTotal())}`:'',FM.length?`채움 ${won(sumA(FM))}`:''].filter(Boolean);
+  $('outBox').innerHTML=hd('고정지출 <small>(이번 달 전체)</small>')+(FX.length?uniq(S.ftypes,FX,'t').map(([t,L])=>grp('f:'+t,t||'유형 없음',L,fr)).join('')+ln('고정지출 합계',fx,' it'):none('등록된 고정지출이 없습니다'))+
+   hd('변동지출 <small>(오늘까지 기록)</small>',GAP)+(VS.length?uniq(cats,VS,'c').map(([c,L])=>grp('v:'+c,c||'분류 없음',L,vr)).join('')+ln('변동지출 합계',vs,' it'):none('이번 달 변동지출 기록이 없습니다'))+
+   hd(`연간 지출 (${esc(AN())}에서)`,GAP)+(an?AP.map(x=>ln(esc(x.n),x.a)).join('')+
+    (as?(ap?(as>ap?ln('계획보다 더 쓴 돈',as-ap):'')+ln('연간 지출 합계',an,' it')+ln('└ 이 중 실제로 쓴 돈',as,' is'):grp('a','계획 없이 쓴 돈',AS,vr)+ln('연간 지출 합계',an,' it')):ln('연간 지출 합계',an,' it')):none('이번 달 연간 지출이 없습니다'))+
+   ln(M+'월 지출 총합',all,' ig')+ln('└ 오늘까지 나간 돈',done,' is')+ln('└ 앞으로 나갈 돈',all-done,' is')+
+   `<p class="note" style="margin:6px 0 0;font-size:12px">밑줄 있는 줄을 누르면 항목이 펼쳐집니다.${ex.length?` ${ex.join('과 ')}은 소비가 아니라 뺐습니다.`:''}${PL.length?` 지출 탭의 지출 예정 ${won(sumA(PL))}은 넣지 않았습니다.`:''}</p>`}
 /* 결제 방법별 지출 (이번 달): 변동 = 지출 기록, 고정 = 오늘까지 빠져나간 고정지출.
    옮긴 돈(충전)은 쓴 돈이 아니라 빼고(그 돈은 옮긴 계좌의 카드·페이로 쓸 때 잡힘), 생활비는 금액에서 빼서 이름 옆에 (+250)처럼 따로 적음 */
  {const V=spends.filter(x=>x.y===Y&&x.m===M&&!x.p),FP=S.fixed.filter(x=>fd(x)<=D),FA=FP.filter(x=>!isTr(x)&&!isLvx(x)),LVa=S.fixed.filter(isLvx),mvp=sumA(FP.filter(isTr));
@@ -1436,7 +1462,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-131'
+const VER='12.20-132'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
