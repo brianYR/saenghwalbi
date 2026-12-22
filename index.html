@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>생활비</title>
+<title>유돈노미</title>
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -14,7 +14,7 @@
 <!-- 아이폰이 날짜·숫자를 전화번호나 일정 링크로 보고 파랗게 바꾸지 않게 함 -->
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="생활비">
+<meta name="apple-mobile-web-app-title" content="유돈노미">
 <style>
 /* 색: 흰바탕은 상자까지 순백 + 얇은 테두리(--ring), 보조 글자(--mut)도 진하게. 아래 두 줄(시스템 흰바탕·직접 고른 흰바탕)은 늘 같은 값 */
 :root{color-scheme:dark;--bg:#1a0f1f;--s1:#24162b;--s2:#2f1f38;--line:#553f62;--ink:#fff;--mut:#e3d8ec;--rose:#ff8fa3;--dusk:#8f7aa8;--teal:#7fd1c7;--pale:#ffc2cf;--vs:#4d8fef;--lilac:#e2d6ee;--nav:#1e1224;--h1:#3a2142;--h2:#24162b;--onrose:#2a0f18;--gold:#f6c177;--shade:#000a;--blu:#7db4ff;--ph:#b3a2c0;--ring:0 0 #0000;--p0:#ff8fa3;--p1:#ffc2cf;--p2:#8f7aa8;--p3:#e2d6ee;--p4:#7fd1c7;--p5:#f4a6c0;--p6:#b3e5de;--p7:#a593b8}
@@ -231,7 +231,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .trk{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:4px}.trk b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .erol{font-size:13px!important;height:30px!important;max-width:52%}
 .guide{font-size:13.5px;line-height:1.55;margin-top:8px}.guide ul{margin:0 0 6px;padding-left:18px}.guide li{margin:2px 0}
-.ink{color:var(--ink)}.rsl{margin:8px 0 12px;padding-left:18px;font-size:13px;line-height:1.5;color:var(--mut)}.rsl li{margin:4px 0}.rsl b{color:var(--ink);font-weight:700}
+.ink{color:var(--ink)}.brand{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line);text-align:center;word-break:keep-all}.brand>*{display:block}.brand b{font-size:20px;line-height:1.3}.brand span{font-size:12.5px;color:var(--mut);margin:2px 0 4px}.brand em{font-style:normal;font-weight:600;font-size:14.5px;color:var(--rose)}.rsl{margin:8px 0 12px;padding-left:18px;font-size:13px;line-height:1.5;color:var(--mut)}.rsl li{margin:4px 0}.rsl b{color:var(--ink);font-weight:700}
 /* 사용 설명서 그림: 글자와 상자로 짜서 화면 크기·흰바탕·검은바탕을 그대로 따라감. 색은 cS 급여 cV 변동 cC 충전 cF 고정 cA 연간 cG 잔액 cN 그 밖 */
 .guide h4{margin:18px 0 6px;font-size:14.5px;line-height:1.35}.guide h4 small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
 .gf{padding:12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);word-break:keep-all}.gf>*+*{margin-top:8px}
@@ -451,6 +451,7 @@ details.gm{background:none;border-radius:0;margin:0}.shp{white-space:pre-line;ov
   <h2>시스템</h2>
   <h3>사용 설명서</h3>
   <div class="card">
+    <p class="brand"><b>유돈노미</b><span>유(流, 흐르는) · 돈 · 노(Know, 알면) · 미(Me, 나)</span><em>흐르는 돈을 알면, 내가 보인다</em></p>
     <p class="sub" style="margin:0 0 4px">수입은 모두 급여 계좌로 들어와, 정해 둔 계좌로 나뉘어 나가는 구조입니다. 아래를 한 번 읽고 초기설정 탭에서 내 상황에 맞게 바꿔 주세요.</p>
     <button type="button" class="link" id="guideBtn" aria-expanded="false">돈 흐름과 계산 방식 보기</button>
     <div id="guide" class="guide" hidden>
@@ -1900,13 +1901,14 @@ function zoomApply(){const z=zoomGet();document.documentElement.style.setPropert
 zoomApply();
 $('zoomSeg').addEventListener('click',e=>{const z=e.target.dataset.zm;if(!z)return;try{localStorage.setItem('sb-zoom',z)}catch(_){}zoomApply();toast('화면 크기 '+z+'%')});
 
+/* 앱 이름은 유돈노미(12.20-151, 예전 이름 생활비). app:'saenghwalbi'와 sb-로 시작하는 저장 키, 주소는 기존 기록·예전 백업과 이어지는 값이라 바꾸지 않음 */
 /* 백업. 안드로이드 크롬은 .json 파일 공유를 막으므로(누르면 실패) 다운로드 폴더에 저장함 */
 const AND=document.documentElement.classList.contains('and');
 const stamp=()=>{const t=new Date(),z=n=>String(n).padStart(2,'0');return t.getFullYear()+z(t.getMonth()+1)+z(t.getDate())};
 const showLast=()=>{const l=load('sb-lastbackup',null);$('bkLast').textContent=l?'마지막 내보내기: '+l:'아직 내보낸 적이 없습니다.'};showLast();
 $('bkOut').addEventListener('click',async()=>{
  const data=JSON.stringify({app:'saenghwalbi',v:2,at:new Date().toISOString(),state:S,spends,cats},null,1);
- const name='생활비-백업-'+stamp()+'.json',file=new File([data],name,{type:'application/json'});
+ const name='유돈노미-백업-'+stamp()+'.json',file=new File([data],name,{type:'application/json'});
  try{if(!AND&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name})}
  else{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
  const t=new Date();save('sb-lastbackup',t.getFullYear()+'.'+(t.getMonth()+1)+'.'+t.getDate());showLast();toast(AND?'휴대폰의 다운로드 폴더에 저장했습니다':'백업 파일을 만들었습니다')}
@@ -1917,8 +1919,10 @@ $('guideBtn').addEventListener('click',e=>{const g=$('guide');g.hidden=!g.hidden
    카카오톡에서 길게 눌러 복사하면 글 전체가 복사되므로 '주소 복사' 대신 바깥 브라우저로 여는 버튼을 안내함.
    카카오톡 등 앱 안에서 열린 화면은 홈 화면에 추가가 안 될 수 있어 사파리·크롬으로 여는 단계를 먼저 둠.
    메뉴 이름은 Apple 'iPhone 사용 설명서'(iOS 26)와 Google 'Chrome 고객센터'(웹 앱 사용하기) 기준, 괄호는 예전 버전. 카카오톡·삼성 인터넷 메뉴는 사용법 글 기준 */
-const shareText=()=>{const u=location.origin+location.pathname;return`[생활비 앱]
-월급을 통장별로 나누고, 이번 달에 쓸 수 있는 돈을 바로 보여 주는 가계부입니다. 앱스토어 없이 아래 순서대로 설치하시면 됩니다.
+const shareText=()=>{const u=location.origin+location.pathname;return`내 통장이 말했다. "유돈노미?"
+
+[유돈노미] 흐르는 돈을 알면, 내가 보인다
+월급을 통장별로 나누고, 이번 달에 쓸 수 있는 돈을 바로 보여 주는 가계부 앱입니다. 앱스토어 없이 아래 순서대로 설치하시면 됩니다.
 
 ▶ 앱 주소
 ${u}
@@ -1947,8 +1951,8 @@ $('shareApp').addEventListener('click',async()=>{const text=shareText();
 $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
- catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-150'
+ catch(err){toast('유돈노미 백업 파일이 아닙니다')}});
+const VER='12.20-151'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
