@@ -243,7 +243,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .gr{display:grid;grid-template-columns:minmax(0,2fr) 20px minmax(0,3fr);gap:4px}.gr+.gr{margin-top:5px}.gh2{font-size:12px;color:var(--mut);text-align:center}
 .g2{display:grid;grid-template-columns:auto minmax(0,1fr) 16px minmax(0,1.15fr) auto;gap:6px 5px;align-items:center;font-size:12.5px}.g2>b{color:var(--c)}.g2 em{font-style:normal;font-size:11.5px;text-align:center;border-radius:6px;padding:2px 5px;background:var(--s2)}.g2 em.y{color:var(--rose)}.g2 em.n{color:var(--mut)}
 .g3{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);gap:4px}.gt{margin:0;font-size:12px;color:var(--mut)}.gt.c{text-align:center}.gf>*+.gt{margin-top:8px}.gf>*+.gt:not(.c){margin-top:14px}.gr.eq{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}
-.gs{display:flex;gap:2px}.gs+.gs{margin-top:3px}.gs i{font-style:normal;text-align:center;font-size:11.5px;line-height:1.3;padding:5px 0;border-radius:6px;background:var(--s2);background:color-mix(in srgb,var(--c) 24%,transparent);white-space:nowrap}.gs b{display:block;font-size:12.5px}.gs i{letter-spacing:-.07em}.gs i.no{background:none}.eg summary .num{white-space:nowrap;flex:none}#catRows .essb{padding:0 5px;letter-spacing:-.05em}.gs.lb i{color:var(--teal);font-weight:700;padding:0}
+.gs{display:flex;gap:2px}.gs+.gs{margin-top:3px}.gs i{font-style:normal;text-align:center;font-size:11.5px;line-height:1.3;padding:5px 0;border-radius:6px;background:var(--s2);background:color-mix(in srgb,var(--c) 24%,transparent);white-space:nowrap}.gs b{display:block;font-size:12.5px}.gs i:not(.no){letter-spacing:-.07em}.gs i.no{background:none}.eg summary .num{white-space:nowrap;flex:none}#catRows .essb{padding:0 5px;letter-spacing:-.05em}.gs.lb i{color:var(--teal);font-weight:700;padding:0}
 .g6{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:3px;align-items:center}.g6 .gb{padding:6px 0;font-size:12px;letter-spacing:-.03em}.g6>b{font-size:14px;color:var(--mut)}
 details.gm{background:none;border-radius:0;margin:0}.shp{white-space:pre-line;overflow-wrap:anywhere;font-size:13px;line-height:1.55;padding:10px 12px;border-radius:12px;background:var(--s2);user-select:text;-webkit-user-select:text}.gm summary{min-height:36px;padding:4px 2px;font-size:13px;color:var(--mut)}.card.demo{margin-bottom:12px;border:1px solid var(--gold)}
 .eln.blu{color:var(--blu)}.eln.grn{color:var(--teal)}.hero{padding:14px}.hero .big{font-size:30.4px}
@@ -483,7 +483,7 @@ details.gm{background:none;border-radius:0;margin:0}.shp{white-space:pre-line;ov
       <li>충전해 쓸 돈 − 수시지출(충전해 쓸 돈) = <b>충전해 쓸 돈 중 남은 돈</b></li>
       <li>충전해 쓸 돈은 충전해 쓰는 계좌로 옮기는 돈에서 그 계좌의 고정지출을 뺀 몫에, 월 중간에 채운 돈을 더한 것입니다.</li></ul></details>
       <h4>6. 계좌별 지금 잔액<small>초기설정 탭 → 계좌 목록의 시작 시 통장에 있던 돈</small></h4>
-      <div class="gf" role="group" aria-label="시작 시 통장에 있던 돈에 들어온 돈을 더하고 나간 돈을 빼면 지금 잔액이 되는 그림"><div class="g6"><span class="gb cN">시작 시 통장에 있던 돈<small>기준일</small></span><b>+</b><span class="gb cS">들어온 돈<small>그 뒤</small></span><b>−</b><span class="gb cF">나간 돈<small>그 뒤</small></span><b>=</b><span class="gb cG">지금 잔액<small>자동</small></span></div></div>
+      <div class="gf" role="group" aria-label="시작 시 통장에 있던 돈에 들어온 돈을 더하고 나간 돈을 빼면 지금 잔액이 되는 그림"><div class="g6"><span class="gb cN">시작 시<br>통장에<br>있던 돈<small>기준일</small></span><b>+</b><span class="gb cS">들어온 돈<small>그 뒤</small></span><b>−</b><span class="gb cF">나간 돈<small>그 뒤</small></span><b>=</b><span class="gb cG">지금 잔액<small>자동</small></span></div></div>
       <details class="gm"><summary>자세한 설명</summary><ul><li>기준일과 시각을 고르고 그때의 실제 계좌 잔액을 시작 시 통장에 있던 돈으로 넣으면, 그 뒤부터 들어온 돈을 더하고 나간 돈을 빼서 통계 탭 '계좌별 돈 흐름'에(연간목돈계좌는 연간 탭에) 지금 잔액을 보여 줍니다. 남은 돈은 다음 달로 이어집니다.</li>
       <li>이번 달 쓸 돈에는 더하지 않습니다. 카드값이 늦게 빠지는 등으로 실제와 다르면 '실제 잔액과 맞추기'로 바로잡습니다.</li></ul></details>
       <h4>7. 달이 바뀌면</h4>
@@ -1952,7 +1952,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('파일에서 기록을 되살렸습니다')}
  catch(err){toast('유돈노미에서 저장한 파일이 아닙니다')}});
-const VER='12.20-152'
+const VER='12.20-155'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
