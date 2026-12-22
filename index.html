@@ -371,24 +371,9 @@ details.gm{background:none;border-radius:0;margin:0}.shp{white-space:pre-line;ov
 
 <section id="v-fixed" hidden>
   <h2>고정지출</h2>
-  <div id="fxSw">
-  <div class="seg" role="group" aria-label="보기 방식">
-    <button type="button" id="byDate" class="cdt" aria-pressed="true">날짜별</button>
-    <button type="button" id="byType" class="cty" aria-pressed="false">유형별</button>
-  </div>
-  <p class="note" style="margin:-6px 0 10px;text-align:center;font-size:11px">좌우로 밀어도 바뀝니다 · 아래 목록은 늘 일자순입니다</p>
-  <div class="card" style="margin-bottom:12px">
-    <div class="row"><span class="sub">매달 자동 반복되는 고정지출</span><span class="num" id="fixTotal" style="font-weight:700"></span></div><p class="note" id="fixMvNote" style="margin:2px 0 0;font-size:12px"></p>
-    <div class="seg gseg" id="gSeg" role="group" aria-label="그래프에 넣을 돈"><button type="button" data-ga="0">내가 쓰는 돈만</button><button type="button" data-ga="1">전체</button></div>
-    <div class="typebars" id="typebars"></div>
-    <p class="note" id="gNote" style="margin:4px 0 0;font-size:12px"></p>
-    <button type="button" class="link" id="gBtn" aria-expanded="false">따로 볼 항목 고르기</button>
-    <div id="gPick" hidden><p class="note" style="margin:0 0 4px;font-size:12px">고른 항목은 막대에서 빼고 (+만 원)으로 따로 적습니다. 그래프에서만 빼며 합계와 다른 계산은 그대로입니다.</p><div id="gRowsB"></div></div>
-  </div>
   <div id="mvAuto"></div>
   <h3 class="hu" style="margin-top:18px;font-size:17px;color:var(--ink)">고정지출 목록<small class="hunit">금액 단위: 원</small></h3>
   <div id="fixList"></div>
-  </div>
   <h3 id="fxHead">고정지출 추가</h3>
   <form class="card f" id="fixForm">
     <input class="w" id="fxName" placeholder="항목 이름 (예: 정수기 렌탈)" required>
@@ -428,6 +413,21 @@ details.gm{background:none;border-radius:0;margin:0}.shp{white-space:pre-line;ov
   </form>
   <h3 class="hu" id="upHead">다가오는 지출<small class="hunit">금액 단위: 원</small></h3>
   <div id="upcoming"></div>
+  <div id="fxSw" style="display:flow-root;margin-top:22px">
+  <div class="seg" role="group" aria-label="보기 방식">
+    <button type="button" id="byDate" class="cdt" aria-pressed="true">날짜별</button>
+    <button type="button" id="byType" class="cty" aria-pressed="false">유형별</button>
+  </div>
+  <p class="note" style="margin:-6px 0 10px;text-align:center;font-size:11px">좌우로 밀어도 바뀝니다 · 고정지출 목록은 늘 일자순입니다</p>
+  <div class="card" style="margin-bottom:12px">
+    <div class="row"><span class="sub">매달 자동 반복되는 고정지출</span><span class="num" id="fixTotal" style="font-weight:700"></span></div><p class="note" id="fixMvNote" style="margin:2px 0 0;font-size:12px"></p>
+    <div class="seg gseg" id="gSeg" role="group" aria-label="그래프에 넣을 돈"><button type="button" data-ga="0">내가 쓰는 돈만</button><button type="button" data-ga="1">전체</button></div>
+    <div class="typebars" id="typebars"></div>
+    <p class="note" id="gNote" style="margin:4px 0 0;font-size:12px"></p>
+    <button type="button" class="link" id="gBtn" aria-expanded="false">따로 볼 항목 고르기</button>
+    <div id="gPick" hidden><p class="note" style="margin:0 0 4px;font-size:12px">고른 항목은 막대에서 빼고 (+만 원)으로 따로 적습니다. 그래프에서만 빼며 합계와 다른 계산은 그대로입니다.</p><div id="gRowsB"></div></div>
+  </div>
+  </div>
   
 </section>
 
@@ -1063,7 +1063,7 @@ const gOut=x=>Array.isArray(S.gx)?S.gx.includes(x.id):isLvx(x);
 function gRows(){$('gRowsB').innerHTML=fixed().filter(x=>!isTr(x)).map(x=>`<button type="button" class="gpk" data-gx="${x.id}" aria-pressed="${gOut(x)}"><span class="ck"></span><span class="gpn">${x.d}일 ${esc(x.n)}</span><span class="num">${x.a.toLocaleString('ko-KR')}</span></button>`).join('')||'<p class="note">등록된 고정지출이 없습니다</p>'}
 function fixedView(){effDays();
  const F=fixed();
- $('fixTotal').textContent=won(fixTotal());$('fixMvNote').textContent=mvTotal()?`다른 계좌로 옮기는 돈 ${won(mvTotal())}은 뺐습니다 (아래 옮기는 날 · 자동 계산의 목록 참고)`:'';
+ $('fixTotal').textContent=won(fixTotal());$('fixMvNote').textContent=mvTotal()?`다른 계좌로 옮기는 돈 ${won(mvTotal())}은 뺐습니다 (위 옮기는 날 · 자동 계산의 목록 참고)`:'';
  /* 그래프에서 따로 빼서 볼 항목: S.gx(고른 항목 id)가 없으면 '보내는 돈'. S.gAll이면 빼지 않고 전체를 막대로. 그래프에만 쓰고 다른 계산에는 영향 없음 */
  const NT=F.filter(x=>!isTr(x)),out=x=>!S.gAll&&gOut(x),sm=L=>L.reduce((s,x)=>s+x.a,0),man=v=>(v/10000).toLocaleString('ko-KR',{maximumFractionDigits:1});
  /* 날짜별 보기: 고정지출이 나가는 날마다 얼마인지 막대로. 유형별 보기: 지출 유형별 */
@@ -1768,9 +1768,11 @@ $('edForm').addEventListener('submit',e=>{e.preventDefault();const r=edRec();if(
 $('edDel').addEventListener('click',e=>{if(!edArm){edArm=true;e.target.textContent='한 번 더 누르면 삭제합니다';setTimeout(()=>{edArm=false;e.target.textContent='이 기록 삭제'},3000);return}
  if(edKind==='fill'){S.fills=S.fills.filter(x=>x.id!==edId);persist()}else{spends=spends.filter(x=>x.id!==edId);saveSp()}renderAll();closeEd();toast('기록을 삭제했습니다')});
 
-const setMode=m=>{mode=m;$('byDate').setAttribute('aria-pressed',String(m==='date'));$('byType').setAttribute('aria-pressed',String(m==='type'));fixedView()};
-$('gSeg').addEventListener('click',e=>{const b=e.target.closest('[data-ga]');if(!b)return;S.gAll=b.dataset.ga==='1'?1:undefined;persist();fixedView()});
-$('gBtn').addEventListener('click',e=>{const o=$('gPick').hidden;$('gPick').hidden=!o;e.target.setAttribute('aria-expanded',String(o));e.target.textContent=o?'항목 고르기 닫기':'따로 볼 항목 고르기';if(o)gRows()});
+/* 이 구역은 탭 맨 아래라, 그래프가 짧아질 때 화면이 튀지 않게 바꾸기 전 높이를 남겨 둠 */
+const keepH=()=>{const w=$('fxSw');w.style.minHeight=w.offsetHeight+'px'};
+const setMode=m=>{keepH();mode=m;$('byDate').setAttribute('aria-pressed',String(m==='date'));$('byType').setAttribute('aria-pressed',String(m==='type'));fixedView()};
+$('gSeg').addEventListener('click',e=>{const b=e.target.closest('[data-ga]');if(!b)return;keepH();S.gAll=b.dataset.ga==='1'?1:undefined;persist();fixedView()});
+$('gBtn').addEventListener('click',e=>{const o=$('gPick').hidden;$('fxSw').style.minHeight='';$('gPick').hidden=!o;e.target.setAttribute('aria-expanded',String(o));e.target.textContent=o?'항목 고르기 닫기':'따로 볼 항목 고르기';if(o)gRows()});
 $('gRowsB').addEventListener('click',e=>{const b=e.target.closest('[data-gx]');if(!b)return;const id=b.dataset.gx,L=S.fixed.filter(x=>!isTr(x)&&gOut(x)).map(x=>x.id);S.gx=L.includes(id)?L.filter(x=>x!==id):L.concat(id);S.gAll=undefined;persist();fixedView();document.querySelector(`[data-gx="${id}"]`)?.focus({preventScroll:true})});
 $('byDate').addEventListener('click',()=>setMode('date'));
 $('byType').addEventListener('click',()=>setMode('type'));
@@ -1925,7 +1927,7 @@ function renderAll(){norm();migratePlan();if(!S.gen)genMigrate();effDays();histS
 const views=['home','month','fixed','annual','edit','set'];
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
  const ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur)ae.blur();renderAll();
- views.forEach(x=>$('v-'+x).hidden=x!==v);
+ views.forEach(x=>$('v-'+x).hidden=x!==v);$('fxSw').style.minHeight='';
  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='fixed')fitFxAll();if(v==='edit')fitFxe();if(v==='month')fitTr();$('main').scrollTop=0}
 addEventListener('hashchange',route);
@@ -1970,7 +1972,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();introOff(1);closeIntro();toast('파일에서 기록을 되살렸습니다')}
  catch(err){toast('유돈노미에서 저장한 파일이 아닙니다')}});
-const VER='12.20-160'
+const VER='12.20-161'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
