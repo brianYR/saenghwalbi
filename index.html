@@ -141,7 +141,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 .edot{width:10px;height:10px;border-radius:3px;flex:none}
 .esub{border-top:0!important;padding-top:0!important;justify-content:flex-end}
 .ecalc{font-weight:600}
-#edit .ebl>span:first-child{margin-right:auto;font-size:13px;color:var(--mut)}#edit .ebl small{font-size:11.5px}#edit .ebl>i{width:34px;flex:none}#edit .ebl .ein{width:116px}details .items .er.ebd{background:var(--s2);border:1.5px solid var(--rose);border-radius:12px;padding:8px 10px!important;margin:4px 0 8px}#edit .eg .ebd{flex-wrap:wrap}#edit .balDl{display:inline-block;white-space:nowrap}#edit .ebd label{flex:none;margin-right:auto;white-space:nowrap;line-height:1.3}#edit .ebd label small{display:block;font-size:11.5px;color:var(--mut)}#edit summary .m small{font-weight:400;font-size:12px;color:var(--mut)}#edit .ebd .memo{width:145px;margin:0;flex:none}
+#edit .ebl>span:first-child{margin-right:auto;font-size:13px;color:var(--mut)}#edit .ebl small{font-size:11.5px}#edit .ebl>i{width:34px;flex:none}#edit .ebl .ein{width:116px}details .items .er.ebd{background:var(--s2);border:1.5px solid var(--rose);border-radius:12px;padding:8px 10px!important;margin:4px 0 8px}#edit .eg .ebd{flex-wrap:wrap}#edit .balDl{display:inline-block;white-space:nowrap}details .items #balDayBox{display:block;border:0;padding:0}#edit #balDayBox .eln{border:0;padding:3px 0}#edit #balDayBox:not(:empty){margin-bottom:8px}#edit .ebt{display:block;flex:1 0 100%;border:0;padding:0;line-height:1.3}#edit .ebt small{display:block;font-size:11.5px;color:var(--mut)}#edit summary .m small{font-weight:400;font-size:12px;color:var(--mut)}#edit .ebd .memo{width:auto;margin:0;flex:1 1 125px;min-width:125px}
 .elh.balh{margin-top:14px;padding-top:8px;border-top:2px solid var(--line);color:var(--teal)}
 .er.drag{background:var(--s2);border-radius:12px;box-shadow:0 8px 24px var(--shade);position:relative;z-index:2}
 :is(.er,.epair).drag .hdl{color:var(--rose);cursor:grabbing}
@@ -411,7 +411,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
       <li>충전 금액 − 변동지출(충전 금액) = <b>충전 계좌 잔액</b></li>
       <li>충전 금액은 충전 계좌로 옮기는 돈에서 그 계좌의 고정지출을 뺀 몫에, 월 중간에 채운 돈을 더한 것입니다.</li></ul>
       <b>6. 계좌별 통장 잔액</b> (설정 탭 → 계좌 목록의 시작 금액)
-      <ul><li>기준일의 실제 통장 잔액을 시작 금액으로 넣으면, 다음 날부터 들어온 돈을 더하고 나간 돈을 빼서 통계 탭 '계좌별 돈 흐름'에(연간 계좌는 연간 탭에) 지금 잔액을 보여 줍니다. 남은 돈은 다음 달로 이어집니다.</li>
+      <ul><li>기준일과 시각을 고르고 그때의 실제 통장 잔액을 시작 금액으로 넣으면, 그 뒤부터 들어온 돈을 더하고 나간 돈을 빼서 통계 탭 '계좌별 돈 흐름'에(연간 계좌는 연간 탭에) 지금 잔액을 보여 줍니다. 남은 돈은 다음 달로 이어집니다.</li>
       <li>가용 자금에는 더하지 않습니다. 카드값이 늦게 빠지는 등으로 실제와 다르면 '실제 잔액과 맞추기'로 바로잡습니다.</li></ul>
       <b>7. 달이 바뀌면</b>
       <ul><li>수입은 앞 달 금액이 이어서 쓰이고(회색·추정), 설정 탭에서 그 달 금액을 넣으면 그 달 값이 됩니다. 번외로 적은 수입은 그 달에만 더하고 이어지지 않습니다.</li>
@@ -751,7 +751,7 @@ function month(){effDays();
      li('= 지금 잔액',won(n.now),' elt'+ng(n.now))+
      `<button type="button" class="link" data-bfo="${id}" aria-expanded="${balFixOn===id}">실제 잔액과 맞추기</button>`+
      (balFixOn===id?`<div class="er esub" style="padding:0 0 4px!important"><input class="ein num money" id="balFixV" type="text" inputmode="numeric" autocomplete="off" placeholder="통장의 실제 잔액" aria-label="${esc(m.e.n)}의 실제 잔액" style="width:150px"><span class="won">원</span><button type="button" class="addc" data-bfg="${id}">맞추기</button></div><p class="note" style="margin:0 0 6px">차이만큼 한 번 더하거나 빼고, 그 뒤로는 다시 자동으로 계산합니다.</p>`:'')+
-     `<p class="note" style="margin:4px 0 0">${balDay()} 다음 날부터 오늘까지의 돈입니다. 수입·고정지출·옮기는 돈은 정해 둔 날짜에 드나든 것으로 봅니다. 위의 '남은 돈'은 이번 달 계획에서 남은 돈이라 통장 잔액과 다를 수 있습니다.</p>`};
+     `<p class="note" style="margin:4px 0 0">${balFrom()} 오늘까지의 돈입니다. 수입·고정지출·옮기는 돈은 정해 둔 날짜에 드나든 것으로 봅니다. 위의 '남은 돈'은 이번 달 계획에서 남은 돈이라 통장 잔액과 다를 수 있습니다.</p>`};
   const card=m=>{const e=m.e;let det='',hp=m.plan,hu=m.spent,lbl='(고정+변동)';
    if(e.k==='allow'){
     const O=MD.filter(o=>o!==m&&o.plan0+o.lv),fx=O.filter(o=>!o.TR.length),mv=O.filter(o=>o.TR.length),sm=L=>L.reduce((s,o)=>s+o.plan0+o.lv,0);
@@ -938,7 +938,7 @@ function fixedView(){effDays();
    앱 설치 전 잔액(plan.annualNow) + S.annBase 월 1일부터 드나든 돈.
    - 기준일이 월 중간이면 그 월은 기준일 다음 날부터만 셈. 날짜가 없는 연간 항목은 annPre로 가름:
      수입은 기준일까지 '받음'을 누른 것(누른 날 S.annInD, 날짜가 없으면 예전에 누른 것)이 시작 금액에 든 것, 지출은 기준일까지의 지출 기록만큼 든 것.
-     다르면 연간 탭에서 직접 고름(S.annPre). 기준일이 말일이면 그 월은 모두 시작 금액에 든 것
+     다르면 연간 탭에서 직접 고름(S.annPre). 기준일이 말일이면 그 월 항목은 기준 시각 뒤에 받은 것만 빼고 모두 시작 금액에 든 것
    - 지난 월: 연간 계획 수입 + 월 적립 + 채움으로 받은 돈 − 나간 돈. 나간 돈 = 계획과 실제(이 계좌로 쓴 지출 기록 + 채워 보낸 돈) 중 큰 쪽.
      실제로 쓴 돈은 그 계획을 쓴 것으로 보고 넘은 만큼만 더함(통계 탭 연간 지출과 같은 규칙) → 두 번 빼지 않음
    - 이번 달: 실제로 드나든 것만. 연간 수입은 '받음'을 누른 것, 적립은 옮기는 날이 지난 것. 나머지는 '예정'으로 두고 월이 끝나면 자동으로 반영
@@ -949,29 +949,30 @@ function annSnap(){S.annH=S.annH||{};const k=mk(Y,M),v={i:annPlan(M,true),o:annP
  if(JSON.stringify(S.annH[k])!==JSON.stringify(v)){S.annH[k]=v;persist()}}
 const annGot=(k=mk(Y,M))=>(S.annIn||{})[k]||[];
 /* 그 월(k) 연간 항목이 시작 금액에 이미 들어 있는지 */
-const annPre=(k,x)=>{const o=((S.annPre||{})[k]||{})[x.id];if(o!==undefined)return!!o;if(!x.in||!annGot(k).includes(x.id))return false;const d=((S.annInD||{})[k]||{})[x.id];return!d||d<=S.bal.d};
+const annPre=(k,x)=>{const o=((S.annPre||{})[k]||{})[x.id];if(o!==undefined)return!!o;const[y,m,b]=S.bal.d.split('-').map(Number),end=b>=new Date(y,m,0).getDate();
+ if(!x.in||!annGot(k).includes(x.id))return end;const[d,h]=(((S.annInD||{})[k]||{})[x.id]||'').split('T');return!d||!balAft(d,'a:'+x.id,h)};
 /* 기준일이 든 월의 연간 항목: 이번 달이면 지금 목록, 지난 월이면 적어 둔 목록 */
 const annItems=(y,m)=>(ymI(y,m)<ymI(Y,M)&&((S.annH||{})[mk(y,m)]||{}).L)||A().filter(x=>x.m===m);
 function annNow(){const E=kindEnv('annual'),id=E&&E.id,has=!!id&&balHas(id),B=has?S.bal.d:'',[by,bm]=(has?B:S.annBase).split('-').map(Number),sum=L=>L.reduce((s,x)=>s+x.a,0),
   used=(y,m,ok=()=>true)=>{if(!id)return{sp:0,fo:0,fi:0};const F=fillsOf(y,m).filter(x=>flEnv(x.from)!==flEnv(x.to)&&ok(x));return{sp:sum(spends.filter(x=>x.y===y&&x.m===m&&!x.p&&pmEnv(x.pm)===id&&ok(x))),fo:sum(F.filter(x=>flEnv(x.from)===id)),fi:sum(F.filter(x=>flEnv(x.to)===id))}},
-  aft=x=>mkd(x.y,x.m,x.d)>B,bef=x=>!aft(x);
- /* 기준일이 든 월: all 말일이 기준일(그 월은 모두 시작 금액에 듦), pi 시작 금액에 든 수입, cov 시작 금액에 든 지출(기록과 직접 고른 항목 중 큰 쪽), sv 기준일까지 옮긴 적립 */
+  aft=x=>balAft(mkd(x.y,x.m,x.d),(x.from?'m:':'s:')+x.id,x.h),bef=x=>!aft(x);
+ /* 기준일이 든 월: pi 시작 금액에 든 수입, cov 시작 금액에 든 지출(기록과 직접 고른 항목 중 큰 쪽), sv 기준일까지 옮긴 적립 */
  const bs=()=>{const k=mk(by,bm),L=annItems(by,bm),PR=L.filter(x=>annPre(k,x)),b=used(by,bm,bef),bd=+B.slice(8),cur=ymI(by,bm)===ymI(Y,M),P=!cur&&(S.balH||{})[k]||balPlan(),dim=new Date(by,bm,0).getDate(),
    F=P.f.filter(x=>envOf(x)===id),ev=payPlan(by,bm,P).ev,day=x=>Math.min((isTr(x)&&(ev.find(e=>e.fid===x.id)||{}).at)||x.d,dim);
-  return{k,L,PR,all:bd>=dim,pi:sum(PR.filter(x=>x.in)),rec:b.sp+b.fo,cov:Math.max(b.sp+b.fo,sum(PR.filter(x=>!x.in))),sv:F.some(isTr)?F.filter(x=>day(x)<=bd).reduce((s,x)=>s+(isTr(x)?x.a:-x.a),0):0}};
+  return{k,L,PR,pi:sum(PR.filter(x=>x.in)),rec:b.sp+b.fo,cov:Math.max(b.sp+b.fo,sum(PR.filter(x=>!x.in))),sv:F.some(isTr)?F.filter(x=>!balAft(mkd(by,bm,day(x)),'f:'+x.id)).reduce((s,x)=>s+(isTr(x)?x.a:-x.a),0):0}};
  const Q=has?bs():null,cb=!!Q&&ymI(by,bm)===ymI(Y,M);
  const base=has?S.bal.a[id]:S.plan.annualNow||0;let pin=0,pout=0;
  for(let t=ymI(by,bm);t<ymI(Y,M);t++){const y=Math.floor(t/12),m=t%12+1,h=(S.annH||{})[mk(y,m)]||{i:annPlan(m,true),o:annPlan(m,false),s:annSave()},q=Q&&t===ymI(by,bm)?Q:null,u=used(y,m,q?aft:undefined);
-  if(q&&q.all)continue;
   pin+=h.i-(q?q.pi:0)+h.s-(q?q.sv:0)+u.fi;pout+=Math.max(h.o-(q?q.cov:0),u.sp+u.fo)}
- const got=annGot(),pre=x=>cb&&(Q.all||Q.PR.some(p=>p.id===x.id)),IN=A().filter(x=>x.m===M&&x.in&&!pre(x)),gotL=IN.filter(x=>got.includes(x.id)),waitL=IN.filter(x=>!got.includes(x.id)),u=used(Y,M,cb?aft:undefined),sv=annSave(D)-(cb?Q.sv:0),svLeft=annSave()-annSave(D),
-  plan=annPlan(M,false),covd=(cb?Q.cov:0)+u.sp+u.fo,left=cb&&Q.all?0:Math.max(0,plan-covd),fixL=has?balFixes(id):S.annFix||[],fix=sum(fixL),
+ const got=annGot(),pre=x=>cb&&Q.PR.some(p=>p.id===x.id),IN=A().filter(x=>x.m===M&&x.in&&!pre(x)),gotL=IN.filter(x=>got.includes(x.id)),waitL=IN.filter(x=>!got.includes(x.id)),u=used(Y,M,cb?aft:undefined),sv=annSave(D)-(cb?Q.sv:0),svLeft=annSave()-annSave(D),
+  plan=annPlan(M,false),covd=(cb?Q.cov:0)+u.sp+u.fo,left=Math.max(0,plan-covd),fixL=has?balFixes(id):S.annFix||[],fix=sum(fixL),
   now=base+pin-pout+sum(gotL)+sv+u.fi-u.sp-u.fo+fix;
  return{id,has,Q,by,bm,base,past:ymI(Y,M)>ymI(by,bm),pin,pout,gotL,waitL,got:sum(gotL),sv,svLeft,...u,plan,done:plan-left,left,fix,fixN:fixL.length,now,start:now+sum(waitL)+svLeft-left}}
 let annPreOn=false;
 let annFixOn=false;
 /* 계좌별 통장 잔액(12.20-138). S.bal = {d:기준일 'YYYY-MM-DD', a:{계좌 id: 시작 금액}, fix:[맞춘 차이]}. 가용 자금 계산에는 쓰지 않음.
-   - 시작 금액 = 기준일의 실제 통장 잔액. 기준일 당일까지의 돈은 이미 들어 있는 것으로 보고 다음 날부터 더하고 뺌
+   - 시작 금액 = 기준일(S.bal.t가 있으면 그 시각)의 실제 통장 잔액. 그때까지의 돈은 이미 들어 있는 것으로 보고 그 뒤부터 더하고 뺌.
+     기준일 당일 것은 balAft로 가름: 직접 고른 것(S.bal.pre) → 적은 시각(x.h)이 기준 시각보다 늦은 지출·채움만 뒤 → 나머지(시각 없는 수입·고정지출 포함)는 시작 금액에 든 것
    - 수입은 들어오는 날 급여 계좌로, 고정지출은 나가는 날 그 계좌에서, 옮기는 돈은 고정지출 탭의 '옮기는 날'(payPlan)대로, 변동지출과 채움은 적은 날짜대로
    - 변동지출 계좌로 자동으로 가는 돈: 급여 계좌에서 직접 옮겨 적은 채움이 있으면 그 월 계획과 채움 중 큰 쪽만 셈(두 번 옮기지 않음).
      급여 계좌에서 다른 계좌로 채운 돈(owe)은 그만큼 남는 돈이 준 것이라, 다음번에 변동지출 계좌로 가는 돈에서 뺌(월이 바뀌어도 이어짐)
@@ -980,23 +981,40 @@ let annFixOn=false;
 const balPlan=()=>({s:(salEnv()||{}).id||'',a:(kindEnv('allow')||{}).id||'',f:S.fixed.map(x=>({id:x.id,n:x.n,d:x.d,a:x.a,env:envOf(x),mv:isTr(x)?1:isLvx(x)?2:0}))});
 function balSnap(){if(!S.bal)return;S.balH=S.balH||{};const k=mk(Y,M),v=balPlan();if(JSON.stringify(S.balH[k])!==JSON.stringify(v)){S.balH[k]=v;persist()}}
 const balHas=id=>!!S.bal&&S.bal.a[id]!==undefined;
-const balDay=()=>{const[y,m,d]=(S.bal?S.bal.d:todayStr()).split('-').map(Number);return(y===Y?'':y+'년 ')+m+'월 '+d+'일'};
-/* 맞춘 차이: 기준일을 바꾸면 새 기준일보다 뒤에 맞춘 것만 셈 */
-const balFixes=id=>((S.bal||{}).fix||[]).filter(f=>f.e===id&&(f.b===S.bal.d||mkd(f.y,f.m,f.d)>S.bal.d));
+const hmKo=t=>{const[h,m]=t.split(':').map(Number);return(h<12?'오전 ':'오후 ')+(h%12||12)+':'+z2(m)};
+const balDay=()=>{const[y,m,d]=(S.bal?S.bal.d:todayStr()).split('-').map(Number);return(y===Y?'':y+'년 ')+m+'월 '+d+'일'+(S.bal&&S.bal.t?' '+hmKo(S.bal.t):'')};
+const balFrom=()=>balDay()+(S.bal&&S.bal.t?' 뒤로':' 다음 날부터');
+/* 날짜 k의 돈(key = 종류:id, h = 적은 시각)이 기준 시점 뒤의 것인지 */
+const balAft=(k,key,h)=>{const B=S.bal;if(k!==B.d)return k>B.d;const o=((B.pre||{})[B.d]||{})[key];if(o!==undefined)return!o;return!!(B.t&&h&&h>B.t)};
+const hmIf=ds=>ds===todayStr()?{h:nowHM()}:{};
+/* 기준일 기록이 시작 금액에 든 것으로 처리되면 알려 줌 */
+const balInMsg=(x,p,ids)=>S.bal&&mkd(x.y,x.m,x.d)===S.bal.d&&ids.some(balHas)&&!balAft(S.bal.d,p+':'+x.id,x.h)?'. 기준일 기록이라 시작 금액에 든 것으로 봅니다':'';
+/* 맞춘 차이: 기준일·시각을 바꾸면 새 기준보다 뒤에 맞춘 것만 셈 */
+const balKey=()=>S.bal.d+(S.bal.t?'T'+S.bal.t:'');
+const balFixes=id=>((S.bal||{}).fix||[]).filter(f=>f.e===id&&(f.b===balKey()||balAft(mkd(f.y,f.m,f.d),'x:',f.h)));
 const mkd=(y,m,d)=>y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+const evKey=e=>e.k==='in'?'i:'+e.iid:e.fid?'f:'+e.fid:'t:'+e.tid;
+/* 기준일 당일 항목(설정 탭에서 포함 여부를 고름): 시작 금액을 넣은 계좌를 드나든 것만. h가 있으면 적은 시각 */
+function balDayList(){if(!S.bal||!Object.keys(S.bal.a).length)return[];const[y,m,d]=S.bal.d.split('-').map(Number),cur=ymI(y,m)===ymI(Y,M),P=!cur&&(S.balH||{})[mk(y,m)]||balPlan(),dim=new Date(y,m,0).getDate(),
+  at=x=>Math.min(x,dim)===d,L=[],sal=(envById(P.s)||salEnv()||{}).id,add=(key,n,s,a,ids,h)=>{if(a&&ids.some(balHas))L.push({key,n,s,a,h,on:!balAft(S.bal.d,key,h)})},mvn=(f,t)=>envName(f)+' → '+envName(t);
+ if(sal)payPlan(y,m,P).ev.filter(e=>at(e.at)).forEach(e=>{if(e.k==='in')add(evKey(e),e.n,'수입',e.a,[sal]);else if(e.tr)add(evKey(e),mvn(sal,e.tid),'옮기는 돈',e.a,[sal,e.tid])});
+ P.f.filter(x=>!isTr(x)&&at(x.d)).forEach(x=>add('f:'+x.id,x.n,'고정지출',x.a,[envOf(x)]));
+ spends.filter(x=>x.y===y&&x.m===m&&x.d===d&&!x.p).forEach(x=>add('s:'+x.id,x.t||x.c,'변동지출',x.a,[pmEnv(x.pm)],x.h));
+ fillsOf(y,m).filter(x=>x.d===d&&flEnv(x.from)!==flEnv(x.to)).forEach(x=>add('m:'+x.id,mvn(flEnv(x.from),flEnv(x.to)),'채움',x.a,[flEnv(x.from),flEnv(x.to)],x.h));
+ return L}
 /* 계좌 id → {p0 지난 월까지 드나든 돈, in·out 이번 달 {inc 수입, mv 옮긴 돈, fl 채움, fx 고정, vs 변동}} */
 function balFlow(){const R={},B=S.bal.d,T=mkd(Y,M,D),[by,bm]=B.split('-').map(Number);let owe=0;
  S.envs.forEach(e=>R[e.id]={p0:0,in:{inc:0,mv:0,fl:0},out:{fx:0,vs:0,mv:0,fl:0}});
  for(let t=ymI(by,bm);t<=ymI(Y,M);t++){const y=Math.floor(t/12),m=t%12+1,cur=t===ymI(Y,M),P=!cur&&(S.balH||{})[mk(y,m)]||balPlan(),dim=new Date(y,m,0).getDate(),
    sid=envById(P.s)?P.s:salEnv().id,al=envById(P.a)||kindEnv('allow'),aid=al?al.id:'',
-   on=d=>{const k=mkd(y,m,Math.min(d,dim));return k>B&&k<=T},
+   on=(d,key,h)=>{const k=mkd(y,m,Math.min(d,dim));return k<=T&&balAft(k,key,h)},
    add=(id,io,k,a)=>{const r=R[id];if(!r||!a)return;if(cur)r[io][k]+=a;else r.p0+=io==='in'?a:-a};
   const sw=[];
-  payPlan(y,m,P).ev.forEach(e=>{if(!on(e.at))return;if(e.k==='in')add(sid,'in','inc',e.a);
+  payPlan(y,m,P).ev.forEach(e=>{if(!on(e.at,evKey(e)))return;if(e.k==='in')add(sid,'in','inc',e.a);
    else if(e.tr){if(e.tid===aid)sw.push({d:Math.min(e.at,dim),a:e.a});else{add(sid,'out','mv',e.a);add(e.tid,'in','mv',e.a)}}});
-  P.f.forEach(x=>{if(!isTr(x)&&on(x.d))add(envOf(x),'out','fx',x.a)});
-  spends.forEach(x=>{if(x.y===y&&x.m===m&&!x.p&&on(x.d))add(pmEnv(x.pm),'out','vs',x.a)});
-  let rec=0;fillsOf(y,m).filter(x=>on(x.d)).forEach(x=>{const f=flEnv(x.from),g=flEnv(x.to);if(f===g)return;add(f,'out','fl',x.a);add(g,'in','fl',x.a);
+  P.f.forEach(x=>{if(!isTr(x)&&on(x.d,'f:'+x.id))add(envOf(x),'out','fx',x.a)});
+  spends.forEach(x=>{if(x.y===y&&x.m===m&&!x.p&&on(x.d,'s:'+x.id,x.h))add(pmEnv(x.pm),'out','vs',x.a)});
+  let rec=0;fillsOf(y,m).filter(x=>on(x.d,'m:'+x.id,x.h)).forEach(x=>{const f=flEnv(x.from),g=flEnv(x.to);if(f===g)return;add(f,'out','fl',x.a);add(g,'in','fl',x.a);
    if(f===sid&&g===aid)rec+=x.a;else if(f===sid)sw.push({d:x.d,o:x.a});else if(g===sid)sw.push({d:x.d,o:-x.a})});
   let pl=0;sw.sort((p,q)=>p.d-q.d||(q.o?1:0)-(p.o?1:0)).forEach(e=>{if(e.o)owe=Math.max(0,owe+e.o);else{const u=Math.min(owe,e.a);owe-=u;pl+=e.a-u}});
   const au=Math.max(0,pl-rec);if(aid&&aid!==sid){add(sid,'out','mv',au);add(aid,'in','mv',au)}}
@@ -1022,9 +1040,9 @@ function annual(){const R0=RM[0],RE=RM[11],ym=r=>r.y+'년 '+r.m+'월';$('annTitl
    inL=(x,on)=>`<div class="eln esub anl"><span>└ ${esc(x.n)}</span>${btn(x,on)}<span class="num">${won(x.a)}</span></div>`,
    n=annNow(),p=proj(),dec=A().filter(x=>x.m===M&&!x.in),mi=n.got+n.sv+n.fi,mo=n.sp+n.fo,Q=n.Q,wi=n.waitL.reduce((s,x)=>s+x.a,0)+n.svLeft,bl=(n.by===Y?'':n.by+'년 ')+n.bm+'월 1일';
   $('annualBox').innerHTML=`<div class="sub">지금 ${esc(annBk())} 잔액 (자동 계산)</div><div class="big num${n.now<0?' minus':''}">${won(n.now)}</div>
-   <p class="sub" style="font-size:12px;margin:6px 0 10px">${n.has?`설정 탭 계좌 목록에 넣은 시작 금액에 ${balDay()} 다음 날부터 들어오고 나간 돈을 더하고 뺀 금액입니다.`:`<a class="link" href="#edit">설정 탭</a> 계좌 목록에서 ${esc(AN())}에도 '시작 금액'을 넣어 주세요. 그 전까지는 ${n.base?'예전에 넣으신 앱 설치 전 잔액에':'0원에서'} ${bl}부터 드나든 돈으로 계산합니다.`}</p>`+
+   <p class="sub" style="font-size:12px;margin:6px 0 10px">${n.has?`설정 탭 계좌 목록에 넣은 시작 금액에 ${balFrom()} 들어오고 나간 돈을 더하고 뺀 금액입니다.`:`<a class="link" href="#edit">설정 탭</a> 계좌 목록에서 ${esc(AN())}에도 '시작 금액'을 넣어 주세요. 그 전까지는 ${n.base?'예전에 넣으신 앱 설치 전 잔액에':'0원에서'} ${bl}부터 드나든 돈으로 계산합니다.`}</p>`+
    li(n.has?`시작 금액 <small>(${balDay()})</small>`:`앱 설치 전 잔액 <small>(${bl} 전)</small>`,won(n.base))+
-   (n.has&&!Q.all&&Q.L.length?`<button type="button" class="link" id="annPreBtn" aria-expanded="${annPreOn}">시작 금액에 이미 든 ${n.bm}월 항목 (${Q.PR.length}개)</button>`+(annPreOn?`<p class="sub" style="font-size:12px;margin:0 0 4px">${balDay()}까지 이미 받았거나 낸 항목은 '포함'으로 바꿔 주세요. 시작 금액에 들어 있으므로 다시 더하거나 빼지 않습니다.${Q.rec?` 그날까지 이 계좌로 쓴 기록 ${won(Q.rec)}은 자동으로 포함했습니다.`:''}</p>`+
+   (n.has&&Q.L.length?`<button type="button" class="link" id="annPreBtn" aria-expanded="${annPreOn}">시작 금액에 이미 든 ${n.bm}월 항목 (${Q.PR.length}개)</button>`+(annPreOn?`<p class="sub" style="font-size:12px;margin:0 0 4px">${balDay()}까지 이미 받았거나 낸 항목은 '포함'으로 바꿔 주세요. 시작 금액에 들어 있으므로 다시 더하거나 빼지 않습니다.${Q.rec?` 그때까지 이 계좌로 쓴 기록 ${won(Q.rec)}은 자동으로 포함했습니다.`:''}</p>`+
      Q.L.map(x=>{const on=Q.PR.includes(x);return`<div class="eln esub anl"><span>└ ${esc(x.n)} <small>${x.in?'수입':'지출'}</small></span><button type="button" class="essb anr" data-anp="${x.id}" aria-pressed="${on}" aria-label="${esc(x.n)} 시작 금액에 포함">${on?'포함':'아님'}</button><span class="num">${won(x.a)}</span></div>`}).join(''):''):'')+
    (n.past?li('± 지난달까지 드나든 돈',sg(n.pin-n.pout))+sub('들어온 돈',n.pin)+sub('나간 돈',n.pout):'')+
    li(`+ ${M}월에 들어온 돈`,sg(mi))+n.gotL.map(x=>inL(x,true)).join('')+sub('월 적립',n.sv)+sub('채움으로 받은 돈',n.fi)+
@@ -1056,15 +1074,15 @@ const openM=new Set([M%12+1]);
 /* 연간 수입 받음 표시, 실제 잔액과 맞추기 */
 $('annualBox').addEventListener('click',e=>{const t=e.target;
  if(t.dataset.anr){const k=mk(Y,M),L=annGot(),id=t.dataset.anr,on=L.includes(id);S.annIn={...S.annIn,[k]:on?L.filter(x=>x!==id):[...L,id]};
-  S.annInD={...S.annInD,[k]:{...(S.annInD||{})[k],[id]:todayStr()}};if(on)delete S.annInD[k][id];
+  S.annInD={...S.annInD,[k]:{...(S.annInD||{})[k],[id]:todayStr()+'T'+nowHM()}};if(on)delete S.annInD[k][id];
   /* 예전에 직접 고른 '포함/아님'이 남아 있으면 새로 누른 것을 따름 */
   if(((S.annPre||{})[k]||{})[id]!==undefined)delete S.annPre[k][id];
-  persist();annual();const n=annNow(),pr=!on&&n.has&&!n.gotL.some(x=>x.id===id);toast(on?'받음을 취소했습니다':pr?'기준일까지 받은 돈이라 시작 금액에 포함했습니다':'지금 잔액에 더했습니다')}
+  persist();annual();const n=annNow(),pr=!on&&n.has&&!n.gotL.some(x=>x.id===id);toast(on?'받음을 취소했습니다':pr?'기준일까지 받은 돈으로 보고 시작 금액에 포함했습니다':'지금 잔액에 더했습니다')}
  else if(t.id==='annPreBtn'){annPreOn=!annPreOn;annual()}
  else if(t.dataset.anp){const q=annNow().Q,x=q.L.find(x=>x.id===t.dataset.anp),v=annPre(q.k,x)?0:1;S.annPre={...S.annPre,[q.k]:{...(S.annPre||{})[q.k],[x.id]:v}};persist();annual();toast(v?'시작 금액에 포함했습니다':'시작 금액에 들어 있지 않은 것으로 봅니다')}
  else if(t.id==='annFixBtn'){annFixOn=!annFixOn;annual();if(annFixOn)$('annFixV').focus()}
  else if(t.id==='annFixGo'){const v=$('annFixV').value;if(!v.trim()){toast('실제 잔액을 넣어 주세요');$('annFixV').focus();return}
-  const n=annNow(),a=digits(v)-n.now;annFixOn=false;if(a){if(n.has)(S.bal.fix=S.bal.fix||[]).push({e:n.id,y:Y,m:M,d:D,a,b:S.bal.d});else S.annFix=[...(S.annFix||[]),{y:Y,m:M,d:D,a}];persist()}annual();toast(a?'실제 잔액에 맞췄습니다':'이미 실제 잔액과 같습니다')}
+  const n=annNow(),a=digits(v)-n.now;annFixOn=false;if(a){if(n.has)(S.bal.fix=S.bal.fix||[]).push({e:n.id,y:Y,m:M,d:D,h:nowHM(),a,b:balKey()});else S.annFix=[...(S.annFix||[]),{y:Y,m:M,d:D,a}];persist()}annual();toast(a?'실제 잔액에 맞췄습니다':'이미 실제 잔액과 같습니다')}
  else if(t.id==='annFixUndo'){const n=annNow();if(n.has){const f=balFixes(n.id).pop();S.bal.fix=S.bal.fix.filter(x=>x!==f)}else S.annFix=(S.annFix||[]).slice(0,-1);persist();annual();toast('마지막으로 맞춘 금액을 되돌렸습니다')}});
 /* 연간 그래프: 막대 = 그 달 수입(초록)·지출(빨강), 선 = 월말 잔액. 달을 누르면 아래에 숫자 */
 let chartData=[],chartSel=M%12+1;
@@ -1109,6 +1127,15 @@ function incHero(){const ys=$('incYs');if(ys)ys.textContent=won(incYear(ey));$('
 let fxHelp=false;
 let incEd=false,incNew=null,incArm='';
 const incDay=(k,x)=>`<input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-k="${k}" value="${x.d||''}" placeholder="일" aria-label="${esc(x.n)} 들어오는 날"><span class="won">일</span>`;
+/* 기준일 당일 항목: 시작 금액에 들어 있는지 직접 고름 */
+let balDayOn=false;
+function balDayHtml(){const L=balDayList();if(!L.length)return'';
+ return`<button type="button" class="link" id="balDayBtn" aria-expanded="${balDayOn}">기준일 당일 항목 (${L.length}개)</button>`+(balDayOn?`<p class="note" style="margin:0 0 4px">잔액을 확인하기 전에 드나든 돈은 '포함', 그 뒤에 드나든 돈은 '아님'입니다. 지출과 채움은 적은 시각으로 가르고, 시각이 없는 항목은 '포함'으로 둡니다. 실제와 다르면 눌러서 바꿔 주세요.</p>`+
+  L.map(x=>`<div class="eln esub anl"><span>${esc(x.n)} <small>${x.s}${x.h?' · '+hmKo(x.h)+' 적음':''}</small></span><button type="button" class="essb anr" data-bdp="${esc(x.key)}" aria-pressed="${x.on}" aria-label="${esc(x.n)} 시작 금액에 포함">${x.on?'포함':'아님'}</button><span class="num">${won(x.a)}</span></div>`).join(''):'')}
+/* 기준일·시각이 바뀌면 칸은 그대로 두고(고르는 중일 수 있음) 이름표와 당일 항목만 다시 그림 */
+function balMoved(){persist();balSnap();month();annual();document.querySelectorAll('.balDl').forEach(x=>x.textContent=`(${balDay()})`);$('balDayBox').innerHTML=balDayHtml()}
+/* 시각을 직접 고르지 않았으면(ta) 오늘은 지금 시각, 지난 날짜는 비워서 하루 전체로 봄 */
+const balAuto=()=>{const t=S.bal.d===todayStr()?nowHM():'';if(t){S.bal.t=t;S.bal.ta=1}else{delete S.bal.t;delete S.bal.ta}if($('balT'))$('balT').value=t};
 function editView(){incHero();
  const row=(lab,k,v,extra='',del='')=>`<div class="er"><span class="el">${lab}</span>${extra}${inp(k,v,lab.replace(/<[^>]+>/g,''))}<span class="won">원</span>${del}</div>`;
  const delB=(k,n)=>`<button type="button" class="del" data-rm="${k}" aria-label="${esc(n)} 삭제">×</button>`;
@@ -1127,9 +1154,9 @@ function editView(){incHero();
    <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-ixf="d" value="${esc(incNew.d)}" placeholder="일" aria-label="새 수입 들어오는 날"><span class="won">일</span><input class="ein num money" type="text" inputmode="numeric" autocomplete="off" data-ixf="a" value="${esc(incNew.a)}" placeholder="금액" aria-label="새 수입 금액"><span class="won">원</span><button type="button" class="addc" id="incAdd">추가</button></div>
    <p class="note" style="margin:4px 0 6px">${incNew.k==='m'?`${em}월부터 매월 수입에 들어갑니다. 월마다 금액은 따로 고칠 수 있습니다.`:`${ey}년 ${em}월 수입에만 더하고 다음 월로 이어지지 않습니다.`}</p></div>`:'')+`
   <div class="row tag" style="margin-top:8px"><span>${ey}년 입력한 월 합계</span><span class="num" id="incYs">${won(incYear(ey))}</span></div>${cur&&!cur.own?`<p class="note" style="margin:2px 0 0">${M}월은 아직 입력 전이라 ${cur.from?cur.from.split('-')[1]+'월':'기본'} 금액으로 더했습니다.</p>`:''}</div>`;
- h+=`<details class="eg"><summary><span class="m" style="width:auto">계좌 목록 <small>시작 금액 · 기준일</small></span><span class="io"></span><span class="num sub">${envs().length}개</span></summary><div class="items">`+
-  `<div class="er ebd"><label for="balD"><b>시작 금액 기준일</b><small>모든 계좌에 함께 적용</small></label><input class="memo" id="balD" type="date" value="${S.bal?S.bal.d:todayStr()}" max="${todayStr()}"></div>
-  <p class="note" style="margin:0 0 6px">계좌마다 기준일의 실제 통장 잔액을 '시작 금액'에 넣어 주세요. 기준일 당일까지 드나든 돈은 이미 들어 있는 것으로 보고, 다음 날부터 자동으로 더하고 뺍니다. 지금 잔액은 통계 탭 '계좌별 돈 흐름'에서 계좌를 누르면 나오고, ${esc(eun(AN()))} 연간 탭 맨 위에 나옵니다. 기준일을 바꾸시면 시작 금액도 그날 잔액으로 고쳐 주세요.${salEnv()?'':' <b style="color:var(--gold)">역할이 \'급여 계좌\'인 계좌가 있어야 잔액을 계산합니다.</b>'}</p>`+
+ h+=`<details class="eg"><summary><span class="m" style="width:auto">계좌 목록 <small>시작 금액 · 기준일·시각</small></span><span class="io"></span><span class="num sub">${envs().length}개</span></summary><div class="items">`+
+  `<div class="er ebd"><div class="ebt"><b>시작 금액 기준일 · 시각</b><small>모든 계좌에 함께 적용</small></div><input class="memo" id="balD" type="date" value="${S.bal?S.bal.d:todayStr()}" max="${todayStr()}" aria-label="시작 금액 기준일"><input class="memo" id="balT" type="time" value="${S.bal?S.bal.t||'':nowHM()}" aria-label="시작 금액 기준 시각"></div>
+  <p class="note" style="margin:0 0 6px">통장 잔액을 확인한 날짜와 시각을 고르고, 그때의 실제 잔액을 계좌마다 '시작 금액'에 넣어 주세요. 그때까지 드나든 돈은 이미 들어 있는 것으로 보고, 그 뒤부터 자동으로 더하고 뺍니다. 시각을 비우면 그날 하루 전체가 들어 있는 것으로 봅니다. 지금 잔액은 통계 탭 '계좌별 돈 흐름'에서 계좌를 누르면 나오고, ${esc(eun(AN()))} 연간 탭 맨 위에 나옵니다. 기준일이나 시각을 바꾸시면 시작 금액도 그때 잔액으로 고쳐 주세요.${salEnv()?'':' <b style="color:var(--gold)">역할이 \'급여 계좌\'인 계좌가 있어야 잔액을 계산합니다.</b>'}</p><div id="balDayBox">${balDayHtml()}</div>`+
   `<div class="esort">`+envs().map(e=>{const own=S.envs.find(x=>x.id===e.id),del=true;
    const how=e.k==='rest'||e.k==='allow'?'수입 − 다른 계좌':isSalE(e)?'이 계좌 고정지출':e.k==='annual'?'월 적립':S.fixed.some(x=>envOf(x)===e.id&&isTr(x))?'옮겨 받는 돈':'고정지출 합계';
    const amt=`<span class="eamt"><span class="num ecalc ${e.a<0?'minus':''}">${won(e.a)}</span><small>${how}</small></span>`;
@@ -1181,16 +1208,21 @@ const balPick=()=>{const v=($('balD')||{}).value;return v&&v<=todayStr()?v:today
 function setVal(k,v){const[g,id]=k.split('.');
  if(g==='incm'){const key=mk(ey,em);if(!S.incM[key])S.incM[key]={...incFor(ey,em).v};S.incM[key][id]=v}
  else if(g==='plan')S.plan[id]=v;
- else if(g==='bal'){if(v===null){if(S.bal)delete S.bal.a[id]}else{if(!S.bal)S.bal={d:balPick(),a:{},fix:[]};S.bal.a[id]=v}}
+ else if(g==='bal'){if(v===null){if(S.bal)delete S.bal.a[id]}else{if(!S.bal){S.bal={d:balPick(),a:{},fix:[]};balAuto()}S.bal.a[id]=v}}
  else if(g==='env'){const e=envById(id);if(e)e.a=v}
  else if(g==='iday'||g==='xday'){const x=(g==='iday'?S.income:S.incX).find(x=>x.id===id);if(x)x.d=v?Math.min(31,Math.max(1,v)):0}
  else if(g==='fday'){const x=S.fixed.find(x=>x.id===id);if(x)x.d=Math.min(31,Math.max(1,v||1))}
  else{const x=S[g].find(x=>x.id===id);if(x)x.a=v}}
-/* 기준일: 아이폰은 날짜를 고르는 중에도 신호를 보내므로 설정 화면은 다시 그리지 않고 저장만 함 */
-$('edit').addEventListener('change',e=>{if(e.target.id!=='balD')return;const v=e.target.value;if(!v)return;
- if(v>todayStr()){toast('앞으로의 날짜는 고를 수 없습니다');e.target.value=S.bal?S.bal.d:todayStr();return}
- const had=S.bal&&Object.keys(S.bal.a).length;if(S.bal)S.bal.d=v;else S.bal={d:v,a:{},fix:[]};persist();balSnap();month();annual();document.querySelectorAll('.balDl').forEach(x=>x.textContent=`(${balDay()})`);
- toast(had?'기준일을 바꿨습니다':'기준일을 골랐습니다. 시작 금액을 넣어 주세요')});
+/* 기준일·시각: 아이폰은 고르는 중에도 신호를 보내므로 설정 화면은 다시 그리지 않고 저장만 함 */
+$('edit').addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if(id!=='balD'&&id!=='balT')return;if(id==='balD'&&!v)return;
+ if(id==='balD'&&v>todayStr()){toast('앞으로의 날짜는 고를 수 없습니다');e.target.value=S.bal?S.bal.d:todayStr();return}
+ const had=S.bal&&Object.keys(S.bal.a).length;if(!S.bal)S.bal={d:balPick(),a:{},fix:[]};
+ if(id==='balD'){S.bal.d=v;if(!S.bal.t||S.bal.ta)balAuto()}else{delete S.bal.ta;if(v)S.bal.t=v;else delete S.bal.t}
+ balMoved();toast(had?'기준을 바꿨습니다. 시작 금액도 그때 잔액인지 확인해 주세요':'기준을 골랐습니다. 시작 금액을 넣어 주세요')});
+/* 앞으로의 시각은 다 고른 뒤 지금 시각으로 맞춤 */
+$('edit').addEventListener('focusout',e=>{if(e.target.id!=='balT'||!S.bal||!S.bal.t||S.bal.d!==todayStr()||S.bal.t<=nowHM())return;S.bal.t=nowHM();e.target.value=S.bal.t;balMoved();toast('앞으로의 시각이라 지금 시각으로 맞췄습니다')});
+$('edit').addEventListener('click',e=>{const k=e.target.dataset.bdp;if(e.target.id==='balDayBtn'){balDayOn=!balDayOn;$('balDayBox').innerHTML=balDayHtml();return}if(!k)return;
+ const x=balDayList().find(x=>x.key===k);if(!x)return;const P=S.bal.pre=S.bal.pre||{};P[S.bal.d]={...P[S.bal.d],[k]:x.on?0:1};balMoved();toast(x.on?'시작 금액에 들어 있지 않은 것으로 봅니다':'시작 금액에 포함했습니다')});
 /* 금액은 칸에 숫자를 누르는 즉시 저장 (아이폰에서 칸을 벗어나지 않고 탭을 옮겨도 사라지지 않게) */
 let liveT=0;
 $('edit').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,kVal(e.target));persist();
@@ -1258,7 +1290,7 @@ const day1=(id,F=S.fixed)=>spends.some(x=>x.d===1&&x.pm&&pmEnv(x.pm)===id)||F.so
 function effDays(){EFF={};payPlan().ev.forEach(e=>{if(e.d0&&e.at!==e.d0)EFF[e.fid]=e.at})}
 /* 급여계좌 날짜별 흐름: 수입이 들어오는 날과 고정지출·이체 날을 차례로 놓고, 잔액이 모자라는 이체는 넉넉해지는 수입일로 미룸 */
 /* P(지난 월에 적어 둔 {f 고정지출, s 급여, a 변동지출 계좌}, balSnap 참고)를 주면 그 월(y,m)의 흐름을 계산 */
-function payPlan(y=Y,m=M,P=null){const FX=P?P.f:S.fixed;const r=incFor(y,m),IN=incItems(y,m).map(x=>({d:x.d||1,n:x.n,a:r.v[x.id]||0,nod:!x.d})).concat(incX(y,m).map(x=>({d:x.d||1,n:x.n,a:x.a,nod:!x.d,x:1}))).filter(x=>x.a>0),RI=IN.some(x=>!x.x)?IN.filter(x=>!x.x):IN;
+function payPlan(y=Y,m=M,P=null){const FX=P?P.f:S.fixed;const r=incFor(y,m),IN=incItems(y,m).map(x=>({iid:x.id,d:x.d||1,n:x.n,a:r.v[x.id]||0,nod:!x.d})).concat(incX(y,m).map(x=>({iid:x.id,d:x.d||1,n:x.n,a:x.a,nod:!x.d,x:1}))).filter(x=>x.a>0),RI=IN.some(x=>!x.x)?IN.filter(x=>!x.x):IN;
  /* 매달 들어오는 수입 중 가장 큰 수입(번외 제외)이 들어오는 날부터 다음 달 그 전날까지를 한 바퀴로 봄 (월급으로 다음 월급 전까지 냄) */
  const st=RI.length?RI.reduce((m,x)=>x.a>m.a?x:m).d:1,K=d=>(d-st+31)%31,inc=IN.reduce((s,x)=>s+x.a,0);
  const ord=(p,q)=>K(p.at)-K(q.at)||(p.k==='in'?-1:q.k==='in'?1:0);
@@ -1366,8 +1398,8 @@ const ymd=v=>{const[y,m,d]=v.split('-').map(Number);return{y,m,d}};
 /* 새 채움 기록 (지출 탭 입력 칸에서) */
 function addFill(a){const ds=$('spDate').value||todayStr();if(ds>todayStr()){toast('앞으로의 날짜는 고를 수 없습니다');return}
  if(!flOk(flSt)){toast('보내는 계좌와 받는 계좌를 골라 주세요');return}
- const x={id:nid('m'),...ymd(ds),a,from:flSt.from,to:flSt.to,t:$('spMemo').value.trim()};(S.fills=S.fills||[]).push(x);S.lastFill={from:x.from,to:x.to};persist();
- vy=x.y;vm=x.m;setAmt(0);$('spMemo').value='';resetDate();renderAll();toast(`${envName(x.to)}에 ${won(a)} 채웠습니다`)}
+ const x={id:nid('m'),...ymd(ds),a,from:flSt.from,to:flSt.to,t:$('spMemo').value.trim(),...hmIf(ds)};(S.fills=S.fills||[]).push(x);S.lastFill={from:x.from,to:x.to};persist();
+ vy=x.y;vm=x.m;setAmt(0);$('spMemo').value='';resetDate();renderAll();toast(`${envName(x.to)}에 ${won(a)} 채웠습니다`+balInMsg(x,'m',[x.from,x.to]))}
 /* 채움 수정 창. src가 있으면 그 지출 기록을 채움으로 바꾸는 중 (저장할 때 지출 기록을 지움) */
 function openFl(x,src){flId=src?null:x.id;flSrc=src||null;flArm=false;flSt2={from:flEnv(x.from),to:x.to?flEnv(x.to):''};
  $('flTitle').textContent=src?'채움으로 바꾸기':'채움 수정';$('flDel').hidden=!!src;$('flDel').textContent='이 채움 삭제';
@@ -1382,7 +1414,7 @@ $('flForm').addEventListener('submit',e=>{e.preventDefault();const a=digits($('f
  if(!a){toast('금액을 넣어 주세요');return}if(!ds||ds>todayStr()){toast(ds?'앞으로의 날짜는 고를 수 없습니다':'날짜를 확인해 주세요');return}
  if(!flOk(flSt2)){toast('받는 계좌를 골라 주세요');return}
  const v={...ymd(ds),a,from:flSt2.from,to:flSt2.to,t:$('flMemo').value.trim()};
- if(src){(S.fills=S.fills||[]).push({id:nid('m'),...v});spends=spends.filter(x=>x.id!==src);saveSp()}else{const x=S.fills.find(x=>x.id===flId);if(!x)return;Object.assign(x,v)}
+ if(src){const r=spends.find(x=>x.id===src);(S.fills=S.fills||[]).push({id:nid('m'),...v,...(r&&r.h&&dk(r)===dk(v)?{h:r.h}:{})});spends=spends.filter(x=>x.id!==src);saveSp()}else{const x=S.fills.find(x=>x.id===flId);if(!x)return;if(dk(x)!==dk(v))delete x.h;Object.assign(x,v)}
  persist();vy=v.y;vm=v.m;renderAll();closeFl();toast(src?'채움으로 바꿨습니다. 소비 합계에서 빠졌습니다':'채움을 고쳤습니다')});
 $('flDel').addEventListener('click',e=>{if(!flArm){flArm=true;e.target.textContent='한 번 더 누르면 삭제합니다';setTimeout(()=>{flArm=false;e.target.textContent='이 채움 삭제'},3000);return}
  S.fills=S.fills.filter(x=>x.id!==flId);persist();renderAll();closeFl();toast('채움을 삭제했습니다')});
@@ -1454,15 +1486,17 @@ const maxM=()=>Math.max(Y*12+M,...spends.map(x=>x.y*12+x.m),...(S.fills||[]).map
 $('mNext').addEventListener('click',()=>{if(vy*12+vm>=maxM())return;vm++;if(vm>12){vm=1;vy++}spendView()});
 const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1600)};
 const z2=n=>String(n).padStart(2,'0');
+/* 적은 시각 'HH:MM'. 그날 적은 기록에만 x.h로 남기고, 시작 금액 기준일 당일 기록을 가를 때만 씀 */
+const nowHM=()=>{const t=new Date();return z2(t.getHours())+':'+z2(t.getMinutes())};
 const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+z2(t.getMonth()+1)+'-'+z2(t.getDate())};
 const resetDate=()=>{$('spDate').value=todayStr();$('spDate').max=todayStr()};resetDate();
 $('spToday').addEventListener('click',resetDate);
 $('spForm').addEventListener('submit',e=>{e.preventDefault();const a=amtVal();if(!a)return;if(smode==='fill'){addFill(a);return}
  let [y,m,d]=($('spDate').value||todayStr()).split('-').map(Number);
  if($('spDate').value>todayStr()){toast('앞으로의 날짜는 고를 수 없습니다');return}
- const pm=$('spPay').value;S.lastPm=pm;persist();spends.push({id:nid('u'),y,m,d,c:cat,a,pm,t:$('spMemo').value.trim(),o:topOf(y*10000+m*100+d)});saveSp();
+ const pm=$('spPay').value;S.lastPm=pm;persist();spends.push({id:nid('u'),y,m,d,c:cat,a,pm,t:$('spMemo').value.trim(),o:topOf(y*10000+m*100+d),...hmIf(mkd(y,m,d))});saveSp();const inB=balInMsg(spends[spends.length-1],'s',[pmEnv(pm)]);
  vy=y;vm=m;setAmt(0);$('spMemo').value='';resetDate();spendView();month();
- toast((y===Y&&m===M&&d===D?'':m+'월 '+d+'일 ')+cat+' '+won(a)+' 기록했습니다')});
+ toast((y===Y&&m===M&&d===D?'':m+'월 '+d+'일 ')+cat+' '+won(a)+' 기록했습니다'+inB)});
 /* 기록 수정 시트 */
 let edId=null,edArm=false;
 const edRec=()=>spends.find(x=>x.id===edId);
@@ -1491,6 +1525,8 @@ $('edForm').addEventListener('submit',e=>{e.preventDefault();const r=edRec();if(
  const pl=$('edPlan').checked,ds=$('edDate').value;if(!ds||(!pl&&ds>todayStr())){toast(ds?'앞으로의 날짜는 지출 예정으로만 넣을 수 있습니다':'날짜를 확인해 주세요');return}
  const [y,m,d]=ds.split('-').map(Number),moved=dk(r)!==y*10000+m*100+d;
  if(moved){r.o=topOf(y*10000+m*100+d)}
+ /* 날짜를 옮기면 적은 시각은 지우고, 오늘 쓴 것으로 바꾼 지출 예정은 지금 시각을 남김 */
+ if(moved||pl)delete r.h;if(r.p&&!pl)Object.assign(r,hmIf(ds));
  Object.assign(r,{y,m,d,a,c:$('edCat').value,pm:$('edPay').value||undefined,t:$('edMemo').value.trim(),p:pl||undefined});
  saveSp();vy=y;vm=m;spendView();month();closeEd();toast('기록을 고쳤습니다')});
 $('edDel').addEventListener('click',e=>{if(!edArm){edArm=true;e.target.textContent='한 번 더 누르면 삭제합니다';setTimeout(()=>{edArm=false;e.target.textContent='이 기록 삭제'},3000);return}
@@ -1608,7 +1644,7 @@ if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(
 $('acctBox').addEventListener('click',e=>{const d=e.target.dataset;
  if(d.bfo){balFixOn=balFixOn===d.bfo?'':d.bfo;month();if(balFixOn)$('balFixV').focus()}
  else if(d.bfg){const v=$('balFixV').value,id=d.bfg;if(!/\d/.test(v)){toast('실제 잔액을 넣어 주세요');$('balFixV').focus();return}
-  const a=digits(v)-balNow(id).now;balFixOn='';if(a){(S.bal.fix=S.bal.fix||[]).push({e:id,y:Y,m:M,d:D,a,b:S.bal.d});persist()}month();toast(a?'실제 잔액에 맞췄습니다':'이미 실제 잔액과 같습니다')}
+  const a=digits(v)-balNow(id).now;balFixOn='';if(a){(S.bal.fix=S.bal.fix||[]).push({e:id,y:Y,m:M,d:D,h:nowHM(),a,b:balKey()});persist()}month();toast(a?'실제 잔액에 맞췄습니다':'이미 실제 잔액과 같습니다')}
  else if(d.bun){const f=balFixes(d.bun).pop();S.bal.fix=S.bal.fix.filter(x=>x!==f);persist();month();toast('마지막으로 맞춘 금액을 되돌렸습니다')}});
 $('acctBox').addEventListener('click',e=>{const c=e.target.closest('[data-acr]');if(!c)return;const id=c.dataset.acr,d=$('acctBox').querySelector(`.fdet[data-acd="${id}"]`);if(!d)return;d.hidden=!d.hidden;$('acctBox').querySelectorAll(`[data-acr="${id}"]`).forEach(x=>x.classList.toggle('on',!d.hidden));const pn=$('acctBox').querySelector(`.pmn[data-acr="${id}"]`);if(pn)pn.setAttribute('aria-expanded',String(!d.hidden))});
 $('pyRows').addEventListener('click',e=>{const T=S.pays;
@@ -1676,7 +1712,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-139'
+const VER='12.20-140'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
