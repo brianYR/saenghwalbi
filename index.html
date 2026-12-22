@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#1a0f1f" id="tc">
-<script>try{var t=localStorage.getItem('sb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.mode=t;var z=+localStorage.getItem('sb-zoom');if(z>=80&&z<=130)document.documentElement.style.setProperty('--z',z/100)}catch(e){}</script>
+<script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and');try{var t=localStorage.getItem('sb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.mode=t;var z=+localStorage.getItem('sb-zoom');if(z>=80&&z<=130)document.documentElement.style.setProperty('--z',z/100)}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- 아이폰이 날짜·숫자를 전화번호나 일정 링크로 보고 파랗게 바꾸지 않게 함 -->
@@ -26,6 +26,10 @@ button,a,summary,label,select,input{touch-action:manipulation}
 ::placeholder{color:var(--ph);opacity:1}
 .card,.list,.seg,details{box-shadow:var(--ring)}.gseg,.terms,details.gm,#outBox details{box-shadow:none}
 html,body{height:100%}
+/* 안드로이드만(.and): 아래로 당길 때 새로 고침되어 적던 내용이 사라지지 않게, 휴대폰의 큰 글자 설정과 겹쳐 표가 어긋나지 않게(글자 크기는 앱의 '화면 크기'로 조절) */
+.and,.and body{overscroll-behavior-y:none}.and :is(main,.sbox){overscroll-behavior-y:contain}.and{text-size-adjust:100%}
+/* 폭 360 화면에서 '더 크게'로 볼 때: 수입 이름이 세로로 쪼개지거나 칸과 겹치지 않게 금액 칸이 줄어들고, 빠른 금액·개수 글자가 붙지 않게 */
+.and #edit>.card .er>.el{flex:1 0 3.2em;word-break:keep-all;overflow-wrap:anywhere}.and #edit .won{flex:none}.and #edit>.card .er>.ein:not(.day){flex:0 1 116px;min-width:84px}.and #edit>.card .er>.ein.day{flex:0 1 52px;min-width:38px;padding-inline:2px}.and #quick{gap:4px}.and #quick button{letter-spacing:-.4px}.and summary>.num{white-space:nowrap;flex:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center}
 .num{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .top{display:none!important;width:100%;max-width:1000px;padding:20px max(16px,4vw) 10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
@@ -524,7 +528,7 @@ details.gm{background:none;border-radius:0;margin:0}.shp{white-space:pre-line;ov
   <div class="seg seg3" role="group" aria-label="화면 배경색 바꾸기">
     <button type="button" data-th="auto">아이폰 시스템</button><button type="button" data-th="light">흰바탕</button><button type="button" data-th="dark">검은바탕</button>
   </div>
-  <p class="note" style="margin:-4px 2px 12px">아이폰 시스템은 아이폰의 설정 → 디스플레이 및 밝기를 그대로 따릅니다. 거기서 자동을 켜 두시면 낮에는 흰바탕, 밤에는 검은바탕으로 바뀝니다.<br>흰바탕과 검은바탕은 아이폰 설정과 상관없이 늘 그 색으로 보입니다.</p>
+  <p class="note" id="thNote" style="margin:-4px 2px 12px">아이폰 시스템은 아이폰의 설정 → 디스플레이 및 밝기를 그대로 따릅니다. 거기서 자동을 켜 두시면 낮에는 흰바탕, 밤에는 검은바탕으로 바뀝니다.<br>흰바탕과 검은바탕은 아이폰 설정과 상관없이 늘 그 색으로 보입니다.</p>
   <h3>앱 버전</h3>
   <div class="card"><div class="row"><span>지금 버전</span><span class="num" id="appVer"></span></div>
     <button type="button" class="ghost" id="updBtn">최신 버전 받기</button>
@@ -1896,15 +1900,16 @@ function zoomApply(){const z=zoomGet();document.documentElement.style.setPropert
 zoomApply();
 $('zoomSeg').addEventListener('click',e=>{const z=e.target.dataset.zm;if(!z)return;try{localStorage.setItem('sb-zoom',z)}catch(_){}zoomApply();toast('화면 크기 '+z+'%')});
 
-/* 백업 */
+/* 백업. 안드로이드 크롬은 .json 파일 공유를 막으므로(누르면 실패) 다운로드 폴더에 저장함 */
+const AND=document.documentElement.classList.contains('and');
 const stamp=()=>{const t=new Date(),z=n=>String(n).padStart(2,'0');return t.getFullYear()+z(t.getMonth()+1)+z(t.getDate())};
 const showLast=()=>{const l=load('sb-lastbackup',null);$('bkLast').textContent=l?'마지막 내보내기: '+l:'아직 내보낸 적이 없습니다.'};showLast();
 $('bkOut').addEventListener('click',async()=>{
  const data=JSON.stringify({app:'saenghwalbi',v:2,at:new Date().toISOString(),state:S,spends,cats},null,1);
  const name='생활비-백업-'+stamp()+'.json',file=new File([data],name,{type:'application/json'});
- try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name})}
+ try{if(!AND&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name})}
  else{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
- const t=new Date();save('sb-lastbackup',t.getFullYear()+'.'+(t.getMonth()+1)+'.'+t.getDate());showLast();toast('백업 파일을 만들었습니다')}
+ const t=new Date();save('sb-lastbackup',t.getFullYear()+'.'+(t.getMonth()+1)+'.'+t.getDate());showLast();toast(AND?'휴대폰의 다운로드 폴더에 저장했습니다':'백업 파일을 만들었습니다')}
  catch(e){if(e.name!=='AbortError')toast('내보내기에 실패했습니다')}});
 $('demoX').addEventListener('click',()=>{delete S.demo;persist();$('demoNote').hidden=true});
 $('guideBtn').addEventListener('click',e=>{const g=$('guide');g.hidden=!g.hidden;e.target.setAttribute('aria-expanded',String(!g.hidden));e.target.textContent=g.hidden?'돈 흐름과 계산 방식 보기':'접기'});
@@ -1943,7 +1948,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();toast('백업을 불러왔습니다')}
  catch(err){toast('생활비 백업 파일이 아닙니다')}});
-const VER='12.20-149'
+const VER='12.20-150'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -1960,6 +1965,25 @@ $('updBtn').addEventListener('click',async()=>{$('updBtn').textContent='받는 �
  try{const r=await navigator.serviceWorker?.getRegistration();if(r)await r.update();if(self.caches){for(const k of await caches.keys())await caches.delete(k)}}catch(e){}
  try{sessionStorage.setItem('sb-stay','1')}catch(_){}
  location.reload()});
+/* ── 안드로이드에서만 ── 문구, 백업 파일 고르기, 뒤로 가기 버튼 (아이폰에는 뒤로 가기 버튼이 없어 아래 코드가 돌지 않음)
+   뒤로 가기: 수정 창이 열려 있으면 창만 닫고, 다른 탭이면 지출 탭으로, 지출 탭이면 앱을 닫음.
+   탭을 여러 번 옮겨도 한 번에 지출 탭으로 오도록, 지출이 아닌 탭끼리 옮길 때는 주소 기록을 쌓지 않고 바꿔치기함.
+   history.state.d = 지출 탭에서 몇 칸 들어왔는지, sh = 수정 창 때문에 넣은 칸 */
+if(AND){
+ document.querySelector('[data-th=auto]').textContent='휴대폰 시스템';
+ $('thNote').innerHTML='휴대폰 시스템은 휴대폰의 설정 → 디스플레이를 그대로 따릅니다. 거기서 다크 모드(어두운 테마)가 켜지는 시간을 정해 두시면 낮에는 흰바탕, 밤에는 검은바탕으로 바뀝니다.<br>흰바탕과 검은바탕은 휴대폰 설정과 상관없이 늘 그 색으로 보입니다.';
+ /* 카카오톡·드라이브에서 받은 백업 파일은 종류가 다르게 적혀 흐리게(못 고르게) 나올 수 있어 모두 고를 수 있게 함. 내용은 불러올 때 확인 */
+ $('bkIn').removeAttribute('accept');
+ const tab=()=>location.hash.slice(1),st=()=>history.state||{};let dep=tab()==='home'?0:1;
+ history.replaceState({d:dep},'');
+ addEventListener('hashchange',()=>{const h=st();if(h.d===undefined){dep=tab()==='home'?0:dep+1;history.replaceState({d:dep},'')}else dep=h.d});
+ document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(!a)return;const v=a.dataset.v,now=tab();if(v===now){e.preventDefault();$('main').scrollTop=0;return}
+  if(now==='home')return;e.preventDefault();
+  if(v==='home'){if(dep>0)history.go(-dep);else location.replace('#home');return}
+  history.replaceState({d:dep},'','#'+v);route()});
+ const SH=['sheet','fxSheet'].map($),open=()=>SH.some(x=>!x.hidden);
+ new MutationObserver(()=>{if(open()){if(!st().sh)history.pushState({d:dep,sh:1},'')}else if(st().sh)history.back()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
+ addEventListener('popstate',()=>{if(st().sh)return;if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs()})}
 /* 날짜가 바뀐 채 다시 켜면(아침 첫 화면) 앱을 통째로 다시 읽지 않고 그 자리에서 날짜만 바꿔 다시 계산함.
    예전에는 location.reload()를 불러, 잠에서 깬 직후 통신이 늦으면 응답을 기다리느라 화면이 멈췄음 */
 let DAY0=todayStr();
