@@ -2461,6 +2461,7 @@ const smsRead=(()=>{
   let s='';for(const r of LAB)if(!s)s=shop((t.match(r)||[])[1]||'');if(!s)s=shop((t.match(FROM)||[])[1]||'');
   if(!s){let hi=0;ls.forEach((l,i)=>{const pv=(ls[i-1]||'').trim().slice(-1),alone=!/[\uE001-\uE003]/.test(l),hd=l.includes(H);let seen='';l.split(CUT).forEach(g=>{if(g.length===1&&g>=X&&g<=H){seen+=g;return}const n=shop(g);if(n.length<2)return;
     const v=(alone?3:0)+(seen.includes(D)?4:seen.includes(A)?3:seen.includes(H)?-5:hd?-2:alone?0:2)+(pv===D||pv===A?1:0)-(/(?:니다|세요|어요|해요|바랍니다|까요)[.!?\s]*$/.test(g)?9:0)-(/^[\s\-•·▶■]*[^\s:]{1,6}\s?:/.test(g)?2:0);if(v>hi){hi=v;s=n}})})}
+  if(w&&/본인|소비자원|처리|신고|문의|미사용/.test(s))s='';
   if(!b)return h||/승인|결제|출금/.test(key)?{k:'no',co,d:W.d}:null;
   const cd=CARD.test(key),k=DENY.test(key)?'deny':CXL.test(key)?'cxl':CHG.test(t)&&!/전기차|충전[소기]|kWh/i.test(t)?'own':INC.test(key)&&!OUT.test(key)?'in':(BILL.test(all)||/결제\s?일\s?[:(]?\s?\uE002/.test(all)&&!W.h&&W.d.slice(0,4)<o.T.slice(0,4))&&!/승인\s?(?:금액|일시)|가맹점/.test(all)||!cd&&CARDCO.test(s)?'bill':CASH.test(key)?'cash':OUT.test(key)&&!cd?'out':'pay';
   /* 카드 대금 안내의 날짜는 앞날이라, 해가 없어 지난해로 읽힌 것을 바로잡음 */
@@ -2497,20 +2498,30 @@ const smsRead=(()=>{
 const psK=s=>{const w=String(s||'').replace(/\(\d+개월 할부\)|\(주\)|㈜|주식회사/g,' ').trim().split(/\s+/);if(w.length>1&&/점$/.test(w[w.length-1]))w.pop();return w.join('').toUpperCase().replace(/[^가-힣A-Z0-9]/g,'')},
  psOn=d=>{const t=dayNm(d);return/\)$/.test(t)?t.slice(0,-4)+'에':t},
  psLike=(p,q)=>{const a=psK(p),b=psK(q);return a.length>1&&b.length>1&&(a.includes(b)||b.includes(a))};
-/* 처음 보는 가게의 지출 유형 짐작: [가게 이름에 든 말, 지출 유형 이름에 든 말(> 앞쪽부터)]. 맞는 유형이 없으면 노란 칸으로 비워 두고 고르게 함 */
+/* 가게 이름으로 본 종류: [가게 이름에 든 말, 지출 유형·항목 이름에 든 말(> 앞쪽부터)]. 처음 보는 가게의 지출 유형을 짐작하고(맞는 유형이 없으면 노란 칸으로 비워 두고 고르게 함), 금액만 같은 다른 돈을 가려내는 데 씀 */
 const PSW=[[/주유|오일뱅크|칼텍스|S-?OIL|에너지|석유|충전소|LPG/i,'주유|기름>차|교통'],
  [/택시|카카오\s?T|모빌리티|티머니|캐시비|버스|지하철|철도|코레일|KTX|SRT|하이패스|도로공사|통행|주차|파킹|대리운전|쏘카|그린카|렌[터트]카|항공/i,'교통>차|이동|여행'],
- [/병원|의원|약국|치과|한의|내과|외과|안과|피부과|소아과|이비인후|의료/,'의료|병원|약|건강'],
+ [/카센터|정비|타이어|세차|공업사|모터스|블루핸즈|오토큐|자동차/,'자동차|차량|정비>주유|교통'],
+ [/병원|의원|의학과|약국|치과|한의|내과|외과|안과|피부과|소아과|산부인과|비뇨|이비인후|의료/,'의료|병원|약|건강'],
+ [/미용|헤어|이발|바버|네일|뷰티|피부관리|왁싱|사우나|목욕/,'미용|이발|헤어|뷰티>생활'],
  [/쿠팡이츠|배달|우아한형제|요기요|식당|분식|치킨|피자|버거|맥도날드|롯데리아|맘스터치|서브웨이|KFC|김밥|국밥|해장|갈비|고기|족발|보쌈|반점|짬뽕|짜장|마라|초밥|스시|횟집|수산|국수|냉면|순대|떡볶이|키친|포차|호프|주점|이자카야|돈[까가]스|면옥|삼겹|곱창|찜닭|뷔페|도시락|본죽|푸드|레스토랑|회관|가든|점심|저녁|아침/i,'외식|배달>식비|밥|먹'],
- [/커피|카페|스타벅스|투썸|이디야|메가엠지씨|MGC|빽다방|컴포즈|폴바셋|할리스|엔제리너스|파스쿠찌|공차|파리바게|뚜레쥬르|베이커리|제과|빵|배스킨|비알코리아|던킨|설빙|도넛|디저트/i,'카페|커피|간식>외식>식비'],
- [/마트|슈퍼|편의점|GS\s?25|지에스\s?25|지에스리테일|(?:^|[^A-Z])CU(?:$|[^A-Z])|씨유|BGF|세븐일레븐|코리아세븐|미니스톱|홈플러스|코스트코|트레이더스|하나로|정육|청과|반찬|시장|식자재|컬리/i,'장보기|마트|편의점>식비>생활'],
+ [/커피|카페|스타벅스|투썸|이디야|메가엠지씨|MGC|빽다방|컴포즈|폴바셋|할리스|엔제리너스|파스쿠찌|공차|파리바게|뚜레쥬르|베이커리|제과|빵|배스킨|비알코리아|던킨|설빙|도넛|디저트/i,'카페|커피|간식|식후|후식|디저트>외식>식비'],
+ [/편의점|GS\s?25|지에스\s?25|지에스리테일|(?:^|[^A-Z])CU(?:$|[^A-Z])|씨유|BGF|세븐일레븐|코리아세븐|미니스톱|이마트\s?24/i,'편의점|간식|식후|후식>식비>생활|장보기'],
+ [/마트(?!\s?24)|슈퍼|홈플러스|코스트코|트레이더스|하나로|정육|청과|반찬|시장|식자재|컬리/i,'장보기|마트>식비>생활'],
  [/CGV|씨지브이|메가박스|시네마|영화|PC방|피씨방|노래|골프|당구|볼링|헬스|[휘피]트니스|필라테스|요가|수영|스크린|넷플릭스|유튜브|멜론|게임|닌텐도|캠핑|낚시|공연|티켓|레저/i,'취미|여가|문화|운동>구독'],
- [/꽃|플라워|화원|화훼/,'선물>경조'],[/장례|웨딩|예식|상조|부의|축의/,'경조'],[/학원|서점|문고|교보|예스24|YES24|알라딘|교육/i,'교육|학원|책>취미'],
- [/다이소|올리브영|무신사|쿠팡|11번가|[지G]마켓|옥션|이케아|오늘의집|네이버|생활/i,'생활|쇼핑|잡화']],
- /* 달마다 금액이 달라지는 고정지출: [고정지출 이름에 든 말, 문자에 나오는 이름] */
- PSF=[[/전기/,/한국전력|한전/],[/가스/,/도시가스|가스공사|해양에너지|대성에너지|코원에너지|예스코|삼천리/],[/수도/,/수도/],[/통신|휴대폰|핸드폰|폰|인터넷/,/SK\s?텔레콤|SKT|SK브로드|(?:^|[^A-Z])KT(?![A-Z])|LG\s?U|유플러스|알뜰폰/i],[/보험/,/생명|화재|손해|해상|보험/],[/관리비/,/관리/]];
-/* 고정지출 이름 p와 가게 q가 같은 종류인지(커피값 ↔ 스타벅스, 교통비 ↔ 티머니) */
-const psSame=(p,q)=>PSW.some(([a,b])=>a.test(q)&&(a.test(p)||RegExp(b.replace(/>/g,'|')).test(p)));
+ [/꽃|플라워|화원|화훼/,'선물>경조'],[/장례|웨딩|예식|상조|부의|축의/,'경조'],[/서점|문고|교보|예스24|YES24|알라딘/i,'책|도서|교육>취미'],[/학원|교육|교습/,'교육|학원'],
+ [/[가-힣]생명(?!과학)|화재|현대해상|손보|보험/,'보험'],[/텔레콤|SKT|SK브로드|(?:^|[^A-Z])KT(?![A-Z])|LG\s?U|유플러스|알뜰폰/i,'통신|휴대폰|핸드폰|인터넷'],
+ [/위택스|이택스|국세|지방세|구청|시청|군청|과태료|범칙금/,'세금|공과'],
+ [/다이소|올리브영|무신사|쿠팡(?!이츠)|11번가|[지G]마켓|옥션|이케아|오늘의집|네이버|생활/i,'생활|쇼핑|잡화']],
+ PSB=PSW.map(x=>RegExp(x[1].replace(/>/g,'|'))),
+ /* 드는 줄 번호들. nm이면 지출 유형이나 항목 이름으로 봄 */
+ psG=(s,nm)=>{const L=[];PSW.forEach(([a],i)=>{if(a.test(s)||nm&&PSB[i].test(s))L.push(i)});return L},
+ /* 항목 이름 p와 가게 q: 1 같은 종류(커피값 ↔ 스타벅스), 0 가게를 모름, -1 항목을 모름, -2 둘 다 알고 다름(점심 ↔ 약국) */
+ psKin=(p,q)=>{const b=psG(q);if(!b.length)return 0;const a=psG(p,1);return a.some(i=>b.includes(i))?1:a.length?-2:-1},
+ /* 이름이 달라도 알아보는 고정지출: [항목 이름이나 지출 유형에 든 말, 문자에 나오는 이름, 금액이 몇 배까지 달라도 같은 돈으로 볼지] */
+ PSF=[[/전기/,/한국전력|한전/,99],[/가스/,/도시가스|가스공사|해양에너지|대성에너지|코원에너지|예스코|삼천리/,99],[/수도/,/수도(?!권)/,99],[/통신|휴대폰|핸드폰|폰|인터넷/,/SK\s?텔레콤|SKT|SK브로드|(?:^|[^A-Z])KT(?![A-Z])|LG\s?U|유플러스|알뜰폰/i,3],[/보험|실손/,/생명|화재|손해|해상|보험/,1.1],[/관리비/,/관리비|관리사무|관리단|(?:^|[^부])관리실|아파트|오피스텔|입주자/,3]],
+ /* 결제 방법 이름으로 본 길: 1 이체, 2 카드, 3 둘 다이거나 모름 */
+ psWay=p=>(/이체|송금/.test(p)?1:0)|(/카드|체크|페이/.test(p)?2:0)||3;
 /* 지금까지의 기록에서 찾아 둔 것: B 문자로 적은 가게, T 직접 적은 메모, C 카드 → 가장 최근에 고른 것. N 지출 유형마다 적은 건수 */
 function psMem(){const m={B:{},T:{},C:{},N:{}};[...spends].sort((a,b)=>dk(a)-dk(b)||b.o-a.o).forEach(x=>{const g=x.ms,k=g&&psK(g.s),t=psK(x.t);m.N[x.c]=(m.N[x.c]||0)+1;if(k&&g.q!==x.c)m.B[k]=x.c;if(!g&&t.length>1)m.T[t]=x.c;if(g&&g.c&&g.w!==x.pm&&S.pays.includes(x.pm))m.C[g.c]=x.pm});return m}
 /* 지출 유형: 같은 가게 → 앞부분이 같은 가게(지점만 다른 것) → 가게 이름에 든 말 → 모름('') */
@@ -2531,11 +2542,12 @@ function psMake(R){const m=psMem(),n={},used=new Set(),fu={},sg=r=>r.fx||r.a,mn=
  const same=(q,r)=>{if(q.d!==r.d||sg(q)!==sg(r))return false;const one=q.ck===r.ck,s=psK(q.s)===psK(r.s);if(q.h&&r.h)return one?q.h===r.h&&s:gap(q.h,r.h)<6;
   return!one&&(q.k!==r.k||!q.s||!r.s||s||smsRead.is(q.co,r.s)||smsRead.is(r.co,q.s))};
  [...P].sort((a,b)=>(a.k==='out')-(b.k==='out')||!a.s-!b.s).forEach(r=>{if(Q.some(q=>same(q,r)))off(r,'같은 결제를 알린 문자라 뺐습니다');else Q.push(r)});
- /* 이미 적은 기록: 시각까지 같은 것을 먼저 짝지음. 기록 하나는 문자 하나하고만. 직접 적은 기록은 날짜와 금액이 같거나, 금액과 이름이 같고 이틀 안이면 같은 것으로 봄 */
+ /* 이미 적은 기록: 시각까지 같은 것을 먼저 짝지음. 기록 하나는 문자 하나하고만. 직접 적은 기록은 날짜와 금액이 같거나(가게 종류가 다르거나 현금으로 쓴 것이면 빼지 않고 알려 주기만), 금액과 이름이 같고 이틀 안이면 같은 것으로 봄 */
  const LS=spends.filter(x=>!x.p).concat(S.fills||[]);
- [0,1,2].forEach(lv=>Q.forEach(r=>{if(r.x)return;const k=psK(r.s),x=LS.find(x=>{if(used.has(x))return false;const g=x.ms;if(!g)return lv&&x.a===r.a&&(dx(x)===r.d||lv>1&&!x.to&&dn(dx(x),r.d)<3&&psLike(x.t,r.s))&&(!x.to||r.k==='out');
+ [0,1,2].forEach(lv=>Q.forEach(r=>{if(r.x)return;const k=psK(r.s),x=LS.find(x=>{if(used.has(x))return false;const g=x.ms;if(!g)return lv&&x.a===r.a&&(dx(x)===r.d&&(x.to||psKin(x.c+' '+(x.t||''),r.s)>-2&&!/현금/.test(x.pm)||psLike(x.t,r.s))||lv>1&&!x.to&&dn(dx(x),r.d)<3&&psLike(x.t,r.s))&&(!x.to||r.k==='out');
    if(g.a!==sg(r)||(r.nd||!g.d?dn(dx(x),r.d)>3:g.d!==r.d))return false;const q=psK(g.s);return g.h&&r.h?lv?gap(g.h,r.h)<6&&g.c!==r.ck:g.h===r.h:lv&&(!q||!k||q===k)});
   if(x){used.add(x);r.x=x.id;const w=x.to?'채움':[x.c,x.t].filter(Boolean).join(' · ');off(r,x.ms?`이미 적은 기록입니다 (${w})`:`${dx(x)===r.d?'같은 날':psOn(dx(x))} 같은 금액을 이미 적으셨습니다 (${w}). 다른 지출이면 켜 주세요`)}}));
+ Q.forEach(r=>{const x=!r.x&&spends.find(x=>!x.p&&!x.ms&&!used.has(x)&&x.a===r.a&&dx(x)===r.d);if(x)r.sf=`같은 날 같은 금액으로 적어 두신 기록(${[x.c,x.t].filter(Boolean).join(' · ')})과 다른 지출로 보고 넣었습니다`});
  /* 취소: 함께 붙여넣은 결제면 둘 다 빼고, 이미 적은 기록이면 그 기록을 지움 */
  L.filter(r=>r.k==='cxl').forEach(c=>{const ok=d=>d<=c.d&&dn(d,c.d)<93,sc=(s,k)=>(psLike(s,c.s)?2:0)+(k&&k===c.ck?1:0),top=(A,f)=>A.map(o=>[f(o),o]).sort((p,q)=>q[0]-p[0])[0];
   const q=top(Q.filter(r=>!r.cx&&sg(r)===sg(c)&&ok(r.d)),r=>sc(r.s,r.ck)+(!r.s||!c.s?.5:0)+dkS(r.d)/1e9);
@@ -2544,17 +2556,22 @@ function psMake(R){const m=psMem(),n={},used=new Set(),fu={},sg=r=>r.fx||r.a,mn=
   const x=c.x&&spends.find(x=>x.id===c.x);if(!x){const v=Q.find(r=>!r.cx&&!r.x&&r.a>c.a&&ok(r.d)&&psLike(r.s,c.s)),y=!v&&spends.filter(x=>!x.p&&x.a>c.a&&c.a&&ok(dx(x))&&psLike(x.ms?x.ms.s:x.t,c.s)).sort((x,y)=>dkS(dx(y))-dkS(dx(x)))[0];
    off(c,v?`함께 넣은 ${won(v.a)} 결제에서 일부만 취소된 것 같습니다. 맞으면 그 금액을 고쳐 주세요`:y?`${psOn(dx(y))} 쓴 ${won(y.a)} 기록에서 일부만 취소된 것 같습니다. 맞으면 그 기록을 눌러 금액을 고쳐 주세요`:'취소를 알린 문자입니다. 적어 둔 기록이 없어 지울 것이 없습니다')}
   else{c.x=x.id;const w=psOn(dx(x))+' 쓴 '+[x.c,x.t].filter(Boolean).join(' · ')+' 기록';if(c.weak)off(c,w+'과 금액이 같습니다. 이 결제가 맞으면 켜 주세요. 켜면 그 기록을 지웁니다');c.del=w+'을 지웁니다'}});
- /* 고정지출: 이름이 비슷하거나, 금액이 같고 날짜가 하루 안(출금은 엿새 안)인 것. 여럿이면 금액이 같고 날짜가 가까운 것. 한 번에 낼 돈을 나누어 낸 것(버스 두 번)은 그 금액이 찰 때까지 함께 봄.
-    매일·매주 항목(x.w)은 나가는 날이 촘촘해 더 가까운 날만 보고(매일이면 그날만), 그날 같은 종류에 쓴 돈도(커피값 ↔ 스타벅스) 그 돈으로 봄 */
- const fix=r=>{let b=null,bs=99;[0,-6,6].forEach(k=>{const w=ymd(addD(r.d,k));fxOcc(perOf(w.y,w.m,w.d)).forEach(x=>{const g=dn(x.dt,r.d),n=x.w?x.w.length:0,e=x.a===r.a,u=fu[x.oid]||0,z=g+(e?0:10)+(u?20:0),
-   lk=psLike(x.n,r.s)||PSF.some(([a,b])=>a.test(x.n)&&b.test(r.s))||n&&!g&&!isTr(x)&&r.a<=x.a*1.5&&psSame(x.n,r.s);
-  if(z<bs&&x.a>0&&g<(n>6?1:n>1?2:n?4:7)&&(!u||lk&&u+r.a<=x.a)&&(lk||e&&(g<2||r.k==='out'))){b=x;bs=z}})});if(b)fu[b.oid]=(fu[b.oid]||0)+r.a;return b};
+ /* 고정지출 찾기. nl=1 이름으로(이름이 비슷하거나 PSF에 든 회사, 엿새 안, 금액이 너무 다르지 않은 것) → nl=0 금액으로(금액이 같고 가게 종류가 어긋나지 않는 것. 카드는 이체 항목을 빼고 하루 안, 출금은 하루 전부터 나흘 뒤까지.
+    1만·5만 원처럼 흔한 금액(cm)은 우연히 같을 수 있어 그날이거나 주말이라 월요일로 밀린 것만).
+    여럿이면 금액이 같고 날짜가 가까운 것. 한 번에 낼 돈을 나누어 낸 것(버스 두 번)은 그 금액이 찰 때까지 함께 봄. 매일·매주 항목(x.w)은 더 가까운 날만 보고(매일이면 그날만), 그날 같은 종류에 쓴 돈도 그 돈으로 봄.
+    빼지는 않지만 닮은 항목이 있으면 r.sf에 알릴 글을 남김 */
+ const fix=(r,nl)=>{let b=null,bs=99;[0,-6,6].forEach(k=>{const w=ymd(addD(r.d,k));fxOcc(perOf(w.y,w.m,w.d)).forEach(x=>{const sd=dayN(x.dt,r.d),g=Math.abs(sd),n=x.w?x.w.length:0,e=x.a===r.a,u=fu[x.oid]||0;if(!(x.a>0)||g>=(n>6?1:n>1?2:n?4:7)||!nl&&!e)return;
+   const N=x.n+' '+(x.t||''),kin=()=>psKin(psG(x.n,1).length?x.n:N,r.s),lk=nl&&psLike(x.n,r.s),up=!nl?0:lk?2:(PSF.find(([a,b])=>a.test(N)&&b.test(r.s))||[])[2]||(n&&!g&&!isTr(x)&&kin()>0?1.5:0),
+    cm=x.a<=1e5&&x.a%1e4===0,
+    ok=nl?up&&r.a<=x.a*up&&(n||r.fx||r.a*up>=x.a):kin()>=0&&(r.k==='out'?!sd||!cm&&sd>-2&&sd<5||sd>0&&sd<=({6:2,0:1})[dwI(x.dt)]:psWay(x.pm)!==1&&(!sd||!cm&&g<2));
+   if(!ok||u&&!(nl&&u+r.a<=x.a)){if(nl?lk:r.k==='out'&&sd>0&&kin()>=0)r.sf=`고정지출 '${x.n}' ${won(x.a)}과 다른 돈으로 보고 넣었습니다`;return}
+   const z=g+(e?0:10)+(u?20:0);if(z<bs){b=x;bs=z}})});if(b)fu[b.oid]=(fu[b.oid]||0)+r.a;return b};
  L.forEach(r=>{if(r.k==='bill')off(r,'카드 대금입니다. 카드로 쓴 날 적은 지출과 겹쳐서 뺐습니다');if(r.k==='cash')off(r,'현금을 찾은 것은 아직 쓴 돈이 아니라 뺐습니다');if(r.k==='own')off(r,"내 계좌로 옮긴 돈이라 뺐습니다. 옮긴 돈은 '채움'에 적습니다");
-  if(!r.on||r.k==='cxl')return;const nm=x=>psLike(x.t,r.s)?0:9,pl=spends.filter(x=>x.p&&!used.has(x)&&x.a===r.a&&dn(dx(x),r.d)<(nm(x)?2:8)).sort((x,y)=>nm(x)+dn(dx(x),r.d)-nm(y)-dn(dx(y),r.d))[0];
-  if(pl){used.add(pl);r.p=pl.id;r.s=pl.t||r.s;r.c=pl.c;if(S.pays.includes(pl.pm))r.pm=pl.pm;return}
-  const f=fix(r);if(f)off(r,f.w?`자동으로 나가는 고정지출 '${f.n}' ${won(f.a)}에 든 돈으로 보고 뺐습니다. 따로 쓴 돈이면 켜 주세요`:`고정지출 '${f.n}'에 든 돈이라 뺐습니다`+(f.a===r.a?'':`. 금액이 ${won(f.a)}에서 달라졌으면 고정지출 탭에서 고쳐 주세요`));
-  else if(r.k==='out'&&(S.envs.some(e=>psLike(e.n,r.s))||/충전|적금|예금|저축|페이머니/.test(r.s)))off(r,"내 계좌로 옮긴 돈 같아 뺐습니다. 옮긴 돈은 '채움'에 적습니다")});
- Q.forEach(r=>{if(r.x||r.cx)return;if(r.fx)off(r,`해외 결제입니다 (${r.fx}). 카드사 앱에 나온 원화 금액을 넣어 주세요`,1);if(r.w)off(r,'가짜 결제 문자일 수 있습니다. 문자 속 번호나 주소를 누르지 말고 카드사 앱에서 확인해 주세요',1)});
+  if(!r.on||r.k==='cxl')return;const nm=x=>psLike(x.t,r.s)?0:9,pl=spends.filter(x=>x.p&&!used.has(x)&&x.a===r.a&&dn(dx(x),r.d)<(nm(x)?2:8)&&(!nm(x)||psKin(x.c+' '+(x.t||''),r.s)>-2)).sort((x,y)=>nm(x)+dn(dx(x),r.d)-nm(y)-dn(dx(y),r.d))[0];
+  if(pl){used.add(pl);r.p=pl.id;r.s=pl.t||r.s;r.c=pl.c;if(S.pays.includes(pl.pm))r.pm=pl.pm}});
+ [1,0].forEach(nl=>L.forEach(r=>{const f=r.on&&r.k!=='cxl'&&!r.p&&fix(r,nl);if(f)off(r,f.w?`자동으로 나가는 고정지출 '${f.n}' ${won(f.a)}에 든 돈으로 보고 뺐습니다. 따로 쓴 돈이면 켜 주세요`:`고정지출 '${f.n}'에 든 돈이라 뺐습니다`+(f.a===r.a?'':`. 금액이 ${won(f.a)}에서 달라졌으면 고정지출 탭에서 고쳐 주세요`))}));
+ L.forEach(r=>{if(r.on&&r.k==='out'&&!r.p&&(S.envs.some(e=>psLike(e.n,r.s))||/충전|적금|예금|저축|페이머니/.test(r.s)))off(r,"내 계좌로 옮긴 돈 같아 뺐습니다. 옮긴 돈은 '채움'에 적습니다")});
+ Q.forEach(r=>{if(r.x||r.cx)return;if(r.fx&&r.on)off(r,`해외 결제입니다 (${r.fx}). 카드사 앱에 나온 원화 금액을 넣어 주세요. 고정지출에 적어 둔 구독료면 그대로 두시면 됩니다`,1);if(r.w)off(r,'가짜 결제 문자일 수 있습니다. 문자 속 번호나 주소를 누르지 말고 카드사 앱에서 확인해 주세요',1)});
  L.forEach(r=>{if(r.k==='cxl')return;if(!cats.includes(r.c))r.c=psCat(r.s,m);if(r.pm===undefined)r.pm=psPay(r,m);if(!r.s)r.s={bill:'카드 대금',cash:'현금 찾기',own:'충전'}[r.k]||'';if(r.m)r.s=(r.s+` (${r.m}개월 할부)`).trim()});
  return{L:L.filter(r=>!r.gone),n}}
 let ps=null;
@@ -2577,7 +2594,7 @@ function psDraw(){const L=ps.L.map((r,i)=>[r,i]),A=L.filter(([r])=>r.on),B=L.fil
   (ig||n.no?`<p class="psw" style="margin-top:10px">${[ig?ig+'은 지출이 아니라 넣지 않았습니다.':'',n.no?`금액을 찾지 못한 문자가 ${n.no}건 있습니다. 직접 적어 주세요.`:''].filter(Boolean).join(' ')}</p>`:'')+
   `<div class="psf"><p class="gos" id="psS"></p><button type="button" class="go" id="psGo"></button></div>`,'psBtn');ps.L.forEach(psNote);psFoot()}
 /* 켠 줄 아래의 짧은 안내 */
-function psNote(r){const el=document.querySelector(`[data-pr="${ps.L.indexOf(r)}"] [data-pn]`);if(!el)return;const t=[r.nd&&!r.dd?'문자에 날짜가 없어 오늘로 넣었습니다.':'',r.d>todayStr()?'앞으로의 날짜라 지출 예정으로 적힙니다.':r.p?'지출 예정으로 적어 둔 것을 쓴 돈으로 바꿉니다.':'',isAnn({pm:psP(r)})?'연간 탭에 별도지출로 적힙니다.':''].filter(Boolean).join(' ');el.textContent=t;el.hidden=!t}
+function psNote(r){const el=document.querySelector(`[data-pr="${ps.L.indexOf(r)}"] [data-pn]`);if(!el)return;const t=[r.nd&&!r.dd?'문자에 날짜가 없어 오늘로 넣었습니다.':'',r.d>todayStr()?'앞으로의 날짜라 지출 예정으로 적힙니다.':r.p?'지출 예정으로 적어 둔 것을 쓴 돈으로 바꿉니다.':'',isAnn({pm:psP(r)})?'연간 탭에 별도지출로 적힙니다.':'',r.sf?r.sf+'. 같은 돈이면 꺼 주세요.':''].filter(Boolean).join(' ');el.textContent=t;el.hidden=!t}
 /* 맨 아래: 적고 나면 남을 돈(한 건이면 금액 칸 위의 미리 보기와 같은 글, 여러 건이면 더 쓸 수 있는 돈과 충전해 쓰는 계좌마다)과 기록하기 */
 const psPut=()=>ps.L.filter(r=>r.on&&(r.k==='cxl'?r.x:r.a>0));
 function psFoot(){const L=psPut(),N=L.filter(r=>r.k!=='cxl'),X=L.filter(r=>r.k==='cxl'),av=availNow(),C=CP(),ch={},one=N.length===1&&!X.length?goLeft(N[0].a,N[0].d,psP(N[0])):null;let v=av.la,t='';
@@ -2893,7 +2910,7 @@ function ask(t,h,y,f){$('askT').textContent=t;$('askB').innerHTML=h;$('askY').te
 function closeAsk(){$('ask').hidden=true;askF=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',closeAsk);
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-171';
+const VER='12.20-172';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
