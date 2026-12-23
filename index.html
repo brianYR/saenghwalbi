@@ -178,6 +178,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 :is(#balDayBox,#annualBox) .anb>.eln>span{display:table-cell;vertical-align:middle;padding:2px 0}.anb>.eln>span:first-child{width:100%;padding-left:8px!important}
 .anb .anc{padding:2px 10px!important;white-space:nowrap}.anb .num{text-align:right;white-space:nowrap}:is(#balDayBox,#annualBox) .anb .essb.anr{display:block;height:24px;min-width:44px;padding:0 8px;font-size:12px;line-height:1}
 #balDayBox .anb small{display:inline-block}
+.iev{display:block;max-width:100%;height:24px;margin:2px 0 0;padding:0 18px 0 0;border:0;border-radius:0;color:var(--teal);font:inherit;font-size:12.5px;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='%23888' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 3px center/11px}.iev option{color:var(--ink);background:var(--card,Canvas)}.inr{display:block}.inl{display:flex;align-items:center;gap:6px}.inl .el{flex:1 0 3.2em;word-break:keep-all;overflow-wrap:anywhere}.inl .won{flex:none}.inl .ein:not(.day){flex:0 1 116px;min-width:84px}.inl .ein.day{flex:0 1 52px;min-width:38px}#edit .ein.day{padding-inline:2px}.epair .iev{flex:none;max-width:44%;margin:0}.iel{justify-content:space-between!important;padding:4px 0!important}.iel>span{font-size:13px;color:var(--mut)}.iel .iev{margin:0;max-width:60%}
 .nm2{display:inline-block;line-height:1.25;white-space:nowrap}
 .anl{align-items:center}.anl>span:first-child{flex:1}.essb.anr{height:26px;border-radius:7px;color:var(--teal);border-color:var(--teal)}.terms{background:none;border-radius:0;margin:2px 0 6px}.terms summary{padding:4px 0;min-height:40px;font-size:14px;gap:8px}.terms summary .m{width:auto}
 .terms dl{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--s2);font-size:13px;line-height:1.5}.terms dt{font-weight:700}.terms dd{margin:1px 0 10px;color:var(--mut)}.terms dd:last-child{margin-bottom:0}
@@ -452,7 +453,7 @@ details.gm{background:none;border-radius:0;margin:0}.shp{white-space:pre-line;ov
 
 <section id="v-edit" hidden>
   <h2>초기설정</h2>
-  <p class="sub" style="margin:-6px 0 10px">월을 고르고 해당 월에 받은 금액을 칸에 넣으시면 바로 저장됩니다. '수입 항목 추가'에서 매월 들어오는 항목이나 해당 월만 들어온 별도 금액을 더할 수 있습니다. 아래쪽에서 계좌 목록(계좌마다 역할), 고정지출, 연간 항목 금액도 고칠 수 있습니다.</p>
+  <p class="sub" style="margin:-6px 0 10px">월을 고르고 해당 월에 받은 금액을 칸에 넣으시면 바로 저장됩니다. '수입 항목 추가'에서 매월 들어오는 항목이나 해당 월만 들어온 별도 금액을 더할 수 있습니다. 항목 이름 아래에서 돈이 들어오는 계좌를 고릅니다. 아래쪽에서 계좌 목록(계좌마다 역할), 고정지출, 연간 항목 금액도 고칠 수 있습니다.</p>
   <div class="card hero" id="incHero">
     <div class="sub" id="incLab">월 수입</div>
     <div class="big num" id="incTotal"></div>
@@ -465,13 +466,14 @@ details.gm{background:none;border-radius:0;margin:0}.shp{white-space:pre-line;ov
   <h3>사용 설명서</h3>
   <div class="card">
     <p class="brand"><b>유돈노미</b><span>유(流, 흐르는) · 돈 · 노(Know, 알다) · 미(Me, 나)</span><em>흐르는 돈으로 나를 알다</em></p>
-    <p class="sub" style="margin:0 0 4px">수입은 모두 급여 계좌로 들어와, 정해 둔 계좌로 나뉘어 나가는 구조입니다. 아래를 한 번 읽고 초기설정 탭에서 내 상황에 맞게 바꿔 주세요.</p>
+    <p class="sub" style="margin:0 0 4px">수입은 급여 계좌로 들어와(항목마다 다른 계좌도 고를 수 있음), 정해 둔 계좌로 나뉘어 나가는 구조입니다. 아래를 한 번 읽고 초기설정 탭에서 내 상황에 맞게 바꿔 주세요.</p>
     <button type="button" class="link" id="guideBtn" aria-expanded="false">돈 흐름과 계산 방식 보기</button>
     <button type="button" class="link" id="inBtn">처음 안내 다시 보기</button>
     <div id="guide" class="guide" hidden>
       <h4>1. 계좌 역할<small>초기설정 탭 → 계좌 목록에서 계좌마다 고름</small></h4>
-      <div class="gf" role="group" aria-label="수입이 급여 계좌로 들어와 수시지출계좌, 충전해 쓰는 계좌, 고정지출 계좌, 연간목돈계좌로 나뉘어 나가는 그림"><div class="gc"><span class="gb cS">수입<small>월급 · 수당 · 보너스</small></span><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><span class="gb cS">급여 계좌<small>모든 수입이 들어오는 곳</small></span></div><svg class="gk" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0V10M50 22V10H350V22M150 10V22M250 10V22"/></svg><div class="g4"><span class="gb cV">수시지출<br>계좌</span><span class="gb cC">충전해<br>쓰는 계좌</span><span class="gb cF">고정지출<br>계좌</span><span class="gb cA">연간목돈<br>계좌</span><span class="gl">남는 돈<br>전부</span><span class="gl">정해 둔<br>금액</span><span class="gl">정해 둔<br>금액</span><span class="gl">모아 둘<br>금액</span><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><span class="gu">생활비<br>카드</span><span class="gu">지역화폐<br>·페이</span><span class="gu">관리비<br>·보험</span><span class="gu">명절·세금<br>·생일</span></div></div>
+      <div class="gf" role="group" aria-label="수입이 급여 계좌로 들어와 수시지출계좌, 충전해 쓰는 계좌, 고정지출 계좌, 연간목돈계좌로 나뉘어 나가는 그림"><div class="gc"><span class="gb cS">수입<small>월급 · 수당 · 보너스</small></span><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><span class="gb cS">급여 계좌<small>수입이 들어오는 곳</small></span></div><svg class="gk" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0V10M50 22V10H350V22M150 10V22M250 10V22"/></svg><div class="g4"><span class="gb cV">수시지출<br>계좌</span><span class="gb cC">충전해<br>쓰는 계좌</span><span class="gb cF">고정지출<br>계좌</span><span class="gb cA">연간목돈<br>계좌</span><span class="gl">남는 돈<br>전부</span><span class="gl">정해 둔<br>금액</span><span class="gl">정해 둔<br>금액</span><span class="gl">모아 둘<br>금액</span><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><span class="gu">생활비<br>카드</span><span class="gu">지역화폐<br>·페이</span><span class="gu">관리비<br>·보험</span><span class="gu">명절·세금<br>·생일</span></div></div>
       <details class="gm"><summary>자세한 설명</summary><ul><li><b>급여 계좌</b>: 수입이 들어오는 계좌 하나. 여기서 다른 계좌로 돈을 옮기거나 바로 냅니다.</li>
+      <li><b>다른 계좌로 들어오는 수입</b>: 초기설정 탭에서 수입 이름 아래의 계좌를 바꾸면 됩니다. 바로 들어온 만큼 급여 계좌에서 덜 옮기고, 그 계좌의 고정지출을 내고 남는 돈은 그 계좌에서 쓸 돈이 됩니다.</li>
       <li><b>수시지출계좌</b>: 다른 계좌 몫을 빼고 남는 돈이 모두 가는 계좌 하나. 생활비 카드를 쓰는 계좌입니다.</li>
       <li><b>연간목돈계좌</b>: 명절·세금·생일처럼 해마다 나가는 돈을 모으는 계좌 하나. 연간 탭에서 봅니다.</li>
       <li><b>나머지 계좌</b>: 급여 계좌에서 정해 둔 돈을 옮겨 받아 카드·페이로 쓰면 <b>충전해 쓰는 계좌</b>(지역화폐·페이 등), 자동이체만 나가면 <b>고정지출 계좌</b>로 저절로 나뉩니다.</li></ul></details>
@@ -703,6 +705,12 @@ const incX=(y,m)=>S.incX.filter(x=>x.y===y&&x.m===m).sort((a,b)=>(a.d||0)-(b.d||
 const incXSum=(y,m)=>incX(y,m).reduce((s,x)=>s+x.a,0);
 const incSum=(y,m)=>{const r=incFor(y,m);return incItems(y,m).reduce((s,x)=>s+(r.v[x.id]||0),0)+incXSum(y,m)};
 const incTotal=()=>incSum(Y,M);
+/* 수입이 들어오는 계좌(12.20-162): 항목의 env. 고르지 않았거나, 그 계좌가 지워졌거나 급여·연간목돈계좌이면 급여 계좌로 들어옴.
+   급여 계좌가 아닌 계좌로 바로 들어오는 수입만 계좌 id를 돌려줌 */
+const incDir=x=>{const e=envById(x.env);return e&&!isSalE(e)&&e.k!=='annual'?e.id:''};
+/* 이번 달에 계좌 id로 바로 들어오는 수입 [{n,d,a}] */
+const dirL=id=>{const r=incFor(Y,M);return incItems(Y,M).map(x=>({n:x.n,d:x.d,a:r.v[x.id]||0,e:incDir(x)})).concat(incX(Y,M).map(x=>({n:x.n,d:x.d,a:x.a,e:incDir(x)}))).filter(x=>x.a&&x.e&&(id===undefined||x.e===id))};
+const dirSum=id=>dirL(id).reduce((s,x)=>s+x.a,0);
 let ey=Y,em=M;
 const fixed=()=>S.fixed.slice().sort((a,b)=>xd(a)-xd(b));
 /* 이번 달에 실제로 나가는 날: 31일 항목은 30일까지인 달엔 30일, 2월엔 28·29일 */
@@ -749,9 +757,10 @@ function migratePlan(){if(S.planV===2)return;if(!S.ftypes.includes(TRT))S.ftypes
 const isSalE=e=>!!e&&(e.k==='sal'||e.k==='rest');
 const salEnv=()=>S.envs.find(isSalE);
 const salN=()=>(salEnv()||{n:'급여 계좌'}).n;
-const envIn=id=>{const F=S.fixed.filter(x=>envOf(x)===id);if(isSalE(envById(id)))return F.filter(x=>!isTr(x)).reduce((s,x)=>s+x.a,0);const T=F.filter(isTr);return(T.length?T:F).reduce((s,x)=>s+x.a,0)};
-const fixOut=()=>{const ids=new Set(S.fixed.map(envOf));return[...ids].reduce((s,id)=>s+envIn(id),0)};
-const allowPlan=id=>incTotal()-[...new Set(S.fixed.map(envOf))].filter(k=>k!==id).reduce((s,k)=>s+envIn(k),0);
+/* 바로 들어오는 수입이 있으면: 옮기는 항목이 있는 계좌는 그만큼 더 들어오고, 없는 계좌는 고정지출에서 모자란 만큼만 급여 계좌에서 옮기므로 둘 중 큰 쪽.
+   고정지출을 내고 남는 돈은 그 계좌에 그대로 둠 */
+const envIn=id=>{const F=S.fixed.filter(x=>envOf(x)===id);if(isSalE(envById(id)))return F.filter(x=>!isTr(x)).reduce((s,x)=>s+x.a,0);const T=F.filter(isTr),a=(T.length?T:F).reduce((s,x)=>s+x.a,0),d=dirSum(id);return T.length?a+d:Math.max(a,d)};
+const allowPlan=id=>incTotal()-[...new Set([...S.fixed.map(envOf),...dirL().map(x=>x.e)])].filter(k=>k!==id).reduce((s,k)=>s+envIn(k),0);
 const envs=()=>{const L=S.envs.map((e,i)=>({id:e.id,k:e.k,n:e.n,c:envPal[i%envPal.length],a:e.k==='rest'?0:e.k==='allow'?allowPlan(e.id):envIn(e.id)}));
  const r=L.find(e=>e.k==='rest');if(r)r.a=incTotal()-L.filter(e=>e.k!=='rest').reduce((s,e)=>s+e.a,0);return L};
 
@@ -832,6 +841,9 @@ function fitT(id){const st=FIT[id],g=document.querySelector('#'+id+' .pmg.fit');
  set(lo);if(over()){st.f=lo;g.classList.add('wrap');return}
  while(hi-lo>.1){const m=(lo+hi)/2;set(m);if(over())hi=m;else lo=m}
  st.f=Math.floor(lo*4)/4;set(st.f)}
+/* 다른 계좌로 바로 들어오는 수입이 많아 급여 계좌에서 나갈 돈이 모자랄 때의 안내 */
+const gapNote=()=>{const g=payPlan().gap;if(!g)return'';const s=salN(),a=kindEnv('allow'),f=a&&dirSum(a.id)>=g?a.n:'다른 계좌';
+ return`<p class="note" style="margin:6px 0 0;color:var(--gold)">${esc(ro(s))} 들어오는 수입만으로는 나갈 돈이 ${won(g)} 모자랍니다. ${esc(f)}에서 ${esc(ro(s))} 옮기고, 지출 탭의 채움에 적어 주세요.</p>`};
 function month(){effDays();
  $('homeTitle').textContent=M+'월 통계';
  const inc=incTotal();
@@ -892,13 +904,15 @@ function month(){effDays();
      `<button type="button" class="link" data-bfo="${id}" aria-expanded="${balFixOn===id}">실제 잔액과 맞추기</button>`+
      (balFixOn===id?`<div class="er esub" style="padding:0 0 4px!important"><input class="ein num money" id="balFixV" type="text" inputmode="numeric" autocomplete="off" placeholder="계좌의 실제 잔액" aria-label="${esc(m.e.n)}의 실제 잔액" style="width:150px"><span class="won">원</span><button type="button" class="addc" data-bfg="${id}">맞추기</button></div><p class="note" style="margin:0 0 6px">차이만큼 한 번 더하거나 빼고, 그 뒤로는 다시 자동으로 계산합니다.</p>`:'')+
      `<p class="note" style="margin:4px 0 0">${balFrom()} 오늘까지의 돈입니다. 수입·고정지출·옮기는 돈은 정해 둔 날짜에 드나든 것으로 봅니다. 위의 '남은 돈'은 이번 달 계획에서 남은 돈이라 계좌 잔액과 다를 수 있습니다.</p>`};
+  /* 이 계좌로 바로 들어오는 수입과, 급여 계좌에서 옮겨 올 나머지 */
+  const dirRows=(m,t)=>{const L=dirL(m.e.id);if(!L.length)return'';const d=sumA(L),r=m.plan0-d;return L.map(x=>sub(`${x.d?x.d+'일 ':''}${esc(x.n)} <small>· 바로 들어오는 수입</small>`,won(x.a))).join('')+(t&&r>0?sub(`${esc(salN())}에서 옮겨 올 돈`,won(r)):'')};
   const card=m=>{const e=m.e;let det='',hp=m.plan,hu=m.spent,lbl='(고정+수시)';
    if(e.k==='allow'){
     const O=MD.filter(o=>o!==m&&o.plan0+o.lv),fx=O.filter(o=>!o.TR.length),mv=O.filter(o=>o.TR.length),sm=L=>L.reduce((s,o)=>s+o.plan0+o.lv,0);
     det=hd('① 이 계좌로 오는 돈 (계획)')+li(`${M}월 수입`,won(inc))+
      (fx.length?li('− 다른 계좌 고정지출','−'+won(sm(fx)))+fx.map(o=>sub(esc(o.e.n)+(o.lv?` <small>(${esc(lvNm)} ${man(o.lv)} 포함)</small>`:o.e.k==='annual'?' <small>(매달 모으는 돈)</small>':''),won(o.plan0+o.lv))).join(''):'')+
      (mv.length?li('− 다른 계좌로 옮기는 돈 (충전)','−'+won(sm(mv)))+mv.map(o=>sub(esc(o.e.n),won(o.plan0))).join(''):'')+
-     planEnd(m)+
+     planEnd(m)+(dirSum(e.id)?`<div class="eln esub"><span>이 돈은 이렇게 들어옵니다</span></div>`+dirRows(m,1):'')+
      (m.own?splitStep(m,'②')+spentStep(m,'③')+leftStep(m,'④','수시지출에 더 쓸 수 있는 돈')+(m.unpaid?`<div class="eln esub"><span>└ 수시지출에 쓸 돈 − 수시지출과 같습니다</span></div>`:''):spentStep(m,'②')+leftStep(m,'③','수시지출에 더 쓸 수 있는 돈'))}
    else if(e.k==='annual'){
     det=hd('① 이 계좌로 오는 돈 (매달 모으는 돈)')+m.F.map(x=>sub(it(x),won(x.a))).join('')+planEnd(m)+
@@ -914,15 +928,16 @@ function month(){effDays();
      m.LV.map(x=>sub(`(+${man(x.a)}) ${x.d}일 ${esc(x.n)} · 바로 보내는 돈이라 뺌`,won(x.a))).join('')+
      spentStep(m,'②')+leftStep(m,'③','고정지출을 다 내고 남는 돈')}
    else if(m.TR.length){
-    det=hd('① 이 계좌로 오는 돈 (계획)')+m.TR.map(x=>sub(it(x)+` <small>· ${esc(salN())}에서 옮김</small>`,won(x.a))).join('')+planEnd(m)+
+    det=hd('① 이 계좌로 오는 돈 (계획)')+m.TR.map(x=>sub(it(x)+` <small>· ${esc(salN())}에서 옮김</small>`,won(x.a))).join('')+dirRows(m)+planEnd(m)+
      (m.own?splitStep(m,'②')+spentStep(m,'③')+leftStep(m,'④','수시지출에 더 쓸 수 있는 돈'):spentStep(m,'②')+leftStep(m,'③','수시지출에 더 쓸 수 있는 돈'))}
    else{
-    det=hd('① 이 계좌로 오는 돈 (계획)')+(m.OWN.length?`<div class="eln esub"><span>이 계좌에서 나갈 고정지출 ${m.OWN.length}건만큼 ${esc(salN())}에서 보냅니다</span></div>`+m.OWN.map(x=>sub(it(x),won(x.a))).join(''):sub('고정지출 탭에서 이 계좌를 고른 항목이 없습니다'))+planEnd(m)+
+    det=hd('① 이 계좌로 오는 돈 (계획)')+(dirSum(e.id)?dirRows(m,1)+(m.OWN.length?`<div class="eln esub"><span>이 계좌에서 나갈 고정지출 ${m.OWN.length}건, ${won(m.own)}</span></div>`+m.OWN.map(x=>sub(it(x),won(x.a))).join(''):''):m.OWN.length?`<div class="eln esub"><span>이 계좌에서 나갈 고정지출 ${m.OWN.length}건만큼 ${esc(salN())}에서 보냅니다</span></div>`+m.OWN.map(x=>sub(it(x),won(x.a))).join(''):sub('고정지출 탭에서 이 계좌를 고른 항목이 없습니다'))+planEnd(m)+
      spentStep(m,'②')+leftStep(m,'③','고정지출을 다 내고 남는 돈')}
    return det+balCard(m)};
   const left=FT.in-FT.out,chk=left-FT.unp,tin=FT.in||1;
+  const DL=dirL(),dirT=sumA(DL);
   $('acctHead').innerHTML=M+'월 계좌별 돈 흐름'+UNIT;
-  $('acctBox').innerHTML=`<p class="sub af0">${M}월 수입 <b class="num">${won(inc)}</b>은 ${esc(ro(salN()))} 들어와 아래 계좌로 나뉩니다. 들어올 돈은 그 계좌에서 이번 달 나갈 돈(${esc(eun(AE?AE.n:'수시지출계좌'))} 나머지 전부), 나간 돈은 오늘까지 빠져나간 고정지출과 수시지출입니다. ${FM.length?'월 중에 채운 돈은 보낸 계좌에서 빼고 받은 계좌에 더했습니다. ':''}연한 색 줄을 누르면 자세한 내용이 펼쳐집니다.</p>`+
+  $('acctBox').innerHTML=`<p class="sub af0">${M}월 수입 <b class="num">${won(inc)}</b>은 ${dirT?`${esc(ro(salN()))} ${won(inc-dirT)}, ${[...new Set(DL.map(x=>x.e))].map(i=>esc(ro(envName(i)))+' '+won(dirSum(i))).join(', ')} 들어와`:`${esc(ro(salN()))} 들어와`} 아래 계좌로 나뉩니다. 들어올 돈은 그 계좌에서 이번 달 나갈 돈(${esc(eun(AE?AE.n:'수시지출계좌'))} 나머지 전부${dirT?', 수입이 바로 들어오는 계좌는 그 수입이 더 많으면 그 수입':''}), 나간 돈은 오늘까지 빠져나간 고정지출과 수시지출입니다. ${FM.length?'월 중에 채운 돈은 보낸 계좌에서 빼고 받은 계좌에 더했습니다. ':''}연한 색 줄을 누르면 자세한 내용이 펼쳐집니다.</p>`+
    `<div class="pmg fl fit" style="--flf:${FIT.acctBox.f}px"><span class="h hn"><span>계좌</span><span>비율</span></span><span class="h">들어올 돈</span><span class="h">나간 돈</span><span class="h">남은 돈</span>`+
    FL.map(m=>{const e=m.e,o=wasOpen.has(e.id);return`<span class="pmn${o?' on':''}" data-acr="${e.id}" role="button" aria-expanded="${o}"><i class="chv" aria-hidden="true">${CHV}</i><span class="acn">${esc(e.n)}</span>${m.lv?`<small class="lvn">(+${man(m.lv)})</small>`:''}<em>${m.plan>0&&m.plan/tin<0.005?'1% 미만':Math.round(m.plan/tin*100)+'%'}</em></span>`+
     `<span class="num${m.plan<0?' minus':''}${m.plan?'':' z'}${o?' on':''}" data-acr="${e.id}">${m.plan.toLocaleString('ko-KR')}</span>`+
@@ -931,10 +946,11 @@ function month(){effDays();
    `<span class="pmn t">합계${FT.lv?`<small class="lvn">(+${man(FT.lv)})</small>`:''}</span><span class="num t">${FT.in.toLocaleString('ko-KR')}</span><span class="num t">${FT.out.toLocaleString('ko-KR')}</span><span class="num t lc">${left.toLocaleString('ko-KR')}</span></div>`+
    `<p class="note" style="margin:6px 0 0">${FT.lv&&FT.in===inc-FT.lv?`들어올 돈 합계 = 수입 ${won(inc)} − ${esc(lvNm)} ${won(FT.lv)}(+${man(FT.lv)}, 받는 날 바로 보내는 돈). `:''}비율은 들어올 돈 합계에서 차지하는 비율입니다.</p>`+
    `<p class="note" style="margin:4px 0 0">확인 : 남은 돈 (${won(left)}) − 아직 안 빠져나간 고정지출 (${won(FT.unp)}) = <b class="num">(${won(chk)})</b>${chk===av.left?(av.CH.length||av.af?`. 지출 탭의 더 쓸 수 있는 돈 (${won(av.la)})${av.CH.length?` + 충전해 쓸 돈 중 남은 돈 (${won(av.lc)})`:''}${av.af?` ${av.af<0?'−':'+'} ${av.af<0?esc(ANE.n)+'에서 채워 온':esc(ro(ANE.n))+' 채운'} 돈 (${won(Math.abs(av.af))})`:''}과 같습니다.`:'. 지출 탭의 더 쓸 수 있는 돈과 같습니다.'):` <b style="color:var(--gold)">지출 탭의 두 금액 합 (${won(av.left)})과 다릅니다.</b>`}</p>`+
+   gapNote()+
    (annSp?`<p class="note" style="margin:4px 0 0">${esc(ANE.n)}에서 쓴 ${won(annSp)}은 연간 수입으로 내는 돈이라 이 표에 넣지 않았습니다. <a class="link" href="#annual">연간 탭</a> 맨 위에서 봅니다.</p>`:'')+
    (AE?'':`<p class="note" style="color:var(--gold)">역할이 '수시지출계좌'인 계좌가 없어서, 결제 방법에 계좌를 연결하지 않은 수시지출은 ${esc(salN())}에서 빠지는 것으로 셉니다. 초기설정 탭 → 계좌 목록에서 역할을 골라 주세요.</p>`);fitT('acctBox')}
 /* 이번 달 수입 내역: 초기설정 탭의 그 달 입력값 + 그 달 연간 수입 */
- {const r=incFor(Y,M),mi=incItems(Y,M).map(x=>({n:esc(x.n),a:r.v[x.id]||0})).concat(incX(Y,M).map(x=>({n:esc(x.n)+` <small class="sub">별도${x.d?' · '+x.d+'일':''}</small>`,a:x.a}))),ms=mi.reduce((s,x)=>s+x.a,0),ai=A().filter(x=>x.m===M&&x.in).concat(axL(Y,M,true).map(x=>({...x,xt:1}))),as=ai.reduce((s,x)=>s+x.a,0);
+ {const r=incFor(Y,M),dt=x=>incDir(x)?` <small class="sub">${esc(envName(x.env))}</small>`:'',mi=incItems(Y,M).map(x=>({n:esc(x.n)+dt(x),a:r.v[x.id]||0})).concat(incX(Y,M).map(x=>({n:esc(x.n)+` <small class="sub">별도${x.d?' · '+x.d+'일':''}</small>`+dt(x),a:x.a}))),ms=mi.reduce((s,x)=>s+x.a,0),ai=A().filter(x=>x.m===M&&x.in).concat(axL(Y,M,true).map(x=>({...x,xt:1}))),as=ai.reduce((s,x)=>s+x.a,0);
   const ln=(n,a,c='')=>`<div class="ir${c}"><span>${n}</span><span class="num">${a.toLocaleString('ko-KR')}</span></div>`;
   $('incBox').innerHTML=`<div class="ir ih"><span>월 수입${r.own?'':' <small>(이번 달 입력 전이라 '+(r.from?r.from.split('-')[1]+'월':'기본')+' 값)</small>'}</span><span></span></div>`+mi.map(x=>ln(x.n,x.a)).join('')+ln('월 수입 합계',ms,' it')+
    `<div class="ir ih" style="margin-top:8px"><span>연간 수입 (${esc(ro(AN()))})</span><span></span></div>`+(ai.length?ai.map(x=>`<div class="ir"><span>${esc(x.n)}${x.xt?` <small class="sub">별도${x.d?' · '+axDay(x)+'일':''}${axOn(x)?'':' · 예정'}</small>`:''}</span><span class="num plus">+${x.a.toLocaleString('ko-KR')}</span></div>`).join('')+ln('연간 수입 합계',as,' it'):'<div class="ir"><span class="sub">이번 달 연간 수입이 없습니다</span><span></span></div>')+
@@ -1080,7 +1096,7 @@ function fixedView(){effDays();
    `<div class="card fxc"><div class="fxg"><span class="h">날짜</span><span class="h">받는 계좌</span><span class="h">종류</span><span class="h">금액</span>`+
    V.map(e=>`<span class="fd">${Math.min(e.at,DIM)}일</span><span class="fn"><span class="fnt">${esc(e.to)}</span></span><span class="fp">${e.own?'내가 적은 것':'자동 계산'}</span><span class="fa num">${e.a.toLocaleString('ko-KR')}</span>`).join('')+
    `<span class="fd t">합계</span><span class="fn t"></span><span class="fp t"></span><span class="fa num t">${V.reduce((s,e)=>s+e.a,0).toLocaleString('ko-KR')}</span></div></div>`+
-   (P.length?`<p class="note" style="margin:6px 0 0">${P.map(e=>`${esc(eun(e.to))} 1일에 결제하는 계좌라, 1일 오전에 바로 쓸 수 있게 옮기는 날을 1일에서 ${Math.min(e.at,DIM)}일로 당겼습니다.`).join(' ')}${W.length?` <b style="color:var(--gold)">다만 ${W.map(e=>esc(e.to)).join(', ')}로 옮기면 ${esc(salN())}이 다음 수입 전에 모자랄 수 있습니다.</b>`:''}</p>`:''):'';fitFx('mvAuto')}
+   (P.length?`<p class="note" style="margin:6px 0 0">${P.map(e=>`${esc(eun(e.to))} 1일에 결제하는 계좌라, 1일 오전에 바로 쓸 수 있게 옮기는 날을 1일에서 ${Math.min(e.at,DIM)}일로 당겼습니다.`).join(' ')}${W.length?` <b style="color:var(--gold)">다만 ${W.map(e=>esc(e.to)).join(', ')}로 옮기면 ${esc(salN())}이 다음 수입 전에 모자랄 수 있습니다.</b>`:''}</p>`:''):'';$('mvAuto').insertAdjacentHTML('beforeend',gapNote());fitFx('mvAuto')}
  $('fixList').innerHTML=!F.length?'<div class="list"><div class="li">등록된 고정지출이 없습니다</div></div>':`<div class="card fxc"><div class="fxg fx5"><span class="h">날짜</span><span class="h">항목</span><span class="h">지출 유형</span><span class="h">결제 방법</span><span class="h">금액</span>${F.map(fr).join('')}</div></div>`+
   `<p class="note" style="margin:6px 0 0">노란 줄은 이번 달에 아직 나가지 않은 돈(예정), 초록 글씨는 다른 계좌로 옮기는 돈입니다 · 줄을 누르면 고칠 수 있습니다.</p>`;fitFx('fixList')
 }
@@ -1126,12 +1142,12 @@ let annFixOn=false;
 /* 계좌별 잔액(12.20-138). S.bal = {d:기준일 'YYYY-MM-DD', a:{계좌 id: 시작 시 통장에 있던 돈}, fix:[맞춘 차이]}. 이번 달 쓸 돈 계산에는 쓰지 않음.
    - 시작 시 통장에 있던 돈 = 기준일(S.bal.t가 있으면 그 시각)의 실제 계좌 잔액. 그때까지의 돈은 이미 들어 있는 것으로 보고 그 뒤부터 더하고 뺌.
      기준일 당일 것은 balAft로 가름: 직접 고른 것(S.bal.pre) → 적은 시각(x.h)이 기준 시각보다 늦은 지출·채움만 뒤 → 나머지(시각 없는 수입·고정지출 포함)는 시작 시 통장에 있던 돈에 든 것
-   - 수입은 들어오는 날 급여 계좌로, 고정지출은 나가는 날 그 계좌에서, 옮기는 돈은 고정지출 탭의 '옮기는 날'(payPlan)대로, 수시지출과 채움은 적은 날짜대로
+   - 수입은 들어오는 날 급여 계좌로(다른 계좌를 고른 수입은 그 계좌로, 지난 월은 S.balH의 i), 고정지출은 나가는 날 그 계좌에서, 옮기는 돈은 고정지출 탭의 '옮기는 날'(payPlan)대로, 수시지출과 채움은 적은 날짜대로
    - 수시지출계좌로 자동으로 가는 돈: 급여 계좌에서 직접 옮겨 적은 채움이 있으면 그 월 계획과 채움 중 큰 쪽만 셈(두 번 옮기지 않음).
      급여 계좌에서 다른 계좌로 채운 돈(owe)은 그만큼 남는 돈이 준 것이라, 다음번에 수시지출계좌로 가는 돈에서 뺌(월이 바뀌어도 이어짐)
    - 고정지출 목록과 역할은 하나뿐이라 나중에 고치면 지난 월이 바뀌므로 S.balH에 월마다 적어 둠. 수입은 월별 값(S.incM)이 남아 그대로 씀
    - 연간목돈계좌도 같은 시작 시 통장에 있던 돈·기준일을 쓰지만 날짜 없는 연간 항목이 있어 annNow가 계산하고 연간 탭에서 보여 줌 */
-const balPlan=()=>({s:(salEnv()||{}).id||'',a:(kindEnv('allow')||{}).id||'',f:S.fixed.map(x=>({id:x.id,n:x.n,d:x.d,a:x.a,env:envOf(x),mv:isTr(x)?1:isLvx(x)?2:0}))});
+const balPlan=()=>({s:(salEnv()||{}).id||'',a:(kindEnv('allow')||{}).id||'',...(S.income.some(incDir)?{i:Object.fromEntries(S.income.filter(incDir).map(x=>[x.id,x.env]))}:{}),f:S.fixed.map(x=>({id:x.id,n:x.n,d:x.d,a:x.a,env:envOf(x),mv:isTr(x)?1:isLvx(x)?2:0}))});
 function balSnap(){if(!S.bal)return;S.balH=S.balH||{};const k=mk(Y,M),v=balPlan();if(JSON.stringify(S.balH[k])!==JSON.stringify(v)){S.balH[k]=v;persist()}}
 const balHas=id=>!!S.bal&&S.bal.a[id]!==undefined;
 const hmKo=t=>{const[h,m]=t.split(':').map(Number);return(h<12?'오전 ':'오후 ')+(h%12||12)+':'+z2(m)};
@@ -1150,7 +1166,7 @@ const evKey=e=>e.k==='in'?'i:'+e.iid:e.fid?'f:'+e.fid:'t:'+e.tid;
 /* 기준일 당일 항목(초기설정 탭에서 포함 여부를 고름): 시작 시 통장에 있던 돈을 넣은 계좌를 드나든 것만. h가 있으면 적은 시각 */
 function balDayList(){if(!S.bal||!Object.keys(S.bal.a).length)return[];const[y,m,d]=S.bal.d.split('-').map(Number),cur=ymI(y,m)===ymI(Y,M),P=!cur&&(S.balH||{})[mk(y,m)]||balPlan(),dim=new Date(y,m,0).getDate(),
   at=x=>Math.min(x,dim)===d,L=[],sal=(envById(P.s)||salEnv()||{}).id,add=(key,n,s,a,ids,h)=>{if(a&&ids.some(balHas))L.push({key,n,s,a,h,on:!balAft(S.bal.d,key,h)})},mvn=(f,t)=>envName(f)+' → '+envName(t);
- if(sal)payPlan(y,m,P).ev.filter(e=>at(e.at)).forEach(e=>{if(e.k==='in')add(evKey(e),e.n,'수입',e.a,[sal]);else if(e.tr)add(evKey(e),mvn(sal,e.tid),'옮기는 돈',e.a,[sal,e.tid])});
+ if(sal)payPlan(y,m,P).ev.filter(e=>at(e.at)).forEach(e=>{if(e.k==='in')add(evKey(e),e.n,'수입',e.a,[e.env||sal]);else if(e.tr)add(evKey(e),mvn(sal,e.tid),'옮기는 돈',e.a,[sal,e.tid])});
  P.f.filter(x=>!isTr(x)&&at(x.d)).forEach(x=>add('f:'+x.id,x.n,'고정지출',x.a,[envOf(x)]));
  spends.filter(x=>x.y===y&&x.m===m&&x.d===d&&!x.p).forEach(x=>add('s:'+x.id,x.t||x.c,'수시지출',x.a,[pmEnv(x.pm)],x.h));
  fillsOf(y,m).filter(x=>x.d===d&&flEnv(x.from)!==flEnv(x.to)).forEach(x=>add('m:'+x.id,mvn(flEnv(x.from),flEnv(x.to)),'채움',x.a,[flEnv(x.from),flEnv(x.to)],x.h));
@@ -1164,7 +1180,7 @@ function balFlow(){const R={},B=S.bal.d,T=mkd(Y,M,D),[by,bm]=B.split('-').map(Nu
    on=(d,key,h)=>{const k=mkd(y,m,Math.min(d,dim));return k<=T&&balAft(k,key,h)},
    add=(id,io,k,a)=>{const r=R[id];if(!r||!a)return;if(cur)r[io][k]+=a;else r.p0+=io==='in'?a:-a};
   const sw=[];
-  payPlan(y,m,P).ev.forEach(e=>{if(!on(e.at,evKey(e)))return;if(e.k==='in')add(sid,'in','inc',e.a);
+  payPlan(y,m,P).ev.forEach(e=>{if(!on(e.at,evKey(e)))return;if(e.k==='in')add(e.env||sid,'in','inc',e.a);
    else if(e.tr){if(e.tid===aid)sw.push({d:Math.min(e.at,dim),a:e.a});else{add(sid,'out','mv',e.a);add(e.tid,'in','mv',e.a)}}});
   P.f.forEach(x=>{if(!isTr(x)&&on(x.d,'f:'+x.id))add(envOf(x),'out','fx',x.a)});
   spends.forEach(x=>{if(x.y===y&&x.m===m&&!x.p&&on(x.d,'s:'+x.id,x.h))add(pmEnv(x.pm),'out','vs',x.a)});
@@ -1307,6 +1323,8 @@ function balMoved(){persist();balSnap();month();annual();document.querySelectorA
 const balAuto=()=>{const t=S.bal.d===todayStr()?nowHM():'';if(t){S.bal.t=t;S.bal.ta=1}else{delete S.bal.t;delete S.bal.ta}if($('balT'))$('balT').value=t};
 /* 연간 별도를 새로 넣을 해: 이번 달부터 12개월 안의 그 달 */
 const axY=m=>m>=M?Y:Y+1;
+/* 수입이 들어오는 계좌 고르기. 연간목돈계좌는 연간 수입으로 적으므로 뺌 */
+const incSel=(x,at)=>{const v=incDir(x),s=salEnv();return`<select class="iev" ${at} aria-label="${esc(x.n||'새 수입')} 들어오는 계좌">${s?'':'<option value="">계좌 고르기</option>'}${S.envs.filter(e=>e.k!=='annual'&&(!isSalE(e)||e===s)).map(e=>`<option value="${e.id}"${(v||(s||{}).id)===e.id?' selected':''}>${esc(e.n)}</option>`).join('')}</select>`};
 function editView(){incHero();
  const row=(lab,k,v,extra='',del='')=>`<div class="er"><span class="el">${lab}</span>${extra}${inp(k,v,lab.replace(/<[^>]+>/g,''))}<span class="won">원</span>${del}</div>`;
  const delB=(k,n)=>`<button type="button" class="del" data-rm="${k}" aria-label="${esc(n)} 삭제">×</button>`;
@@ -1316,12 +1334,13 @@ function editView(){incHero();
   <div class="items" style="padding:0">`+(incEd?`<div data-inc="1">`+incItems(ey,em).map(x=>`<div class="epair"><div class="er"><input class="memo cin" data-in="${x.id}" value="${esc(x.n)}" maxlength="14" aria-label="수입 항목 이름" style="margin:0;flex:1"><span class="hdl" aria-hidden="true">≡</span></div>
    <div class="er esub">${incDay('iday.'+x.id,x)}${inp('incm.'+x.id,r.v[x.id]||0,x.n)}<span class="won">원</span><button type="button" class="del" data-ird="${x.id}" aria-label="${esc(x.n)} 삭제">×</button></div></div>`).join('')+`</div>
    <p class="note" style="margin:4px 0 6px">이름을 눌러 바꾸고, ≡ 를 끌어 순서를 바꿉니다. ×를 두 번 누르면 ${em}월부터 빠지고, 이전 월 기록은 그대로 남습니다.</p>`
-   :incItems(ey,em).map(x=>row(incNm(x.n),'incm.'+x.id,r.v[x.id]||0,incDay('iday.'+x.id,x))).join(''))+
-   (X.length?`<div class="ixh"><span>별도수입 (${em}월만)</span><span class="num">${won(incXSum(ey,em))}</span></div>`+X.map(x=>`<div class="epair"><div class="er"><input class="memo cin" data-ixn="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="별도수입 이름" style="margin:0;flex:1"></div>
+   :incItems(ey,em).map(x=>`<div class="er inr"><div class="inl"><span class="el">${incNm(x.n)}</span>${incDay('iday.'+x.id,x)}${inp('incm.'+x.id,r.v[x.id]||0,x.n)}<span class="won">원</span></div>${incSel(x,`data-ie="${x.id}"`)}</div>`).join(''))+
+   (X.length?`<div class="ixh"><span>별도수입 (${em}월만)</span><span class="num">${won(incXSum(ey,em))}</span></div>`+X.map(x=>`<div class="epair"><div class="er"><input class="memo cin" data-ixn="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="별도수입 이름" style="margin:0;flex:1">${incSel(x,`data-ixe="${x.id}"`)}</div>
    <div class="er esub">${incDay('xday.'+x.id,x)}${inp('incX.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('incX.'+x.id,x.n)}</div></div>`).join(''):'')+`</div>
-  <div class="fslinks"><button type="button" class="link" id="incAddBtn" aria-expanded="${!!incNew}">${incNew?'추가 닫기':'수입 항목 추가'}</button><button type="button" class="link" id="incEdBtn" aria-expanded="${incEd}">${incEd?'편집 닫기':'항목 편집'}</button></div>`+
+  <div class="fslinks"><button type="button" class="link" id="incAddBtn" aria-expanded="${!!incNew}">${incNew?'추가 닫기':'수입 항목 추가'}</button><button type="button" class="link" id="incEdBtn" aria-expanded="${incEd}">${incEd?'편집 닫기':'항목 편집'}</button></div>`+gapNote()+
   (incNew?`<div class="incf"><div class="seg" role="group" aria-label="수입 종류"><button type="button" data-ixk="m" aria-pressed="${incNew.k==='m'}">매월 들어오는 수입</button><button type="button" data-ixk="x" aria-pressed="${incNew.k==='x'}">${em}월만 (별도)</button></div>
    <input class="memo" data-ixf="n" value="${esc(incNew.n)}" maxlength="${incNew.k==='m'?14:20}" autocomplete="off" placeholder="${incNew.k==='m'?'항목 이름 (예: 가족수당)':'항목 이름 (예: 중고 판매)'}" aria-label="새 수입 이름" style="margin:0">
+   <div class="er esub iel"><span>들어오는 계좌</span>${incSel(incNew,'data-ixf="env"')}</div>
    <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-ixf="d" value="${esc(incNew.d)}" placeholder="일" aria-label="새 수입 들어오는 날"><span class="won">일</span><input class="ein num money" type="text" inputmode="numeric" autocomplete="off" data-ixf="a" value="${esc(incNew.a)}" placeholder="금액" aria-label="새 수입 금액"><span class="won">원</span><button type="button" class="addc" id="incAdd">추가</button></div>
    <p class="note" style="margin:4px 0 6px">${incNew.k==='m'?`${em}월부터 매월 수입에 들어갑니다. 월마다 금액은 따로 고칠 수 있습니다.`:`${ey}년 ${em}월 수입에만 더하고 다음 월로 이어지지 않습니다.`}</p></div>`:'')+`
   <div class="row tag" style="margin-top:8px"><span>${ey}년 입력한 월 합계</span><span class="num" id="incYs">${won(incYear(ey))}</span></div>${cur&&!cur.own?`<p class="note" style="margin:2px 0 0">${M}월은 아직 입력 전이라 ${cur.from?cur.from.split('-')[1]+'월':'기본'} 금액으로 더했습니다.</p>`:''}</div>`;
@@ -1329,7 +1348,7 @@ function editView(){incHero();
   `<div class="er ebd"><div class="ebt"><b>시작 시 통장에 있던 돈의 기준일 · 시각</b><small>모든 계좌에 함께 적용</small></div><input class="memo" id="balD" type="date" value="${S.bal?S.bal.d:todayStr()}" max="${todayStr()}" aria-label="시작 시 통장에 있던 돈 기준일"><input class="memo" id="balT" type="time" value="${S.bal?S.bal.t||'':nowHM()}" aria-label="시작 시 통장에 있던 돈 기준 시각"></div>
   <p class="note" style="margin:0 0 6px">계좌 잔액을 입력한 날짜와 시각을 고르고, 그때의 실제 잔액을 계좌마다 '시작 시 통장에 있던 돈'에 넣어 주세요. 그때까지 드나든 돈은 이미 들어 있는 것으로 보고, 그 뒤부터 자동으로 더하고 뺍니다. 시각을 비우면 그날 하루 전체가 들어 있는 것으로 봅니다. 지금 잔액은 통계 탭 '계좌별 돈 흐름'에서 계좌를 누르면 나오고, ${esc(eun(AN()))} 연간 탭 맨 위에 나옵니다. 기준일이나 시각을 바꾸시면 시작 시 통장에 있던 돈도 그때 잔액으로 고쳐 주세요.${salEnv()?'':' <b style="color:var(--gold)">역할이 \'급여 계좌\'인 계좌가 있어야 잔액을 계산합니다.</b>'}</p><div id="balDayBox">${balDayHtml()}</div>`+
   `<div class="esort">`+envs().map(e=>{const own=S.envs.find(x=>x.id===e.id),del=true;
-   const how=e.k==='rest'||e.k==='allow'?'수입 − 다른 계좌':isSalE(e)?'이 계좌 고정지출':e.k==='annual'?'매달 모으는 돈':S.fixed.some(x=>envOf(x)===e.id&&isTr(x))?'옮겨 받는 돈':'고정지출 합계';
+   const how=e.k==='rest'||e.k==='allow'?'수입 − 다른 계좌':dirSum(e.id)?'들어올 돈':isSalE(e)?'이 계좌 고정지출':e.k==='annual'?'매달 모으는 돈':S.fixed.some(x=>envOf(x)===e.id&&isTr(x))?'옮겨 받는 돈':'고정지출 합계';
    const amt=`<span class="eamt"><span class="num ecalc ${e.a<0?'minus':''}">${won(e.a)}</span><small>${how}</small></span>`;
    return`<div class="epair"><div class="er"><b class="edot" style="background:${e.c}"></b><input class="memo cin" data-en="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="계좌 이름" style="margin:0;flex:1"><span class="hdl" aria-hidden="true">≡</span></div>
    <div class="er esub">${roleSel(e)}${amt}${del?delB('envs.'+e.id,e.n):''}</div>
@@ -1339,7 +1358,7 @@ function editView(){incHero();
   <p class="note" style="margin:6px 0 4px">이름을 눌러 바꾸고, ≡ 를 끌어 순서를 바꿀 수 있습니다. 계좌 금액은 고정지출 탭에서 그 계좌를 고른 항목으로 자동 계산됩니다. 금액을 바꾸려면 고정지출 탭에서 항목을 고치거나 추가해 주세요. 새 계좌에 금액을 넣으면 '매월 1일에 충전해 쓰는 계좌로 이체' 고정지출 항목이 함께 만들어집니다. 계좌를 지우면 해당 계좌의 금액은 급여 계좌(없으면 첫 계좌)로 옮겨집니다.</p>
   <details class="terms"><summary><span class="m">용어 설명</span></summary><dl>
    <dt>수시지출계좌</dt><dd>식비·주유처럼 매월 금액이 달라지는 돈을 쓰는 계좌입니다. 수입에서 다른 계좌 몫을 뺀 나머지가 모두 이 계좌의 금액이 됩니다. 하나만 정할 수 있습니다.</dd>
-   <dt>급여 계좌</dt><dd>월급과 수당 등 모든 수입이 들어오는 계좌입니다. 여기서 다른 계좌로 돈을 옮기거나 고정지출을 바로 냅니다. 하나만 정할 수 있습니다.</dd>
+   <dt>급여 계좌</dt><dd>월급과 수당 등 수입이 들어오는 계좌입니다. 다른 계좌로 바로 들어오는 수입은 위 수입 칸에서 항목 이름 아래의 계좌를 바꿔 주세요. 여기서 다른 계좌로 돈을 옮기거나 고정지출을 바로 냅니다. 하나만 정할 수 있습니다.</dd>
    <dt>충전해 쓰는 계좌</dt><dd>급여 계좌에서 정해 둔 금액을 옮겨 받아 쓰는 계좌입니다. 고정지출 탭에 '내 계좌로 옮기는 돈'으로 넣은 항목이 있으면 자동으로 충전해 쓰는 계좌가 되고, 없으면 '고정지출 계좌'로 표시됩니다.</dd>
    <dt>연간목돈계좌</dt><dd>명절 수당·성과급처럼 1년에 몇 번 들어오는 돈을 모아 세금·명절·생일 등 연간 지출을 내는 계좌입니다. 지금 잔액과 앞으로 12개월 예상은 연간 탭에서 보며, 하나만 정할 수 있습니다.</dd></dl></details>`+
   `</div></details>`;
@@ -1433,14 +1452,14 @@ $('edit').addEventListener('click',e=>{const t=e.target;
  if(t.id==='incAdd')addIncome();
  else if(t.dataset.ird)rmIncome(t)});
 $('edit').addEventListener('input',e=>{const f=e.target.dataset.ixf;if(f&&incNew)incNew[f]=f==='a'?fmt(e.target.value):e.target.value});
-function addIncome(){const n=incNew.n.trim(),a=digits(incNew.a),d=digits(incNew.d)?Math.min(31,digits(incNew.d)):0,fc=f=>document.querySelector(`#edit [data-ixf="${f}"]`).focus();
+function addIncome(){const ev=incDir(incNew)?{env:incNew.env}:{},n=incNew.n.trim(),a=digits(incNew.a),d=digits(incNew.d)?Math.min(31,digits(incNew.d)):0,fc=f=>document.querySelector(`#edit [data-ixf="${f}"]`).focus();
  if(!n){toast('항목 이름을 넣어 주세요');fc('n');return}
  if(incNew.k==='x'){if(!a){toast('금액을 넣어 주세요');fc('a');return}
-  S.incX.push({id:nid('x'),y:ey,m:em,d,n,a})}
+  S.incX.push({id:nid('x'),y:ey,m:em,d,n,a,...ev})}
  else{if(incItems(ey,em).some(x=>x.n===n)){toast('이미 있는 항목입니다');fc('n');return}
   /* 고른 달과, 이미 입력해 둔 그 뒤 달에 금액을 넣음. 앞 달은 0원 그대로 */
   const id=nid('i'),key=mk(ey,em);if(!S.incM[key])S.incM[key]={...incFor(ey,em).v};
-  S.income.push({id,n,a:0,d});
+  S.income.push({id,n,a:0,d,...ev});
   Object.keys(S.incM).forEach(k=>{const[y,m]=k.split('-').map(Number);if(ymI(y,m)>=ymI(ey,em))S.incM[k][id]=a})}
  const k=incNew.k;incNew=null;persist();renderAll();toast(k==='x'?`${em}월 별도수입에 더했습니다`:n+' 항목을 추가했습니다')}
 /* 매달 항목 삭제: 앞 달에 금액이 있으면 고른 달부터만 빼고(end), 없으면 완전히 지움 */
@@ -1448,6 +1467,8 @@ function rmIncome(b){const id=b.dataset.ird,x=S.income.find(x=>x.id===id);if(!x)
  if(incArm!==id){incArm=id;b.style.color='var(--rose)';toast(`한 번 더 누르면 ${em}월부터 뺍니다`);setTimeout(()=>{if(incArm===id){incArm='';b.style.color=''}},3000);return}
  incArm='';const t=ymI(ey,em),past=x.a>0||Object.keys(S.incM).some(k=>{const[y,m]=k.split('-').map(Number);return ymI(y,m)<t&&S.incM[k][id]>0});
  if(past)x.end=t;else S.income=S.income.filter(o=>o!==x);persist();renderAll();toast(x.n+' 항목을 뺐습니다')}
+$('edit').addEventListener('change',e=>{const m=e.target.dataset.ie,id=m||e.target.dataset.ixe;if(!id)return;const x=(m?S.income:S.incX).find(x=>x.id===id),v=e.target.value;if(!x)return;
+ if(v&&v!==(salEnv()||{}).id)x.env=v;else delete x.env;persist();renderAll();toast(`${x.n} → ${envName(v)||'급여 계좌'}`)});
 $('edit').addEventListener('change',e=>{const id=e.target.dataset.in||e.target.dataset.ixn;if(!id)return;const mo=!!e.target.dataset.in,x=(mo?S.income:S.incX).find(x=>x.id===id),nw=e.target.value.trim();if(!x)return;
  if(!nw||nw===x.n){e.target.value=x.n;return}if(mo&&incItems(ey,em).some(o=>o!==x&&o.n===nw)){e.target.value=x.n;toast('이미 있는 항목입니다');return}
  x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
@@ -1491,12 +1512,14 @@ const day1=(id,F=S.fixed)=>spends.some(x=>x.d===1&&x.pm&&pmEnv(x.pm)===id)||F.so
 function effDays(){EFF={};payPlan().ev.forEach(e=>{if(e.d0&&e.at!==e.d0)EFF[e.fid]=e.at})}
 /* 급여계좌 날짜별 흐름: 수입이 들어오는 날과 고정지출·이체 날을 차례로 놓고, 잔액이 모자라는 이체는 넉넉해지는 수입일로 미룸 */
 /* P(지난 월에 적어 둔 {f 고정지출, s 급여, a 수시지출계좌}, balSnap 참고)를 주면 그 월(y,m)의 흐름을 계산 */
-function payPlan(y=Y,m=M,P=null){const FX=P?P.f:S.fixed;const r=incFor(y,m),IN=incItems(y,m).map(x=>({iid:x.id,d:x.d||1,n:x.n,a:r.v[x.id]||0,nod:!x.d})).concat(incX(y,m).map(x=>({iid:x.id,d:x.d||1,n:x.n,a:x.a,nod:!x.d,x:1}))).filter(x=>x.a>0),RI=IN.some(x=>!x.x)?IN.filter(x=>!x.x):IN;
+function payPlan(y=Y,m=M,P=null){const FX=P?P.f:S.fixed;const r=incFor(y,m),AE=P&&envById(P.a)||kindEnv('allow'),sal=P&&envById(P.s)||salEnv(),
+ /* 급여 계좌가 아닌 계좌로 바로 들어오는 수입(env)은 급여 계좌 흐름에서 빼고, 마지막에 따로 붙임 */
+ toEnv=x=>{const e=envById(x.env);return e&&e!==sal&&!isSalE(e)&&e.k!=='annual'?e.id:''},
+ IA=incItems(y,m).map(x=>({iid:x.id,d:x.d||1,n:x.n,a:r.v[x.id]||0,nod:!x.d,env:P?(P.i||{})[x.id]:x.env})).concat(incX(y,m).map(x=>({iid:x.id,d:x.d||1,n:x.n,a:x.a,nod:!x.d,x:1,env:x.env}))).filter(x=>x.a>0).map(x=>({...x,env:toEnv(x)})),IN=IA.filter(x=>!x.env),RI=IN.some(x=>!x.x)?IN.filter(x=>!x.x):IN;
  /* 매달 들어오는 수입 중 가장 큰 수입(별도 제외)이 들어오는 날부터 다음 달 그 전날까지를 한 바퀴로 봄 (월급으로 다음 월급 전까지 냄) */
  const st=RI.length?RI.reduce((m,x)=>x.a>m.a?x:m).d:1,K=d=>(d-st+31)%31,inc=IN.reduce((s,x)=>s+x.a,0);
  const ord=(p,q)=>K(p.at)-K(q.at)||(p.k==='in'?-1:q.k==='in'?1:0);
  const sim=L=>{let b=0;return[...L].sort(ord).map(e=>{b+=e.k==='in'?e.a:-e.a;return Object.assign(e,{bal:b})})};
- const AE=P&&envById(P.a)||kindEnv('allow'),sal=P&&envById(P.s)||salEnv();
  const fromSal=x=>(!sal||envOf(x)===sal.id)&&!isTr(x);
  /* 급여계좌에서 바로 나가는 고정지출은 항목마다, 다른 계좌는 그 계좌의 한 달 고정지출을 한 번에 보냄 */
  let L=[...IN.map(x=>({...x,k:'in',at:x.d})),...FX.filter(x=>x.a>0&&fromSal(x)).map(x=>({k:'out',d:x.d,at:x.d,n:x.n,a:x.a}))];
@@ -1511,13 +1534,15 @@ function payPlan(y=Y,m=M,P=null){const FX=P?P.f:S.fixed;const r=incFor(y,m),IN=i
  S.envs.filter(e=>e!==sal&&e!==AE).forEach(e=>{const F0=FX.filter(x=>envOf(x)===e.id&&x.a>0),TR=F0.filter(isTr);
   /* 직접 넣은 옮긴 돈 항목이 있으면 항목마다 그 날짜로, 없으면 그 계좌 고정지출 합계를 한 번에 */
   if(TR.length){TR.forEach(x=>{if(!L.some(o=>o.fid===x.id))L.push({k:'out',tr:1,at:x.d,a:x.a,to:e.n,tid:e.id,n:x.n,allTr:1,own:1,fid:x.id})});return}
-  const F=F0,a=F.reduce((s,x)=>s+x.a,0);if(!a)return;
+  const F=F0,a=F.reduce((s,x)=>s+x.a,0)-IA.reduce((s,x)=>s+(x.env===e.id?x.a:0),0);if(a<=0)return;
   const first=F.reduce((m,x)=>K(x.d)<K(m)?x.d:m,F[0].d),allTr=F.every(isTr),s0=allTr?first:st,c=[s0,...[...new Set(IN.map(x=>x.d))].filter(d=>K(d)>K(s0)).sort((p,q)=>K(p)-K(q))];
   const ok=at=>sim([...L.map(e=>({...e})),{k:'out',at,a}]).filter(e=>K(e.at)>=K(at)).every(e=>e.bal>=0);
   const at=c.find(ok);L.push({k:'out',tr:1,at:at===undefined?s0:at,a,to:e.n,tid:e.id,n:F.map(x=>x.n).join(', '),first,allTr,late:!allTr&&at!==undefined&&K(at)>K(first)})});
  /* 개인 용돈(수시지출) 계좌: 수입이 들어올 때마다, 앞으로 낼 돈을 남기고 보낼 수 있는 만큼 */
+ /* 다른 계좌로 바로 들어오는 수입이 있어 급여 계좌에서 나갈 돈이 들어올 돈보다 많으면 그만큼(gap) 모자람 */
+ const B0=sim(L.map(e=>({...e}))),gap=IA.length>IN.length&&B0.length?Math.max(0,-B0[B0.length-1].bal):0;
  if(AE){let sent=0;const T=sim(L.map(e=>({...e})));[...new Set(IN.map(x=>x.d))].sort((p,q)=>K(p)-K(q)).forEach(c=>{const day=T.filter(e=>e.at===c),fut=[day[day.length-1],...T.filter(e=>K(e.at)>K(c))];const m=Math.min(...fut.map(e=>e.bal))-sent;if(m>0){L.push({k:'out',tr:1,at:c,a:m,to:AE.n,tid:AE.id,n:'수시지출에 쓸 돈 · 자동',aut:1,after:1});sent+=m}})}
- const ev=sim(L);ev.forEach(e=>{e.nx=e.at<st;e.short=e.k==='out'&&e.bal<0});return{ev,st,nod:IN.some(x=>x.nod)}}
+ const ev=sim(L);ev.forEach(e=>{e.nx=e.at<st;e.short=e.k==='out'&&e.bal<0});ev.push(...IA.filter(x=>x.env).map(x=>({...x,k:'in',at:x.d,bal:0})));return{ev,st,gap,nod:IN.some(x=>x.nod)}}
 /* 이번 달 더 쓸 수 있는 돈 (12.20-125, 사용자 결정)
    = 월수입 − 고정지출(고정지출의 매달 자동 반복, 계좌 사이에 옮기는 돈 제외) = 이번 달 쓸 돈 − 수시지출(모든 계좌에서 쓴 돈) = 더 쓸 수 있는 돈.
    충전해 쓸 돈(결제 방법이 연결된 계좌로 옮기는 돈 중 그 계좌 고정지출을 내고 남는 몫. 개인 용돈·급여·연간목돈계좌 제외)은 그 돈으로 쓴 것이
@@ -1526,10 +1551,12 @@ function availNow(){const AN_=kindEnv('annual'),inc=incTotal(),fx=fixTotal(),L=s
  fv=AN_?L.filter(x=>pmEnv(x.pm)===AN_.id).reduce((s,x)=>s+x.a,0):0,vs=L.reduce((s,x)=>s+x.a,0)-fv;
  const FL=fillAdj().by,af=AN_&&FL[AN_.id]||0;
  const CH=[];S.fixed.filter(isTr).forEach(x=>{const id=envOf(x);let c=CH.find(o=>o.id===id);if(!c)CH.push(c={id,n:(envById(id)||{}).n||'',a:0});c.a+=x.a});
+ /* 수입이 바로 들어오는 계좌: 그 돈에서 그 계좌 고정지출을 내고 남는 몫은 그 계좌에서 쓸 돈 */
+ dirL().forEach(x=>{let c=CH.find(o=>o.id===x.e);if(!c)CH.push(c={id:x.e,n:envName(x.e),a:0});c.a+=x.a;c.dir=1});
  /* 월 중 채움을 주고받은 계좌도 충전해 쓰는 계좌로 봄 */
  Object.keys(FL).forEach(id=>{if(FL[id]&&!CH.some(o=>o.id===id))CH.push({id,n:envName(id),a:0})});
  const EI=S.envs.map(e=>e.id);CH.sort((p,q)=>EI.indexOf(p.id)-EI.indexOf(q.id));
- CH.forEach(c=>{const e=envById(c.id);c.own=S.fixed.filter(x=>!isTr(x)&&envOf(x)===c.id).reduce((s,x)=>s+x.a,0);c.f=FL[c.id]||0;c.base=S.pays.some(p=>pmEnv(p)===c.id)?Math.max(0,c.a-c.own):0;c.net=c.base+c.f;
+ CH.forEach(c=>{const e=envById(c.id);c.own=S.fixed.filter(x=>!isTr(x)&&envOf(x)===c.id).reduce((s,x)=>s+x.a,0);c.f=FL[c.id]||0;c.base=c.dir||S.pays.some(p=>pmEnv(p)===c.id)?Math.max(0,c.a-c.own):0;c.net=c.base+c.f;
   c.s=e&&e.k!=='annual'?spentFor(c.id):0;c.cov=Math.min(c.s,Math.max(0,c.net));c.keep=c.net-c.cov;c.over=c.s-c.cov});
  const CN=CH.filter(c=>{const e=envById(c.id);return(c.base>0||c.f)&&e&&e.k!=='allow'&&e.k!=='annual'&&!isSalE(e)}),ch=CN.reduce((s,c)=>s+c.net,0),cov=CN.reduce((s,c)=>s+c.cov,0),vc=CN.reduce((s,c)=>s+c.s,0);
  /* 12.20-127(사용자 결정): 이번 달 쓸 돈을 '이번 달 쓸 돈'과 '충전해 쓸 돈'으로, 수시지출을 '충전해 쓸 돈(충전해 쓰는 계좌에서 쓴 돈)'과 '나머지 계좌'로,
@@ -1972,7 +1999,7 @@ $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target
  try{const d=JSON.parse(await f.text());if(d.app!=='saenghwalbi'||!d.state||!Array.isArray(d.spends))throw 0;
   S=d.state;norm();spends=d.spends;spends.forEach(x=>{if(x.pm&&!S.pays.includes(x.pm))S.pays.push(x.pm)});cats=Array.isArray(d.cats)&&d.cats.length?d.cats:cats;persist();saveSp();saveCats();sel=new Set();renderAll();introOff(1);closeIntro();toast('파일에서 기록을 되살렸습니다')}
  catch(err){toast('유돈노미에서 저장한 파일이 아닙니다')}});
-const VER='12.20-161'
+const VER='12.20-162'
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
