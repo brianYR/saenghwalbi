@@ -935,7 +935,7 @@ const evN=v=>v>11?'1년마다':v+'개월마다';
 const evOps=(v,one)=>Array.from({length:12},(_,i)=>`<option value="${i+1}"${i+1===v?' selected':''}>${i?evN(i+1):one}</option>`).join('');
 const efNm=(v,t)=>12%v?[0,1,2].map(k=>mI(t+k*v)).join('·')+'월 …':Array.from({length:12/v},(_,k)=>mI(t+k*v)).sort((a,b)=>a-b).join('·')+'월';
 const efOps=(v,f)=>{const L=Array.from({length:v},(_,i)=>ymI(Y,M)+i);if(12%v===0)L.sort((p,q)=>p%v-q%v);return L.map(t=>`<option value="${t}"${(t-f)%v===0?' selected':''}>${efNm(v,t)}</option>`).join('')};
-/* ── 매일·매주 나가는 고정지출 (12.20-VVV) ── x.w = 나가는 요일들(일 0 … 토 6을 월요일부터. 매일이면 일곱). 이 값이 없는 항목은 모두 예전 그대로 달마다(또는 몇 달마다) 한 번임.
+/* ── 매일·매주 나가는 고정지출 (12.20-170) ── x.w = 나가는 요일들(일 0 … 토 6을 월요일부터. 매일이면 일곱). 이 값이 없는 항목은 모두 예전 그대로 달마다(또는 몇 달마다) 한 번임.
    ws 시작일, we 끝일(없으면 계속), x.a 한 번 금액, wx {날짜: 1 넣음, 0 뺌} 그날만 바꾼 것, wh [{t 이 날보다 앞이면, w, a}] 도중에 바꾸기 전의 요일과 금액(t 순서. w가 비어 있으면 wx에 1로 적은 날만: 매달 항목을 매주로 바꾸기 전에 이미 나간 돈). x.d는 시작일의 일(쓰지 않음).
    나가는 날마다 한 건씩 셈. 그래서 fxOcc에는 같은 항목이 여러 건이고, 건마다 dt(날짜)·a(그 한 번 금액)·oid가 다름. S.fixed의 d와 a를 바로 읽지 말고 fxOcc·segF·mSum을 쓸 것 */
 const wR=(x,q)=>(x.wh||[]).find(h=>q<h.t)||x;
@@ -2384,13 +2384,16 @@ const cy={},W7=[1,2,3,4,5,6,0],dwI=q=>new Date(q.replace(/-/g,'/')).getDay(),cyO
 function evDraw(k,v=1,f=ymI(Y,M)){$(k+'Ev').innerHTML=evOps(v,'몇 달마다인지 고르기');const F=$(k+'Ef');F.hidden=v<2;F.innerHTML=v>1?efOps(v,f):'';
  $(k+'EvN').textContent=v>1?'고른 달에만 나가는 돈으로 계산합니다. 연간 탭에 이미 적은 항목이면 두 번 빠지므로 여기에는 적지 마세요.':''}
 function cyNew(k){const x=cyO(k)||{},w=x.w;cy[k]={m:w?'w':x.ev>1?'n':'m',w:w?[...w]:[],pw:w&&w.length<7?[...w]:[],ws:w?x.ws:'',we:w&&x.we||'',wx:{...x.wx},all:0,t:ymI(Y,M),cal:k==='fs'};evDraw(k,x.ev||1,x.ef);cyDraw(k)}
+/* 끝일이 지난 매일·매주 항목을 다시 이어 가면(끝일을 지우거나 오늘 뒤로 옮김) 끝난 다음 날. 아니면 '' */
+const cyRe=k=>{const c=cy[k],o=cyO(k),T=todayStr();return o&&o.w&&o.we&&o.we<T&&c.m==='w'&&(!c.we||c.we>=T)?addD(o.we,1):''};
 /* 매달(또는 몇 달마다) 항목을 매일·매주로 바꿀 때, 시작일 s 전에 이번 기간에 나가는 돈 */
 const cyKeep=(o,s)=>o&&!o.w?perFix().filter(q=>q.id===o.id&&q.dt<s):[];
-/* 고른 주기와 금액을 항목 x에 적음(x는 고치는 항목의 사본). 매일·매주 항목의 요일이나 금액을 바꾸면 오늘부터(all이면 지난 날도) 바뀌고, 매달 항목을 바꾸면 시작일 전에 나간 돈은 그 날짜와 금액 그대로 남김 */
+/* 고른 주기와 금액을 항목 x에 적음(x는 고치는 항목의 사본). 매일·매주 항목의 요일이나 금액을 바꾸면 오늘부터(all이면 지난 날도) 바뀌고, 매달 항목을 바꾸면 시작일 전에 나간 돈은 그 날짜와 금액 그대로 남김. 끝난 항목을 다시 이어 가면 쉰 날은 비워 두고 오늘부터 나감(all이면 쉰 날도 나감) */
 function cyPut(k,x){const c=cy[k],o=cyO(k),a=digits($(k+'Amt').value),s=c.ws||todayStr();
  if(c.m!=='w'){['w','ws','we','wx','wh'].forEach(p=>delete x[p]);x.a=a;evSet(x,c.m==='n'?+$(k+'Ev').value||1:1,+$(k+'Ef').value);return x}
  evSet(x,1);const X={...c.wx};x.ws=s;if(c.we)x.we=c.we;else delete x.we;
- if(o&&o.w){if(a!==o.a||c.w.join()!==o.w.join())wSet(x,[...c.w],a,c.all?undefined:wCut(o))}
+ if(o&&o.w){const T=todayStr(),f=cyRe(k);if(f&&f<T&&!c.all){const{w,a:b}=wR(o,o.we);x.wh=[...(o.wh||[]).filter(h=>h.t<=o.we),{t:f,w,a:b},{t:T,w:[],a:b}];x.w=[...c.w];x.a=a}
+  else if(a!==o.a||c.w.join()!==o.w.join())wSet(x,[...c.w],a,f||(c.all?undefined:wCut(o)))}
  else{const K=cyKeep(o,s);x.w=[...c.w];x.a=a;delete x.wh;if(K.length){x.wh=[{t:s,w:[],a:o.a}];K.forEach(q=>{X[q.dt]=1;if(q.dt<x.ws)x.ws=q.dt})}}
  if(x.wh){x.wh=x.wh.filter(h=>h.t>x.ws);if(!x.wh.length)delete x.wh}
  const L=Object.entries(X).filter(([q,v])=>q>=x.ws&&!(x.we&&q>x.we)&&wR(x,q).w.includes(dwI(q))!==!!v);if(L.length)x.wx=Object.fromEntries(L);else delete x.wx;
@@ -2415,10 +2418,10 @@ function cyDraw(k){const c=cy[k];if(!c)return;const w=c.m==='w',o=cyO(k),old=o&&
   W1.querySelector('.wcal').innerHTML='<i></i>'.repeat(new Date(y,m-1,1).getDay())+Array.from({length:dimI(t)},(_,i)=>{const d=i+1,q=mkd(y,m,d),v=on.has(d),off=q<s||c.we&&q>c.we,sk=!v&&!off&&wR(x,q).w.includes(dwI(q));
    return`<button type="button" data-q="${q}" class="${[v?'on':'',v&&q<=T?'dn':'',sk?'sk':'',q===T?'td':''].filter(Boolean).join(' ')}" aria-pressed="${v}"${off?' disabled':''} aria-label="${md2(q)} ${WK[dwI(q)]}요일${q===T?' 오늘':''}, ${v?q<=T?'나감':'나갈 날':sk?'뺀 날':'나가지 않음'}"><b>${d}</b></button>`}).join('')}
  const Ws=$(k+'Ws'),We=$(k+'We'),ae=document.activeElement;if(ae!==Ws&&Ws.value!==s)Ws.value=s;We.hidden=q1('[data-cwx]').hidden=!c.we;q1('[data-cwe]').hidden=!!c.we;if(ae!==We&&We.value!==c.we)We.value=c.we;
- /* 이미 나간 날이 있는 항목을 바꿀 때만: 오늘부터 바꿀지, 지난 날도 바꿀지 */
- const chg=old&&(a!==o.a||c.w.join()!==o.w.join()),past=old?chg&&wCut(o)?wIn(o,P.s,addD(T,-1)):[]:c.w.length?cyKeep(o,T):[],K=cyKeep(o,s),F=q1('.cyf'),all=old?!!c.all:s===segS();
- F.hidden=!past.length;if(past.length){F.querySelectorAll('[data-cf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cf==='1'?all:old?!all:s===T));F.querySelector('[data-cf="1"]').textContent=old?'지난 날도 바꾸기':tn+' 처음부터';
-  F.querySelector('.note').textContent=old?`어제까지 나간 ${cyN(past)}은 ${all?'새로 고른 대로 다시 계산합니다':'그대로 둡니다'}.`:K.length?`${md2(s)} 전에 나가는 ${won(sumOf(K))}은 그대로 둡니다.`:`${md2(s)}부터 다시 셉니다. ${o.ev>1?evN(o.ev):'매달'}로 적었던 ${won(o.a)}은 빠집니다.`}
+ /* 이미 나간 날이 있는 항목을 바꿀 때만: 오늘부터 바꿀지, 지난 날도 바꿀지. 끝난 항목을 다시 이어 갈 때(re)는 past가 쉰 날 */
+ const re=cyRe(k),chg=old&&(a!==o.a||c.w.join()!==o.w.join()),past=re?re<T?wIn({w:c.w,a,ws:re},P.s,addD(T,-1)):[]:old?chg&&wCut(o)?wIn(o,P.s,addD(T,-1)):[]:c.w.length?cyKeep(o,T):[],K=cyKeep(o,s),F=q1('.cyf'),all=old?!!c.all:s===segS();
+ F.hidden=!past.length;if(past.length){const[F0,F1]=F.querySelectorAll('[data-cf]');F0.setAttribute('aria-pressed',old?!all:s===T);F1.setAttribute('aria-pressed',all);F0.textContent=re?'오늘부터 다시 넣기':'오늘부터 바꾸기';F1.textContent=re?'쉰 날도 넣기':old?'지난 날도 바꾸기':tn+' 처음부터';
+  F.querySelector('.note').textContent=re?all?`쉰 날에도 나간 것으로 보고 ${cyN(past)}을 더합니다.`:`${md2(re<P.s?P.s:re)}부터 어제까지는 나가지 않은 것으로 둡니다.`:old?`어제까지 나간 ${cyN(past)}은 ${all?'새로 고른 대로 다시 계산합니다':'그대로 둡니다'}.`:K.length?`${md2(s)} 전에 나가는 ${won(sumOf(K))}은 그대로 둡니다.`:`${md2(s)}부터 다시 셉니다. ${o.ev>1?evN(o.ev):'매달'}로 적었던 ${won(o.a)}은 빠집니다.`}
  const N=perAt(P.t+pN()),L1=wIn(x,P.s,P.e),L2=wIn(x,N.s,N.e),yr=!c.we&&a?sumOf(wIn(x,s>T?s:T,addD(s>T?s:T,364))):0,ln=(n,L)=>n+' '+(L.length?`<b>${cyN(L)}</b>`:'없음');
  q1('.cyl').innerHTML=!c.w.length?'<b>나가는 요일을 눌러 주세요.</b> 여러 요일을 골라도 됩니다.':`${ln(tn,L1)} · ${ln(perOn()?'다음 기간':'다음 달',L2)}${yr?`<br>1년이면 약 <b>${yr<1e4?won(yr):Math.round(yr/1e4).toLocaleString('ko-KR')+'만 원'}</b>`:''}${k==='fx'?'<br>자동으로 빠지니 지출 탭에는 적지 마세요.':''}`}
 ['fx','fs'].forEach(k=>{
@@ -2429,7 +2432,7 @@ function cyDraw(k){const c=cy[k];if(!c)return;const w=c.m==='w',o=cyO(k),old=o&&
  $(k+'Cy').addEventListener('click',e=>{const b=e.target.closest('[data-cy]'),c=cy[k];if(!b)return;const v=b.dataset.cy;
   if(v==='d'){c.m='w';c.w=[...W7]}else if(v==='w'){if(c.m!=='w'||c.w.length>6)c.w=[...c.pw];c.m='w'}else c.m=v;cyDraw(k)});
  $(k+'W1').addEventListener('click',e=>{const b=e.target.closest('button'),c=cy[k];if(!b)return;const{wd,q,cm}=b.dataset;
-  if(wd!==undefined){const i=+wd,o=cyO(k),cut=o&&o.w&&!c.all&&wCut(o)||'';c.w=W7.filter(n=>c.w.includes(n)!==(n===i));if(c.w.length<7)c.pw=[...c.w];Object.keys(c.wx).forEach(d=>{if(d>=cut&&dwI(d)===i)delete c.wx[d]})}
+  if(wd!==undefined){const i=+wd,o=cyO(k),cut=o&&o.w&&!c.all&&(cyRe(k)?todayStr():wCut(o))||'';c.w=W7.filter(n=>c.w.includes(n)!==(n===i));if(c.w.length<7)c.pw=[...c.w];Object.keys(c.wx).forEach(d=>{if(d>=cut&&dwI(d)===i)delete c.wx[d]})}
   else if(q){if(!c.w.length)c.pw=c.w=[dwI(q)];else c.wx[q]=b.getAttribute('aria-pressed')==='true'?0:1}
   else if(cm)c.t+=+cm;else c.cal=true;
   cyDraw(k);if(q)$(k+'W1').querySelector(`[data-q="${q}"]`)?.focus({preventScroll:true})});
@@ -2490,7 +2493,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fxSheet').hidden)closeFs
 $('fsForm').addEventListener('submit',e=>{e.preventDefault();const x=S.fixed.find(x=>x.id===fsId);if(!x)return;
  const n=$('fsName').value.trim(),d=digits($('fsDay').value),B=cyBad('fs');if(!n){toast('항목 이름을 넣어 주세요');return}if(B){toast(B[0]);B[1].focus();return}if(cy.fs.m!=='w'&&(d<1||d>31)){toast('날짜는 1일부터 31일까지입니다');return}
  /* 오늘부터만 바뀌는지는 저장하기 전 항목과 견줘서 봄 */
- const q=cyPut('fs',{...x,n,t:$('fsType').value,env:$('fsEnv').value,pm:$('fsPay').value,mv:+$('fsMv').value,d}),cut=x.w&&q.w&&!cy.fs.all&&(q.a!==x.a||q.w.join()!==x.w.join())&&wCut(x);
+ const q=cyPut('fs',{...x,n,t:$('fsType').value,env:$('fsEnv').value,pm:$('fsPay').value,mv:+$('fsMv').value,d}),cut=x.w&&q.w&&!cy.fs.all&&(cyRe('fs')||(q.a!==x.a||q.w.join()!==x.w.join())&&wCut(x));
  S.fixed[S.fixed.indexOf(x)]=q;persist();renderAll();closeFs();toast('수정했습니다'+(cut?'. 지난 날은 그대로 두고 오늘부터 바뀝니다':''))});
 /* 매일·매주 항목을 어제까지만 나간 것으로 끝냄. 이미 나간 돈은 그대로 */
 $('fsStop').addEventListener('click',()=>{const x=S.fixed.find(x=>x.id===fsId);if(!x||!x.w)return;const u=snap();x.we=addD(todayStr(),-1);persist();renderAll();closeFs();toast(`${x.n}, 오늘부터 넣지 않습니다`,undoTo(u))});
@@ -2641,7 +2644,7 @@ function ask(t,h,y,f){$('askT').textContent=t;$('askB').innerHTML=h;$('askY').te
 function closeAsk(){$('ask').hidden=true;askF=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',closeAsk);
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-169';
+const VER='12.20-170';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -2945,7 +2948,7 @@ function tuPrac(){tuShut();if(tu.real)pracIn();tabTo('home');$('main').scrollTop
 const fxLast=()=>[...document.querySelectorAll(`#fixList [data-fe="${(S.fixed[S.fixed.length-1]||{}).id}"]`)],navA=v=>()=>qs(`nav a[data-v="${v}"]`),TLS=[
  ['pen','쓴 돈 적기','금액을 넣고 기록하기',()=>stAdd],
  ['bin','적은 기록 고치기와 지우기','잘못 적었을 때',()=>[{tab:'home',el:liOf,til:()=>!$('sheet').hidden,q:'고칠 기록을 누릅니다',t:'이 기록을 눌러 보세요.'},{el:()=>$('edAmt'),nx:'다음',q:'금액을 새로 적으면 됩니다',t:'지금은 제가 적어 보겠습니다. 날짜, 지출 유형, 메모도 여기서 고칩니다.',pre:()=>typeIn('edAmt','15000')},{el:()=>qs('#edForm [type=submit]'),til:()=>$('sheet').hidden,q:"<b>'저장'</b>을 눌러 보세요",t:'누르면 바로 바뀝니다.'},...stDel]],
- ['pin','매달 나가는 돈 넣기','고정지출 탭',()=>[{tab:'home',el:navA('fixed'),nav:'fixed',q:"아래 <b>'고정지출'</b>을 눌러 보세요",t:'매달 같은 날 나가는 돈을 넣는 곳입니다.'},{tab:'fixed',el:()=>$('fxHead'),til:()=>!$('fixForm').hidden,q:"<b>'고정지출 추가'</b>를 눌러 보세요",t:'적는 칸이 펼쳐집니다.'},{tab:'fixed',el:()=>$('fixForm'),max:120,nx:'다음',q:'이름, 날짜, 금액을 적습니다',t:'지금은 제가 적어 보겠습니다.',pre(){typeIn('fxName','정수기');setTimeout(()=>TUT&&typeIn('fxDay','20'),450);setTimeout(()=>TUT&&typeIn('fxAmt','30000'),800)}},{tab:'fixed',el:()=>$('fxGo'),q:"맨 아래 <b>'등록'</b>을 눌러 보세요",t:'계좌와 지출 유형은 나중에 골라도 됩니다.'},{tab:'fixed',el:()=>fxLast()[0],el2:()=>fxLast().pop(),nx:'마치기',q:'목록에 들어갔습니다',t:'이제 매달 저절로 쓸 돈에서 먼저 빠집니다. 줄을 누르면 고칠 수 있습니다.'}]],
+ ['pin','매달 나가는 돈 넣기','고정지출 탭',()=>[{tab:'home',el:navA('fixed'),nav:'fixed',q:"아래 <b>'고정지출'</b>을 눌러 보세요",t:'매달 같은 날 나가는 돈을 넣는 곳입니다.'},{tab:'fixed',el:()=>$('fxHead'),til:()=>!$('fixForm').hidden,q:"<b>'고정지출 추가'</b>를 눌러 보세요",t:'적는 칸이 펼쳐집니다.'},{tab:'fixed',el:()=>$('fixForm'),max:170,nx:'다음',q:'이름, 날짜, 금액을 적습니다',t:"지금은 제가 적어 보겠습니다. 매일이나 매주 나가는 돈은 이름 아래에서 <b>'매일', '매주'</b>를 고르면 됩니다.",pre(){cyNew('fx');typeIn('fxName','정수기');setTimeout(()=>TUT&&typeIn('fxDay','20'),450);setTimeout(()=>TUT&&typeIn('fxAmt','30000'),800)}},{tab:'fixed',el:()=>$('fxGo'),q:"맨 아래 <b>'등록'</b>을 눌러 보세요",t:'계좌와 지출 유형은 나중에 골라도 됩니다.'},{tab:'fixed',el:()=>fxLast()[0],el2:()=>fxLast().pop(),nx:'마치기',q:'목록에 들어갔습니다',t:'이제 매달 저절로 쓸 돈에서 먼저 빠집니다. 줄을 누르면 고칠 수 있습니다.'}]],
  ['bill','들어오는 돈 바꾸기','초기설정 탭',()=>[{tab:'home',el:navA('edit'),nav:'edit',q:"아래 <b>'초기설정'</b>을 눌러 보세요",t:'들어오는 돈과 계좌를 정하는 곳입니다.'},{tab:'edit',el:()=>{const i=qs('#edit [data-k^="incm."]');return i&&i.closest('.er')},nx:'다음',q:'금액을 새로 적으면 됩니다',t:'지금은 제가 적어 보겠습니다. 적으면 바로 저장됩니다.',pre:()=>typeIn(qs('#edit [data-k^="incm."]'),'3200000')},{tab:'edit',el:()=>$('incHero'),nx:'마치기',q:'이번 달 수입이 바뀌었습니다',t:'다음 달에도 이 금액으로 이어집니다.',pre:()=>{$('main').scrollTop=0}}]],
  ['pie','어디에 썼는지 보기','통계 탭',()=>[{tab:'home',el:navA('month'),nav:'month',q:"아래 <b>'통계'</b>를 눌러 보세요",t:'들어온 돈이 어디로 갔는지 보는 곳입니다.'},{tab:'month',el:()=>$('flowBox'),nx:'다음',q:'들어온 돈이 간 곳입니다',t:'고정지출, 쓴 돈, 남은 돈이 막대 하나로 보입니다.'},{tab:'month',el:()=>$('outBox'),max:230,nx:'마치기',q:'어디에 얼마 썼는지 보입니다',t:'앞에 ∨ 표시가 있는 이름을 누르면 자세히 나옵니다.'}]],
  ['chart','가끔 나가는 큰돈 보기','연간 탭',()=>[{tab:'home',el:navA('annual'),nav:'annual',q:"아래 <b>'연간'</b>을 눌러 보세요",t:'명절, 세금, 생일처럼 가끔 크게 나가는 돈을 보는 곳입니다.'},{tab:'annual',el:()=>$('annualBox'),nx:'다음',q:'지금까지 모은 돈입니다',t:'매달 조금씩 모은 돈으로 큰돈을 냅니다.'},{tab:'annual',el:()=>qs('#months details'),nx:'마치기',q:'달마다 낼 돈이 보입니다',t:'달을 누르면 항목이 나오고, 항목을 누르면 고칠 수 있습니다.'}]],
