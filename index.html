@@ -103,10 +103,10 @@ details .items div{display:flex;justify-content:space-between;gap:8px;padding:7p
 .nos{display:flex;align-items:center;gap:10px;padding:9px 16px;background:var(--rose);color:var(--onrose);font-size:13px;line-height:1.4;word-break:keep-all}.nos[hidden]{display:none}.nos:not([hidden])~.toast{bottom:calc(140px + env(safe-area-inset-bottom,0px))}#pop:not([hidden])~.toast.u{bottom:auto;top:calc(8px + env(safe-area-inset-top,0px))}.nos span{flex:1}.nos button{flex:none;border:1.5px solid currentColor;border-radius:10px;background:none;color:inherit;font:inherit;font-weight:700;min-height:36px;padding:0 10px}
 nav{grid-template-columns:repeat(6,1fr)}nav a{font-size:12px}
 .mnav{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
-.mnav .del{font-size:26px;color:var(--ink)}.mnav .del:disabled{opacity:.25}
+.mnav .del{font-size:26px;color:var(--ink)}#stNav{margin:0 0 14px;min-height:34px}#stNav h2{margin:0}#stNav .del{margin:-3px 0}#stPast{margin:-6px 0 14px;text-align:center}#stPast .link{margin-left:8px}.mnav .del:disabled{opacity:.25}
 #annualBox .eln>span>small{display:inline-block;white-space:nowrap}.ach text.bv{paint-order:stroke;stroke:var(--s1);stroke-width:3px;stroke-linejoin:round}
 .lnr{text-align:right;margin:-3px 0 2px}.lnr .link{min-height:30px;padding:0}
-.link{border:0;background:none;color:var(--rose);font:inherit;font-size:14px;min-height:44px;padding:0 4px}
+.link{border:0;background:none;color:var(--rose);font:inherit;font-size:14px;min-height:44px;padding:0 4px}#gBtn,#incAddBtn,#guideBtn,#demoX{margin-left:-4px}
 .cats{display:grid;gap:4px}.cats[hidden]{display:none}
 .cs{display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:10px;row-gap:4px;align-items:center;width:100%;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:15px;padding:5px 6px 6px;min-height:0;text-align:left}.cs .ck{grid-row:1/3}.cs .cn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cs .cb{grid-column:2/4;grid-row:2;height:5px}
 .cs[aria-pressed=true]{background:var(--s2)}
@@ -143,14 +143,13 @@ nav{grid-template-columns:repeat(6,1fr)}nav a{font-size:12px}
 button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
 :is(#spList,#flList) button.li:last-child{border-bottom:0}
 .hdl{flex:none;width:40px;height:44px;display:grid;place-items:center;font-size:24px;color:var(--mut);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.epair.drag{background:var(--s2);border-radius:12px;box-shadow:0 8px 24px var(--shade);position:relative;z-index:2}
+.epair.hi{background:var(--s2);background:color-mix(in srgb,var(--dusk) 12%,transparent);border-radius:12px;box-shadow:0 0 0 6px color-mix(in srgb,var(--dusk) 12%,transparent)}#popB .eg .items{padding:0}#popB .eg .axh.mh{border-top:0;margin-top:0}.epair.drag{background:var(--s2);border-radius:12px;box-shadow:0 8px 24px var(--shade);position:relative;z-index:2}
 details .items .esort,details .items .epair{display:block;padding:0;border:0}
 details .items .esub{justify-content:flex-end;gap:8px}
 .edot{width:10px;height:10px;border-radius:3px;flex:none}
 .esub{border-top:0!important;padding-top:0!important;justify-content:flex-end}
 .ecalc{font-weight:700}
-#edit .ebl>span:first-child{margin-right:auto;font-size:13px;color:var(--mut)}#edit .ebl small{font-size:11.5px}#edit .ebl>i{width:34px;flex:none}#edit .ebl .ein{width:104px;flex:none}#edit .ebl .won{flex:none}#edit .ebl>span:first-child{letter-spacing:-.04em}details .items .er.ebd{background:var(--s2);border:1.5px solid var(--rose);border-radius:12px;padding:8px 10px!important;margin:4px 0 8px}#edit .eg .ebd{flex-wrap:wrap}#edit .balDl{display:inline-block;white-space:nowrap}details .items #balDayBox{display:block;border:0;padding:0}#edit #balDayBox .eln{border:0;padding:3px 0}#edit #balDayBox:not(:empty){margin-bottom:8px}#edit .ebt{display:block;flex:1 0 100%;border:0;padding:0;line-height:1.3}#edit .ebt small{display:block;font-size:11.5px;color:var(--mut)}#edit summary .m small{font-weight:500;font-size:12px;color:var(--mut)}#edit .ebd .memo{width:auto;margin:0;flex:1 1 125px;min-width:125px}
-.elh.balh{margin-top:14px;padding-top:8px;border-top:2px solid var(--line);color:var(--teal)}
+#edit .ebl>span:first-child{margin-right:auto;font-size:13px;color:var(--mut)}#edit .ebl small{font-size:12px}#edit .ebl>i{width:34px;flex:none}#edit .ebl .ein{width:104px;flex:none}#edit .ebl .won{flex:none}#edit .ebl>span:first-child{letter-spacing:-.04em}details .items .er.ebd{background:var(--s2);border:1.5px solid var(--rose);border-radius:12px;padding:8px 10px!important;margin:4px 0 8px}:is(#edit,#popB) .eg .ebd{flex-wrap:wrap}#edit .balDl{display:inline-block;white-space:nowrap}details .items #balDayBox{display:block;border:0;padding:0}#edit #balDayBox .eln{border:0;padding:3px 0}#edit #balDayBox:not(:empty){margin-bottom:8px}#edit .ebt{display:block;flex:1 0 100%;border:0;padding:0;line-height:1.3}#edit .ebt small{display:block;font-size:12px;color:var(--mut)}#edit summary .m small{font-weight:500;font-size:12px;color:var(--mut)}#edit .ebd .memo{width:auto;margin:0;flex:1 1 125px;min-width:125px}
 .er.drag{background:var(--s2);border-radius:12px;box-shadow:0 8px 24px var(--shade);position:relative;z-index:2}
 :is(.er,.epair).drag .hdl{color:var(--rose);cursor:grabbing}
 :is(.er,.epair).drag{will-change:transform;transition:box-shadow .15s}
@@ -159,13 +158,13 @@ details .items .esub{justify-content:flex-end;gap:8px}
 #edit .perg{display:grid;grid-template-columns:minmax(0,4fr) auto minmax(0,5fr);gap:4px 8px;align-items:center;padding:4px 0 10px}.perg label{font-size:13px;color:var(--mut);padding-left:2px}.perg .amon{width:100%;height:40px;margin:0;padding:0 2px 0 8px}.perbox .ghost{margin:4px 0 0}#edit .perbox .er{padding:9px 0}.perbox .er>:is(span,label){flex:none}.perbox .er{flex-wrap:wrap}.perbox .er .amon{margin:0 0 0 auto;height:40px;min-width:46%;max-width:100%;padding:0 2px 0 8px}#edit .perbox summary .num{text-align:right;line-height:1.35}.perbox .er b{text-align:right}.perbox .er i{font-style:normal;white-space:nowrap}.perbox summary .m{word-break:keep-all}#spLbl{word-break:keep-all;text-wrap:balance}#spBudget .eln>span:first-child{word-break:keep-all}
 .inl.off{color:var(--mut);justify-content:space-between}.inl.off .sub{font-size:13px}#edit .evr{justify-content:flex-start}#edit .evr .amon{flex:0 1 auto;margin:0;height:34px;max-width:100%}.incf .seg button{word-break:keep-all}
 .evr:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px}.evr>:is(label,span){flex:none}.evr>select{flex:1 1 auto;width:auto;min-width:0;max-width:100%}.f .evr{margin-top:10px}.f .evr select,.sbox .evr select{margin-top:0}.sbox .evr .sub{margin-top:0}p.evr:not([hidden]){display:block}
-.eamt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;text-align:right}.eamt small{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.eamt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;text-align:right}.eamt small{font-size:12px;color:var(--mut);white-space:nowrap}
 /* 이름 | 버튼 | 금액 목록: 표로 짜서 금액 자릿수가 달라도 버튼이 세로로 한 줄에 맞음 */
 :is(#balDayBox,#annualBox) .anb{display:table;width:100%;padding:0;border:0}:is(#balDayBox,#annualBox) .anb>.eln{display:table-row}
 :is(#balDayBox,#annualBox) .anb>.eln>span{display:table-cell;vertical-align:middle;padding:2px 0}.anb>.eln>span:first-child{width:100%;padding-left:8px!important}
 .anb .anc{padding:2px 10px!important;white-space:nowrap}.anb .num{text-align:right;white-space:nowrap}:is(#balDayBox,#annualBox) .anb .essb.anr{display:block;height:24px;min-width:44px;padding:0 8px;font-size:12px;line-height:1}
 #balDayBox .anb small{display:inline-block}
-.iev{display:block;max-width:100%;height:24px;margin:2px 0 0;padding:0 18px 0 0;border:0;border-radius:0;color:var(--teal);font:inherit;font-size:12.5px;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='%23888' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 3px center/11px}.iev option{color:var(--ink);background:var(--card,Canvas)}.inr{display:block}.inl{display:flex;align-items:center;gap:6px}.inl .el{flex:1 0 3.2em;word-break:keep-all;overflow-wrap:anywhere}.inl .won{flex:none}.inl .ein:not(.day){flex:0 1 116px;min-width:84px}.inl .ein.day{flex:0 1 52px;min-width:38px}#edit .ein.day{padding-inline:2px}.epair .iev{flex:none;max-width:44%;margin:0}.iel{justify-content:space-between!important;padding:4px 0!important}.iel>span{font-size:13px;color:var(--mut)}.iel .iev{margin:0;max-width:60%}
+.iev{display:block;max-width:100%;height:30px;margin:0 0 -3px;padding:0 18px 0 0;border:0;border-radius:0;color:var(--teal);font:inherit;font-size:12.5px;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='%23888' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 3px center/11px}.iev option{color:var(--ink);background:var(--card,Canvas)}.inr{display:block}.inl{display:flex;align-items:center;gap:6px}.inl .el{flex:1 0 3.2em;word-break:keep-all;overflow-wrap:anywhere}.inl .won{flex:none}.inl .ein:not(.day){flex:0 1 116px;min-width:84px}.inl .ein.day{flex:0 1 52px;min-width:38px}#edit .ein.day{padding-inline:2px}.epair .iev{flex:none;max-width:44%;margin:0}.iel{justify-content:space-between!important;padding:4px 0!important}.iel>span{font-size:13px;color:var(--mut)}.iel .iev{margin:0;max-width:60%}
 .nm2{display:inline-block;line-height:1.25;white-space:nowrap}
 .anl{align-items:center}.anl>span:first-child{flex:1}.essb.anr{height:26px;border-radius:7px;color:var(--teal);border-color:var(--teal)}.terms{background:none;border-radius:0;margin:2px 0 6px}.terms summary{padding:4px 0;min-height:40px;font-size:14px;gap:8px}.terms summary .m{width:auto}
 .terms dl{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--s2);font-size:13px;line-height:1.5}.terms dt{font-weight:700}.terms dd{margin:1px 0 10px;color:var(--mut)}.terms dd:last-child{margin-bottom:0}
@@ -175,7 +174,7 @@ p,.note,.hp,.rsl li,.guide li,.fslinks{word-break:keep-all;overflow-wrap:anywher
 /* 제목을 눌러 펼치는 칸, 맨 위 계산 과정 */
 #fixForm[hidden]{display:none}.hf{margin:16px 0 4px}.hf .link{color:var(--ink);font-size:17px;font-weight:700;padding:0}.hrow{min-height:26px}.hrow .link{min-height:26px;padding:0;font-size:13px;position:relative}.hrow .link::after{content:"";position:absolute;inset:-10px -8px}
 /* 연간 항목 월 고르기 */
-.mpk{display:grid!important;grid-template-columns:repeat(6,1fr);gap:4px!important;border:0!important;padding:4px 0 6px!important}.mpk button{border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.15;min-height:42px;padding:3px 0}.mpk small{display:block;font-size:11px;color:var(--mut);font-weight:500}.mpk button[aria-pressed=true]{border-color:var(--rose);color:var(--rose);font-weight:700}
+.mpk{display:grid!important;grid-template-columns:repeat(6,1fr);gap:4px!important;border:0!important;padding:4px 0 6px!important}.mpk button{border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.15;min-height:42px;padding:3px 0}.mpk small{display:block;font-size:12px;color:var(--mut);font-weight:500}.mpk button[aria-pressed=true]{border-color:var(--rose);color:var(--rose);font-weight:700}
 .trg>.nr small{margin-left:.7em;font-size:12px;font-weight:500;color:var(--mut)}
 /* 제목 옆 설명 버튼: 누르는 자리는 보이는 것보다 넓게 */
 .essb.hb{position:relative;height:26px;min-width:0;margin-left:8px;font-weight:500;vertical-align:2px}.essb.hb::after{content:"";position:absolute;inset:-9px -8px}.essb.hb[aria-expanded=true]{border-color:var(--rose);color:var(--rose)}
@@ -186,13 +185,13 @@ p,.note,.hp,.rsl li,.guide li,.fslinks{word-break:keep-all;overflow-wrap:anywher
 :is(#spList,#flList) button.li.pl{background:#f6c17722;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
 .pill.plan{background:#f6c177;color:#2a1a05;font-weight:700}
 .pill.xt{background:#cdbfe0;color:#2a1a35;font-weight:700}
-.pill.xt{display:inline-block;font-size:10px;line-height:1.3;padding:1px 5px;border-radius:4px;vertical-align:1px;margin-left:4px}
+.pill.xt{display:inline-block;font-size:12px;line-height:1.3;padding:1px 5px;border-radius:4px;vertical-align:1px;margin-left:4px}
 #spList button.li.an{background:#80808026;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
 #spList button.li.an+button.li.an{margin-top:3px}
 .apb{margin:8px 0 0}.apb .memo{margin-top:4px}.apb .note{margin:4px 2px 0}
-#edit .eg .axh{display:block;border:0;border-top:2px solid var(--line);margin-top:6px;padding:8px 0 2px;font-size:13px;font-weight:700;color:var(--mut)}
-#outBox .ir.sm{border-top:0;color:var(--mut);font-size:12px;padding:0 0 3px 22px;display:block;line-height:1.45}#outBox .ir.st{font-weight:700}
-.li .t>.pill.plan{display:inline-flex;align-items:center;justify-content:center;font-size:10px;line-height:1;height:14px;padding:2px 5px 0;border-radius:4px;vertical-align:middle;position:relative;top:-1px;margin-left:4px}
+:is(#edit,#popB) .eg .axh{display:block;border:0;border-top:2px solid var(--line);margin-top:6px;padding:8px 0 2px;font-size:13px;font-weight:700;color:var(--mut)}
+:is(.ir,#edit summary .m,.axh) small{font-size:12px}#outBox .ir.sm{border-top:0;color:var(--mut);font-size:12px;padding:0 0 3px 22px;display:block;line-height:1.45}#outBox .ir.st{font-weight:700}
+.li .t>.pill.plan{display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;height:17px;padding:1px 5px 0;border-radius:4px;vertical-align:middle;position:relative;top:-1px;margin-left:4px}
 .seg3{grid-template-columns:repeat(3,1fr)}.seg3 button{font-size:14px;padding:8px 4px}
 .fslinks{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}
 .edhost{background:var(--s2);border-radius:12px;padding:0 10px}.edhost:empty{display:none}.edhost .memo{background:var(--s1)}#spForm .edhost{margin-top:6px}
@@ -216,12 +215,12 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .ach{width:100%;height:auto;display:block;margin-top:6px;touch-action:manipulation}.ach text{font-size:13px;fill:var(--mut);font-family:inherit}.ach text.ax{font-size:13px;fill:var(--mut)}.ach text.bv{font-size:9px;fill:var(--ink)}.ach text.ng{fill:var(--rose)}
 .ach .hit{fill:transparent;cursor:pointer}.ach .sel{fill:var(--s2)}
 .cdet{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;margin-top:4px;min-height:20px}
-.eln.xl .sub{font-size:12px;line-height:1.5}.pmg{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:stretch}.pmg>span{padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}.pmg>span.num{text-align:right;white-space:nowrap;padding-left:9px}.pmg>.h{padding-left:9px}.pmg>.h{border-top:0;padding:0 0 6px;font-size:11px;color:var(--mut);text-align:right}.pmg>.h:first-child{text-align:left;padding-left:0!important}.pmg .pmn{font-size:12px;line-height:1.35;min-width:0}.pmg .pmn em{font-style:normal;color:var(--teal);font-size:11px;font-weight:700;margin-left:4px;white-space:nowrap}.pmg .pmn small.lvn{font-size:10.5px;margin-left:3px}.pmg .z{color:var(--mut)}.pmg>.t{font-weight:700;border-top:2px solid var(--line)}.pmg>.pmn.t{font-size:13px}.fxc{padding:12px 10px}.fxg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:stretch}.fxg>span{padding:9px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35;display:flex;align-items:center;flex-wrap:wrap}.fxg>.fp,.fxg>.fa,.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){justify-content:flex-end}.fxg>.fd{color:var(--mut);font-size:12px;padding:9px 7px 9px 3px;white-space:nowrap}.fxg>.fn{min-width:0;padding-right:6px;font-size:12px;letter-spacing:-.2px;word-break:keep-all}.fxg>.fn.ftr{color:var(--teal);font-weight:700}.fxg>.fp{font-size:10.5px;color:var(--mut);white-space:nowrap;padding-right:8px;text-align:right;letter-spacing:-.2px}.fxg>.fa{text-align:right;white-space:nowrap;font-weight:700;padding-right:3px;font-size:12.5px}.fxg>.h{border-top:0;padding:0 0 6px;font-size:11px;color:var(--mut);font-weight:500}.fxg>.h:nth-child(1){padding-left:3px}.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){text-align:right}.fxg>.h:nth-child(4){padding-right:3px}.fxg>[data-fe]{cursor:pointer;-webkit-tap-highlight-color:transparent}.fxg>.dn{color:var(--mut)}.fxg>.dn.ftr{color:var(--teal)}.fxg>.pl{background:#f6c17722}.fxg>.pl.fd{border-radius:8px 0 0 8px}.fxg>.pl.fa{border-radius:0 8px 8px 0}.fxg>.t{font-weight:700;border-top:2px solid var(--line)}.fxg>.fd.t{color:var(--ink);font-size:13px}.fxg>.wk1{border-top:1.5px solid var(--lilac)}.hsub{font-size:12px;font-weight:500;color:var(--mut)}@media (max-width:380px){.fxg>.fn{font-size:11.2px}.fxg>.fp{font-size:10px}.fxg>.fa{font-size:12px}}#fxSw{touch-action:pan-y pinch-zoom}.link[aria-expanded]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.link[aria-expanded]::before,summary::before{content:"";display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.15em;margin-right:4px;background:currentColor;-webkit-mask:var(--chv) center/contain no-repeat;mask:var(--chv) center/contain no-repeat;transition:transform .18s}summary::before{background:var(--dusk);margin-right:-4px}.link[aria-expanded=true]::before,details[open]>summary::before{transform:rotate(180deg)}summary .m{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--lilac)}:root{--chvt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='black' stroke-width='.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--chv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.tbtn{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:14px;border-radius:12px;padding:6px 14px;min-height:38px}:is(#spList,#flList){padding:2px 14px}:is(#spList,#flList) .li{font-size:14px;padding:9px 0;gap:8px}:is(#spList,#flList) .li.pl{padding-inline:10px}:is(#spList,#flList) .li .d{font-size:11px;width:32px}:is(#spList,#flList) .li .d b{font-size:15px}:is(#spList,#flList) .li .t{font-size:14px;line-height:1.35}:is(#spList,#flList) .li .t small{font-size:12px}:is(#spList,#flList) .li .a{font-size:14px}:is(#spList,#flList) .pill{font-size:11px;padding:1px 7px}:is(#spList,#flList) .fr{width:auto;max-width:120px}:is(#spList,#flList) .fe{min-height:0;margin-top:3px}#v-fixed .fxg>.fn{font-size:14px;letter-spacing:0}#v-fixed .fxg>.fa{font-size:14px}#v-fixed .fxg>.fd{font-size:12.5px}#v-fixed .fxg>.fp{font-size:11px}#v-fixed .fxg>.fd.t{font-size:14px}#incHero{margin-bottom:12px;background-size:100% 560px;background-repeat:no-repeat}.ixh{display:flex;justify-content:space-between;gap:8px;border-top:2px solid var(--line);margin-top:6px;padding-top:9px;font-size:13px;color:var(--mut)}.incf{border-top:1px solid var(--line);padding-top:10px}.incf .er.esub{padding-top:8px!important}.incf .seg{background:var(--s2);margin-bottom:8px}.incf .seg button{font-size:14px;min-height:38px;padding:6px}.incf .seg button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}#acctBox{padding-left:6px;padding-right:6px}#acctBox>.note{padding:0 6px}.pmg.fl{row-gap:5px}.pmg.fit{--flf:12.5px}.pmg.fit>span.num,.pmg.fit>.h{padding-left:5px}.pmg.fl>span{border-top:0}.pmg.fl>.h{padding-bottom:3px}.pmg.fl>.h:first-child,.pmg.fl>.pmn{padding-left:8px!important}.pmg.fl>.lc,.pmg.fl>.h:nth-child(4){padding-right:8px}.pmg.fl>span[data-acr]{background:var(--s2);background:color-mix(in srgb,var(--dusk) 11%,transparent)}.pmg.fl>.pmn[data-acr]{border-radius:10px 0 0 10px}.pmg.fl>.lc[data-acr]{border-radius:0 10px 10px 0}.pmg.fl>span.on{background:color-mix(in srgb,var(--dusk) 19%,transparent)}.pmg.fl>.pmn.on{border-radius:10px 0 0 0}.pmg.fl>.lc.on{border-radius:0 10px 0 0}.pmg.fl>span.t{border-top:2px solid var(--line);margin-top:3px}.pmg.fl>.fdet{margin:-5px 0 4px;border-radius:0 0 12px 12px;background:var(--s2);background:color-mix(in srgb,var(--dusk) 8%,transparent)}@keyframes swl{from{transform:translateX(28px);opacity:.35}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-28px);opacity:.35}to{transform:none;opacity:1}}.swl #typebars{animation:swl .22s ease-out}.swr #typebars{animation:swr .22s ease-out}.typebars div{font-size:13px}.pmg.fl>span[data-acr]{cursor:pointer;-webkit-tap-highlight-color:transparent}.pmg.fl .chv{font-style:normal;color:var(--dusk);margin-right:3px;display:inline-block;width:1em;height:1em;vertical-align:-.15em;transition:transform .18s}.pmg.fl .chv svg{display:block;width:100%;height:100%}.pmg.fl .pmn.on .chv{transform:rotate(180deg)}.pmg.fit>span{font-size:var(--flf);white-space:nowrap;line-height:1.35}.pmg.fit>.pmn.t{font-size:var(--flf)}.pmg.fit>.h{font-size:max(11px,calc(var(--flf)*.82))}.pmg.fit>.pmn{display:flex;align-items:baseline;padding-right:calc(var(--flf)*.7)}.pmg.fit>.hn{display:flex;justify-content:space-between;padding-right:calc(var(--flf)*.7)}.pmg.fit .pmn .chv,.pmg.fit .pmn .acn,.pmg.fit .pmn .pnm,.pmg.fit .pmn small.lvn{flex:none}.pmg.fl .pmn .chv{align-self:center}.pmg.fit .pmn em{margin-left:auto;padding-left:.5em;font-size:.9em;flex:none}.pmg.fit .pmn small.lvn{font-size:.82em;margin-left:.2em}.pmg.fit.wrap>span{white-space:normal}.pmg.fit.wrap>.pmn{flex-wrap:wrap}
+.eln.xl .sub{font-size:12px;line-height:1.5}.pmg{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:stretch}.pmg>span{padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}.pmg>span.num{text-align:right;white-space:nowrap;padding-left:9px}.pmg>.h{padding-left:9px}.pmg>.h{border-top:0;padding:0 0 6px;font-size:12px;color:var(--mut);text-align:right}.pmg>.h:first-child{text-align:left;padding-left:0!important}.pmg .pmn{font-size:12px;line-height:1.35;min-width:0}.pmg .pmn em{font-style:normal;color:var(--teal);font-size:11px;font-weight:700;margin-left:4px;white-space:nowrap}.pmg .pmn small.lvn{font-size:10.5px;margin-left:3px}.pmg .z{color:var(--mut)}.pmg>.t{font-weight:700;border-top:2px solid var(--line)}.pmg>.pmn.t{font-size:13px}.fxc{padding:12px 10px}.fxg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:stretch}.fxg>span{padding:9px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35;display:flex;align-items:center;flex-wrap:wrap}.fxg>.fp,.fxg>.fa,.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){justify-content:flex-end}.fxg>.fd{color:var(--mut);font-size:12px;padding:9px 7px 9px 3px;white-space:nowrap}.fxg>.fn{min-width:0;padding-right:6px;font-size:12px;letter-spacing:-.2px;word-break:keep-all}.fxg>.fn.ftr{color:var(--teal);font-weight:700}.fxg>.fp{font-size:10.5px;color:var(--mut);white-space:nowrap;padding-right:8px;text-align:right;letter-spacing:-.2px}.fxg>.fa{text-align:right;white-space:nowrap;font-weight:700;padding-right:3px;font-size:12.5px}.fxg>.h{border-top:0;padding:0 0 6px;font-size:12px;color:var(--mut);font-weight:500}.fxg>.h:nth-child(1){padding-left:3px}.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){text-align:right}.fxg>.h:nth-child(4){padding-right:3px}.fxg>[data-fe]{cursor:pointer;-webkit-tap-highlight-color:transparent}.fxg>.dn{color:var(--mut)}.fxg>.dn.ftr{color:var(--teal)}.fxg>.pl{background:#f6c17722}.fxg>.pl.fd{border-radius:8px 0 0 8px}.fxg>.pl.fa{border-radius:0 8px 8px 0}.fxg>.t{font-weight:700;border-top:2px solid var(--line)}.fxg>.fd.t{color:var(--ink);font-size:13px}.fxg>.wk1{border-top:1.5px solid var(--lilac)}.hsub{font-size:12px;font-weight:500;color:var(--mut)}@media (max-width:380px){.fxg>.fn{font-size:11.2px}.fxg>.fp{font-size:10px}.fxg>.fa{font-size:12px}}#fxSw{touch-action:pan-y pinch-zoom}.link[aria-expanded]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.link[aria-expanded]::before,summary::before{content:"";display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.15em;margin-right:4px;background:currentColor;-webkit-mask:var(--chv) center/contain no-repeat;mask:var(--chv) center/contain no-repeat;transition:transform .18s}summary::before{background:var(--dusk);margin-right:-4px}.link[aria-expanded=true]::before,details[open]>summary::before{transform:rotate(180deg)}summary .m{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--lilac)}:root{--chvt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='black' stroke-width='.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--chv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.tbtn{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:14px;border-radius:12px;padding:6px 14px;min-height:38px}:is(#spList,#flList){padding:2px 14px}:is(#spList,#flList) .li{font-size:14px;padding:9px 0;gap:8px}:is(#spList,#flList) .li.pl{padding-inline:10px}:is(#spList,#flList) .li .d{font-size:11px;width:32px}:is(#spList,#flList) .li .d b{font-size:15px}:is(#spList,#flList) .li .t{font-size:14px;line-height:1.35}:is(#spList,#flList) .li .t small{font-size:12px}:is(#spList,#flList) .li .a{font-size:14px}:is(#spList,#flList) .pill{font-size:12px;padding:1px 7px}:is(#spList,#flList) .fr{width:auto;max-width:120px}:is(#spList,#flList) .fe{min-height:0;margin-top:3px}#v-fixed .fxg>.fn{font-size:14px;letter-spacing:0}#v-fixed .fxg>.fa{font-size:14px}#v-fixed .fxg>.fd{font-size:12.5px}#v-fixed .fxg>.fp{font-size:12px}#v-fixed .fxg>.fd.t{font-size:14px}#incHero{margin-bottom:12px;background-size:100% 560px;background-repeat:no-repeat}.ixh{display:flex;justify-content:space-between;gap:8px;border-top:2px solid var(--line);margin-top:6px;padding-top:9px;font-size:13px;color:var(--mut)}.incf{border-top:1px solid var(--line);padding-top:10px}.incf .er.esub{padding-top:8px!important}.incf .seg{background:var(--s2);margin-bottom:8px}.incf .seg button{font-size:14px;min-height:38px;padding:6px}.incf .seg button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}#acctBox{padding-left:6px;padding-right:6px}#acctBox>.note{padding:0 6px}.pmg.fl{row-gap:5px}.pmg.fit{--flf:12.5px}.pmg.fit>span.num,.pmg.fit>.h{padding-left:5px}.pmg.fl>span{border-top:0}.pmg.fl>.h{padding-bottom:3px}.pmg.fl>.h:first-child,.pmg.fl>.pmn{padding-left:8px!important}.pmg.fl>.lc,.pmg.fl>.h:nth-child(4){padding-right:8px}.pmg.fl>span[data-acr]{background:var(--s2);background:color-mix(in srgb,var(--dusk) 11%,transparent)}.pmg.fl>.pmn[data-acr]{border-radius:10px 0 0 10px}.pmg.fl>.lc[data-acr]{border-radius:0 10px 10px 0}.pmg.fl>span.on{background:color-mix(in srgb,var(--dusk) 19%,transparent)}.pmg.fl>.pmn.on{border-radius:10px 0 0 0}.pmg.fl>.lc.on{border-radius:0 10px 0 0}.pmg.fl>span.t{border-top:2px solid var(--line);margin-top:3px}.pmg.fl>.fdet{margin:-5px 0 4px;border-radius:0 0 12px 12px;background:var(--s2);background:color-mix(in srgb,var(--dusk) 8%,transparent)}@keyframes swl{from{transform:translateX(28px);opacity:.35}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-28px);opacity:.35}to{transform:none;opacity:1}}.swl #typebars{animation:swl .22s ease-out}.swr #typebars{animation:swr .22s ease-out}.typebars div{font-size:13px}.pmg.fl>span[data-acr]{cursor:pointer;-webkit-tap-highlight-color:transparent}.pmg.fl .pmn[data-acr] em{color:color-mix(in srgb,var(--teal) 78%,var(--ink))}.pmg.fl>.num.minus[data-acr]{color:color-mix(in srgb,var(--rose) 80%,var(--ink))}.pmg.fl .chv{font-style:normal;color:var(--dusk);margin-right:3px;display:inline-block;width:1em;height:1em;vertical-align:-.15em;transition:transform .18s}.pmg.fl .chv svg{display:block;width:100%;height:100%}.pmg.fl .pmn.on .chv{transform:rotate(180deg)}.pmg.fit>span{font-size:var(--flf);white-space:nowrap;line-height:1.35}.pmg.fit>.pmn.t{font-size:var(--flf)}.pmg.fit>.h{font-size:max(12px,calc(var(--flf)*.86))}.pmg.fit>.pmn{display:flex;align-items:baseline;padding-right:calc(var(--flf)*.7)}.pmg.fit>.hn{display:flex;justify-content:space-between;padding-right:calc(var(--flf)*.7)}.pmg.fit .pmn .chv,.pmg.fit .pmn .acn,.pmg.fit .pmn .pnm,.pmg.fit .pmn small.lvn{flex:none}.pmg.fl .pmn .chv{align-self:center}.pmg.fit .pmn em{margin-left:auto;padding-left:.5em;font-size:.96em;flex:none}.pmg.fit .pmn small.lvn{font-size:.86em;margin-left:.2em}.pmg.fit.wrap>span{white-space:normal}.pmg.fit.wrap>.pmn{flex-wrap:wrap}
 .pmg.fit.two{grid-template-columns:repeat(3,1fr)}.pmg.fit.two>:is(.pmn,.hn){grid-column:1/-1;padding-right:0;padding-bottom:0}.pmg.fit.two>.num{border-top:0;padding-top:2px;min-width:auto}.pmg.fit.two .pmn :is(.acn,.pnm){flex:0 1 auto;white-space:normal;overflow-wrap:anywhere}
-.pmg.fl.two{row-gap:0}.pmg.fl.two>:is(.pmn,.hn){padding-right:8px}.pmg.fl.two>.pmn{margin-top:5px}.pmg.fl.two>.fdet{margin-top:0}.pmg.fl.two>.pmn[data-acr]{border-radius:10px 10px 0 0}.pmg.fl.two>.num[data-acr]{border-radius:0}.pmg.fl.two>.pmn[data-acr]+.num:not(.on){border-radius:0 0 0 10px}.pmg.fl.two>.lc[data-acr]:not(.on){border-radius:0 0 10px 0}h3.hu{position:relative}.hunit{position:absolute;right:12px;bottom:-10px;font-size:13px;line-height:1.1;font-weight:500;color:var(--mut);white-space:nowrap}.pmg.fl>span[data-acr]{-webkit-user-select:none;user-select:none}.pmg>.fdet{grid-column:1/-1;background:var(--s2);border-radius:12px;padding:2px 12px 10px;margin:0 0 8px}.pmg>.fdet .eln{font-size:13px}.pmg>.fdet .elh{margin-top:8px}@media (max-width:370px){.pmg>span{font-size:11.5px}.pmg>span.num,.pmg>.h{padding-left:6px}.pmg .pmn{font-size:11px}.pmg .pmn em,.pmg .pmn small.lvn{font-size:10px}}.ann-end .num,.ann-end span{color:var(--teal);font-weight:700}#annualBox .eln{border-top-color:rgba(127,127,127,.25)}.figs .v{font-size:19px;white-space:nowrap}.tbw{display:flex;gap:2px;min-width:0;align-items:center}.tbw i{flex:none}.typebars small{display:block;font-size:11px;color:var(--mut);text-align:right}.typebars small.lvn{display:inline;flex:none;margin-left:4px;color:var(--mut);white-space:nowrap}
+.pmg.fl.two{row-gap:0}.pmg.fl.two>:is(.pmn,.hn){padding-right:8px}.pmg.fl.two>.pmn{margin-top:5px}.pmg.fl.two>.fdet{margin-top:0}.pmg.fl.two>.pmn[data-acr]{border-radius:10px 10px 0 0}.pmg.fl.two>.num[data-acr]{border-radius:0}.pmg.fl.two>.pmn[data-acr]+.num:not(.on){border-radius:0 0 0 10px}.pmg.fl.two>.lc[data-acr]:not(.on){border-radius:0 0 10px 0}h3.hu{position:relative}.hunit{position:absolute;right:12px;bottom:-10px;font-size:13px;line-height:1.1;font-weight:500;color:var(--mut);white-space:nowrap}.pmg.fl>span[data-acr]{-webkit-user-select:none;user-select:none}.pmg>.fdet{grid-column:1/-1;background:var(--s2);border-radius:12px;padding:2px 12px 10px;margin:0 0 8px}.pmg>.fdet .eln{font-size:13px}.pmg>.fdet .elh{margin-top:8px}@media (max-width:370px){.pmg>span{font-size:11.5px}.pmg>span.num,.pmg>.h{padding-left:6px}.pmg .pmn{font-size:11px}.pmg .pmn em,.pmg .pmn small.lvn{font-size:10px}}.ann-end .num,.ann-end span{color:var(--teal);font-weight:700}#annualBox .eln{border-top-color:rgba(127,127,127,.25)}.figs .v{font-size:19px;white-space:nowrap}.tbw{display:flex;gap:2px;min-width:0;align-items:center}.tbw i{flex:none}.typebars small{display:block;font-size:12px;color:var(--mut);text-align:right}.typebars small.lvn{display:inline;flex:none;margin-left:4px;color:var(--mut);white-space:nowrap}
 .elh{font-size:12px;color:var(--mut);margin:10px 0 2px;font-weight:700}
-.eln{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-top:1px solid var(--line)}.eln.elt{font-weight:700;border-top:2px solid var(--line)}.eln>.num{white-space:nowrap;flex:none}.eln>span:first-child{min-width:0}.eln.esub{font-size:13px;color:var(--mut);border-top:0;padding:1px 0 1px 8px}.eln.esub small,.eln small{font-size:11px;color:var(--mut);font-weight:500}.eln.minus .num{color:var(--rose)}
-.eln .pill.plan{font-size:10px;padding:1px 5px;border-radius:4px;margin-left:4px}
+.eln{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:5px 0;border-top:1px solid var(--line)}.eln.elt{font-weight:700;border-top:2px solid var(--line)}.eln>.num{white-space:nowrap;flex:none}.eln>span:first-child{min-width:0}.eln.esub{font-size:13px;color:var(--mut);border-top:0;padding:1px 0 1px 8px}.eln.esub small,.eln small{font-size:12px;color:var(--mut);font-weight:500}.eln.minus .num{color:var(--rose)}
+.eln .pill.plan{font-size:12px;padding:1px 5px;border-radius:4px;margin-left:4px}
 #pyRows .er{flex-wrap:wrap;row-gap:2px}#pyRows .cin{flex:1;width:auto;min-width:0}#pyRows .brk{order:4;flex-basis:100%;height:0}#pyRows .pyl{order:5;font-size:12px;color:var(--mut);padding-left:4px}.pyenv{order:6;flex:1;margin:0 0 4px;min-width:0}
 .esub .ecalc,.esub .won{white-space:nowrap}
 /* 추이 표: 칸 폭은 가장 긴 숫자에 맞추고 남는 폭은 고르게 나눔. 글자 크기는 fitTr가 한 줄에 들어가는 가장 큰 크기(최대 14px)로 맞춤 */
@@ -232,8 +231,8 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .trg>.yr{grid-column:1/-1;text-align:left;font-weight:700;border-top:0;padding:12px 2px 4px;color:var(--ink);cursor:default}
 .trg>.on{background:var(--s2)}.trg>.tt{font-weight:700;border-top:2px solid var(--line);cursor:default}
 .trg .est{color:var(--ph)}.trg .ng{color:var(--rose)}.trg .ps{color:var(--teal)}
-.trc text{font-size:9.5px;fill:var(--mut);font-family:inherit}.trc text.lv{font-size:9px;fill:var(--teal)}.trc text.lv.ng{fill:var(--rose)}.trc text.on{fill:var(--ink);font-weight:700}
-.trk{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:4px}.trk b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.trc text{font-size:12px;fill:var(--mut);font-family:inherit}.trc text.lv{fill:var(--teal);font-weight:600}.trc text.lv.ng{fill:var(--rose)}.trc text.on{fill:var(--ink);font-weight:700}
+.trk{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:4px}.trk b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .erol{font-size:13px!important;height:30px!important;max-width:52%}
 .guide{font-size:13.5px;line-height:1.55;margin-top:8px}.guide ul{margin:0 0 6px;padding-left:18px}.guide li{margin:2px 0}
 .ink{color:var(--ink)}.brand{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line);text-align:center;word-break:keep-all}.brand>*{display:block}.brand b{font-size:20px;line-height:1.3}.brand span{font-size:12.5px;color:var(--mut);margin:2px 0 4px}.brand em{font-style:normal;font-weight:600;font-size:14.5px;color:var(--rose)}.rsl{margin:8px 0 12px;padding-left:18px;font-size:13px;line-height:1.5;color:var(--mut)}.rsl li{margin:4px 0}.rew{margin:2px 0 8px;padding:10px 12px;border:1.5px solid var(--rose);border-radius:12px;font-size:13px;line-height:1.5}.rew b{color:var(--rose);font-size:14px}ol.rsl{margin:0;padding-left:20px}.rsl b{color:var(--ink);font-weight:700}
@@ -256,10 +255,10 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 #spBudget .eln{padding:2px 0;font-size:13.5px}#spBudget .eln.esub{padding:0 0 0 8px;font-size:12.5px}
 :is(#incBox,#outBox) .ir{padding:3.5px 0}:is(#incBox,#outBox) .ir.ih{padding-top:0}
 #outBox .ir>.num{white-space:nowrap;flex:none}#outBox .ir>span:first-child{min-width:0}#outBox .ir.is{border-top:0;color:var(--mut);font-size:13px;padding:1px 0 1px 8px}
-#outBox details{background:none;border-radius:0;margin:0}#outBox summary{min-height:0;gap:4px;cursor:pointer}#outBox summary::before{margin:0;align-self:center}#outBox summary .m{width:auto;font-weight:500;flex:1;min-width:0;text-decoration:none}#outBox{--chv:var(--chvt)}
-#outBox .od{background:var(--s2);background:color-mix(in srgb,var(--dusk) 8%,transparent);border-radius:10px;padding:4px 10px;margin:0 0 5px}#outBox .od .ir{border-top:0;font-size:13px;padding:2px 0}
+#outBox details{background:none;border-radius:0;margin:0}#outBox summary{min-height:32px;gap:4px;cursor:pointer}#outBox summary::before{margin:0;align-self:center}#outBox summary .m{width:auto;font-weight:500;flex:1;min-width:0;text-decoration:none}#outBox{--chv:var(--chvt)}
+#outBox button.ir{width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer}#outBox .od button.ir{min-height:30px;align-items:center}.flt{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;margin-bottom:9px}.pmg.bmg{grid-template-columns:minmax(0,1fr) auto}.bmg>.h:nth-child(2){padding-right:8px}.bmg>:is(.pmn,.num){display:flex;align-items:center;font-size:14px;min-height:36px}.bmg>.num{justify-content:flex-end}.bmg>.no{padding-top:0;padding-bottom:0}.bmg .no .link{min-height:36px;padding:0}.bmg>.sb,.bmg>.sb+.num{min-height:30px;border-top:0;padding-top:0;padding-bottom:0;font-size:13px}.bmg>.sb{color:var(--mut)}#outBox .od{background:var(--s2);background:color-mix(in srgb,var(--dusk) 8%,transparent);border-radius:10px;padding:4px 10px;margin:0 0 5px}#outBox .od .ir{border-top:0;font-size:13px;padding:2px 0}
 .eln.grn.minus{color:var(--rose)}
-#quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#quick button{padding:6px 0;font-size:14px;min-width:0}#quick button{white-space:nowrap}#fixTotal{white-space:nowrap;flex:none}.figs .v small{white-space:normal}#edit .eg .items{padding:0 12px 6px}#edit .eg .items .er{padding:5px 0;gap:5px;font-size:14px}#edit .eg .items .epair>.er:first-child{padding:6px 0 4px}#edit .eg .items .er.esub{padding:0 0 6px!important;gap:5px;min-height:0}#edit .eg .memo{height:32px;min-height:0;font-size:14px;padding:0 10px;border-radius:10px}#edit .eg .ein{height:32px;min-height:0;font-size:14px;padding:0 8px;border-radius:10px;width:96px}#edit .eg .ein.day{width:40px;padding:0 2px}#edit .eg .ein.day{-moz-appearance:textfield;appearance:textfield}#edit .eg .ein.day::-webkit-inner-spin-button,#edit .eg .ein.day::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}#edit .eg #envNewA{width:150px}#edit .eg .won{font-size:12px}#edit .eg .hdl{width:34px;height:32px;font-size:20px}#edit .eg .del{width:34px;height:32px;font-size:18px;border-radius:8px}#edit .eg .esub .del{height:28px}#edit .eg .essb{height:32px;min-width:40px}#edit .eg .amon{height:32px;font-size:14px}#edit .eg .addc{min-height:0;height:32px;font-size:14px;padding:0 12px;border-radius:10px}#edit .eg .ecalc{font-size:14px}#edit .eg .el{font-size:14px;line-height:1.3}#edit .eg .el small{font-size:11px;margin-top:1px}#edit .eg .note{font-size:12px;line-height:1.5}.fxe{flex-wrap:wrap;row-gap:4px}.fxe .el{flex:1 0 auto;max-width:100%;min-width:0}.fxe .fxi{display:flex;align-items:center;gap:5px;margin-left:auto;flex:none}.fxe.two .el small{display:inline;margin:0 0 0 6px}.chips.split .cgx button,.chips.pgrid button{font-size:14px;font-weight:700;line-height:1.5;min-height:0;padding-top:6px;padding-bottom:6px}.chips.split .cgh{font-size:12px}#spMemo{font-size:14px;font-weight:700;min-height:0;padding:6px 10px}#spMemo::placeholder{font-weight:500}@media (max-width:350px){#quick{gap:4px}#quick button{font-size:13px;letter-spacing:-.3px}}
+#quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#quick button{padding:6px 0;font-size:14px;min-width:0}#quick button{white-space:nowrap}#fixTotal{white-space:nowrap;flex:none}.figs .v small{white-space:normal}:is(#edit,#popB) .eg .items{padding:0 12px 6px}:is(#edit,#popB) .eg .items .er{padding:5px 0;gap:5px;font-size:14px}:is(#edit,#popB) .eg .items .epair>.er:first-child{padding:6px 0 4px}:is(#edit,#popB) .eg .items .er.esub{padding:0 0 6px!important;gap:5px;min-height:0}:is(#edit,#popB) .eg .memo{height:32px;min-height:0;font-size:14px;padding:0 10px;border-radius:10px}:is(#edit,#popB) .eg .ein{height:32px;min-height:0;font-size:14px;padding:0 8px;border-radius:10px;width:96px}:is(#edit,#popB) .eg .ein.day{width:40px;padding:0 2px}:is(#edit,#popB) .eg .ein.day{-moz-appearance:textfield;appearance:textfield}:is(#edit,#popB) .eg .ein.day::-webkit-inner-spin-button,:is(#edit,#popB) .eg .ein.day::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}:is(#edit,#popB) .eg #envNewA{width:150px}:is(#edit,#popB) .eg .won{font-size:12px}:is(#edit,#popB) .eg .hdl{width:34px;height:32px;font-size:20px}:is(#edit,#popB) .eg .del{width:34px;height:32px;font-size:18px;border-radius:8px}:is(#edit,#popB) .eg .esub .del{height:32px}:is(#edit,#popB) .eg .essb{height:32px;min-width:40px}:is(#edit,#popB) .eg .amon{height:32px;font-size:14px}:is(#edit,#popB) .eg .addc{min-height:0;height:32px;font-size:14px;padding:0 12px;border-radius:10px}:is(#edit,#popB) .eg .ecalc{font-size:14px}:is(#edit,#popB) .eg .el{font-size:14px;line-height:1.3}:is(#edit,#popB) .eg .el small{font-size:12px;margin-top:1px}:is(#edit,#popB) .eg .note{font-size:12px;line-height:1.5}.fxe{flex-wrap:wrap;row-gap:4px}.fxe .el{flex:1 0 auto;max-width:100%;min-width:0}.fxe .fxi{display:flex;align-items:center;gap:5px;margin-left:auto;flex:none}.fxe.two .el small{display:inline;margin:0 0 0 6px}.chips.split .cgx button,.chips.pgrid button{font-size:14px;font-weight:700;line-height:1.5;min-height:0;padding-top:6px;padding-bottom:6px}.chips.split .cgh{font-size:12px}#spMemo{font-size:14px;font-weight:700;min-height:0;padding:6px 10px}#spMemo::placeholder{font-weight:500}@media (max-width:350px){#quick{gap:4px}#quick button{font-size:13px;letter-spacing:-.3px}}
 .ghost{margin-top:8px;border:1px solid var(--line);background:none;color:var(--mut)}
 .spt{display:flex;align-items:center;justify-content:space-between;gap:8px}.sw2{display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border-radius:10px;padding:2px;flex:none}.sw2 button{border:0;background:none;color:var(--mut);font:inherit;font-size:14px;min-height:32px;padding:0 16px;border-radius:8px}.sw2 button[aria-pressed=true]{background:var(--rose);color:var(--onrose);font-weight:700}.sw2 [data-sm=fill][aria-pressed=true]{background:var(--teal);color:var(--bg)}
 .chips.split.flp{margin-top:10px}.chips.split.flp .cgx button[aria-pressed=true]{background:var(--teal);color:var(--bg)}.chips.split.flp .cgx button:disabled{opacity:.35}#flList .a{color:var(--ink)}#flList .t b{color:var(--teal);font-weight:700}
@@ -275,10 +274,10 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .dayamt{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:0 12px}.note.tip{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:var(--s2);line-height:1.5}.edhost .note.tip{background:var(--s1)}
 .gseg{background:var(--s2);margin:10px 0 6px}.gseg button{font-size:13px;min-height:36px;padding:6px 2px;white-space:nowrap;letter-spacing:-.2px}.gseg button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}
 .gpk{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;padding:8px 2px;text-align:left}.gpk .ck{flex:none}.gpk .gpn{flex:1}.gpk[aria-pressed=true] .ck{background:var(--rose);border-color:var(--rose);box-shadow:inset 0 0 0 3px var(--s1)}
-#v-fixed .fxg{--fx:14px}#v-fixed .fxg>span{white-space:nowrap;flex-wrap:nowrap}#v-fixed .fxg>.fn,#v-fixed .fxg>.fa,#v-fixed .fxg>.fd.t{font-size:var(--fx)}#v-fixed .fxg>.fd{font-size:calc(var(--fx)*.9);padding-right:6px}#v-fixed .fxg>.fp,#v-fixed .fxg>.ft{font-size:max(9.5px,calc(var(--fx)*.79))}
+#v-fixed .fxg{--fx:14px}#v-fixed .fxg>span{white-space:nowrap;flex-wrap:nowrap}#v-fixed .fxg>.fn,#v-fixed .fxg>.fa,#v-fixed .fxg>.fd.t{font-size:var(--fx)}#v-fixed .fxg>.fd{font-size:calc(var(--fx)*.9);padding-right:6px}#v-fixed .fxg>.fp,#v-fixed .fxg>.ft{font-size:max(10px,calc(var(--fx)*.87))}
 .fxg.fx5{grid-template-columns:auto minmax(0,1fr) auto auto auto}.fxg.fx5>.h:nth-child(3){justify-content:flex-start}.fxg.fx5>.h:nth-child(4){padding-right:8px}.fxg.fx5>.h:nth-child(5){justify-content:flex-end;padding-right:3px}.fxg>.ft{color:var(--mut);padding-right:8px;letter-spacing:-.2px}
-.fnt{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}.fxg.ms .fnt{flex:none;overflow:visible}.fnt small{font-size:.8em;font-weight:500;color:var(--mut)}#v-fixed .fxg>.off{color:var(--mut);opacity:.72}
-#edit .eg .fxe.sm .ein{width:80px;padding:0 6px}#edit .eg .fxe.sm .ein.day{width:32px}#edit .eg .fxe.sm .fxi{gap:3px}#edit .eg .fxe.sm .del{width:26px}
+.fnt{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}.fxg.ms .fnt{flex:none;overflow:visible}.fnt small{font-size:.86em;font-weight:500;color:var(--mut)}#v-fixed .fxg>.off{color:var(--mut);opacity:.72}
+:is(#edit,#popB) .eg .fxe.sm .ein{width:80px;padding:0 6px}:is(#edit,#popB) .eg .fxe.sm .ein.day{width:32px}:is(#edit,#popB) .eg .fxe.sm .fxi{gap:3px}:is(#edit,#popB) .eg .fxe.sm .del{width:26px}
 /* 날짜별·유형별 단추만 구분 색(그래프 왼쪽 날짜·유형 이름은 보통 글자색) */
 :root{--cdt:#7db4ff;--cty:#f6c177}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--cdt:#1d5fd0;--cty:#a05a00}}:root[data-mode=light]{--cdt:#1d5fd0;--cty:#a05a00}
 .seg .cdt,.seg .cdt[aria-pressed=true]{color:var(--cdt)}.seg .cty,.seg .cty[aria-pressed=true]{color:var(--cty)}.typebars .tbn{font-weight:700}
@@ -294,18 +293,25 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .mtr{position:relative;margin-top:10px}.mtr .bar{height:8px;border-radius:4px;margin:0;background:var(--s2);background:color-mix(in srgb,var(--pale) 26%,transparent)}.mtr .bar i{border-radius:4px;background:var(--pale)}.mtr.ov .bar i{background:var(--rose)}.mtr>b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
 .mtl{position:relative;display:flex;font-size:12px;line-height:16px;margin-top:4px;color:var(--mut)}.mtl em{position:absolute;transform:translateX(-50%);font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap}.mtl.r span{margin-left:auto}
 .hbg{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2px 10px}#spPer{margin:0 0 1px auto;text-align:right;font-size:12.5px;line-height:1.35;color:var(--mut)}#spPer b{display:block;font-size:14px;color:var(--ink)}#spPer:empty{display:none}.mtn{margin:4px 0 6px;font-size:13px;line-height:1.45}.mtn[hidden]{display:none}
-/* 예정한 날이 된 지출, 기록 저장 알림 */
-.due{margin-top:12px;box-shadow:0 0 0 1px var(--gold)}.due{padding:9px 14px}.due p{margin:0;font-size:13px;line-height:1.4;color:var(--mut)}.duer{display:flex;align-items:center;gap:6px}.duer+.duer{margin-top:6px}.duer>span{flex:1;font-size:14px;line-height:1.35;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duer>span b{display:block}.duer .essb{height:34px;font-size:13px;padding:0 10px}.duer .essb.y{border-color:var(--rose);color:var(--rose);font-weight:700}
-.due.duer[hidden]{display:none}#bkAskT{font-size:13.5px;font-weight:500;line-height:1.4;white-space:normal;word-break:keep-all}
+/* 알림 한 곳(12.20-174): 지출 탭 제목 오른쪽 단추. 자리가 모자라면(.s) 금액을 빼고 보임. 누르면 #pop에 모두 나옴(.nth 알림마다 제목) */
+.tth{display:flex;align-items:center;gap:10px;margin:4px 0 10px}.tth h2{margin:0;flex:none}.tth.w{flex-wrap:wrap}.tth.w .ntb{margin:0}
+.ntb{position:relative;display:flex;align-items:center;gap:5px;min-width:0;height:34px;margin:-4px 0 -4px auto;padding:0 12px;border:1px solid var(--rose);border-radius:17px;background:var(--h1);color:var(--rose);font:inherit;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden}.ntb[hidden]{display:none}.ntb::after{content:"";position:absolute;inset:-6px 0}.ntb>*{flex:none}.ntb b{color:var(--ink)}.ntb em{font-style:normal;font-size:13px;font-weight:500;color:var(--mut)}.ntb svg{flex:none;width:11px;height:11px;margin:0 -3px 0 -1px}.ntb.s b{display:none}
+.nth{margin:18px 0 6px;font-size:15px;line-height:1.35}.nth:first-child{margin-top:8px}
+/* 오늘 적은 것 한 줄: 맨 위 상자와 적는 칸 사이. 누르면 그날 기록이 #pop에 나옴 */
+.tdl{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:30px;margin:4px 0 -8px;padding:0 6px 0 14px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.3;text-align:left;white-space:nowrap}.tdl[hidden]{display:none}.tdl::after{content:"";position:absolute;inset:-4px 0}.tdl>span{flex:none;font-weight:600}.tdl small{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:right;font-size:13px;color:var(--mut)}.tdl svg{flex:none;width:12px;height:12px;color:var(--mut)}
+/* 날짜별로 묶은 목록: 날 제목 줄에 요일과 그날 쓴 돈(달력과 같은 금액) */
+.dh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px -8px 0;padding:5px 8px;border-radius:9px;background:var(--s2);font-size:13px;line-height:1.4;font-weight:700}.dh small{margin-left:5px;font-size:12px;font-weight:500;color:var(--mut)}#spList .li:has(+.dh){border-bottom:0}#spList .li{gap:12px}#popB .li{font-size:14px;padding:9px 0}#popB .li:last-child{border-bottom:0}#popB .li .t small{font-size:12px}#popB .pill{font-size:12px;padding:1px 7px}
+.duer{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line)}.duer:first-child,.nth+.duer,p+.duer{border-top:0}.duer>span{flex:1;font-size:14px;line-height:1.35;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duer>span b{display:block}.duer .essb{height:34px;font-size:13px;padding:0 10px}.duer .essb.y{border-color:var(--rose);color:var(--rose);font-weight:700}
+#bkAskT{font-size:14px;font-weight:500;line-height:1.45;white-space:normal;word-break:keep-all}
 /* 기록하기: 금액을 넣으면 화면 아래에 따라옴. 고른 내용을 한 줄로 함께 보여 줌. 날짜 줄 아래만 감싼 상자 안에서 움직이므로 금액·빠른 금액·날짜는 가리지 않음 */
-#spForm{scroll-margin-top:calc(10px + env(safe-area-inset-top,0px))}.gow{margin-top:12px}.gow .go{margin:0}.gos{margin:0 0 6px;font-size:13px;line-height:18px;color:var(--mut);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gos:empty{display:none}.gow.on{position:sticky;bottom:0;z-index:3;margin:8px -16px -16px;padding:7px 16px 14px;background:var(--s1);border-radius:0 0 20px 20px;box-shadow:0 -1px 0 var(--line)}
+#spForm{padding-top:12px;scroll-margin-top:calc(10px + env(safe-area-inset-top,0px))}#spForm>.quick{margin-top:10px}#spForm>.drow{margin-top:9px}.gow{margin-top:12px}.gow .go{margin:0}.gos{margin:0 0 6px;font-size:13px;line-height:18px;color:var(--mut);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gos:empty{display:none}.gow.on{position:sticky;bottom:0;z-index:3;margin:4px -16px -16px;padding:6px 16px 14px;background:var(--s1);border-radius:0 0 20px 20px;box-shadow:0 -1px 0 var(--line)}
 .drow{gap:8px}.drow .tbtn{padding-inline:12px}
 /* 지출 유형별 합계: 필수·줄일 수 있는 두 색 */
 .ctb{display:flex;gap:2px;height:10px;margin-top:10px}.ctb i{border-radius:3px;min-width:3px}.ctl{display:flex;justify-content:space-between;gap:8px;margin:4px 0 8px;font-size:12.5px;color:var(--mut)}.ctl b{color:var(--ink);font-weight:700}
 .cs .cb{background:none!important}.cs .cb i{min-width:3px}.cs0{margin:2px 6px 6px 38px;font-size:12.5px;line-height:1.45;color:var(--mut)}
 /* 날마다 쓴 돈 달력 */
 .dcw{padding:12px 12px 14px}.dcal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.dcal>span{text-align:center;font-size:12px;line-height:18px;color:var(--mut)}.dcal>button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:42px;padding:4px 0 2px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit}
-.dcal b{font-size:12.5px;line-height:16px;font-weight:500}.dcal i{font-style:normal;font-size:11.5px;line-height:15px;font-weight:700;letter-spacing:-.05em;white-space:nowrap}.dcal .fu b{color:var(--ph)}.dcal .pl i{color:var(--gold)}.dcal .td{box-shadow:inset 0 0 0 1.5px var(--rose)}.dcal .td b{font-weight:800}.dcal [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.dcal b{font-size:12.5px;line-height:16px;font-weight:500}.dcal i{font-style:normal;font-size:12px;line-height:15px;font-weight:700;letter-spacing:-.05em;white-space:nowrap}.dcal .fu b{color:var(--ph)}.dcal .pl i{color:var(--gold)}.dcal .td{box-shadow:inset 0 0 0 1.5px var(--rose)}.dcal .td b{font-weight:800}.dcal [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 .dcal .k1{background:var(--d1)}.dcal .k2{background:var(--d2)}.dcal .k3{background:var(--d3)}.dcal .k4{background:var(--d4)}.dcal .k5{background:var(--d5)}#dcSeg.mpk{padding:0 0 10px!important}#dcSeg.mpk button{min-height:34px}
 /* 고정지출 주기(매일·매주·매달·몇 달마다)와 요일·날짜 고르기 */
 .chips.pgrid.cyg{grid-template-columns:1fr 1fr 1fr 1.35fr}.chips.pgrid.wkt{grid-template-columns:repeat(7,1fr);margin-top:0}.chips.pgrid.cyg button{min-height:40px;white-space:nowrap;letter-spacing:-.04em}.chips.pgrid.wkt button{min-height:40px}.f .cyg{margin-top:10px}.cyf button{word-break:keep-all}
@@ -352,8 +358,8 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 /* 카드값(12.20-173): .cbh 빠지는 날, .cbr 카드값 한 줄(누르면 창), .cbl 쓴 돈 목록, .csf 결제일 정하기 칸, .css 고른 대로면 언제 빠지는지 */
 .cbh{display:flex;justify-content:space-between;gap:10px;margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--mut)}.cbh:first-child{margin-top:0}.cbh b{color:var(--ink)}
 .cbr{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:7px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}.cbr>span:first-child{flex:1;font-size:14.5px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.cbr small{display:block;font-size:12px;font-weight:500;color:var(--mut)}.cbr .num{font-size:15px;font-weight:700;white-space:nowrap}.cbr::after{content:"›";font-size:18px;line-height:1;color:var(--mut)}
-#crBox .card{padding:12px 16px}#crBox .cbr:last-child{border-bottom:0}#crBox .card p.sub{margin:0;font-size:13.5px;line-height:1.55;word-break:keep-all}#crBox .link.wd{display:block;width:100%;min-height:38px;margin-top:2px}#crBox .crx{margin:0 0 10px;padding:10px 14px}.crx .ibt{display:flex;gap:8px;margin-top:8px}.crx .essb{flex:1;height:36px;font-size:13px}.crx .essb.y{border-color:var(--rose);color:var(--rose);font-weight:700}
-#cbBox .duer>span{white-space:normal;word-break:keep-all}#cbBox .duer b{display:inline;white-space:nowrap}#cbBox small{display:block;font-size:12.5px;font-weight:500;color:var(--mut)}#cbBox p{margin-top:3px;font-weight:700;color:var(--gold);word-break:keep-all}
+#crBox .card{padding:12px 16px}:is(#crBox,#popB) .cbr:last-child{border-bottom:0}#crBox .card p.sub{margin:0;font-size:13.5px;line-height:1.55;word-break:keep-all}#crBox .link.wd{display:block;width:100%;min-height:38px;margin-top:2px}#crBox .crx{margin:0 0 10px;padding:10px 14px}.crx .ibt{display:flex;gap:8px;margin-top:8px}.crx .essb{flex:1;height:36px;font-size:13px}.crx .essb.y{border-color:var(--rose);color:var(--rose);font-weight:700}
+.cbk{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--gold);word-break:keep-all}
 .cbn{margin:10px 0 0}.cbn h3{flex:1;margin:0;color:var(--ink);text-align:center;line-height:1.3;word-break:keep-all}.cbn small{display:block;font-size:13px;font-weight:500;color:var(--mut)}#popB .cba{margin:6px 0 8px;font-size:32px;text-align:center}.cbs{margin:0;font-size:13.5px;line-height:1.55;color:var(--mut);word-break:keep-all}.cbs b{color:var(--ink)}
 .cbl{margin-top:12px;border-top:1px solid var(--line)}.cbl p{display:flex;align-items:baseline;gap:10px;margin:0;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}.cbl p>span:first-child{flex:none;min-width:38px;color:var(--mut);font-size:13px}.cbl p>span:nth-child(2){flex:1;word-break:keep-all;overflow-wrap:anywhere}.cbl small{margin-left:5px;font-size:12px;color:var(--mut)}.cbl .num{white-space:nowrap}.cbl .note{border:0}
 .cbv{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--s2)}.cbv label{display:block;font-size:13.5px;font-weight:700}.cbv>div{display:flex;align-items:center;gap:6px;margin-top:6px}.cbv .ein{flex:1;width:auto;background:var(--s1)}.cbv p{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--mut);word-break:keep-all}.cbv .link{min-height:32px;padding:0;font-size:13px}
@@ -423,7 +429,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 <main id="main">
 
 <section id="v-home">
-  <h2 id="spTitle">지출</h2>
+  <div class="tth"><h2 id="spTitle">지출</h2><button type="button" class="ntb" id="ntBtn" hidden></button></div>
   <div class="card demo" id="demoNote" hidden><p class="sub" style="margin:0"><b class="ink">지금 보이는 금액과 기록은 예시입니다.</b> 질문에 하나씩 답하시면 내 금액으로 바뀝니다.</p><button type="button" class="go" id="demoTu">따라 하며 시작하기</button><button type="button" class="ghost" id="demoGo">예시 지우고 직접 넣기</button><button type="button" class="link" id="demoX">예시를 고쳐 쓰겠습니다 (안내 닫기)</button></div>
   <div class="card hero">
     <div class="row hrow"><span class="sub" id="spLbl">이번 달 더 쓸 수 있는 돈</span><button type="button" class="link" id="bgBtn" aria-expanded="true" aria-controls="spBudget">계산 과정</button></div>
@@ -433,9 +439,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
     <p class="mtn" id="spPlan" hidden></p>
     <div class="sub" id="spBudget" style="margin-top:4px"></div>
   </div>
-  <div class="card due duer" id="mvBox" hidden></div>
-  <div class="card due" id="cbBox" hidden></div>
-  <div class="card due" id="dueBox" hidden></div>
+  <button type="button" class="tdl" id="tdLine" hidden></button>
   <form class="card" id="spForm" style="margin-top:12px" novalidate>
     <div class="spt"><label class="sub" for="spAmt" id="spQ">얼마 쓰셨어요?</label><p class="gol" id="goL" hidden></p><div class="sw2" id="spSw" role="group" aria-label="기록 종류"><button type="button" data-sm="spend" aria-pressed="true">지출</button><button type="button" data-sm="fill" aria-pressed="false">채움</button></div></div>
     <div class="amw"><input class="amt num" id="spAmt" type="text" inputmode="numeric" placeholder="0" autocomplete="off" aria-labelledby="spQ" aria-describedby="goL"><button type="button" class="psg" id="psBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16V16h-8.5L7 20v-4H4zM8 8.5h8M8 12h5"/></svg>문자 붙여넣기</button></div>
@@ -462,7 +466,6 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
     <div class="gow" id="goW"><p class="gos" id="goS"></p><button class="go" id="spGo" type="submit" disabled>기록하기</button></div>
     </div>
   </form>
-  <div class="card due duer" id="bkAsk" hidden><span id="bkAskT"></span><button type="button" class="essb y" id="bkAskY">저장</button><button type="button" class="essb" id="bkAskN">나중에</button></div>
 
   <div class="mnav">
     <button type="button" class="del" id="mPrev" aria-label="이전 달">‹</button>
@@ -486,14 +489,16 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 </section>
 
 <section id="v-month" hidden>
-  <h2 id="homeTitle">통계</h2>
+  <div class="mnav" id="stNav"><button type="button" class="del" id="stPrev" aria-label="이전 달" hidden>‹</button><h2 id="homeTitle">통계</h2><button type="button" class="del" id="stNext" aria-label="다음 달" hidden>›</button></div>
+  <p class="note" id="stPast" hidden><span></span><button type="button" class="link" id="stNow">이번 달 보기</button></p>
   <div id="flowW"><h3 class="hu">수입이 간 곳<small class="hunit">금액 단위: 원</small></h3>
   <div class="card" id="flowBox"></div></div>
-  <h3 id="incHead" class="hu">수입 내역<small class="hunit">금액 단위: 원</small></h3>
+  <h3 id="incHead" class="hu">수입 내역<button type="button" class="essb hb" id="incGo">고치기</button><small class="hunit">금액 단위: 원</small></h3>
   <div class="card" id="incBox"></div>
   <h3 id="outHead" class="hu">지출 내역<button type="button" class="essb hb" data-hb="out" aria-expanded="false">설명</button><small class="hunit">금액 단위: 원</small></h3>
   <div class="card" id="outBox"></div>
   <h3 id="acctHead" class="hu">계좌별 돈 흐름</h3>
+  <div class="seg" role="group" aria-label="계좌별로 볼 것" id="acSeg"><button type="button" data-av="0">이번 달 흐름</button><button type="button" data-av="1">지금 잔액</button></div>
   <div class="card" id="acctBox"></div>
   <h3 id="payHead" class="hu">결제 방법별 지출</h3>
   <div class="card" id="payBox"></div>
@@ -555,7 +560,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
     <button type="button" id="byDate" class="cdt" aria-pressed="true">날짜별</button>
     <button type="button" id="byType" class="cty" aria-pressed="false">유형별</button>
   </div>
-  <p class="note" style="margin:-6px 0 10px;text-align:center;font-size:11px">좌우로 밀어도 바뀝니다</p>
+  <p class="note" style="margin:-6px 0 10px;text-align:center;font-size:12px">좌우로 밀어도 바뀝니다</p>
   <div class="card" style="margin-bottom:12px">
     <div class="row"><span class="sub" id="fixTotL">매달 자동 반복되는 고정지출</span><span class="num" id="fixTotal" style="font-weight:700"></span></div><p class="note" id="fixMvNote" style="margin:2px 0 0;font-size:12px"></p>
     <div class="seg gseg" id="gSeg" role="group" aria-label="그래프에 넣을 돈"><button type="button" data-ga="0">내가 쓰는 돈만</button><button type="button" data-ga="1">전체</button></div>
@@ -585,7 +590,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
     <p class="note" id="annOk" style="margin:6px 0 0" hidden></p>
   </div>
   <h3>월별 수입·지출<button type="button" class="essb hb" data-hb="mon" aria-expanded="false">설명</button></h3>
-  <div class="hp" data-hp="mon" hidden><p>달을 누르면 항목이 나오고, 항목을 누르면 고칠 수 있습니다. 오른쪽 숫자는 그달 말 잔액입니다.</p><p>연간 항목은 해마다 같은 달에 되풀이되고, '별도'는 그해 그달에만 들어갑니다. 설·추석처럼 해마다 달이 바뀌는 항목은 초기설정 탭의 연간 항목에서 그 해에 맞는 달로 옮겨 주세요.</p></div>
+  <div class="hp" data-hp="mon" hidden><p>달을 누르면 항목이 나오고, 항목을 누르면 고칠 수 있습니다. 오른쪽 숫자는 그달 말 잔액입니다.</p><p>연간 항목은 해마다 같은 달에 되풀이되고, '별도'는 그해 그달에만 들어갑니다. 설·추석처럼 해마다 달이 바뀌는 항목은 눌러서 그 해에 맞는 달로 옮겨 주세요.</p></div>
   <div id="months"></div>
 </section>
 
@@ -657,7 +662,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
       <li><b>내 계좌로 옮기는 돈</b>: 급여 계좌에서 내 다른 계좌로 보내는 충전이나 모으는 돈. 쓴 돈으로 세지 않고 받는 계좌의 들어올 돈이 됩니다. 연간목돈계좌나 모으는 계좌로 옮기는 돈은 <b>모으는 돈</b>이라 이번 달 쓸 돈에서 뺍니다.</li>
       <li><b>남에게 보내는 돈</b>: 가족 생활비처럼 받는 날 바로 남에게 보내는 돈. 쓴 돈으로 셉니다.</li>
       <li>1일에 바로 결제하는 계좌에는 늦어도 전날까지 돈을 옮기도록 날짜를 앞당겨 보여 드립니다.</li>
-      <li>옮기는 날이 되면 지출 탭 위쪽에 옮길 금액이 나옵니다. '옮겼음'은 알림을 지우는 표시라 금액 계산은 바뀌지 않습니다. 자동이체라 필요 없으면 고정지출 탭에서 알림을 끕니다.</li></ul></details>
+      <li>옮기는 날이 되면 지출 탭 맨 위에 '옮길 돈' 알림이 나옵니다. '옮겼음'은 알림을 지우는 표시라 금액 계산은 바뀌지 않습니다. 자동이체라 필요 없으면 고정지출 탭에서 알림을 끕니다.</li></ul></details>
       <h4>3. 채움<small>지출 탭 → 얼마 쓰셨어요? 옆의 채움</small></h4>
       <div class="gf" role="group" aria-label="보낸 계좌에서 5만 원이 빠지고 받은 계좌에 5만 원이 더해지는 그림"><div class="gr eq"><span class="gb cS">보낸 계좌<small>− 5만 원</small></span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cC">받은 계좌<small>+ 5만 원</small></span></div><p class="gt c">내 돈 합계는 그대로라 쓴 돈으로 세지 않습니다</p></div>
       <details class="gm"><summary>자세한 설명</summary><ul><li>월 중간에 내 계좌에서 내 다른 계좌로 한 번 옮긴 돈입니다. 쓴 돈으로 세지 않고, 보낸 계좌에서 빼서 받은 계좌에 더합니다.</li>
@@ -665,7 +670,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
       <h4>4. 결제 방법과 돈이 빠져나가는 계좌</h4>
       <div class="gf" role="group" aria-label="결제 방법에 연결한 계좌마다 어느 잔액에서 빠지는지 나타낸 그림"><p class="gt c">지출을 적을 때 고른 결제 방법의 계좌에 따라</p><div class="gr"><span class="gb cC">충전해 쓰는 계좌</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cC">충전해 쓸 돈 중 남은 돈에서 빠짐</span></div><div class="gr"><span class="gb cA">연간목돈계좌</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cA">연간 탭에서 빠짐<small>더 쓸 수 있는 돈은 그대로</small></span></div><div class="gr"><span class="gb cV">그 밖의 계좌</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cV">더 쓸 수 있는 돈에서 빠짐</span></div><div class="gr"><span class="gb cN">지출 예정</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cN">아직 빠지지 않음</span></div></div>
       <details class="gm"><summary>자세한 설명</summary><ul><li>지출 탭에 적은 수시지출은 그 결제 방법에 연결한 계좌에서 빠집니다 (결제 방법 편집 → 돈이 빠져나가는 계좌). 연결하지 않으면 수시지출계좌에서 빠집니다.</li>
-      <li>앞으로의 날짜를 고르면 '지출 예정'으로 적힙니다. 아직 쓴 돈이 아니라 합계에서 빠지고, 그날이 되면 지출 탭 위쪽에서 '썼음'을 눌러 쓴 돈으로 바꿉니다.</li>
+      <li>앞으로의 날짜를 고르면 '지출 예정'으로 적힙니다. 아직 쓴 돈이 아니라 합계에서 빠지고, 그날이 되면 지출 탭 맨 위의 알림에서 '썼음'을 눌러 쓴 돈으로 바꿉니다.</li>
       <li>연간목돈계좌로 결제한 돈은 연간 수입으로 내는 돈이라 이번 달 쓸 돈에서 빼지 않습니다.</li>
       <li>연간목돈계좌로 결제한 기록은 연간 탭의 그 달 별도지출이 됩니다. 계획해 둔 연간 항목을 낸 것이면 기록할 때 그 항목을 골라 주세요. 고르지 않으면 계획과 별도가 둘 다 빠집니다.</li></ul></details>
       <h4>5. 신용카드<small>고정지출 탭 → 카드값</small></h4>
@@ -687,16 +692,16 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
       <li>충전해 쓸 돈은 충전해 쓰는 계좌로 옮기는 돈에서 그 계좌의 고정지출을 뺀 몫에, 월 중간에 채운 돈을 더한 것입니다.</li></ul></details>
       <h4>7. 계좌별 지금 잔액<small>초기설정 탭 → 계좌 목록의 시작 시 통장에 있던 돈</small></h4>
       <div class="gf" role="group" aria-label="시작 시 통장에 있던 돈에 들어온 돈을 더하고 나간 돈을 빼면 지금 잔액이 되는 그림"><div class="g6"><span class="gb cN">시작 시<br>통장에<br>있던 돈<small>기준일</small></span><b>+</b><span class="gb cS">들어온 돈<small>그 뒤</small></span><b>−</b><span class="gb cF">나간 돈<small>그 뒤</small></span><b>=</b><span class="gb cG">지금 잔액<small>자동</small></span></div></div>
-      <details class="gm"><summary>자세한 설명</summary><ul><li>기준일과 시각을 고르고 그때의 실제 계좌 잔액을 시작 시 통장에 있던 돈으로 넣으면, 그 뒤부터 들어온 돈을 더하고 나간 돈을 빼서 통계 탭 '계좌별 돈 흐름'에(연간목돈계좌는 연간 탭에) 지금 잔액을 보여 줍니다. 남은 돈은 다음 달로 이어집니다.</li>
+      <details class="gm"><summary>자세한 설명</summary><ul><li>기준일과 시각을 고르고 그때의 실제 계좌 잔액을 시작 시 통장에 있던 돈으로 넣으면, 그 뒤부터 들어온 돈을 더하고 나간 돈을 뺍니다. 통계 탭 '계좌별 돈 흐름'에서 '지금 잔액'을 누르면 모든 계좌가 한 표로 나옵니다. 남은 돈은 다음 달로 이어집니다.</li>
       <li>이번 달 쓸 돈에는 더하지 않습니다. 실제와 다르면 '실제 잔액과 맞추기'로 바로잡습니다.</li>
-      <li>신용카드로 쓴 돈은 결제일을 정해 두면 카드값이 빠지는 날 뺍니다. 그래서 '지금 잔액' 아래에 앞으로 빠질 카드값도 함께 나옵니다.</li></ul></details>
+      <li>신용카드로 쓴 돈은 결제일을 정해 두면 카드값이 빠지는 날 뺍니다. 앞으로 빠질 카드값도 '지금 잔액'에 함께 나옵니다.</li></ul></details>
       <h4>8. 달이 바뀌면</h4>
       <div class="gf" role="group" aria-label="달이 바뀔 때 이어지는 것과 새로 시작하는 것을 나타낸 그림"><div class="gr gh2"><span>이번 달</span><i></i><span>다음 달</span></div><div class="gr"><span class="gb cS">수입</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cS">같은 금액으로 이어짐</span></div><div class="gr"><span class="gb cF">고정지출</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cF">같은 날 다시 나감</span></div><div class="gr"><span class="gb cG">계좌 잔액</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cG">남은 돈이 이어짐</span></div><div class="gr"><span class="gb cV">수시지출</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cV">0원부터 새로</span></div><div class="gr"><span class="gb cN">별도 수입·지출</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cN">그달에만</span></div></div>
       <details class="gm"><summary>자세한 설명</summary><ul><li>수입은 앞 달 금액이 이어서 쓰이고(회색·추정), 초기설정 탭에서 그 달 금액을 넣으면 그 달 값이 됩니다. 별도로 적은 수입은 그 달에만 더하고 이어지지 않습니다.</li>
       <li>고정지출은 매달 같은 날 나갑니다. 29~31일 항목은 짧은 달엔 그 달 말일로 봅니다.</li>
       <li>커피값이나 교통비처럼 매일 나가는 돈, 과외비처럼 매주 나가는 돈은 주기를 '매일'이나 '매주'로 고르고 한 번 금액만 넣습니다. 나가는 날마다 자동으로 빠지고, 쉬는 날은 그 항목을 눌러 달력에서 그날만 뺍니다.</li>
       <li>3개월마다 내는 보험료나 6개월마다 들어오는 수입처럼 매달이 아닌 돈은 항목의 주기를 2개월부터 1년까지 고릅니다. 고른 달에만 계산합니다. 고정지출은 추가·수정 화면에서, 수입은 초기설정 탭의 '항목 편집'에서 고릅니다.</li>
-      <li>수시지출은 달마다 따로 모이고, 달마다 고정지출 합계도 기록되어 통계 탭 맨 아래 '달마다 수입·지출 비교'에서 여러 달을 비교합니다.</li>
+      <li>수시지출은 달마다 따로 모이고, 달마다 고정지출 합계도 기록되어 통계 탭 맨 아래 '달마다 수입·지출 비교'에서 여러 달을 비교합니다. 통계 탭 맨 위의 ‹ 를 누르면 지난 달 통계를 그대로 볼 수 있습니다.</li>
       <li>연간 탭은 언제 열어도 다음 달부터 12개월을 보여 드립니다. 설·추석처럼 해마다 달이 바뀌는 항목은 그 해에 맞게 옮겨 주세요.</li></ul></details>
       <h4>9. 기간 정하기<small>초기설정 탭 → 생활비·고정지출 기간</small></h4>
       <div class="gf" role="group" aria-label="월급날이 20일이라 시작일을 20일로 고르면 12월 20일부터 1월 19일까지가 이번 기간이 되고, 그 안의 수입과 고정지출과 수시지출을 함께 계산하는 그림"><p class="gt c">예: 월급날이 20일이라 시작일을 20일로 고르면</p><div class="gs"><i class="cN" style="flex:72 1 0">앞 기간<b>~12/19</b></i><i class="cG" style="flex:156 1 0">이번 기간<b>12/20 ~ 1/19</b></i><i class="cN" style="flex:72 1 0">다음 기간<b>1/20~</b></i></div><p class="gt c">이번 기간에 들어가는 돈</p><div class="gs"><i class="cS" style="flex:1 1 0">월급<b>12/20</b></i><i class="cF" style="flex:1.3 1 0">고정지출<b>12/25 · 1/10</b></i><i class="cV" style="flex:1 1 0">수시지출<b>날마다</b></i></div></div>
@@ -960,7 +965,8 @@ const perAt=t=>{const n=pN(),s=dtI(t,pD()),[y,m,d]=dtI(t+n,pD()).split('-').map(
 /* 실제 날짜가 든 구간의 시작 달, 그 날짜가 든 기간, 이번 기간, 기록 x가 기간 안인지 */
 const segOf=(y,m,d)=>{const t=ymI(y,m);return d<Math.min(pD(),dimI(t))?t-1:t};
 const perOf=(y,m,d)=>{const n=pN(),f=(S.per||{}).f||0;return perAt(f+Math.floor((segOf(y,m,d)-f)/n)*n)};
-const CP=()=>perOf(Y,M,D),segNow=()=>segOf(Y,M,D);
+/* BP: 통계 탭이 지난 기간을 그리는 동안만 그 기간의 시작 달. 그동안은 '이번 기간'으로 셈하는 함수가 모두 그 기간을 봄(month 참고) */
+let BP=null;const CP=()=>BP===null?perOf(Y,M,D):perAt(BP),segNow=()=>segOf(Y,M,D);
 const inP=(p,x)=>{const k=dk(x);return k>=p.a&&k<=p.b};
 /* 화면에 적는 이름: '12월', '10~12월', '2026년'(1월부터 1년) 또는 '12/20~1/19'. tNow는 '이번 달' 또는 '이번 기간' */
 const md1=s=>+s.slice(5,7)+'/'+ +s.slice(8),md2=s=>+s.slice(5,7)+'월 '+ +s.slice(8)+'일';
@@ -1017,7 +1023,7 @@ const fxOcc=(p=CP(),bal=0)=>memo('f'+bal+p.t,()=>{const L=[],at=srcAt(p,bal);
   if(x.w)wL(x,t,one?s:1,one?dimI(t):s-1).forEach(o=>L.push({...x,...o,mt:t,j,g:one&&o.d===s?j*31:gOf(j,o.d),oid:x.id+'@'+o.dt}));
   else if(ok(x)&&occ(x,t))L.push({...x,mt:t,j,g:gOf(j,x.d),dt:dtI(t,x.d),oid:x.id+'@'+t+'.'+j})})});return L});
 /* 이번 기간 고정지출에 옮기는 날을 당긴 것까지 반영: D 나가는 날, dt 그 날짜, on 오늘까지 나갔는지 */
-const perFix=()=>memo('pf',()=>{const T=mkd(Y,M,D),E=new Map(planP().ev.filter(e=>e.d0&&e.at!==e.d0).map(e=>[e.oid,e]));
+const perFix=()=>memo('pf'+CP().t,()=>{const T=mkd(Y,M,D),E=new Map(planP().ev.filter(e=>e.d0&&e.at!==e.d0).map(e=>[e.oid,e]));
  return fxOcc().map(x=>{const e=E.get(x.oid),dt=e?e.dt:x.dt;return{...x,g:e?e.g:x.g,D:e?e.at:x.d,dt,on:dt<=T}})});
 /* incAll은 그 달 수입 항목 전부, incItems는 그중 그 달에 들어오는 것만(몇 달마다 들어오는 항목은 해당하는 달에만) */
 const incAll=(y,m)=>S.income.filter(x=>!x.end||ymI(y,m)<x.end);
@@ -1216,13 +1222,23 @@ function fitT(id){const st=FIT[id],g=document.querySelector('#'+id+' .pmg.fit');
 /* 다른 계좌로 바로 들어오는 수입이 많아 급여 계좌에서 나갈 돈이 모자랄 때의 안내 */
 const gapNote=()=>{const g=planP().gap;if(!g)return'';const s=salN(),a=kindEnv('allow'),f=a&&dirSum(a.id)>=g?a.n:'다른 계좌';
  return`<p class="note" style="margin:6px 0 0;color:var(--gold)">${esc(ro(s))} 들어오는 수입만으로는 나갈 돈이 ${won(g)} 모자랍니다. ${esc(f)}에서 ${esc(ro(s))} 옮기고, 지출 탭의 채움에 적어 주세요.</p>`};
-function month(){effDays();
- /* C 이번 기간, PF 이번 기간 고정지출, cu 기간을 따로 정했는지, tn '이번 달'이나 '이번 기간', pn '12월'이나 '12/20~1/19'. 날짜는 dL(고정지출·수입), dR(지출·채움 기록) */
- const C=CP(),PF=perFix(),cu=perOn(),tn=tNow(),pn=pNm(C),dL=x=>cu?md1(x.dt):x.D+'일',dR=x=>cu?x.m+'/'+x.d:x.d+'일';
+/* 기록이 시작된 기간(수시지출·수입 입력·고정지출 기록 중 가장 이른 것)의 시작 달. 지난 통계와 달마다 비교는 여기까지만 봄 */
+const per0=()=>{const t=Math.min(ymI(Y,M),...Object.keys(S.incM).concat(Object.keys(S.hist||{}),S.incX.map(x=>mk(x.y,x.m))).map(k=>{const[a,b]=k.split('-').map(Number);return ymI(a,b)})),
+ d=Math.min(dkS(dtI(t,1)),...spends.filter(x=>!x.p).map(dk));return perOf(Math.floor(d/10000),Math.floor(d/100)%100,d%100).t};
+/* 통계 탭에서 보고 있는 지난 기간(mp, 시작 달. null이면 이번 기간)과 계좌별 표에 보일 것(acV: 0 이번 달 흐름, 1 지금 잔액) */
+let mp=null,acV=0;
+function month(){effDays();const t=CP().t;if(mp!==null&&(mp>=t||mp<per0()||(t-mp)%pN()))mp=null;
+ BP=mp;try{stat()}finally{BP=null}
+ upView();trend()}
+function stat(){
+ /* C 보고 있는 기간, now 이번 기간인지, PF 그 기간 고정지출, cu 기간을 따로 정했는지, tn '이번 달'이나 '이번 기간'(지난 기간이면 그 이름), pn '12월'이나 '12/20~1/19'. 날짜는 dL(고정지출·수입), dR(지출·채움 기록) */
+ const C=CP(),now=BP===null,PF=perFix(),cu=perOn(),pn=pNm(C),tn=now?tNow():cu?'이 기간':pn,dL=x=>cu?md1(x.dt):x.D+'일',dR=x=>cu?x.m+'/'+x.d:x.d+'일';
  /* 매일·매주 항목은 늘, 기간이 여러 달이면(all) 모든 항목을 한 줄로 묶음: k 번, u 그중 오늘까지 나간 번. nmF 묶은 줄의 날짜(매일·매주는 요일)와 이름, pd 아직 안 나갔으면 '예정' */
  const gr=(L,all=C.n>1)=>{const R=[],G=new Map();L.forEach(x=>{if(!all&&!x.w){R.push(x);return}const o=G.get(x.id);if(o){o.a+=x.a;o.k++;o.u+=x.on?1:0}else{const n={...x,k:1,u:x.on?1:0};G.set(x.id,n);R.push(n)}});return R.filter(x=>x.w).concat(R.filter(x=>!x.w))},
   nmF=x=>x.k?`${x.w?wS(x):x.D+'일'} ${esc(x.n)}${x.k>1?` <small>${x.k}번</small>`:''}`:`${dL(x)} ${esc(x.n)}`,pd=x=>(x.k?x.u:x.on)?(x.k&&x.u<x.k?` <small>(${x.u}번 나감)</small>`:''):' <span class="pill plan">예정</span>';
- $('homeTitle').textContent=pn+' 통계';
+ $('homeTitle').textContent=(yI(C.t)!==Y&&!now&&!(pN()>11&&pD()<2)?yI(C.t)+'년 ':'')+pn+' 통계';
+ {const t0=per0(),nx=perOf(Y,M,D).t;$('stPrev').hidden=$('stNext').hidden=t0>=nx;$('stPrev').disabled=C.t<=t0;$('stNext').disabled=now;$('stPrev').setAttribute('aria-label',cu?'이전 기간':'이전 달');$('stNext').setAttribute('aria-label',cu?'다음 기간':'다음 달');
+  $('stPast').hidden=now;$('stPast').firstChild.textContent=cu?'지난 기간입니다.':'지난 달입니다.';$('stNow').textContent=tNow()+' 보기'}
  const inc=incTotal();
  const E=envs();
  /* ── 계좌별 이번 달 숫자를 한 곳에서 계산: 계좌별 돈 흐름·계좌별 잔액·결제 방법별 확인이 모두 이 값을 씀 ──
@@ -1247,40 +1263,48 @@ function month(){effDays();
  {const li=(l,r,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${r}</span></div>`,
    sub=(l,r='')=>`<div class="eln esub"><span>└ ${l}</span><span class="num">${r}</span></div>`,
    hd=t=>`<div class="elh">${t}</div>`,ng=v=>v<0?' minus':'',
-   it=x=>nmF(x)+pd(x),
+   it=x=>nmF(x)+pd(x),inN=now?'들어올 돈':'들어온 돈',
    pmL=id=>spentByPm(id).sort((p,q)=>(S.pays.indexOf(p[0])+1||99)-(S.pays.indexOf(q[0])+1||99)),
    linked=id=>S.pays.filter(p=>pmEnv(p)===id),svE=m=>av.SV.some(c=>c.id===m.e.id);
   /* 계획 줄 + 월 중 채움이 있으면 채움 내역과 들어올 돈 */
   const planEnd=m=>{const id=m.e.id,L=FM.filter(x=>flEnv(x.from)!==flEnv(x.to)&&(flEnv(x.from)===id||flEnv(x.to)===id)),sh=FA.sh&&(m.e.k==='sal'?FA.sh:m.e.k==='allow'?-FA.sh:0),sg=v=>(v<0?'−':'+')+won(Math.abs(v));
    return li('= 계획',won(m.plan0),' elt'+ng(m.plan0))+(L.length||sh?li(midN()+' 채움',m.fl?sg(m.fl):won(0))+
     L.map(x=>{const out=flEnv(x.from)===id;return sub(`${dR(x)} ${out?esc(ro(envName(flEnv(x.to))))+' 보냄':esc(envName(flEnv(x.from)))+'에서 받음'}`,sg(out?-x.a:x.a))}).join('')+
-    (sh?sub(sh>0?`${esc(AE.n)} 몫에서 나감`:`${esc(salN())}에서 채운 돈 (이 계좌로 올 몫에서 나감)`,sg(sh)):'')+li('= 들어올 돈',won(m.plan),' elt'+ng(m.plan)):'')};
+    (sh?sub(sh>0?`${esc(AE.n)} 몫에서 나감`:`${esc(salN())}에서 채운 돈 (이 계좌로 올 몫에서 나감)`,sg(sh)):'')+li('= '+inN,won(m.plan),' elt'+ng(m.plan)):'')};
   /* 쓴 돈 단계: 빠져나간 고정지출 + 수시지출(결제 방법별) */
   const spentStep=(m,no)=>{const L=pmL(m.e.id),ln=linked(m.e.id);
-   return hd(`${no} 쓴 돈 (오늘까지)`)+
+   return hd(`${no} 쓴 돈${now?' (오늘까지)':''}`)+
     (m.OWN.length?li('고정지출 (빠져나간 것)',won(m.ownP))+(()=>{const N=gr(m.OWN,false),P=N.filter(x=>x.w?x.u:x.on);return P.length>3?sub(`위 고정지출 ${N.length}건 중 ${P.length}건이 빠져나갔습니다${P.some(x=>x.w&&x.u<x.k)?' (매일·매주 항목은 오늘까지 나간 만큼)':''}`):gr(m.OWN.filter(x=>x.on),false).map(x=>sub(nmF(x),won(x.a))).join('')})():'')+
     li('수시지출',won(m.vs))+(L.length?L.map(([k,v])=>sub(esc(k==='없음'?'고르지 않음':k),won(v))).join(''):ln.length?sub(`이 계좌로 연결된 결제 방법: ${ln.map(esc).join(', ')}`):sub('이 계좌로 연결된 결제 방법이 없습니다 (결제 방법 편집에서 연결)'))+
     li('= 쓴 돈',won(m.spent),' elt')+(m.lvP?sub(`(+${man(m.lvP)}) ${esc(lvNm)} 보냄 · 쓴 돈에서도 뺌`,won(m.lvP)):'')};
   /* 남은 돈 단계: 계획 − 쓴 돈, 아직 안 빠져나간 고정지출을 남겨 두고 남는 돈 */
   const leftStep=(m,no,last)=>hd(`${no} 남은 돈`)+
-   (m.unpaid?li(`남은 금액 (${m.fl?'들어올 돈':'계획'} − 쓴 돈)`,won(m.left),ng(m.left))+li('− 아직 안 빠져나간 고정지출','−'+won(m.unpaid))+gr(m.OWN.filter(x=>!x.on)).map(x=>sub(nmF(x),won(x.a))).join('')+li('= '+last,won(m.left-m.unpaid),' elt'+ng(m.left-m.unpaid))
-    :li(`남은 금액 (${m.fl?'들어올 돈':'계획'} − 쓴 돈)`,won(m.left),' elt'+ng(m.left)))+
+   (m.unpaid?li(`남은 금액 (${m.fl?inN:'계획'} − 쓴 돈)`,won(m.left),ng(m.left))+li('− 아직 안 빠져나간 고정지출','−'+won(m.unpaid))+gr(m.OWN.filter(x=>!x.on)).map(x=>sub(nmF(x),won(x.a))).join('')+li('= '+last,won(m.left-m.unpaid),' elt'+ng(m.left-m.unpaid))
+    :li(`남은 금액 (${m.fl?inN:'계획'} − 쓴 돈)`,won(m.left),' elt'+ng(m.left)))+
    (m.left-m.unpaid<0?`<div class="eln esub minus"><span>└ 계획보다 ${won(m.unpaid-m.left)} 더 썼습니다</span></div>`:'');
   /* 계획을 나누는 단계 (이 계좌 고정지출 + 수시지출에 쓸 돈) */
   const splitStep=(m,no)=>hd(`${no} 계획을 나누면`)+li('이 계좌 고정지출',won(m.own))+gr(m.OWN).map(x=>sub(it(x),won(x.a))).join('')+
    li((svE(m)?'이 계좌에 모으는 돈':'수시지출에 쓸 돈')+` <small>(${m.plan.toLocaleString('ko-KR')} − ${m.own.toLocaleString('ko-KR')})</small>`,won(m.plan-m.own),' elt');
   /* 계좌 잔액: 시작 시 통장에 있던 돈 + 들어온 돈 − 나간 돈 (시작 시 통장에 있던 돈을 넣은 계좌만). 위의 이번 달 계획과는 따로 셈 */
-  const BF=S.bal&&salEnv()?balFlow():null,sgn=v=>(v<0?'−':v?'+':'')+won(Math.abs(v)),
-   balCard=m=>{const id=m.e.id;if(m.e.k==='annual'||!salEnv())return'';const n=balNow(id,BF),/* 연간 탭처럼 기준일이 이번 달(기간)일 때만 */af=S.bal&&S.bal.d>=C.s?'기준일 뒤에 ':'',nw=cu?tn:M+'월',H=t=>`<div class="elh balh">${t}</div>`,s1=(l,v)=>v?sub(l,won(v)):'';
-    if(!n)return H('계좌 잔액')+`<div class="eln esub"><span><a class="link" href="#edit">초기설정 탭</a> 계좌 목록에 시작 시 통장에 있던 돈을 넣으시면 지금 계좌 잔액이 여기에 나옵니다</span></div>`;
-    return H('계좌 잔액 (자동 계산)')+li(`시작 시 통장에 있던 돈 <small style="display:inline-block">(${balDay()})</small>`,won(n.base))+(n.p0?li(cu?'± 지난 기간까지 드나든 돈':'± 지난달까지 드나든 돈',sgn(n.p0)):'')+
+  const BF=now&&acV&&S.bal&&salEnv()?balFlow():null,sgn=v=>(v<0?'−':v?'+':'')+won(Math.abs(v)),
+   balCard=(m,n)=>{const id=m.e.id;if(m.e.k==='annual')return`<div class="eln esub"><span>계산 과정은 <a class="link" href="#annual">연간 탭</a> 맨 위에 있습니다. 실제 잔액과 맞추기도 거기서 합니다.</span></div>`;const/* 연간 탭처럼 기준일이 이번 달(기간)일 때만 */af=S.bal.d>=C.s?'기준일 뒤에 ':'',nw=cu?tn:M+'월',s1=(l,v)=>v?sub(l,won(v)):'';
+    return li(`시작 시 통장에 있던 돈 <small style="display:inline-block">(${balDay()})</small>`,won(n.base))+(n.p0?li(cu?'± 지난 기간까지 드나든 돈':'± 지난달까지 드나든 돈',sgn(n.p0)):'')+
      li(`+ ${af}${nw}에 들어온 돈`,won(n.i))+s1('수입',n.in.inc)+s1(m.sal?'다른 계좌에서 옮겨 온 돈':`${esc(salN())}에서 옮겨 온 돈`,n.in.mv)+s1('채움으로 받은 돈',n.in.fl)+
      li(`− ${af}${nw}에 나간 돈`,won(n.o))+s1('고정지출',n.out.fx)+s1('수시지출',n.out.vs)+s1('카드값',n.out.cb)+s1('다른 계좌로 옮긴 돈',n.out.mv)+s1('채움으로 보낸 돈',n.out.fl)+
      (balFixes(id).length?`<div class="eln anl"><span>± 실제 잔액에 맞춘 금액</span><button type="button" class="essb anr" data-bun="${id}">되돌리기</button><span class="num">${sgn(n.fix)}</span></div>`:'')+
      li('= 지금 잔액',won(n.now),' elt'+ng(n.now))+(W=>W.length?W.map(b=>sub(`${crAt(b.w)} 빠질 카드값 <small>(${esc(b.n)})</small>`,won(b.a))).join('')+li('= 카드값이 빠진 뒤 잔액',won(n.now-sumOf(W)),ng(n.now-sumOf(W))):'')(crWait(id))+
      `<button type="button" class="link" data-bfo="${id}" aria-expanded="${balFixOn===id}">실제 잔액과 맞추기</button>`+
      (balFixOn===id?`<div class="er esub" style="padding:0 0 4px!important"><input class="ein num money" id="balFixV" type="text" inputmode="numeric" autocomplete="off" placeholder="계좌의 실제 잔액" aria-label="${esc(m.e.n)}의 실제 잔액" style="width:150px"><span class="won">원</span><button type="button" class="addc" data-bfg="${id}">맞추기</button></div><p class="note" style="margin:0 0 6px">차이만큼 한 번 더하거나 빼고, 그 뒤로는 다시 자동으로 계산합니다.</p>`:'')+
-     `<p class="note" style="margin:4px 0 0">${balFrom()} 오늘까지의 돈입니다. 수입·고정지출·옮기는 돈은 정해 둔 날짜에 드나든 것으로 봅니다. 위의 '남은 돈'은 ${tn} 계획에서 남은 돈이라 계좌 잔액과 다를 수 있습니다.${(P=>P.some(crOf)?' 신용카드로 쓴 돈은 결제일에 빠집니다.':!S.crOff&&!crN().length&&P.some(crLike)?` 신용카드로 쓴 돈도 쓴 날 빠진 것으로 봅니다. <button type="button" class="link" id="crs_${id}" data-cset="${esc(P.find(crLike))}" style="min-height:0;padding:0;font-size:inherit">신용카드 결제일 정하기</button>`:'')(S.pays.filter(p=>pmEnv(p)===id))}</p>`};
+     (P=>!S.crOff&&!crN().length&&P.some(crLike)?`<p class="note" style="margin:4px 0 0">신용카드로 쓴 돈도 쓴 날 빠진 것으로 봅니다. <button type="button" class="link" id="crs_${id}" data-cset="${esc(P.find(crLike))}" style="min-height:0;padding:0;font-size:inherit">신용카드 결제일 정하기</button></p>`:'')(S.pays.filter(p=>pmEnv(p)===id))};
+  /* 지금 잔액 보기(12.20-174): 시작 시 통장에 있던 돈을 넣은 계좌와 연간목돈계좌의 지금 잔액을 한 표로. 줄을 누르면 계산 과정과 '실제 잔액과 맞추기' */
+  const balV=()=>{const L=MD.map(m=>({m,n:!BF?null:m.e.k==='annual'?balHas(m.e.id)?annNow():null:balNow(m.e.id,BF)})),G=L.filter(x=>x.n),T=sumOf(G.map(x=>({a:x.n.now}))),/* 앞으로 빠질 카드값 */W=sumOf(G.flatMap(({m,n})=>m.e.k==='annual'?[{a:n.cr.w+n.cr.l}]:crWait(m.e.id)));
+   if(!G.length)return`<p class="note" style="margin:0 0 10px">지금 통장에 있는 돈을 계좌마다 한 번만 넣어 주시면, 그 뒤로는 적으신 기록과 고정지출 날짜로 지금 잔액을 자동으로 계산합니다.</p><button type="button" class="ghost" data-bset="">통장에 있는 돈 넣기</button>`;
+   return HP('acct',`<ul><li>초기설정 탭에 넣은 '시작 시 통장에 있던 돈'에 ${balFrom()} 들어온 돈을 더하고 나간 돈을 뺀 금액입니다.</li><li>수입·고정지출·옮기는 돈은 정해 둔 날짜에 드나든 것으로 봅니다. 실제와 다르면 계좌를 눌러 '실제 잔액과 맞추기'를 해 주세요.</li>${crN().length?`<li>신용카드로 쓴 돈은 쓴 날이 아니라 카드값이 빠지는 날 뺍니다.</li>`:''}<li>'${tn} 흐름'의 남은 돈은 계획에서 남은 돈이라 여기 잔액과 다를 수 있습니다.</li></ul>`)+
+    `<div class="pmg fl bmg"><span class="h">계좌</span><span class="h">지금 잔액</span>`+L.map(({m,n})=>{const e=m.e,o=wasOpen.has(e.id);
+     return n?`<span class="pmn${o?' on':''}" data-acr="${e.id}" role="button" aria-expanded="${o}"><i class="chv" aria-hidden="true">${CHV}</i><span class="acn">${esc(e.n)}</span></span><span class="num lc${ng(n.now)}${o?' on':''}" data-acr="${e.id}"><b>${n.now.toLocaleString('ko-KR')}</b></span><div class="fdet" data-acd="${e.id}"${o?'':' hidden'}>${balCard(m,n)}</div>`
+      :`<span class="pmn no">${esc(e.n)}</span><span class="num lc no"><button type="button" class="link" data-bset="${e.id}">금액 넣기</button></span>`}).join('')+
+    `<span class="pmn t">합계</span><span class="num t lc${ng(T)}">${T.toLocaleString('ko-KR')}</span>${W?`<span class="pmn sb">앞으로 빠질 카드값</span><span class="num lc">−${W.toLocaleString('ko-KR')}</span><span class="pmn sb">카드값이 빠진 뒤</span><span class="num lc${ng(T-W)}"><b>${(T-W).toLocaleString('ko-KR')}</b></span>`:''}</div>`+
+    `<p class="note" style="margin:6px 0 0">${G.length<L.length?'금액을 넣지 않은 계좌는 합계에서 뺐습니다. ':''}줄을 누르면 계산 과정이 나오고, 실제 잔액과 맞출 수 있습니다.</p>`};
   /* 이 계좌로 바로 들어오는 수입과, 급여 계좌에서 옮겨 올 나머지 */
   const dirRows=(m,t)=>{const L=dirL(m.e.id);if(!L.length)return'';const d=sumA(L),r=m.plan0-d;return gr(L.map(x=>({...x,id:x.iid,D:x.d}))).map(x=>sub(`${x.d?nmF(x):esc(x.n)} <small>· 바로 들어오는 수입</small>`,won(x.a))).join('')+(t&&r>0?sub(`${esc(salN())}에서 옮겨 올 돈`,won(r)):'')};
   const card=m=>{const e=m.e;let det='',hp=m.plan,hu=m.spent,lbl='(고정+수시)';
@@ -1293,7 +1317,7 @@ function month(){effDays();
      (m.own?splitStep(m,'②')+spentStep(m,'③')+leftStep(m,'④','수시지출에 더 쓸 수 있는 돈')+(m.unpaid?`<div class="eln esub"><span>└ 수시지출에 쓸 돈 − 수시지출과 같습니다</span></div>`:''):spentStep(m,'②')+leftStep(m,'③','수시지출에 더 쓸 수 있는 돈'))}
    else if(e.k==='annual'){
     det=hd('① 이 계좌로 오는 돈 (매달 모으는 돈)')+gr(m.F).map(x=>sub(it(x),won(x.a))).join('')+planEnd(m)+
-     hd('② 옮겨진 돈 (오늘까지)')+li('= 옮겨진 돈',won(m.spent),' elt')+hd('③ 남은 돈')+li('남은 금액 (계획 − 옮겨진 돈)',won(m.left),' elt'+ng(m.left))+
+     hd('② 옮겨진 돈'+(now?' (오늘까지)':''))+li('= 옮겨진 돈',won(m.spent),' elt')+hd('③ 남은 돈')+li('남은 금액 (계획 − 옮겨진 돈)',won(m.left),' elt'+ng(m.left))+
      `<div class="eln esub"><span>연간 수입으로 쓰는 돈은 <a class="link" href="#annual">연간 탭</a>에서 봅니다</span></div>`}
    else if(e.k==='rest'){
     const O=MD.filter(o=>o!==m&&o.e.k!=='annual');
@@ -1310,31 +1334,33 @@ function month(){effDays();
    else{
     det=hd('① 이 계좌로 오는 돈 (계획)')+(dirSum(e.id)?dirRows(m,1)+(m.OWN.length?`<div class="eln esub"><span>이 계좌에서 나갈 고정지출 ${gr(m.OWN,false).length}건, ${won(m.own)}</span></div>`+gr(m.OWN).map(x=>sub(it(x),won(x.a))).join(''):''):m.OWN.length?`<div class="eln esub"><span>이 계좌에서 나갈 고정지출 ${gr(m.OWN,false).length}건만큼 ${esc(salN())}에서 보냅니다</span></div>`+gr(m.OWN).map(x=>sub(it(x),won(x.a))).join(''):sub('고정지출 탭에서 이 계좌를 고른 항목이 없습니다'))+planEnd(m)+
      spentStep(m,'②')+leftStep(m,'③','고정지출을 다 내고 남는 돈')}
-   return det+balCard(m)};
+   return det};
   const left=FT.in-FT.out,chk=left-FT.unp,tin=FT.in||1;
   const DL=dirL(),dirT=sumA(DL);
-  $('acctHead').innerHTML=(cu?'':M+'월 ')+'계좌별 돈 흐름'+HB('acct')+UNIT;
+  const bv=now&&acV;$('acSeg').hidden=!now;$('acSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.av===acV));$('acSeg').firstChild.textContent=tNow()+' 흐름';
+  $('acctHead').innerHTML=(bv?'계좌별 지금 잔액':(cu?'':pn+' ')+'계좌별 돈 흐름')+HB('acct')+UNIT;
   /* 확인: 남은 돈 합계에서 아직 안 빠져나간 고정지출을 빼면 지출 탭의 두 금액 합과 같아야 함. 다를 때만 표 아래에 바로 보이고, 같으면 설명 안에 둠 */
   const same=chk===av.left,CK=`확인: 남은 돈 (${won(left)}) − 아직 안 빠져나간 고정지출 (${won(FT.unp)}) = <b class="num">${won(chk)}</b>${same?(av.CH.length||av.SV.length?`, 지출 탭의 더 쓸 수 있는 돈 (${won(av.la)})${av.CH.length?` + 충전해 쓸 돈 중 남은 돈 (${won(av.lc)})`:''}${av.sv?` + 모으는 돈 (${won(av.sv)})`:''}${av.SV.filter(c=>c.f).map(c=>` ${c.f<0?'−':'+'} ${c.f<0?esc(c.n)+'에서 채워 온':esc(ro(c.n))+' 채운'} 돈 (${won(Math.abs(c.f))})`).join('')}과 같습니다.`:', 지출 탭의 더 쓸 수 있는 돈과 같습니다.'):`. <b style="color:var(--gold)">지출 탭의 두 금액 합 (${won(av.left)})과 다릅니다.</b>`}`;
-  $('acctBox').innerHTML=HP('acct',`<p>${pn} 수입 ${won(inc)}은 ${dirT?`${esc(ro(salN()))} ${won(inc-dirT)}, ${[...new Set(DL.map(x=>x.e))].map(i=>esc(ro(envName(i)))+' '+won(dirSum(i))).join(', ')} 들어와`:`${esc(ro(salN()))} 들어와`} 아래 계좌로 나뉩니다.</p><ul><li><b>들어올 돈</b>: 그 계좌에서 ${tn} 나갈 돈입니다. ${esc(eun(AE?AE.n:'수시지출계좌'))} 나머지 전부입니다.${dirT?' 수입이 바로 들어오는 계좌는 그 수입이 더 많으면 그 수입입니다.':''}</li><li><b>비율</b>: 들어올 돈 합계에서 차지하는 비율입니다.</li><li><b>나간 돈</b>: 오늘까지 빠져나간 고정지출과 수시지출입니다.${crN().length?' 신용카드로 쓴 돈은 쓴 날에 넣고, 계좌를 누르면 나오는 계좌 잔액에서는 결제일에 뺍니다.':''}</li>${FM.length?`<li>${midN()}에 채운 돈은 보낸 계좌에서 빼고 받은 계좌에 더했습니다.</li>`:''}${FT.lv?`<li>(+${man(FT.lv)})은 받는 날 바로 보내는 돈(${esc(lvNm)} ${won(FT.lv)})이라 금액에서 뺐습니다.</li>`:''}${annSp?`<li>${esc(ANE.n)}에서 쓴 ${won(annSp)}은 연간 수입으로 내는 돈이라 넣지 않았습니다. <a class="link" href="#annual">연간 탭</a>에서 봅니다.</li>`:''}</ul>${same?`<p>${CK}</p>`:''}`)+
-   `<div class="pmg fl fit" style="--flf:${FIT.acctBox.f}px"><span class="h hn"><span>계좌</span><span>비율</span></span><span class="h">들어올 돈</span><span class="h">나간 돈</span><span class="h">남은 돈</span>`+
+  $('acctBox').innerHTML=bv?balV():HP('acct',`<p>${pn} 수입 ${won(inc)}은 ${dirT?`${esc(ro(salN()))} ${won(inc-dirT)}, ${[...new Set(DL.map(x=>x.e))].map(i=>esc(ro(envName(i)))+' '+won(dirSum(i))).join(', ')} 들어와`:`${esc(ro(salN()))} 들어와`} 아래 계좌로 나뉩니다.</p><ul><li><b>${inN}</b>: 그 계좌에서 ${tn} 나갈 돈입니다. ${esc(eun(AE?AE.n:'수시지출계좌'))} 나머지 전부입니다.${dirT?' 수입이 바로 들어오는 계좌는 그 수입이 더 많으면 그 수입입니다.':''}</li><li><b>비율</b>: ${inN} 합계에서 차지하는 비율입니다.</li><li><b>나간 돈</b>: ${now?'오늘까지 ':''}빠져나간 고정지출과 수시지출입니다.${now&&crN().length?" 신용카드로 쓴 돈은 쓴 날에 넣습니다. '지금 잔액'에서는 카드값이 빠지는 날 뺍니다.":''}</li>${FM.length?`<li>${midN()}에 채운 돈은 보낸 계좌에서 빼고 받은 계좌에 더했습니다.</li>`:''}${FT.lv?`<li>(+${man(FT.lv)})은 받는 날 바로 보내는 돈(${esc(lvNm)} ${won(FT.lv)})이라 금액에서 뺐습니다.</li>`:''}${annSp?`<li>${esc(ANE.n)}에서 쓴 ${won(annSp)}은 연간 수입으로 내는 돈이라 넣지 않았습니다. <a class="link" href="#annual">연간 탭</a>에서 봅니다.</li>`:''}</ul>${same&&now?`<p>${CK}</p>`:''}`)+
+   `<div class="pmg fl fit" style="--flf:${FIT.acctBox.f}px"><span class="h hn"><span>계좌</span><span>비율</span></span><span class="h">${inN}</span><span class="h">나간 돈</span><span class="h">남은 돈</span>`+
    FL.map(m=>{const e=m.e,o=wasOpen.has(e.id);return`<span class="pmn${o?' on':''}" data-acr="${e.id}" role="button" aria-expanded="${o}"><i class="chv" aria-hidden="true">${CHV}</i><span class="acn">${esc(e.n)}</span>${m.lv?`<small class="lvn">(+${man(m.lv)})</small>`:''}<em>${m.plan>0&&m.plan/tin<0.005?'1% 미만':Math.round(m.plan/tin*100)+'%'}</em></span>`+
     `<span class="num${m.plan<0?' minus':''}${m.plan?'':' z'}${o?' on':''}" data-acr="${e.id}">${m.plan.toLocaleString('ko-KR')}</span>`+
     `<span class="num${m.spent?'':' z'}${o?' on':''}" data-acr="${e.id}">${m.spent.toLocaleString('ko-KR')}</span><span class="num lc${m.left<0?' minus':''}${m.left?'':' z'}${o?' on':''}" data-acr="${e.id}"><b>${m.left.toLocaleString('ko-KR')}</b></span>`+
     `<div class="fdet" data-acd="${e.id}"${o?'':' hidden'}>${card(m)}</div>`}).join('')+
    `<span class="pmn t">합계${FT.lv?`<small class="lvn">(+${man(FT.lv)})</small>`:''}</span><span class="num t">${FT.in.toLocaleString('ko-KR')}</span><span class="num t">${FT.out.toLocaleString('ko-KR')}</span><span class="num t lc">${left.toLocaleString('ko-KR')}</span></div>`+
-   `<p class="note" style="margin:6px 0 0">줄을 누르면 그 계좌의 자세한 내용이 나옵니다.</p>`+(same?'':`<p class="note" style="margin:4px 0 0">${CK}</p>`)+gapNote()+
+   `<p class="note" style="margin:6px 0 0">줄을 누르면 그 계좌의 자세한 내용이 나옵니다.</p>`+(same||!now?'':`<p class="note" style="margin:4px 0 0">${CK}</p>`)+(now?gapNote():'')+
    (AE?'':`<p class="note" style="color:var(--gold)">역할이 '수시지출계좌'인 계좌가 없어서, 결제 방법에 계좌를 연결하지 않은 수시지출은 ${esc(salN())}에서 빠지는 것으로 셉니다. 초기설정 탭 → 계좌 목록에서 역할을 골라 주세요.</p>`);fitT('acctBox')}
 /* 수입이 간 곳 (12.20-167): 수입을 고정지출(이번 달 전체)·수시지출·남은 돈으로 나눈 막대 하나. 숫자와 색은 달마다 비교 표의 이번 달 줄과 같음. 수입보다 많이 썼으면 막대는 쓴 돈만, 셋째 칸은 모자란 돈 */
- {const vs=av.vs,l=inc-fx0-vs,P=[['고정지출',fx0,'var(--rose)'],['수시지출',vs,'var(--vs)'],[l<0?'모자란 돈':'남은 돈',l,'var(--teal)']];pp=l<0?P.map(([,a])=>pct(Math.abs(a)/inc)):pcts(P.map(p=>p[1]));$('flowW').hidden=!(inc>0);
-  $('flowBox').innerHTML=inc>0?`<div class="flw" role="img" aria-label="${pn} 수입 ${won(inc)}: ${P.map(([n,a])=>`${n} ${won(Math.abs(a))}`).join(', ')}">${P.filter(p=>p[1]>0).map(([,a,c])=>`<i style="flex:${a} 1 0;background:${c}"></i>`).join('')}</div><div class="flg">${P.map(([n,a,c],i)=>`<span style="--c:${c}">${n} ${pp[i]}<b class="num${a<0?' minus':''}">${Math.abs(a).toLocaleString('ko-KR')}</b></span>`).join('')}</div>${av.sv&&l>0?`<p class="note" style="margin:8px 0 0">남은 돈에는 모으는 돈 ${won(av.sv)}이 들어 있습니다.</p>`:''}`:'';fitBox('#flowBox .flg')}
+ {const vs=av.vs,l=inc-fx0-vs,P=[['고정지출',fx0,'var(--rose)'],['수시지출',vs,'var(--vs)'],[l<0?'모자란 돈':'남은 돈',l,'var(--teal)']],pp=l<0?P.map(([,a])=>pct(Math.abs(a)/inc)):pcts(P.map(p=>p[1]));$('flowW').hidden=!(inc>0);
+  $('flowBox').innerHTML=inc>0?`<div class="flt"><span>${pn} 수입</span><span class="num">${inc.toLocaleString('ko-KR')}</span></div><div class="flw" role="img" aria-label="${pn} 수입 ${won(inc)}: ${P.map(([n,a])=>`${n} ${won(Math.abs(a))}`).join(', ')}">${P.filter(p=>p[1]>0).map(([,a,c])=>`<i style="flex:${a} 1 0;background:${c}"></i>`).join('')}</div><div class="flg">${P.map(([n,a,c],i)=>`<span style="--c:${c}">${n} ${pp[i]}<b class="num${a<0?' minus':''}">${Math.abs(a).toLocaleString('ko-KR')}</b></span>`).join('')}</div>${av.sv&&l>0?`<p class="note" style="margin:8px 0 0">남은 돈에는 모으는 돈 ${won(av.sv)}이 들어 있습니다.</p>`:''}`:'';fitBox('#flowBox .flg')}
 /* 이번 달(기간) 수입 내역: 초기설정 탭의 월별 입력값 + 그때 들어오는 연간 수입. 기간을 따로 정했으면 이름 옆에 들어오는 날짜, 여러 달이면 몇 번인지 적음 */
- {const r=incFor(Y,M),IO=inOcc(C),dt=x=>incDir({env:x.e})?` <small class="sub">${esc(envName(x.e))}</small>`:'',sm=t=>` <small class="sub">${t}</small>`,
+ {const r=incFor(yI(C.t),mI(C.t)),IO=inOcc(C),dt=x=>incDir({env:x.e})?` <small class="sub">${esc(envName(x.e))}</small>`:'',sm=t=>` <small class="sub">${t}</small>`,
    mi=gr(IO.map(x=>({...x,id:x.iid}))).map(x=>({n:esc(x.n)+(x.x?sm('별도'+(x.d?' · '+dL({...x,D:x.d}):'')):x.k>1?sm(x.k+'번'):cu?sm(x.d?md1(x.dt):mI(x.mt)+'월'):'')+dt(x),a:x.a})),ms=sumA(mi),ai=annInP(C),as=sumA(ai),
    ne=[...new Set(IO.filter(x=>!x.x).map(x=>x.mt))].filter(t=>!S.incM[keyI(t)]);
   const ln=(n,a,c='')=>`<div class="ir${c}"><span>${n}</span><span class="num">${a.toLocaleString('ko-KR')}</span></div>`;
-  $('incBox').innerHTML=`<div class="ir ih"><span>${cu?`수입${ne.length?` <small>(${ne.length>3?'입력 전인 달은':ne.map(mI).join('·')+'월은 입력 전이라'} ${ne.some(t=>incFor(yI(t),mI(t)).from)?'앞 달':'기본'} 값)</small>`:''}`:`월 수입${r.own?'':' <small>(이번 달 입력 전이라 '+(r.from?r.from.split('-')[1]+'월':'기본')+' 값)</small>'}`}</span><span></span></div>`+mi.map(x=>ln(x.n,x.a)).join('')+ln((cu?'':'월 ')+'수입 합계',ms,' it')+
-   `<div class="ir ih" style="margin-top:8px"><span>연간 수입 (${esc(ro(AN()))})</span><span></span></div>`+(ai.length?ai.map(x=>`<div class="ir"><span>${esc(x.n)}${x.xt?` <small class="sub">별도${x.d?' · '+(cu?x.m+'/':'')+axDay(x)+(cu?'':'일'):''}${axOn(x)?'':' · 예정'}</small>`:cu?` <small class="sub">${x.m}월</small>`:''}</span><span class="num plus">+${x.a.toLocaleString('ko-KR')}</span></div>`).join('')+ln('연간 수입 합계',as,' it'):`<div class="ir"><span class="sub">${tn} 연간 수입이 없습니다</span><span></span></div>`)+
+  $('incBox').innerHTML=`<div class="ir ih"><span>${cu?`수입${ne.length?` <small>(${ne.length>3?'입력 전인 달은':ne.map(mI).join('·')+'월은 입력 전이라'} ${ne.some(t=>incFor(yI(t),mI(t)).from)?'앞 달':'기본'} 값)</small>`:''}`:`월 수입${r.own?'':` <small>(${now?'이번 달 입력 전이라':'입력하지 않아'} ${r.from?r.from.split('-')[1]+'월':'기본'} 값)</small>`}`}</span><span></span></div>`+mi.map(x=>ln(x.n,x.a)).join('')+
+   /* 연간 수입이 없는 달은 합계와 총합이 같으므로 총합 한 줄만 */
+   (ai.length?ln((cu?'':'월 ')+'수입 합계',ms,' it')+`<div class="ir ih" style="margin-top:8px"><span>연간 수입 (${esc(ro(AN()))})</span><span></span></div>`+ai.map(x=>`<div class="ir"><span>${esc(x.n)}${x.xt?` <small class="sub">별도${x.d?' · '+(cu?x.m+'/':'')+axDay(x)+(cu?'':'일'):''}${axOn(x)?'':' · 예정'}</small>`:cu?` <small class="sub">${x.m}월</small>`:''}</span><span class="num plus">+${x.a.toLocaleString('ko-KR')}</span></div>`).join('')+ln('연간 수입 합계',as,' it'):'')+
    ln(pn+' 수입 총합',ms+as,' ig')}
 /* 이번 달 지출 내역 (12.20-132): 수입 내역과 같은 표. 줄을 누르면 그 유형·분류의 항목이 펼쳐짐.
    고정지출 = 이번 달(기간) 전체(pFx), 수시지출 = 지출 기록(예정·연간목돈계좌 제외) → 둘의 합은 지출 탭·추이의 이번 달 고정 + 수시와 같음.
@@ -1348,20 +1374,22 @@ function month(){effDays();
    FX=PF.filter(x=>!isTr(x)&&x.a).sort((a,b)=>a.g-b.g),SP=spends.filter(x=>inP(C,x)),byD=(a,b)=>dk(a)-dk(b)||b.o-a.o,
    VS=SP.filter(x=>!x.p&&!isAnn(x)).sort(byD),PL=SP.filter(x=>x.p),AM=annPer(C),fxD=sumA(FX.filter(x=>x.on)),
    fx=sumA(FX),vs=sumA(VS),an=AM.done+AM.todo,done=fxD+vs+AM.done,all=fx+vs+an,XT=' <span class="pill xt">별도</span>',
-   fr=x=>ln(nmF(x)+pd(x),x.a),vr=x=>ln(`${dR(x)} ${esc(x.t||x.c)}`,x.a),dA=x=>(cu?x.m+'/':'')+axDay(x)+(cu?'':'일');
+   /* 펼친 항목을 누르면 그 기록·고정지출을 고치는 창이 열림(지난 달 고정지출은 그때 적어 둔 목록이라 고치지 않음) */
+   bt=(at,n,a)=>`<button type="button" class="ir" ${at}><span>${n}</span><span class="num">${f(a)}</span></button>`,
+   fr=x=>now?bt(`data-fe="${esc(x.id)}"`,nmF(x)+pd(x),x.a):ln(nmF(x)+pd(x),x.a),vr=x=>bt(`data-sp="${esc(x.id)}"`,`${dR(x)} ${esc(x.t||x.c)}`,x.a),dA=x=>(cu?x.m+'/':'')+axDay(x)+(cu?'':'일');
   const mv=pMv(),ex=[mv?`계좌끼리 옮기는 돈 ${won(mv)}`:'',FM.length?`채움 ${won(sumA(FM))}`:''].filter(Boolean);
-  $('outBox').innerHTML=HP('out',`<ul><li><b>고정지출</b>은 ${tn} 전체, <b>수시지출</b>은 오늘까지 적은 기록입니다.</li><li><b>연간 지출</b>은 ${esc(AN())}에서 나가는 돈입니다.</li>${ex.length?`<li>${ex.join('과 ')}은 쓴 돈이 아니라 뺐습니다.</li>`:''}${PL.length?`<li>지출 예정 ${won(sumA(PL))}은 아직 쓴 돈이 아니라 뺐습니다.</li>`:''}<li>꺾쇠가 있는 줄을 누르면 항목이 펼쳐집니다.</li></ul>`)+hd(`고정지출 <small>(${tn} 전체)</small>`)+(FX.length?uniq(S.ftypes,FX,'t').map(([t,L])=>grp('f:'+t,t||'지출 유형 없음',gr(L),fr)).join('')+ln('고정지출 합계',fx,' it'):none('등록된 고정지출이 없습니다'))+
-   hd('수시지출 <small>(오늘까지 기록)</small>',GAP)+(VS.length?uniq(cats,VS,'c').map(([c,L])=>grp('v:'+c,c||'지출 유형 없음',L,vr)).join('')+ln('수시지출 합계',vs,' it'):none(tn+' 수시지출 기록이 없습니다'))+
-   hd(`연간 지출 (${esc(AN())}에서)`,GAP)+(an?
-    AM.R.map(x=>{const q=annPlanOf(x);return{d:dk(x),h:ln(`${dR(x)} ${esc(q?q.n:x.t||x.c)}${q?(x.t&&x.t!==q.n?` <small class="sub">${esc(x.t)}</small>`:''):XT}`,x.a)}}).concat(AM.XO.map(x=>({d:dk({...x,d:axDay(x)}),h:ln(`${dA(x)} ${esc(x.n)}${XT}`,x.a)}))).sort((p,q)=>p.d-q.d).map(o=>o.h).join('')+
+  $('outBox').innerHTML=HP('out',`<ul><li><b>고정지출</b>은 ${tn} 전체, <b>수시지출</b>은 ${now?'오늘까지 ':''}적은 기록입니다.</li><li><b>연간 지출</b>은 ${esc(AN())}에서 나가는 돈입니다.${now?'':' 기록이 없는 계획은 계획대로 나간 것으로 봅니다.'}</li>${ex.length?`<li>${ex.join('과 ')}은 쓴 돈이 아니라 뺐습니다.</li>`:''}${PL.length?`<li>지출 예정 ${won(sumA(PL))}은 아직 쓴 돈이 아니라 뺐습니다.</li>`:''}<li>꺾쇠가 있는 줄을 누르면 항목이 펼쳐지고, 항목을 누르면 고칠 수 있습니다.</li></ul>`)+hd('고정지출'+(now?` <small>(${tn} 전체)</small>`:''))+(FX.length?uniq(S.ftypes,FX,'t').map(([t,L])=>grp('f:'+t,t||'지출 유형 없음',gr(L),fr)).join('')+ln('고정지출 합계',fx,' it'):none('등록된 고정지출이 없습니다'))+
+   hd('수시지출'+(now?' <small>(오늘까지 기록)</small>':''),GAP)+(VS.length?uniq(cats,VS,'c').map(([c,L])=>grp('v:'+c,c||'지출 유형 없음',L,vr)).join('')+ln('수시지출 합계',vs,' it'):none(tn+' 수시지출 기록이 없습니다'))+
+   (an?hd(`연간 지출 (${esc(AN())}에서)`,GAP)+
+    AM.R.map(x=>{const q=annPlanOf(x);return{d:dk(x),h:bt(`data-sp="${esc(x.id)}"`,`${dR(x)} ${esc(q?q.n:x.t||x.c)}${q?(x.t&&x.t!==q.n?` <small class="sub">${esc(x.t)}</small>`:''):XT}`,x.a)}}).concat(AM.XO.map(x=>({d:dk({...x,d:axDay(x)}),h:ln(`${dA(x)} ${esc(x.n)}${XT}`,x.a)}))).sort((p,q)=>p.d-q.d).map(o=>o.h).join('')+
     AM.IT.filter(o=>o.pre&&o.x.a>o.paid).map(o=>ln(`${esc(o.x.n)} <small class="sub">이미 냄</small>`,o.x.a-o.paid)).join('')+
-    ln('연간 지출 합계 <small>(오늘까지 나간 돈)</small>',AM.done,' st')+
-    AM.IT.filter(o=>o.left).map(o=>ln(esc(o.x.n)+(o.paid?` <small class="sub">${won(o.x.a)} 중 남은 돈</small>`:''),o.left)).join('')+
+    (now?ln('연간 지출 합계 <small>(오늘까지 나간 돈)</small>',AM.done,' st'):'')+
+    AM.IT.filter(o=>o.left).map(o=>ln(esc(o.x.n)+(o.paid?` <small class="sub">${won(o.x.a)} 중 ${now?'남은 돈':'기록 없는 돈'}</small>`:now?'':' <small class="sub">계획대로</small>'),o.left)).join('')+
     AM.XW.map(x=>ln(`${x.d?dA(x)+' ':''}${esc(x.n)}${XT}`,x.a)).join('')+(AM.cov?ln('다른 계좌로 채워 보낸 돈만큼 뺌',-AM.cov):'')+
-    ln('연간 지출 합계 <small>(앞으로 나갈 돈)</small>',AM.todo,' st')+
-    ln('연간 지출 소계',an,' it'):none(tn+' 연간 지출이 없습니다'))+
-   ln(pn+' 지출 총합',all,' ig')+ln('└ 오늘까지 나간 돈',done,' is')+`<div class="ir sm">고정 ${f(fxD)} + 수시 ${f(vs)} + 연간 ${f(AM.done)}</div>`+
-   ln('└ 앞으로 나갈 돈',all-done,' is')+`<div class="ir sm">${fx-fxD?`아직 안 나간 고정 ${f(fx-fxD)} + `:''}연간 ${f(AM.todo)}</div>`}
+    (now?ln('연간 지출 합계 <small>(앞으로 나갈 돈)</small>',AM.todo,' st'):'')+
+    ln('연간 지출 '+(now?'소계':'합계'),an,' it'):'')+
+   ln(pn+' 지출 총합',all,' ig')+(!now?'':ln('└ 오늘까지 나간 돈',done,' is')+`<div class="ir sm">고정 ${f(fxD)} + 수시 ${f(vs)} + 연간 ${f(AM.done)}</div>`+
+   ln('└ 앞으로 나갈 돈',all-done,' is')+`<div class="ir sm">${fx-fxD?`아직 안 나간 고정 ${f(fx-fxD)} + `:''}연간 ${f(AM.todo)}</div>`)}
 /* 결제 방법별 지출 (이번 달): 수시 = 지출 기록, 고정 = 오늘까지 빠져나간 고정지출.
    옮긴 돈(충전)은 쓴 돈이 아니라 빼고(그 돈은 옮긴 계좌의 카드·페이로 쓸 때 잡힘), 생활비는 금액에서 빼서 이름 옆에 (+250)처럼 따로 적음 */
  {const V=spends.filter(x=>inP(C,x)&&!x.p&&!isAnn(x)),FP=PF.filter(x=>x.on),FA=FP.filter(x=>!isTr(x)&&!lvSal(x)),LVa=PF.filter(lvSal),mvp=sumA(FP.filter(isTr));
@@ -1369,17 +1397,19 @@ function month(){effDays();
   const lvTag=(lv,lvp)=>lv?` <small class="lvn">(+${man(lv)}${lvp<lv?' 예정':''})</small>`:'';
   const rows=keys.map(k=>{const on=x=>(x.pm||'')===k,L=LVa.filter(on);return{k,v:sumA(V.filter(on)),f:sumA(FA.filter(on)),lv:sumA(L),lvp:sumA(L.filter(x=>x.on))}}).map(r=>({...r,t:r.v+r.f})).filter(r=>r.t>0||r.lv>0);
   const tv=rows.reduce((s,r)=>s+r.v,0),tf=rows.reduce((s,r)=>s+r.f,0),tl=rows.reduce((s,r)=>s+r.lv,0),tlp=rows.reduce((s,r)=>s+r.lvp,0),tt=tv+tf||1;
-  $('payHead').innerHTML=(cu?'':M+'월 ')+'결제 방법별 지출'+HB('pay')+UNIT;
+  $('payHead').innerHTML=(cu?'':pn+' ')+'결제 방법별 지출'+HB('pay')+UNIT;
   const nm=k=>k?esc(k):'고르지 않음',ck=FT.out;
   /* 한 표(한 grid)로 그려 칸이 줄마다 맞음: 결제 방법(+250) … 비율 %(이름 칸 오른쪽 끝) | 수시 | 고정 | 합계. 글자 크기는 fitT로 한 줄 유지 최대 */
   const nf=v=>`<span class="num${v?'':' z'}">${v.toLocaleString('ko-KR')}</span>`;
   const pct=t=>t>0&&t/tt<0.005?'1% 미만':Math.round(t/tt*100)+'%';
   const CK=`확인: 수시 (${won(tv)}) + 고정 (${won(tf)}) = <b class="num">${won(tv+tf)}</b>${ck===tv+tf?', 계좌별 돈 흐름의 나간 돈 합계와 같습니다.':`. <b style="color:var(--gold)">계좌별 돈 흐름의 나간 돈 합계 (${won(ck)})와 다릅니다.</b>`}`;
-  $('payBox').innerHTML=HP('pay',`<ul><li><b>수시</b>: 지출 탭에 적은 기록입니다. 지출 예정과 연간 지출${annSp?`(${esc(ANE.n)}에서 쓴 ${won(annSp)})`:''}은 뺐습니다.</li><li><b>고정</b>: 오늘까지 빠져나간 고정지출입니다.</li>${tl?`<li>(+${man(tl)})은 받는 날 바로 보내는 돈(${esc(lvNm)})이라 금액에서 빼고 따로 적었습니다.</li>`:''}${mvp?`<li>다른 계좌로 옮긴 돈 ${won(mvp)}은 쓴 돈이 아니라 뺐습니다. 그 계좌의 카드나 페이로 쓸 때 여기에 들어갑니다.</li>`:''}</ul>${rows.length&&ck===tv+tf?`<p>${CK}</p>`:''}`)+(rows.length?`<div class="pmg fit" style="--flf:${FIT.payBox.f}px"><span class="h hn"><span>결제 방법</span><span>비율</span></span><span class="h">수시</span><span class="h">고정</span><span class="h">합계</span>`+
+  $('payBox').innerHTML=HP('pay',`<ul><li><b>수시</b>: 지출 탭에 적은 기록입니다. 지출 예정과 연간 지출${annSp?`(${esc(ANE.n)}에서 쓴 ${won(annSp)})`:''}은 뺐습니다.</li><li><b>고정</b>: ${now?'오늘까지 ':''}빠져나간 고정지출입니다.</li>${tl?`<li>(+${man(tl)})은 받는 날 바로 보내는 돈(${esc(lvNm)})이라 금액에서 빼고 따로 적었습니다.</li>`:''}${mvp?`<li>다른 계좌로 옮긴 돈 ${won(mvp)}은 쓴 돈이 아니라 뺐습니다. 그 계좌의 카드나 페이로 쓸 때 여기에 들어갑니다.</li>`:''}</ul>${rows.length&&ck===tv+tf?`<p>${CK}</p>`:''}`)+(rows.length?`<div class="pmg fit" style="--flf:${FIT.payBox.f}px"><span class="h hn"><span>결제 방법</span><span>비율</span></span><span class="h">수시</span><span class="h">고정</span><span class="h">합계</span>`+
    rows.map(r=>`<span class="pmn"><span class="pnm">${nm(r.k)}</span>${lvTag(r.lv,r.lvp)}<em>${pct(r.t)}</em></span>${nf(r.v)}${nf(r.f)}<span class="num"><b>${r.t.toLocaleString('ko-KR')}</b></span>`).join('')+
    `<span class="pmn t">합계${lvTag(tl,tlp)}</span><span class="num t">${tv.toLocaleString('ko-KR')}</span><span class="num t">${tf.toLocaleString('ko-KR')}</span><span class="num t">${(tv+tf).toLocaleString('ko-KR')}</span></div>`+
    (ck===tv+tf?'':`<p class="note" style="margin:6px 0 0">${CK}</p>`)
-   :`<p class="sub" style="margin:0">${tn} 지출이 아직 없습니다.</p>`);fitT('payBox')}
+   :`<p class="sub" style="margin:0">${tn} ${now?'지출이 아직':'지출 기록이'} 없습니다.</p>`);fitT('payBox')}
+}
+function upView(){
  /* 다가오는 지출: 이번 주(월~일)부터 3주(이번 주 + 2주) 안에 나갈 고정지출·연간 계획.
     날짜 칸은 이번 달이면 '22일', 다음 달이면 '1월 1일'처럼 달과 일자. 날짜 없는 연간 계획은 크리스마스는 25일, 나머지는 그 달 말일로 보고 줄 세움.
     이번 주 항목이 끝나는 곳에만 얇은 선 */
@@ -1401,9 +1431,17 @@ function month(){effDays();
  $('upcoming').innerHTML=U.length?`<div class="card fxc"><div class="fxg upg"><span class="h">날짜</span><span class="h">항목</span><span class="h">종류</span><span class="h">금액</span>`+
   U.map((x,i)=>{const c=i===w1&&i>0?' wk1':'';return`<span class="fd${c}">${x.d}</span><span class="fn${c}${x.tr?' ftr':''}"><span class="fnt">${esc(x.n)}${x.k>1?` <small>${x.k}번</small>`:''}</span></span><span class="fp${c}">${esc(x.s)}</span><span class="fa num${c}">${x.a.toLocaleString('ko-KR')}</span>`}).join('')+`</div></div>`+
   `<p class="note" style="margin:6px 0 0">${md2(endD)}까지 나갈 돈입니다.${w1>0?' 굵은 선 위가 이번 주입니다.':''}${U.some(x=>x.an)?` 연간 계획과 별도는 ${esc(AN())}에서 나갑니다.`:''}${U.some(x=>x.tr)?' 초록 글씨는 내 계좌로 옮기는 돈입니다.':''}</p>`
-  :`<div class="list"><div class="li">${md2(endD)}까지 나갈 지출이 없습니다</div></div>`;fitFx('upcoming');
- trend();
-}
+  :`<div class="list"><div class="li">${md2(endD)}까지 나갈 지출이 없습니다</div></div>`;fitFx('upcoming')}
+const stGo=t=>{mp=t===CP().t?null:t;trSel=t;month();$('main').scrollTop=0};
+$('stPrev').addEventListener('click',()=>{stGo((mp===null?CP().t:mp)-pN());if($('stPrev').disabled)$('stNext').focus({preventScroll:true})});
+$('stNext').addEventListener('click',()=>{stGo(mp+pN());if($('stNext').disabled)$('stPrev').focus({preventScroll:true})});
+$('stNow').addEventListener('click',()=>stGo(CP().t));
+/* 수입을 고치는 곳은 초기설정 맨 위 한 곳: 보고 있는 달을 골라 둔 채로 넘어감 */
+$('incGo').addEventListener('click',()=>{const t=mp===null||perOn()?ymI(Y,M):mp;ey=yI(t);em=mI(t);location.hash='#edit'});
+$('acSeg').addEventListener('click',e=>{const v=e.target.dataset.av;if(v===undefined)return;acV=+v;balFixOn='';month()});
+$('outBox').addEventListener('click',e=>{const s=e.target.closest('[data-sp]'),x=e.target.closest('[data-fe]');if(s)openEd(s.dataset.sp);else if(x)openFs(x.dataset.fe)});
+/* 초기설정 계좌 목록의 '시작 시 통장에 있던 돈' 칸으로. id가 없으면 목록 맨 위 */
+const balGo=id=>{location.hash='#edit';setTimeout(()=>{const t=document.querySelector(`#edit [data-k="bal.${id||S.envs[0].id}"]`);if(!t)return;const d=t.closest('details');d.open=true;if(id){t.scrollIntoView({block:'center'});t.focus({preventScroll:true})}else d.scrollIntoView({block:'start'})},30)};
 
 /* ── 수입·지출 추이 (통계 탭 맨 아래, 12.20-127) ──
    달마다: 수입 = 그 달 월 수입(입력 안 한 달은 앞 달 값으로 추정), 고정 = 그 달에 기록해 둔 고정지출(옮긴 돈 제외),
@@ -1420,8 +1458,7 @@ let trSel=null;
 function trend(){let n=+(load('sb-trend',6))||6;if(![3,6,9,12].includes(n))n=6;
  document.querySelectorAll('#trSeg [data-tn]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.tn===n)));
  /* 기록을 시작한 달(수시지출·수입 입력·고정지출 기록 중 가장 이른 달) 앞은 빈칸 */
- const C=CP(),cu=perOn(),first=Math.min(ymI(Y,M),...Object.keys(S.incM).concat(Object.keys(S.hist||{}),S.incX.map(x=>mk(x.y,x.m))).map(k=>{const[a,b]=k.split('-').map(Number);return ymI(a,b)})),
-  d0=Math.min(dkS(dtI(first,1)),...spends.filter(x=>!x.p).map(dk)),f0=perOf(Math.floor(d0/10000),Math.floor(d0/100)%100,d0%100).t;
+ const C=CP(),cu=perOn(),f0=per0();
  const T=Array.from({length:n},(_,i)=>{const t=C.t-(n-1-i)*C.n;return t<f0?{t,y:yI(t),m:mI(t),none:1}:trendStat(perAt(t))}),D=T.filter(x=>!x.none);
  if(trSel===null||!T.some(x=>!x.none&&x.t===trSel))trSel=C.t;
  /* 줄 이름: '12월', 기간을 따로 정했으면 시작일로 '12/20'(표에는 '12/20~') */
@@ -1429,15 +1466,17 @@ function trend(){let n=+(load('sb-trend',6))||6;if(![3,6,9,12].includes(n))n=6;
  $('trHead').firstChild.data=(cu?'기간':'달')+'마다 수입·지출 비교';[3,6,9,12].forEach(k=>document.querySelector(`#trSeg [data-tn="${k}"]`).textContent=C.n>1?k+'번':k===12?'1년':k+'개월');
  const f=v=>v.toLocaleString('ko-KR').replace('-','−'),mx=Math.max(1,...D.map(x=>Math.max(x.inc,x.out)));
  /* 그래프: 달마다 왼쪽 막대 수입(초록), 오른쪽 막대 지출(아래 고정 진한 분홍 + 위 수시 파랑), 위 숫자 = 남은 돈(만 원) */
- const W=340,L0=4,cw=(W-L0*2)/n,T1=16,B1=118,sc=(B1-T1)/mx,man=v=>{const k=Math.round(v/10000);return(k<0?'−':'')+Math.abs(k).toLocaleString('ko-KR')};
+ const W=340,L0=4,cw=(W-L0*2)/n,T1=18,B1=118,sc=(B1-T1)/mx,man=v=>{const k=Math.round(v/10000);return(k<0?'−':'')+Math.abs(k).toLocaleString('ko-KR')},
+  /* 글자: 옆 칸과 겹치지 않는 가장 큰 크기(9~13). fa 달 이름, fb 막대 위 숫자 */
+  ft=L=>Math.max(9,Math.min(13,(cw-1.5)/Math.max(1,...L.map(s=>[...s].reduce((a,c)=>a+(/\d/.test(c)?.61:/[,./]/.test(c)?.3:c==='−'?.6:.93),0))))).toFixed(2),fa=ft(T.map(tk)),fb=ft(D.map(x=>man(x.left)));
  let g='';T.forEach((x,i)=>{const X=L0+i*cw,cx=X+cw/2,bw=Math.min(14,cw*0.32),on=!x.none&&x.t===trSel;
-  if(on)g+=`<rect x="${X+1}" y="0" width="${cw-2}" height="${B1+30}" rx="5" fill="var(--s2)"/>`;
+  if(on)g+=`<rect x="${X+1}" y="0" width="${cw-2}" height="${B1+33}" rx="5" fill="var(--s2)"/>`;
   if(!x.none){g+=`<rect x="${cx-bw-1}" y="${B1-x.inc*sc}" width="${bw}" height="${x.inc*sc}" rx="2" fill="var(--teal)"/>`+
    `<rect x="${cx+1}" y="${B1-x.fx*sc}" width="${bw}" height="${x.fx*sc}" rx="2" fill="var(--rose)"/>`+
    `<rect x="${cx+1}" y="${B1-x.out*sc}" width="${bw}" height="${x.vs*sc}" rx="2" fill="var(--vs)"/>`+
-   `<text x="${cx}" y="${Math.min(B1-Math.max(x.inc,x.out)*sc-4,B1-4)}" text-anchor="middle" class="lv${x.left<0?' ng':''}">${man(x.left)}</text>`}
-  g+=`<text x="${cx}" y="${B1+14}" text-anchor="middle"${on?' class="on"':''}>${tk(x)}</text>`+(i===0||x.y!==T[i-1].y?`<text x="${cx}" y="${B1+26}" text-anchor="middle">${String(x.y).slice(2)}년</text>`:'')+
-   (x.none?'':`<rect data-tm="${x.t}" x="${X}" y="0" width="${cw}" height="${B1+30}" fill="transparent" style="cursor:pointer"><title>${x.y}년 ${cu?pNm(x.p):x.m+'월'} 수입 ${won(x.inc)}, 지출 ${won(x.out)}, 남은 돈 ${won(x.left)}</title></rect>`)});
+   `<text x="${cx}" y="${Math.min(B1-Math.max(x.inc,x.out)*sc-4,B1-4)}" text-anchor="middle" style="font-size:${fb}px" class="lv${x.left<0?' ng':''}">${man(x.left)}</text>`}
+  g+=`<text x="${cx}" y="${B1+15}" text-anchor="middle" style="font-size:${fa}px"${on?' class="on"':''}>${tk(x)}</text>`+(i===0||x.y!==T[i-1].y?`<text x="${cx}" y="${B1+29}" text-anchor="middle" style="font-size:${fa}px">${String(x.y).slice(2)}년</text>`:'')+
+   (x.none?'':`<rect data-tm="${x.t}" x="${X}" y="0" width="${cw}" height="${B1+33}" fill="transparent" style="cursor:pointer"><title>${x.y}년 ${cu?pNm(x.p):x.m+'월'} 수입 ${won(x.inc)}, 지출 ${won(x.out)}, 남은 돈 ${won(x.left)}</title></rect>`)});
  g+=`<line x1="${L0}" x2="${W-L0}" y1="${B1}" y2="${B1}" stroke="var(--line)"/>`;
  /* 표: 달 | 수입 | 고정 | 수시 | 남은 돈 (해가 바뀌면 해 줄), 맨 아래 기록 있는 달 평균 */
  let rows='',py=null;
@@ -1451,10 +1490,10 @@ function trend(){let n=+(load('sb-trend',6))||6;if(![3,6,9,12].includes(n))n=6;
  const si=D.findIndex(x=>x.t===trSel),cur=D[si],prv=si>0?D[si-1]:null;
  const dif=(l,a,b)=>{const d=a-b;return d?`${l} ${d>0?'+':'−'}${f(Math.abs(d))}원${b?` (${d>0?'+':'−'}${Math.round(Math.abs(d)/b*100)}%)`:''}`:`${l} 같음`};
  const est=D.some(x=>x.incEst||x.fxEst);
- $('trBox').innerHTML=HP('tr',`<ul><li><b>남은 돈</b> = 수입 − 고정 − 수시. ${tNow()}은 지출 탭의 ${(a=>['더 쓸 수 있는 돈',a.CH.length?'충전해 쓸 돈 중 남은 돈':'',a.sv?'모으는 돈':''].filter(Boolean).join(', '))(availNow())}을 더한 값입니다.</li><li><b>고정</b>: 내 계좌로 옮기는 돈을 뺀 고정지출 전체입니다.</li><li><b>수시</b>: 지출 탭 기록입니다. 지출 예정과 ${esc(AN())}에서 쓴 돈은 뺐습니다.</li><li>연간 항목과 ${esc(AN())}의 채움은 넣지 않았습니다. 연간 탭에서 봅니다.</li>${est?`<li><b>회색 숫자</b>: 그 ${cu?'기간':'달'}에 적은 것이 없어 앞 달 수입이나 지금 고정지출로 채운 추정입니다.</li>`:''}</ul>`)+`<svg class="ach trc" viewBox="0 0 ${W} ${B1+30}" role="img" aria-label="최근 ${n}${C.n>1?'번의 기간':'개월'} 수입과 지출 막대 그래프">${g}</svg>`+
+ $('trBox').innerHTML=HP('tr',`<ul><li><b>남은 돈</b> = 수입 − 고정 − 수시. ${tNow()}은 지출 탭의 ${(a=>['더 쓸 수 있는 돈',a.CH.length?'충전해 쓸 돈 중 남은 돈':'',a.sv?'모으는 돈':''].filter(Boolean).join(', '))(availNow())}을 더한 값입니다.</li><li><b>고정</b>: 내 계좌로 옮기는 돈을 뺀 고정지출 전체입니다.</li><li><b>수시</b>: 지출 탭 기록입니다. 지출 예정과 ${esc(AN())}에서 쓴 돈은 뺐습니다.</li><li>연간 항목과 ${esc(AN())}의 채움은 넣지 않았습니다. 연간 탭에서 봅니다.</li>${est?`<li><b>회색 숫자</b>: 그 ${cu?'기간':'달'}에 적은 것이 없어 앞 달 수입이나 지금 고정지출로 채운 추정입니다.</li>`:''}</ul>`)+`<svg class="ach trc" viewBox="0 0 ${W} ${B1+33}" role="img" aria-label="최근 ${n}${C.n>1?'번의 기간':'개월'} 수입과 지출 막대 그래프">${g}</svg>`+
   `<div class="trk"><span><b style="background:var(--teal)"></b>수입</span><span><b style="background:var(--rose)"></b>고정</span><span><b style="background:var(--vs)"></b>수시</span><span>막대 위 숫자: 남은 돈(만 원)</span></div>`+
   `<div class="trg"><span class="h tm">${cu?'기간':'달'}</span><span class="h">수입</span><span class="h">고정</span><span class="h">수시</span><span class="h r">남은 돈</span>${rows}</div>`+
-  (cur?`<p class="note" style="margin:8px 0 0">${cu?pNm(cur.p):cur.m+'월'}${prv?` · ${cu?'앞 기간':'지난달'}보다 ${dif('지출',cur.out,prv.out)}, ${dif('수시',cur.vs,prv.vs)}`:` · 앞 ${cu?'기간':'달'} 기록이 없어 비교할 수 없습니다`}.</p>`:'')+
+  (cur?`<p class="note" style="margin:8px 0 0">${cu?pNm(cur.p):cur.m+'월'}${prv?` · ${cu?'앞 기간':'지난달'}보다 ${dif('지출',cur.out,prv.out)}, ${dif('수시',cur.vs,prv.vs)}`:` · 앞 ${cu?'기간':'달'} 기록이 없어 비교할 수 없습니다`}.${cur.t!==(mp===null?C.t:mp)?` <button type="button" class="link" data-st="${cur.t}">${cu?pNm(cur.p):cur.m+'월'} 통계 보기</button>`:''}</p>`:'')+
   (est||D.length>1?`<p class="note" style="margin:4px 0 0">${est?'회색 숫자는 추정입니다. ':''}${D.length>1?`줄을 누르면 앞 ${cu?'기간':'달'}과 비교합니다.`:''}</p>`:'');fitTr()}
 function fitTr(){const g=document.querySelector('#trBox .trg'),W=g&&g.parentNode.clientWidth;if(!W)return;
  const c=getComputedStyle(g.parentNode),w=W-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);
@@ -1462,12 +1501,12 @@ function fitTr(){const g=document.querySelector('#trBox .trg'),W=g&&g.parentNode
  g.style.setProperty('--tf',Math.min(14,Math.floor((w-1)/n*14*20)/20)+'px')}
 if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(fitTr)).observe($('trBox'));
 $('trSeg').addEventListener('click',e=>{const n=e.target.closest('[data-tn]');if(!n)return;save('sb-trend',+n.dataset.tn);trend()});
-$('trBox').addEventListener('click',e=>{const t=e.target.closest('[data-tm]');if(!t)return;trSel=+t.dataset.tm;trend()});
+$('trBox').addEventListener('click',e=>{const s=e.target.dataset.st;if(s){stGo(+s);return}const t=e.target.closest('[data-tm]');if(!t)return;trSel=+t.dataset.tm;trend()});
 /* 이번 달 고정지출 합계를 달별로 적어 둠 (지난 달 값은 그대로 남음) */
 function histSnap(){S.hist=S.hist||{};const k=mk(Y,M),v=fxMon(ymI(Y,M));if(!S.hist[k]||S.hist[k].fx!==v){S.hist[k]={fx:v};persist()}}
 
 let mode='date';
-$('mvAuto').addEventListener('click',e=>{if(e.target.id!=='mvTog')return;if(S.mvOff)delete S.mvOff;else S.mvOff=1;persist();fixedView();mvView();toast(S.mvOff?'옮길 돈 알림을 껐습니다':'옮기는 날이 되면 지출 탭에서 알려 드립니다');$('mvTog').focus({preventScroll:true})});
+$('mvAuto').addEventListener('click',e=>{if(e.target.id!=='mvTog')return;if(S.mvOff)delete S.mvOff;else S.mvOff=1;persist();fixedView();ntView();toast(S.mvOff?'옮길 돈 알림을 껐습니다':'옮기는 날이 되면 지출 탭에서 알려 드립니다');$('mvTog').focus({preventScroll:true})});
 const gOut=x=>Array.isArray(S.gx)?S.gx.includes(x.id):isLvx(x);
 function gRows(){$('gRowsB').innerHTML=fixed().filter(x=>!isTr(x)).map(x=>`<button type="button" class="gpk" data-gx="${x.id}" aria-pressed="${gOut(x)}"><span class="ck"></span><span class="gpn">${x.w?wS(x):x.d+'일'} ${esc(x.n)}</span><span class="num">${(x.w?(segF().find(o=>o.id===x.id)||{a:0}).a:x.a).toLocaleString('ko-KR')}</span></button>`).join('')||'<p class="note">등록된 고정지출이 없습니다</p>'}
 function fixedView(){effDays();fxForm();crView();
@@ -1627,7 +1666,7 @@ function annual(){const R0=RM[0],RE=RM[11],ym=r=>r.y+'년 '+r.m+'월';$('annTitl
    n=annNow(),p=proj(),dec=A().filter(x=>x.m===M&&!x.in),mi=n.got+n.sv+n.fi+n.xiL.reduce((s,x)=>s+x.a,0),mo=n.sp+n.xo+n.fo,xs=x=>`${axDay(x)}일 ${esc(x.n)} <small>별도</small>`,xw=x=>(x.d?axDay(x)+'일 ':'')+esc(x.n)+' <small>별도</small>',Q=n.Q,/* 기준일이 이번 달이면 그 뒤에 드나든 돈만 나오므로 제목에 밝힘 */af=n.has&&!n.past?'기준일 뒤에 ':'',/* 동그라미 번호: 나오는 줄 순서대로 */no=()=>'①②③④⑤'[ni++]+' ',wi=n.waitL.concat(n.xiW).reduce((s,x)=>s+x.a,0)+n.svLeft,wo=n.left+n.xoW.reduce((s,x)=>s+x.a,0),bl=(n.by===Y?'':n.by+'년 ')+n.bm+'월 1일';
   let ni=0;$('annualBox').innerHTML=`<div class="sub">지금 ${esc(annBk())} 잔액 (자동 계산)${HB('ann')}</div><div class="big num${n.now<0?' minus':''}">${won(n.now)}</div>`+
    HP('ann',`<ul><li>${n.has?`초기설정 탭의 계좌 목록에 넣은 '시작 시 통장에 있던 돈'에, ${balFrom()} 들어온 돈을 더하고 나간 돈을 뺀 금액입니다.`:`${n.base?'예전에 넣으신 앱 설치 전 잔액에':'0원에서'} ${bl}부터 드나든 돈으로 계산합니다.`}</li><li><b>들어올 돈</b>은 '받음'을 누르면 지금 잔액에 더합니다.</li><li><b>나갈 돈</b>은 지출 탭에서 이 계좌로 결제한 기록에 계획 항목을 골라 적으면 뺍니다.</li><li>별도는 날짜가 되면 저절로 반영됩니다. 그대로 두셔도 ${M}월이 끝나면 계획대로 반영됩니다.</li></ul>`)+
-   (n.has?'':`<p class="sub" style="font-size:12px;margin:6px 0 10px"><a class="link" href="#edit">초기설정 탭</a> 계좌 목록에서 ${esc(AN())}에도 '시작 시 통장에 있던 돈'을 넣어 주세요.</p>`)+
+   (n.has?'':`<p class="sub" style="font-size:12px;margin:6px 0 10px"><a class="link" href="#edit" style="padding:0">초기설정 탭</a> 계좌 목록에서 ${esc(AN())}에도 '시작 시 통장에 있던 돈'을 넣어 주세요.</p>`)+
    li(no()+(n.has?`시작 시 통장에 있던 돈 <small>(${balDay()})</small>`:`앱 설치 전 잔액 <small>(${bl} 전)</small>`),won(n.base))+
    (n.has&&Q.L.length?`<div class="lnr"><button type="button" class="link" id="annPreBtn" aria-expanded="${annPreOn}">이미 들어 있는 ${n.bm}월 항목 (${Q.PR.length}개)</button></div>`+(annPreOn?`<p class="sub" style="font-size:12px;margin:0 0 4px">${balDay()}까지 이미 받았거나 낸 항목은 '포함'으로 바꿔 주세요. 시작 시 통장에 있던 돈에 들어 있으므로 다시 더하거나 빼지 않습니다.${Q.rec?` 그때까지 이 계좌로 쓴 기록 ${won(Q.rec)}은 자동으로 포함했습니다.`:''}</p>`+
      `<div class="anb">${Q.L.map(x=>{const on=Q.PR.includes(x);return`<div class="eln esub"><span>└ ${esc(x.n)} <small>${x.in?'수입':'지출'}</small></span><span class="anc"><button type="button" class="essb anr" data-anp="${x.id}" aria-pressed="${on}" aria-label="${esc(x.n)} 시작 시 통장에 있던 돈에 포함">${on?'포함':'아님'}</button></span><span class="num">${won(x.a)}</span></div>`}).join('')}</div>`:''):'')+
@@ -1679,7 +1718,7 @@ $('annNeed').addEventListener('click',e=>{if(e.target.id!=='annNeedGo')return;co
   /* 옮기는 돈을 직접 적으면 이 계좌 고정지출만큼 자동으로 보내던 돈이 없어지므로 그만큼 더해 둠(annSave) */
   const p=payTop(),F=S.fixed.filter(o=>envOf(o)===E.id),own=F.some(isTr)?0:Math.max(0,...RM.map(({y,m})=>F.reduce((s,o)=>s+mSum(o,ymI(y,m)),0)));fxOpen=true;cyNew('fx');fxForm();$('fxName').value='연간 목돈 모으기';$('fxDay').value=p?p.d:'';$('fxAmt').value=(r.n+own).toLocaleString('ko-KR');$('fxEnv').value=E.id;$('fxMv').value='1';if(S.pays.includes('이체'))$('fxPay').value='이체';if(S.ftypes.includes(TRT))$('fxType').value=TRT;envLab();syncChips();
   $('fxHead').scrollIntoView({block:'start'});toast(`${own?`이 계좌에서 나갈 고정지출 ${won(own)}까지 더해 `:'내용을 미리 '}넣어 두었습니다. '고정지출 항목으로 등록'을 누르면 반영됩니다`)},30)});
-const openM=new Set([M%12+1]);let curOpen=true;
+const openM=new Set([M%12+1]);let curOpen=false;
 /* 연간 수입 받음 표시, 실제 잔액과 맞추기 */
 $('annualBox').addEventListener('click',e=>{const t=e.target;
  if(t.dataset.anr){const k=mk(Y,M),L=annGot(),id=t.dataset.anr,on=L.includes(id);S.annIn={...S.annIn,[k]:on?L.filter(x=>x!==id):[...L,id]};
@@ -1718,12 +1757,13 @@ function drawChart(){const W=340,L=4,cw=(W-L*2)/12,D=chartData;if(!D.length)retu
  $('chart').innerHTML=h;const d=D.find(x=>x.m===chartSel)||D[0];
  $('chartDet').innerHTML=`<b>${d.m}월</b><span class="num plus">+${won(d.inc)}</span><span class="num minus">−${won(d.out)}</span><span class="num cbal">잔액 <b class="${d.bal<0?'minus':''}">${won(d.bal)}</b></span>`}
 $('chart').addEventListener('click',e=>{const r=e.target.closest('[data-cm]');if(r){chartSel=+r.dataset.cm;drawChart()}});
-/* 연간 탭에서 항목을 누르면 초기설정 탭의 같은 항목(또는 그 달 추가 줄)으로 이동해 바로 고칠 수 있게 함 */
+/* 연간 탭에서 항목이나 '○월 항목 고치기·추가'를 누르면 그 달 항목을 고치는 창이 그 자리에 열림(12.20-174). 고치면 뒤의 연간 탭 숫자도 바로 바뀜 */
+let apM=0,apId='';
+const annPop=()=>{if(popK==='an')morph($('popB'),`<div class="eg"><div class="items">${annEd(apM,apId)}</div></div>`)};
+function openAnn(m,id=''){apM=m;apId=id;openPop(m+'월 연간 항목','','months','an');annPop();const t=$('popB').querySelector('.epair.hi');if(t)t.scrollIntoView({block:'center'})}
 $('months').addEventListener('click',e=>{const sp=e.target.closest('[data-asp]');if(sp){openEd(sp.dataset.asp);return}
  const a=e.target.closest('[data-ago],[data-agx]'),mb=e.target.closest('[data-agm]');if(!a&&!mb)return;
- const gx=a&&a.dataset.agx,x=a&&(gx?S.annX:S.annual).find(x=>x.id===(gx||a.dataset.ago)),m=x?x.m:+mb.dataset.agm;am=m;location.hash='#edit';
- setTimeout(()=>{const box=document.querySelector(`#edit [data-am="${m}"]`);if(!box)return;const d=box.closest('details');d.open=true;
-  const t=x?document.querySelector(`#edit [data-${gx?'axn':'an'}="${x.id}"]`):document.querySelector(`#edit [data-nn="${m}"]`);(t||d).scrollIntoView({block:'center'});t&&t.focus({preventScroll:true})},30)});
+ const gx=a&&a.dataset.agx,x=a&&(gx?S.annX:S.annual).find(x=>x.id===(gx||a.dataset.ago));if(x)openAnn(x.m,x.id);else if(mb)openAnn(+mb.dataset.agm)});
 $('months').addEventListener('toggle',e=>{if(e.target.dataset.cur){curOpen=e.target.open;return}const m=+e.target.dataset.m;if(m)e.target.open?openM.add(m):openM.delete(m)},true);
 
 /* 금액 입력 화면 */
@@ -1783,18 +1823,47 @@ function perSet(o){const C=CP(),now=C.t===segNow(),sg=x=>segOf(yI(x.ef),mI(x.ef)
  persist();renderAll();toast(perOn()?`이번 기간은 ${pNm()}입니다`:'매월 1일부터 말일까지로 계산합니다')}
 $('edit').addEventListener('change',e=>{const k={perD:'d',perE:'d',perN:'n',perF:'f'}[e.target.id];if(k)perSet({[k]:+e.target.value})});
 $('edit').addEventListener('click',e=>{const k=e.target.dataset.pert;if(k===undefined)return;const x=S.income.find(x=>x.id===k);perSet(!x?{d:1,n:1}:x.ev>1?{d:x.d,n:x.ev,f:x.ef}:{d:x.d})});
+/* 화면을 통째로 갈지 않고 달라진 곳만 고침(12.20-174): 금액을 고치고 다음 칸을 바로 눌러도 칸과 자판이 그대로 있음. 펼쳐 둔 칸(details)도 그대로.
+   data-r(항목 번호)가 있는 줄은 같은 번호끼리 맞춰, 날짜를 바꿔 순서가 달라져도 다른 항목의 칸으로 바뀌지 않음. 적어 넣는 칸의 값은 새 화면의 값으로 맞춤 */
+function morph(a,h){const t=document.createElement('template');t.innerHTML=h;morphIn(a,t.content)}
+function morphIn(a,b){const K=new Map(),key=n=>n.dataset&&n.dataset.r,same=(x,y)=>x&&x.nodeName===y.nodeName&&x.id===y.id;
+ [...a.children].forEach(c=>{if(key(c))K.set(key(c),c)});let cur=a.firstChild;const nx=n=>{while(n&&key(n))n=n.nextSibling;return n};let fr=nx(cur);
+ [...b.childNodes].forEach(y=>{const k=key(y);let x=k?K.get(k):fr;
+  if(k)K.delete(k);else if(x&&!same(x,y)){let z=x;while(z&&!same(z,y))z=nx(z.nextSibling);x=z}
+  if(!x||!same(x,y)){a.insertBefore(y,cur);return}
+  if(!k)fr=nx(x.nextSibling);if(x===cur)cur=cur.nextSibling;else a.insertBefore(x,cur);
+  if(x.nodeType!==1){if(x.data!==y.data)x.data=y.data;return}
+  const v=y.value,i=y.selectedIndex;
+  [...x.attributes].forEach(({name:n})=>{if(!y.hasAttribute(n)&&!(n==='open'&&x.nodeName==='DETAILS'))x.removeAttribute(n)});[...y.attributes].forEach(({name:n,value:w})=>{if(x.getAttribute(n)!==w)x.setAttribute(n,w)});
+  morphIn(x,y);
+  if(x.nodeName==='SELECT'){if(x.selectedIndex!==i)x.selectedIndex=i}else if(x.nodeName==='INPUT'&&x.value!==v)x.value=v});
+ while(cur){const n=cur.nextSibling;cur.remove();cur=n}}
+const delB=(k,n)=>`<button type="button" class="del" data-rm="${k}" aria-label="${esc(n)} 삭제">×</button>`;
+/* 한 달(m)의 연간 항목을 고치는 칸: 초기설정의 '연간 항목'과 연간 탭에서 여는 창(annPop)이 함께 씀. hi = 색으로 밝힐 항목 */
+function annEd(m,hi){const lim=ymI(Y,M)-11,ay=axY(m),yt=x=>x.y===ay?'':x.y+'년 ',cl=x=>x.id===hi?' hi':'',
+  /* 별도: 직접 넣은 것과 지출 탭에서 넘어온 기록(최근 12개월과 앞으로) */
+  X=S.annX.filter(x=>x.m===m&&ymI(x.y,x.m)>=lim).sort((p,q)=>p.y-q.y||axDay(p)-axDay(q)),XS=spends.filter(x=>x.m===m&&!x.p&&ymI(x.y,x.m)>=lim&&isAnn(x)&&!annPlanOf(x)).sort((p,q)=>p.y-q.y||p.d-q.d),dup=x=>!x.in&&x.a&&XS.some(q=>q.y===x.y&&q.a===x.a);
+ return`<div class="axh mh">${m}월 <small>해마다 되풀이</small></div><div class="esort" data-am="${m}">`+
+  A().filter(x=>x.m===m).map(x=>`<div class="epair${cl(x)}" data-r="${x.id}"><div class="er"><input class="memo cin" data-an="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="연간 항목 이름" style="margin:0;flex:1"><button type="button" class="essb ${x.in?'aki':''}" data-ak="${x.id}" aria-label="${esc(x.n)} 수입·지출 바꾸기">${x.in?'수입':'지출'}</button><span class="hdl" aria-hidden="true">≡</span></div>
+   <div class="er esub"><select class="amon" data-amo="${x.id}" aria-label="${esc(x.n)} 월">${Array.from({length:12},(_,i)=>`<option value="${i+1}"${i+1===x.m?' selected':''}>${i+1}월</option>`).join('')}</select>${inp('annual.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annual.'+x.id,x.n)}</div></div>`).join('')+`</div><div class="er anew"><input class="memo" data-nn="${m}" placeholder="${m}월에 추가할 항목 이름" maxlength="20" autocomplete="off" style="margin:0;flex:1" aria-label="${m}월 새 항목 이름"><button type="button" class="essb" data-nk="${m}" data-v="0" aria-label="새 항목 수입·지출 바꾸기">지출</button></div>
+   <div class="er esub"><input class="ein num money" data-na="${m}" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="${m}월 새 항목 금액"><span class="won">원</span><button type="button" class="addc" data-nadd="${m}">추가</button></div>`+`<div class="axh">별도 <small>${ay}년 ${m}월에만</small></div>`+
+   XS.map(x=>`<button type="button" class="ai" data-asp="${esc(x.id)}" style="font-size:14px"><span>${yt(x)}${x.d}일 ${esc(x.t||x.c)} <span class="pill xt">지출 탭 기록</span></span><span class="num minus">−${won(x.a)}</span></button>`).join('')+
+   X.map(x=>`<div class="epair${cl(x)}" data-r="${x.id}"><div class="er"><input class="memo cin" data-axn="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="별도 항목 이름" style="margin:0;flex:1">${yt(x)?`<small class="sub">${x.y}년</small>`:''}<button type="button" class="essb ${x.in?'aki':''}" data-axk="${x.id}" aria-label="${esc(x.n)} 별도수입·별도지출 바꾸기">${x.in?'별도수입':'별도지출'}</button></div>
+   <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-k="axd.${x.id}" value="${x.d||''}" placeholder="일" aria-label="${esc(x.n)} 날짜"><span class="won">일</span>${inp('annX.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annX.'+x.id,x.n)}</div>${dup(x)?`<p class="note" style="margin:0 0 6px;color:var(--gold)">지출 탭에도 같은 금액의 별도지출이 있습니다. 같은 돈이면 두 번 빠지므로 여기서 지워 주세요.</p>`:''}</div>`).join('')+
+   `<div class="er anew"><input class="memo" data-xn="${m}" placeholder="${m}월에 추가할 별도 항목 이름" maxlength="20" autocomplete="off" style="margin:0;flex:1" aria-label="${m}월 새 별도 항목 이름"><button type="button" class="essb" data-xk="${m}" data-v="0" aria-label="새 별도 항목 별도수입·별도지출 바꾸기">별도지출</button></div>
+   <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-xd="${m}" placeholder="일" aria-label="${m}월 새 별도 항목 날짜"><span class="won">일</span><input class="ein num money" data-xa="${m}" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="${m}월 새 별도 항목 금액"><span class="won">원</span><button type="button" class="addc" data-xadd="${m}">추가</button></div>
+   <p class="note" style="margin:6px 0 4px">이름과 금액을 눌러 고치고, 월 칸에서 다른 월로 옮깁니다. ≡ 를 끌어 순서를 바꿉니다. ${m===M?'별도의 날짜를 비우면 오늘로 적습니다.':'별도의 날짜를 비우면 말일로 봅니다.'}</p>`}
 function editView(){incHero();
  const row=(lab,k,v,extra='',del='')=>`<div class="er"><span class="el">${lab}</span>${extra}${inp(k,v,lab.replace(/<[^>]+>/g,''))}<span class="won">원</span>${del}</div>`;
- const delB=(k,n)=>`<button type="button" class="del" data-rm="${k}" aria-label="${esc(n)} 삭제">×</button>`;
  const r=incFor(ey,em),X=incX(ey,em),cur=ey===Y?incFor(Y,M):null,T=ymI(ey,em);
  let h=`<div class="card" style="margin-bottom:10px"><div class="mnav" style="margin:0 0 6px"><button type="button" class="del" data-em="-1" aria-label="이전 월">‹</button><h3 style="margin:0;color:var(--ink)">${ey}년 ${em}월 수입</h3><button type="button" class="del" data-em="1" aria-label="다음 월">›</button></div>
   <p class="note" style="margin:4px 0 6px">${r.own?'입력한 금액입니다.':`아직 입력하지 않은 월이라 ${r.from?r.from.split('-')[1]+'월':'기본'} 금액을 보여 드립니다. 칸을 고치시면 ${em}월 금액으로 저장됩니다.`}</p>${perInc(ymI(ey,em))}
-  <div class="items" style="padding:0">`+(incEd?`<div data-inc="1">`+incAll(ey,em).map(x=>`<div class="epair"><div class="er"><input class="memo cin" data-in="${x.id}" value="${esc(x.n)}" maxlength="14" aria-label="수입 항목 이름" style="margin:0;flex:1"><span class="hdl" aria-hidden="true">≡</span></div>
+  <div class="items" style="padding:0">`+(incEd?`<div data-inc="1">`+incAll(ey,em).map(x=>`<div class="epair" data-r="${x.id}"><div class="er"><input class="memo cin" data-in="${x.id}" value="${esc(x.n)}" maxlength="14" aria-label="수입 항목 이름" style="margin:0;flex:1"><span class="hdl" aria-hidden="true">≡</span></div>
    <div class="er esub">${incDay('iday.'+x.id,x)}${inp('incm.'+x.id,r.v[x.id]||0,x.n)}<span class="won">원</span><button type="button" class="del" data-ird="${x.id}" aria-label="${esc(x.n)} 삭제">×</button></div>${incEv(x,'data-iev="'+x.id+'"','data-ief="'+x.id+'"',evAt(x,T))}</div>`).join('')+`</div>
    <p class="note" style="margin:4px 0 6px">이름을 눌러 바꾸고, ≡ 를 끌어 순서를 바꿉니다. ×를 두 번 누르면 ${em}월부터 빠지고, 이전 월 기록은 남습니다.</p>`
-   :incAll(ey,em).map(x=>{const e=evAt(x,T),nm=`<span class="el">${incNm(x.n)}${e.ev>1?`<small>${evN(e.ev)}</small>`:''}</span>`;let t=T+1;if(!occ(x,T)){while(!occ(x,t))t++;return`<div class="er inr"><div class="inl off">${nm}<span class="sub">이 월에는 없음 · 다음 ${mI(t)}월</span></div></div>`}
-    return`<div class="er inr"><div class="inl">${nm}${incDay('iday.'+x.id,x)}${inp('incm.'+x.id,r.v[x.id]||0,x.n)}<span class="won">원</span></div>${incSel(x,`data-ie="${x.id}"`)}</div>`}).join(''))+
-   (X.length?`<div class="ixh"><span>별도수입 (${em}월만)</span><span class="num">${won(incXSum(ey,em))}</span></div>`+X.map(x=>`<div class="epair"><div class="er"><input class="memo cin" data-ixn="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="별도수입 이름" style="margin:0;flex:1">${incSel(x,`data-ixe="${x.id}"`)}</div>
+   :incAll(ey,em).map(x=>{const e=evAt(x,T),nm=`<span class="el">${incNm(x.n)}${e.ev>1?`<small>${evN(e.ev)}</small>`:''}</span>`;let t=T+1;if(!occ(x,T)){while(!occ(x,t))t++;return`<div class="er inr" data-r="${x.id}"><div class="inl off">${nm}<span class="sub">이 월에는 없음 · 다음 ${mI(t)}월</span></div></div>`}
+    return`<div class="er inr" data-r="${x.id}"><div class="inl">${nm}${incDay('iday.'+x.id,x)}${inp('incm.'+x.id,r.v[x.id]||0,x.n)}<span class="won">원</span></div>${incSel(x,`data-ie="${x.id}"`)}</div>`}).join(''))+
+   (X.length?`<div class="ixh"><span>별도수입 (${em}월만)</span><span class="num">${won(incXSum(ey,em))}</span></div>`+X.map(x=>`<div class="epair" data-r="${x.id}"><div class="er"><input class="memo cin" data-ixn="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="별도수입 이름" style="margin:0;flex:1">${incSel(x,`data-ixe="${x.id}"`)}</div>
    <div class="er esub">${incDay('xday.'+x.id,x)}${inp('incX.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('incX.'+x.id,x.n)}</div></div>`).join(''):'')+`</div>
   <div class="fslinks"><button type="button" class="link" id="incAddBtn" aria-expanded="${!!incNew}">${incNew?'추가 닫기':'수입 항목 추가'}</button><button type="button" class="link" id="incEdBtn" aria-expanded="${incEd}">${incEd?'편집 닫기':'항목 편집'}</button></div>`+gapNote()+
   (incNew?`<div class="incf"><div class="seg" role="group" aria-label="수입 종류"><button type="button" data-ixk="m" aria-pressed="${incNew.k==='m'}">계속 들어오는 수입</button><button type="button" data-ixk="x" aria-pressed="${incNew.k==='x'}">${em}월만 (별도)</button></div>
@@ -1803,13 +1872,13 @@ function editView(){incHero();
    <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-ixf="d" value="${esc(incNew.d)}" placeholder="일" aria-label="새 수입 들어오는 날"><span class="won">일</span><input class="ein num money" type="text" inputmode="numeric" autocomplete="off" data-ixf="a" value="${esc(incNew.a)}" placeholder="금액" aria-label="새 수입 금액"><span class="won">원</span><button type="button" class="addc" id="incAdd">추가</button></div>
    <p class="note" style="margin:4px 0 6px">${incNew.k==='m'?`${+incNew.ev>1?`${efNm(+incNew.ev,+incNew.ef)}마다`:`${em}월부터 매월`} 수입에 들어갑니다. 월마다 금액은 따로 고칠 수 있습니다.${+incNew.ev>1?' 연간 탭에 이미 적은 수입이면 여기에는 적지 마세요.':''}`:`${ey}년 ${em}월 수입에만 더하고 다음 월로 이어지지 않습니다.`}</p></div>`:'')+`
   <div class="row tag" style="margin-top:8px"><span>${ey}년 입력한 월 합계</span><span class="num" id="incYs">${won(incYear(ey))}</span></div>${cur&&!cur.own?`<p class="note" style="margin:2px 0 0">${M}월은 아직 입력 전이라 ${cur.from?cur.from.split('-')[1]+'월':'기본'} 금액으로 더했습니다.</p>`:''}</div>`;
- h+=perHtml()+`<details class="eg"><summary><span class="m" style="width:auto">계좌 목록<br><small>역할 · 시작 시 통장에 있던 돈</small></span>${HB('env')}<span class="io"></span><span class="num sub">${envs().length}개</span></summary><div class="items">`+HP('env',`<ul><li><b>역할</b>을 고르면 돈이 나뉘는 방법이 정해집니다. 맨 아래 '용어 설명'에 뜻이 있습니다.</li><li><b>기준일 · 시각</b>과 그때의 실제 잔액을 '시작 시 통장에 있던 돈'에 넣으면, 그 뒤로 드나든 돈을 자동으로 더하고 뺍니다. 시각을 비우면 그날 하루 전체가 들어 있는 것으로 봅니다.</li><li><b>지금 잔액</b>은 통계 탭 '계좌별 돈 흐름'에서 계좌를 누르면 나오고, ${esc(eun(AN()))} 연간 탭 맨 위에 나옵니다.</li><li><b>계좌 금액</b>은 고정지출 탭에서 그 계좌를 고른 항목으로 자동 계산됩니다.</li></ul>`)+
+ h+=perHtml()+`<details class="eg"><summary><span class="m" style="width:auto">계좌 목록<br><small>역할 · 시작 시 통장에 있던 돈</small></span>${HB('env')}<span class="io"></span><span class="num sub">${envs().length}개</span></summary><div class="items">`+HP('env',`<ul><li><b>역할</b>을 고르면 돈이 나뉘는 방법이 정해집니다. 맨 아래 '용어 설명'에 뜻이 있습니다.</li><li><b>기준일 · 시각</b>과 그때의 실제 잔액을 '시작 시 통장에 있던 돈'에 넣으면, 그 뒤로 드나든 돈을 자동으로 더하고 뺍니다. 시각을 비우면 그날 하루 전체가 들어 있는 것으로 봅니다.</li><li><b>지금 잔액</b>은 통계 탭 '계좌별 돈 흐름'에서 '지금 잔액'을 누르면 모든 계좌가 한 표로 나옵니다. ${esc(eun(AN()))} 연간 탭 맨 위에도 나옵니다.</li><li><b>계좌 금액</b>은 고정지출 탭에서 그 계좌를 고른 항목으로 자동 계산됩니다.</li></ul>`)+
   `<div class="er ebd"><div class="ebt"><b>시작 시 통장에 있던 돈의 기준일 · 시각</b><small>모든 계좌에 함께 적용</small></div><input class="memo" id="balD" type="date" value="${S.bal?S.bal.d:todayStr()}" max="${todayStr()}" aria-label="시작 시 통장에 있던 돈 기준일"><input class="memo" id="balT" type="time" value="${S.bal?S.bal.t||'':nowHM()}" aria-label="시작 시 통장에 있던 돈 기준 시각"></div>
   <p class="note" style="margin:0 0 6px">이 날짜와 시각의 실제 잔액을 계좌마다 넣어 주세요. 기준일을 바꾸시면 금액도 그때 잔액으로 고쳐 주세요.${salEnv()?'':' <b style="color:var(--gold)">역할이 \'급여 계좌\'인 계좌가 있어야 잔액을 계산합니다.</b>'}</p><div id="balDayBox">${balDayHtml()}</div>`+
   `<div class="esort">`+envs().map(e=>{const own=S.envs.find(x=>x.id===e.id),del=true;
    const how=e.k==='rest'||e.k==='allow'?'수입 − 다른 계좌':dirSum(e.id)?'들어올 돈':isSalE(e)?'이 계좌 고정지출':e.k==='annual'?'매달 모으는 돈':S.fixed.some(x=>envOf(x)===e.id&&isTr(x))?'옮겨 받는 돈':'고정지출 합계';
    const amt=`<span class="eamt"><span class="num ecalc ${e.a<0?'minus':''}">${won(e.a)}</span><small>${how}</small></span>`;
-   return`<div class="epair"><div class="er"><b class="edot" style="background:${e.c}"></b><input class="memo cin" data-en="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="계좌 이름" style="margin:0;flex:1"><span class="hdl" aria-hidden="true">≡</span></div>
+   return`<div class="epair" data-r="${e.id}"><div class="er"><b class="edot" style="background:${e.c}"></b><input class="memo cin" data-en="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="계좌 이름" style="margin:0;flex:1"><span class="hdl" aria-hidden="true">≡</span></div>
    <div class="er esub">${roleSel(e)}${amt}${del?delB('envs.'+e.id,e.n):''}</div>
    <div class="er esub ebl"><span>시작 시 통장에 있던 돈 <small class="balDl">(${balDay()})</small></span><input class="ein num money" type="text" inputmode="numeric" autocomplete="off" data-k="bal.${e.id}" value="${balHas(e.id)?S.bal.a[e.id].toLocaleString('ko-KR'):''}" placeholder="안 넣음" aria-label="${esc(e.n)} 시작 시 통장에 있던 돈"><span class="won">원</span><i></i></div></div>`}).join('')+`</div>
   <div class="er"><input class="memo" id="envNewN" placeholder="새 계좌 이름 (예: 지역화폐 계좌)" maxlength="14" autocomplete="off" style="margin:0;flex:1"></div>
@@ -1824,27 +1893,13 @@ function editView(){incHero();
    <dt>연간목돈계좌</dt><dd>명절 수당·성과급처럼 1년에 몇 번 들어오는 돈을 모아 세금·명절·생일 등 연간 지출을 내는 계좌입니다. 지금 잔액과 앞으로 12개월 예상은 연간 탭에서 보며, 하나만 정할 수 있습니다.</dd></dl></details>`+
   `</div></details>`;
  h+=`<details class="eg"><summary><span class="m" style="width:auto">고정지출<br><small>날짜 · 금액</small></span>${HB('fx')}<span class="io"></span><span class="num sub">${won(fixTotal())}</span></summary><div class="items">${HP('fx',`<ol><li>고정지출 탭에서 고정지출 목록을 먼저 생성해야 합니다.</li><li>초기설정의 고정지출은 고정지출 탭의 목록이 자동으로 보여지고, 여기서는 쉽게 수정 가능합니다.</li>${S.fixed.some(x=>x.w)?'<li>매일·매주 나가는 항목은 한 번 금액을 고칩니다. 오늘부터 바뀌고 지난 날은 그대로입니다. 요일은 왼쪽 버튼을 눌러 고칩니다.</li>':''}</ol>`)}`+(S.fixed.length?'':'<p class="note" style="margin:0 0 6px">고정지출 탭에서 먼저 등록해 주세요.</p>')+
-  fixed().map(x=>`<div class="er fxe"><span class="el">${esc(x.n)}<small>${esc(x.t)}${x.w?' · 한 번 금액':x.ev>1?` · ${evN(x.ev)} (${efNm(x.ev,x.ef)})`:''}${EFF[x.id]?` · ${fd(x)}일에 옮김`:''}</small></span><span class="fxi">${x.w?`<button type="button" class="essb fwb" data-fw="${x.id}" aria-label="${esc(x.n)} ${wN(x)}, 주기 고치기">${wS(x)}</button>`:`<input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-k="fday.${x.id}" value="${x.d}" aria-label="${esc(x.n)} 날짜"><span class="won">일</span>`}${inp('fixed.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('fixed.'+x.id,x.n)}</span></div>`).join('')+`</div></details>`;
+  fixed().map(x=>`<div class="er fxe" data-r="${x.id}"><span class="el">${esc(x.n)}<small>${esc(x.t)}${x.w?' · 한 번 금액':x.ev>1?` · ${evN(x.ev)} (${efNm(x.ev,x.ef)})`:''}${EFF[x.id]?` · ${fd(x)}일에 옮김`:''}</small></span><span class="fxi">${x.w?`<button type="button" class="essb fwb" data-fw="${x.id}" aria-label="${esc(x.n)} ${wN(x)}, 주기 고치기">${wS(x)}</button>`:`<input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-k="fday.${x.id}" value="${x.d}" aria-label="${esc(x.n)} 날짜"><span class="won">일</span>`}${inp('fixed.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('fixed.'+x.id,x.n)}</span></div>`).join('')+`</div></details>`;
  /* 연간 항목: 월을 고르면(am) 그 월의 항목만 보임. 단추의 작은 숫자는 그 월 항목 수 */
- {const m=am,lim=ymI(Y,M)-11,cnt=k=>[A().filter(x=>x.m===k).length,S.annX.filter(x=>x.m===k&&ymI(x.y,x.m)>=lim).length+spends.filter(x=>x.m===k&&!x.p&&ymI(x.y,x.m)>=lim&&isAnn(x)&&!annPlanOf(x)).length],
-  it=A().filter(x=>x.m===m),ay=axY(m),yt=x=>x.y===ay?'':x.y+'년 ',/* 별도: 직접 넣은 것과 지출 탭에서 넘어온 기록(최근 12개월과 앞으로) */
-   X=S.annX.filter(x=>x.m===m&&ymI(x.y,x.m)>=lim).sort((p,q)=>p.y-q.y||axDay(p)-axDay(q)),XS=spends.filter(x=>x.m===m&&!x.p&&ymI(x.y,x.m)>=lim&&isAnn(x)&&!annPlanOf(x)).sort((p,q)=>p.y-q.y||p.d-q.d),dup=x=>!x.in&&x.a&&XS.some(q=>q.y===x.y&&q.a===x.a);
+ {const m=am,lim=ymI(Y,M)-11,cnt=k=>[A().filter(x=>x.m===k).length,S.annX.filter(x=>x.m===k&&ymI(x.y,x.m)>=lim).length+spends.filter(x=>x.m===k&&!x.p&&ymI(x.y,x.m)>=lim&&isAnn(x)&&!annPlanOf(x)).length];
   h+=`<details class="eg annd"><summary><span class="m" style="width:auto">연간 항목<br><small>명절 · 세금 · 보너스</small></span>${HB('ann2')}<span class="io"></span><span class="num sub">${A().length}개</span></summary><div class="items">`+
    HP('ann2',`<ul><li>1년에 한두 번 들어오거나 나가는 돈을 그 월에 적어 둡니다. 해마다 같은 월에 되풀이됩니다.</li><li><b>별도</b>는 그해 그 월에만 들어갑니다.</li><li>지출 탭에서 ${esc(ro(AN()))} 결제한 기록은 자동으로 별도지출이 되므로 여기에 다시 적지 않으셔도 됩니다.</li></ul>`)+
-   `<div class="mpk" role="group" aria-label="월 고르기">${Array.from({length:12},(_,i)=>{const[a,x]=cnt(i+1);return`<button type="button" data-mp="${i+1}" aria-pressed="${i+1===m}" aria-label="${i+1}월, ${a+x?a+x+'개':'없음'}">${i+1}월<small>${a+x||'·'}</small></button>`}).join('')}</div><div class="axh mh">${m}월 <small>해마다 되풀이</small></div><div class="esort" data-am="${m}">`+
-  it.map(x=>`<div class="epair"><div class="er"><input class="memo cin" data-an="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="연간 항목 이름" style="margin:0;flex:1"><button type="button" class="essb ${x.in?'aki':''}" data-ak="${x.id}" aria-label="${esc(x.n)} 수입·지출 바꾸기">${x.in?'수입':'지출'}</button><span class="hdl" aria-hidden="true">≡</span></div>
-   <div class="er esub"><select class="amon" data-amo="${x.id}" aria-label="${esc(x.n)} 월">${Array.from({length:12},(_,i)=>`<option value="${i+1}"${i+1===x.m?' selected':''}>${i+1}월</option>`).join('')}</select>${inp('annual.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annual.'+x.id,x.n)}</div></div>`).join('')+`</div><div class="er anew"><input class="memo" data-nn="${m}" placeholder="${m}월에 추가할 항목 이름" maxlength="20" autocomplete="off" style="margin:0;flex:1" aria-label="${m}월 새 항목 이름"><button type="button" class="essb" data-nk="${m}" data-v="0" aria-label="새 항목 수입·지출 바꾸기">지출</button></div>
-   <div class="er esub"><input class="ein num money" data-na="${m}" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="${m}월 새 항목 금액"><span class="won">원</span><button type="button" class="addc" data-nadd="${m}">추가</button></div>`+`<div class="axh">별도 <small>${ay}년 ${m}월에만</small></div>`+
-   XS.map(x=>`<button type="button" class="ai" data-asp="${esc(x.id)}" style="font-size:14px"><span>${yt(x)}${x.d}일 ${esc(x.t||x.c)} <span class="pill xt">지출 탭 기록</span></span><span class="num minus">−${won(x.a)}</span></button>`).join('')+
-   X.map(x=>`<div class="epair"><div class="er"><input class="memo cin" data-axn="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="별도 항목 이름" style="margin:0;flex:1">${yt(x)?`<small class="sub">${x.y}년</small>`:''}<button type="button" class="essb ${x.in?'aki':''}" data-axk="${x.id}" aria-label="${esc(x.n)} 별도수입·별도지출 바꾸기">${x.in?'별도수입':'별도지출'}</button></div>
-   <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-k="axd.${x.id}" value="${x.d||''}" placeholder="일" aria-label="${esc(x.n)} 날짜"><span class="won">일</span>${inp('annX.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annX.'+x.id,x.n)}</div>${dup(x)?`<p class="note" style="margin:0 0 6px;color:var(--gold)">지출 탭에도 같은 금액의 별도지출이 있습니다. 같은 돈이면 두 번 빠지므로 여기서 지워 주세요.</p>`:''}</div>`).join('')+
-   `<div class="er anew"><input class="memo" data-xn="${m}" placeholder="${m}월에 추가할 별도 항목 이름" maxlength="20" autocomplete="off" style="margin:0;flex:1" aria-label="${m}월 새 별도 항목 이름"><button type="button" class="essb" data-xk="${m}" data-v="0" aria-label="새 별도 항목 별도수입·별도지출 바꾸기">별도지출</button></div>
-   <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-xd="${m}" placeholder="일" aria-label="${m}월 새 별도 항목 날짜"><span class="won">일</span><input class="ein num money" data-xa="${m}" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="${m}월 새 별도 항목 금액"><span class="won">원</span><button type="button" class="addc" data-xadd="${m}">추가</button></div>
-   <p class="note" style="margin:6px 0 4px">이름과 금액을 눌러 고치고, 월 칸에서 다른 월로 옮깁니다. ≡ 를 끌어 순서를 바꿉니다. ${m===M?'별도의 날짜를 비우면 오늘로 적습니다.':'별도의 날짜를 비우면 말일로 봅니다.'}</p></div></details>`}
- const open=[...document.querySelectorAll('#edit details')].map(d=>d.open);
- $('edit').innerHTML=h;
- if(open.length)document.querySelectorAll('#edit details').forEach((d,i)=>{if(open[i]!==undefined)d.open=open[i]});
- fitFxe();
+   `<div class="mpk" role="group" aria-label="월 고르기">${Array.from({length:12},(_,i)=>{const[a,x]=cnt(i+1);return`<button type="button" data-mp="${i+1}" aria-pressed="${i+1===m}" aria-label="${i+1}월, ${a+x?a+x+'개':'없음'}">${i+1}월<small>${a+x||'·'}</small></button>`}).join('')}</div>`+annEd(m)+'</div></details>'}
+ morph($('edit'),h);fitFxe();
 }
 /* 월간수입 고정지출: 제목이 길어 (일·원) 칸이 다음 줄로 넘어간 줄은 'two' — 분류를 제목 옆에 작게 붙여 두 줄(제목 / 입력칸)로 */
 function fitFxe(){document.querySelectorAll('#edit .fxe').forEach(r=>{r.classList.remove('two','sm');if(!r.offsetWidth)return;const el=r.querySelector('.el'),fi=r.querySelector('.fxi'),two=()=>fi.getBoundingClientRect().top>=el.getBoundingClientRect().bottom-2;if(two()){r.classList.add('sm');if(two()){r.classList.remove('sm');r.classList.add('two')}}})}
@@ -1895,11 +1950,19 @@ $('edit').addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if
 $('edit').addEventListener('focusout',e=>{if(e.target.id!=='balT'||!S.bal||!S.bal.t||S.bal.d!==todayStr()||S.bal.t<=nowHM())return;S.bal.t=nowHM();e.target.value=S.bal.t;balMoved();toast('앞으로의 시각이라 지금 시각으로 맞췄습니다')});
 $('edit').addEventListener('click',e=>{const k=e.target.dataset.bdp;if(e.target.id==='balDayBtn'){balDayOn=!balDayOn;$('balDayBox').innerHTML=balDayHtml();return}if(!k)return;
  const x=balDayList().find(x=>x.key===k);if(!x)return;const P=S.bal.pre=S.bal.pre||{};P[S.bal.d]={...P[S.bal.d],[k]:x.on?0:1};balMoved();toast(x.on?'시작 시 통장에 있던 돈에 들어 있지 않은 것으로 봅니다':'시작 시 통장에 있던 돈에 포함했습니다')});
-/* 금액은 칸에 숫자를 누르는 즉시 저장 (아이폰에서 칸을 벗어나지 않고 탭을 옮겨도 사라지지 않게) */
-let liveT=0;
-$('edit').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,kVal(e.target));persist();
+/* 이미 적힌 금액이나 날짜 칸을 누르면 숫자 전체가 골라져, 지우지 않고 바로 새 숫자를 칠 수 있음(12.20-174). 한 번 더 누르면 원하는 자리로 감.
+   아이폰은 누른 뒤에 커서 자리를 다시 잡으므로 누르기가 끝날 때(click) 한 번 더 고름 */
+let selEl=null;const selAll=t=>{if(document.activeElement===t)try{t.select()}catch(_){}};
+document.addEventListener('focusin',e=>{const t=e.target;selEl=t.matches('input.ein,#fsAmt,#fsDay,#edAmt,[data-pk=a]')&&t.value?t:null;if(selEl)setTimeout(selAll,0,t)});
+document.addEventListener('click',e=>{if(selEl&&e.target===selEl)selAll(selEl);selEl=null},true);
+/* 금액은 칸에 숫자를 누르는 즉시 저장 (아이폰에서 칸을 벗어나지 않고 탭을 옮겨도 사라지지 않게). edU = 칸에 들어설 때 모습(잘못 고쳤을 때 되돌리기) */
+let liveT=0,edU=null;
+/* 연간 항목 칸은 초기설정과 연간 탭의 창 두 곳에 나오므로 처리도 두 곳에 함께 붙임. 새 항목 칸은 누른 곳(e.currentTarget) 안에서 찾음 */
+const onE=(t,h)=>['edit','popB'].forEach(i=>$(i).addEventListener(t,h));
+onE('focusin',e=>{if(e.target.dataset.k)edU=snap()});
+onE('input',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,kVal(e.target));persist();
  incHero();clearTimeout(liveT);liveT=setTimeout(()=>{spendView();month();fixedView();annual()},250)});
-$('edit').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,kVal(e.target));persist();renderAll();toast('저장했습니다')});
+onE('change',e=>{const k=e.target.dataset.k;if(!k)return;setVal(k,kVal(e.target));persist();renderAll();toast('저장했습니다',edU&&undoTo(edU));edU=snap()});
 $('edit').addEventListener('click',e=>{const b=e.target.closest('[data-fw]');if(b)openFs(b.dataset.fw)});
 $('edit').addEventListener('change',e=>{const id=e.target.dataset.ek;if(!id)return;const en=envById(id),k=e.target.value;if(!en)return;
  /* 급여·수시지출·연간목돈계좌는 하나씩: 다른 계좌가 맡고 있었으면 그 계좌는 일반 계좌로 */
@@ -1944,29 +2007,29 @@ $('edit').addEventListener('change',e=>{const id=e.target.dataset.in||e.target.d
  if(!nw||nw===x.n){e.target.value=x.n;return}if(mo&&incAll(ey,em).some(o=>o!==x&&o.n===nw)){e.target.value=x.n;toast('이미 있는 항목입니다');return}
  x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
 /* 연간 항목 편집: 이름·수입/지출·달, 달마다 바로 추가 */
-$('edit').addEventListener('click',e=>{const b=e.target.closest('[data-nk]');if(!b)return;const v=b.dataset.v==='1'?'0':'1';b.dataset.v=v;b.textContent=v==='1'?'수입':'지출';b.classList.toggle('aki',v==='1')});
-$('edit').addEventListener('click',e=>{const m=e.target.dataset.nadd;if(!m)return;const ni=document.querySelector(`[data-nn="${m}"]`),n=ni.value.trim(),a=digits(document.querySelector(`[data-na="${m}"]`).value),k=document.querySelector(`[data-nk="${m}"]`).dataset.v==='1'?1:0;
+onE('click',e=>{const b=e.target.closest('[data-nk]');if(!b)return;const v=b.dataset.v==='1'?'0':'1';b.dataset.v=v;b.textContent=v==='1'?'수입':'지출';b.classList.toggle('aki',v==='1')});
+onE('click',e=>{const m=e.target.dataset.nadd;if(!m)return;const q=k=>e.currentTarget.querySelector(`[data-${k}="${m}"]`),ni=q('nn'),n=ni.value.trim(),a=digits(q('na').value),k=q('nk').dataset.v==='1'?1:0;
  if(!n){toast('항목 이름을 넣어 주세요');ni.focus();return}
  S.annual.push({id:nid('a'),m:+m,n,a,in:k});S.annual.sort((x,y)=>x.m-y.m);persist();renderAll();toast(m+'월에 '+n+' 항목을 추가했습니다')});
 /* 연간 별도: 추가, 이름, 종류. 지출 탭에서 넘어온 기록은 누르면 기록 수정 창 */
-$('edit').addEventListener('click',e=>{const b=e.target.closest('[data-xk],[data-axk],[data-xadd],[data-asp]');if(!b)return;
- if(b.dataset.asp){openEd(b.dataset.asp);return}
+onE('click',e=>{const b=e.target.closest('[data-xk],[data-axk],[data-xadd],[data-asp]');if(!b)return;
+ if(b.dataset.asp){closePop();openEd(b.dataset.asp);return}
  if(b.dataset.xk){const v=b.dataset.v==='1'?'0':'1';b.dataset.v=v;b.textContent=v==='1'?'별도수입':'별도지출';b.classList.toggle('aki',v==='1');return}
  if(b.dataset.axk){const x=S.annX.find(x=>x.id===b.dataset.axk);if(!x)return;x.in=x.in?0:1;persist();renderAll();toast(x.n+' → '+(x.in?'별도수입':'별도지출'));return}
- const m=+b.dataset.xadd,q=k=>document.querySelector(`#edit [data-${k}="${m}"]`),n=q('xn').value.trim(),a=digits(q('xa').value),i=q('xk').dataset.v==='1'?1:0,y=axY(m),dv=digits(q('xd').value);
+ const m=+b.dataset.xadd,q=k=>e.currentTarget.querySelector(`[data-${k}="${m}"]`),n=q('xn').value.trim(),a=digits(q('xa').value),i=q('xk').dataset.v==='1'?1:0,y=axY(m),dv=digits(q('xd').value);
  if(!n){toast('항목 이름을 넣어 주세요');q('xn').focus();return}if(!a){toast('금액을 넣어 주세요');q('xa').focus();return}
  const x={id:nid('x'),y,m,d:dv?Math.min(31,dv):m===M&&y===Y?D:0,n,a,in:i};S.annX.push(x);persist();renderAll();
  toast(S.bal&&mkd(y,m,axDay(x))<=S.bal.d&&balHas(anId())&&!balAft(mkd(y,m,axDay(x)),'ax:'+x.id)?'추가했습니다. 기준일까지의 돈이라 시작 시 통장에 있던 돈에 든 것으로 봅니다':`${y}년 ${m}월 ${i?'별도수입':'별도지출'}에 추가했습니다`)});
-$('edit').addEventListener('change',e=>{const id=e.target.dataset.axn;if(!id)return;const x=S.annX.find(x=>x.id===id),nw=e.target.value.trim();if(!x)return;if(!nw||nw===x.n){e.target.value=x.n;return}x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
-$('edit').addEventListener('change',e=>{const id=e.target.dataset.an;if(!id)return;const x=S.annual.find(x=>x.id===id),nw=e.target.value.trim();if(!x)return;if(!nw){e.target.value=x.n;return}x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
-$('edit').addEventListener('change',e=>{const id=e.target.dataset.amo;if(!id)return;const i=S.annual.findIndex(x=>x.id===id);if(i<0)return;const[x]=S.annual.splice(i,1);x.m=+e.target.value;S.annual.push(x);S.annual.sort((a,b)=>a.m-b.m);persist();renderAll();toast(x.n+' → '+x.m+'월로 옮겼습니다')});
-$('edit').addEventListener('click',e=>{const id=e.target.dataset.ak;if(!id)return;const x=S.annual.find(x=>x.id===id);if(!x)return;x.in=x.in?0:1;persist();renderAll();toast(x.n+' → '+(x.in?'수입':'지출'))});
+onE('change',e=>{const id=e.target.dataset.axn;if(!id)return;const x=S.annX.find(x=>x.id===id),nw=e.target.value.trim();if(!x)return;if(!nw||nw===x.n){e.target.value=x.n;return}x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
+onE('change',e=>{const id=e.target.dataset.an;if(!id)return;const x=S.annual.find(x=>x.id===id),nw=e.target.value.trim();if(!x)return;if(!nw){e.target.value=x.n;return}x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
+onE('change',e=>{const id=e.target.dataset.amo;if(!id)return;const i=S.annual.findIndex(x=>x.id===id);if(i<0)return;const[x]=S.annual.splice(i,1);x.m=+e.target.value;S.annual.push(x);S.annual.sort((a,b)=>a.m-b.m);persist();renderAll();toast(x.n+' → '+x.m+'월로 옮겼습니다')});
+onE('click',e=>{const id=e.target.dataset.ak;if(!id)return;const x=S.annual.find(x=>x.id===id);if(!x)return;x.in=x.in?0:1;persist();renderAll();toast(x.n+' → '+(x.in?'수입':'지출'))});
 $('edit').addEventListener('click',e=>{if(e.target.id!=='envAdd')return;const n=$('envNewN').value.trim();if(!n){toast('계좌 이름을 넣어 주세요');$('envNewN').focus();return}
  const r=S.envs.findIndex(x=>x.k==='rest');const id=nid('e'),na=digits($('envNewA').value);S.envs.splice(r<0?S.envs.length:r,0,{id,n,k:'set',a:0});
  if(na){if(!S.ftypes.includes(TRT))S.ftypes.push(TRT);S.fixed.push({id:nid('f'),n:n+' 이체',t:TRT,d:1,a:na,env:id,pm:S.pays.includes('이체')?'이체':S.pays[0],mv:1})}persist();renderAll();toast(n+' 계좌를 추가했습니다')});
 $('edit').addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(!b)return;am=+b.dataset.mp;editView();document.querySelector(`#edit [data-mp="${am}"]`).focus({preventScroll:true})});
 $('edit').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(!b)return;em+= +b.dataset.em;if(em<1){em=12;ey--}if(em>12){em=1;ey++}editView()});
-$('edit').addEventListener('click',e=>{const k=e.target.dataset.rm;if(!k)return;const[g,id]=k.split('.'),x=S[g].find(x=>x.id===id),u=snap();if(!x)return;S[g]=S[g].filter(o=>o!==x);persist();renderAll();toast((x.n||'항목')+' 삭제했습니다',undoTo(u))});
+onE('click',e=>{const k=e.target.dataset.rm;if(!k)return;const[g,id]=k.split('.'),x=S[g].find(x=>x.id===id),u=snap();if(!x)return;S[g]=S[g].filter(o=>o!==x);persist();renderAll();toast((x.n||'항목')+' 삭제했습니다',undoTo(u))});
 /* 내가 적은 기록이 있는지(처음 예시 그대로가 아닌지) */
 const own=()=>!S.demo||spends.some(x=>!/^s\d+$/.test(x.id))||(S.fills||[]).length>0;
 /* 통째로 바꾸기(초기화·되살리기) 전 기록을 이 휴대폰에 하나 남겨 둠: sb-before = {t 때, why 한 일, j 기록}. 30일이 지나면 지움. '기록 저장과 되살리기' 칸에서 그때로 되돌림 */
@@ -2086,11 +2149,37 @@ function heroMeter(av,tn){const C=CP(),n=dayN(C.s,C.e)+1,k=dayN(C.s,NOW())+1,res
  const q=on?pl?`지출 예정 ${won(pl)}을 쓰면 ${left>=pl?won(left-pl)+' 남습니다':won(pl-left)+' 모자랍니다'}`:''
   :av.inc||av.fx?`수입에서 고정지출${av.sv?'과 모으는 돈':''}을 빼면 ${tn} 쓸 돈이 남지 않습니다`:`<a class="link" href="#edit" style="padding:0">초기설정 탭</a>에 수입과 고정지출을 넣으시면 계산됩니다${tuReal()?`<button type="button" class="go" data-tut>${tuHas()?'이어서 하기':'따라 하며 넣기'}</button>`:''}`;
  $('spPlan').hidden=!q;$('spPlan').innerHTML=q;$('spPlan').style.color=on?'var(--gold)':''}
-/* 예정한 날이 된 지출 예정: 썼는지 물어보고, 누르면 쓴 돈으로 바꿈. 세 건까지만 보이고 나머지는 목록에서 */
-function dueView(){const L=spends.filter(x=>x.p&&dk(x)<=dkS(NOW())).sort((a,b)=>dk(a)-dk(b));$('dueBox').hidden=!L.length;
- $('dueBox').innerHTML=L.length?`<p>예정한 지출, 쓰셨나요?</p>`+L.slice(0,3).map(x=>`<div class="duer"><span>${x.m}/${x.d} ${esc(x.t||x.c)}<b class="num">${won(x.a)}</b></span><button type="button" class="essb y" data-du="${esc(x.id)}" aria-label="${esc(x.t||x.c)} 썼음">썼음</button><button type="button" class="essb" data-de="${esc(x.id)}" aria-label="${esc(x.t||x.c)} 고치기">고치기</button></div>`).join('')+(L.length>3?`<p class="note" style="margin:8px 0 0">외 ${L.length-3}건은 아래 목록에 있습니다.</p>`:''):''}
-$('dueBox').addEventListener('click',e=>{const g=e.target.closest('[data-de]');if(g){openEd(g.dataset.de);return}
- const b=e.target.closest('[data-du]'),x=b&&spends.find(o=>o.id===b.dataset.du);if(!x)return;const u=snap();delete x.p;Object.assign(x,hmIf(mkd(x.y,x.m,x.d)));saveSp();renderAll();toast(`${x.t||x.c} ${won(x.a)} 쓴 돈으로 적었습니다`+leftMsg(x),undoTo(u))});
+/* ── 알림 한 곳 (12.20-174) ── 지출 탭 제목 오른쪽 단추(#ntBtn) 하나에 가장 급한 것과 '외 N건'만 보이고, 누르면 창(#pop)에 모두 나옴. 급한 순서: 모자라는 카드값 → 옮길 돈 → 곧 빠질 카드값 → 그날이 된 지출 예정 → 기록을 파일로 저장.
+   새 알림은 NT에 한 줄만 더하면 됨: [제목, 단추에 함께 보일 금액, 건수, 창에 그릴 글(부를 때 만듦), 단추에만 쓸 제목(제목과 다를 때)] */
+const mvL=()=>S.mvOff?[]:mvDue().filter(g=>!mvOn(g)),dueL=()=>spends.filter(x=>x.p&&dk(x)<=dkS(NOW())).sort((a,b)=>dk(a)-dk(b));
+function NT(){const L=[],m=mvL(),c=cbNear(),k=cbLack(c),d=dueL(),b=bkMsg();
+ if(m.length)L.push(['옮길 돈',won(sumOf(m)),1,mvHtml]);
+ if(c.length)L[k.length?'unshift':'push'](['카드값',won(sumOf(k.length?k:c)),1,()=>cbHtml(c,k),k.length?'카드값 모자람':'']);
+ if(d.length)L.push(['예정한 지출',d.length>1?d.length+'건':won(d[0].a),d.length,()=>dueHtml(d)]);
+ if(b)L.push(['기록 저장하기','',1,()=>`<div class="duer"><span id="bkAskT">${b}</span><button type="button" class="essb y" id="bkAskY">저장</button><button type="button" class="essb" id="bkAskN">나중에</button></div>`]);
+ return L}
+function ntView(){const L=NT(),b=$('ntBtn'),[t,v,c,,p]=L[0]||[],n=L.reduce((s,x)=>s+x[2],0)-c;b.hidden=!L.length;
+ b.innerHTML=L.length?`<span>${p||t}</span>${v?`<b class="num">${v}</b>`:''}${n?`<em>외 ${n}건</em>`:''}${CHR}`:'';ntFit();if(popK==='nt')ntDraw()}
+/* 제목이 길거나(기간) 화면 크기를 키워 자리가 모자라면 금액을 빼고, 그래도 모자라면 제목 아랫줄로 내림 */
+function ntFit(){const b=$('ntBtn'),h=b.parentElement,big=()=>b.clientWidth&&b.scrollWidth>b.clientWidth+1;b.classList.remove('s');h.classList.remove('w');if(!big())return;b.classList.add('s');if(big()){b.classList.remove('s');h.classList.add('w')}}
+if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(ntFit)).observe(document.querySelector('.tth'));
+function ntDraw(){const L=NT();if(!L.length){closePop();return}$('popT').textContent=L.length>1?'알림':L[0][0];morph($('popB'),L.map(([t,,,h])=>(L.length>1?`<h4 class="nth">${t}</h4>`:'')+h()).join(''));if(!$('popBox').contains(document.activeElement))$('popBox').focus({preventScroll:true})}
+$('ntBtn').addEventListener('click',()=>{openPop('알림','','ntBtn','nt');ntDraw()});
+/* 예정한 날이 된 지출: 썼는지 물어보고, 누르면 쓴 돈으로 바꿈 */
+const dueHtml=L=>`<p class="sub" style="margin:4px 0 0">쓰셨으면 '썼음'을 눌러 주세요.</p>`+L.map(x=>`<div class="duer" data-r="${esc(x.id)}"><span>${x.m}/${x.d} ${esc(x.t||x.c)}<b class="num">${won(x.a)}</b></span><button type="button" class="essb y" data-du="${esc(x.id)}" aria-label="${esc(x.t||x.c)} 썼음">썼음</button><button type="button" class="essb" data-de="${esc(x.id)}" aria-label="${esc(x.t||x.c)} 고치기">고치기</button></div>`).join('');
+$('popB').addEventListener('click',e=>{const t=e.target,sp=t.closest('[data-sp]'),g=sp?sp.dataset.sp:t.dataset.de,x=t.dataset.du&&spends.find(o=>o.id===t.dataset.du);
+ if(g){closePop();openEd(g);return}
+ if(t.id==='bkAskY')$('bkOut').click();if(t.id==='bkAskN'){save('sb-bkask',addD(NOW(),7));ntView()}
+ if(!x)return;const u=snap();delete x.p;Object.assign(x,hmIf(mkd(x.y,x.m,x.d)));saveSp();renderAll();toast(`${x.t||x.c} ${won(x.a)} 쓴 돈으로 적었습니다`+leftMsg(x),undoTo(u))});
+/* 오늘 적은 것 한 줄 (12.20-174): 무엇을 적었는지 맨 위에서 바로 보이고, 누르면 그 자리에서 고칠 수 있음. 오늘 적은 것이 없으면 마지막으로 적은 날을 알려 주어 빠뜨린 날이 보이게 함.
+   금액은 달력·목록의 그날 금액과 같음(지출 예정과 연간 탭에 적은 것은 뺌) */
+let tdDay=0;
+const tdSum=k=>sumOf(dayList(k).filter(x=>!x.p&&!isAnn(x)));
+function tdView(){const T=dkS(NOW()),b=$('tdLine');tdDay=spends.reduce((m,x)=>!x.p&&dk(x)<=T?Math.max(m,dk(x)):m,0);b.hidden=!tdDay;if(!tdDay)return;
+ const L=dayList(tdDay).filter(x=>!x.p),n=`${L.length}건 ${won(tdSum(tdDay))}`,ds=dnS(tdDay);
+ b.innerHTML=(tdDay===T?`<span>오늘 <span class="num">${n}</span></span><small>${L.map(x=>esc(x.t||x.c)).join(', ')}</small>`:`<span>오늘 적은 지출 없음</span><small>${ds===addD(NOW(),-1)?`어제 ${n}`:`마지막 ${dayN(ds,NOW())<300?crDay(ds):dayNm(ds)}`}</small>`)+CHR;if(popK==='td')tdDraw()}
+function tdDraw(){if(!tdDay){closePop();return}$('popT').innerHTML=`${dayNm(dnS(tdDay))} 적은 지출 <small class="hsub num">${won(tdSum(tdDay))}</small>`;morph($('popB'),dayList(tdDay).filter(x=>!x.p).map(spRow).join(''))}
+$('tdLine').addEventListener('click',()=>{openPop('','','tdLine','td');tdDraw()});
 /* 기록하고 나면 바로 알려 줄 남은 돈: 충전해 쓰는 계좌로 썼으면 그 계좌, 아니면 더 쓸 수 있는 돈(수입과 고정지출을 아직 안 넣었으면 안 나옴) */
 const leftMsg=x=>{if(x.p||isAnn(x)||!inP(CP(),x))return'';const av=availNow(),c=av.CH.find(o=>o.id===pmEnv(x.pm));return c?`. ${c.n} 남은 돈 ${won(c.net-c.s)}`:av.inc||av.fx?`. 더 쓸 수 있는 돈 ${won(av.la)}`:''};
 /* 쓰기 전 미리 보기 (12.20-168): 금액을 넣으면 '얼마 쓰셨어요?' 자리에 쓰고 나서 남을 돈을 보여 줌(자판이 올라와도 보이는 자리). 적고 나면 맨 위에 나올 숫자와 같은 계산(지출 예정이면 맨 위의 지출 예정 줄과 같음).
@@ -2116,24 +2205,23 @@ $('dcSeg').addEventListener('click',e=>{const b=e.target.closest('[data-dg]');if
 $('dcal').addEventListener('click',e=>{const b=e.target.closest('[data-dy]');if(!b)return;const k=+b.dataset.dy;dsel=dsel===k?0:k;spendView();document.querySelector(`[data-dy="${k}"]`)?.focus({preventScroll:true})});
 $('dayAll').addEventListener('click',()=>{dsel=0;spendView()});
 /* 고른 날에 기록 추가: 날짜만 채우고 금액 칸으로 */
-$('dayAdd').addEventListener('click',()=>{$('spDate').value=mkd(Math.floor(dsel/1e4),Math.floor(dsel/100)%100,dsel%100);goSync();$('spForm').scrollIntoView({block:'start'});$('spAmt').focus({preventScroll:true})});
+$('dayAdd').addEventListener('click',()=>{$('spDate').value=dnS(dsel);goSync();$('spForm').scrollIntoView({block:'start'});$('spAmt').focus({preventScroll:true})});
 /* 앞 기간의 같은 날까지와 견주기. 앞 기간 첫 주부터 적은 기록이 있을 때만(중간부터 적었으면 적게 나와 견줄 수 없음). 끝난 기간은 통째로 견주고, 아직 오지 않은 기간은 견주지 않음 */
 function cmpPrev(v,inS,sum){const own1=spends.filter(x=>!x.p&&!/^s\d+$/.test(x.id)).map(dk),P=perAt(v.t-v.n),T=NOW();if(v.s>T||!own1.length||Math.min(...own1)>dkS(addD(P.s,6)))return'';
  const cur=T<v.e,e=cur?[addD(P.s,dayN(v.s,T)),P.e].sort()[0]:P.e,b=sumOf(spends.filter(x=>!x.p&&!isAnn(x)&&inS(x)&&dk(x)>=P.a&&dk(x)<=dkS(e))),d=sum-b,
   nm=perOn()?'앞 기간'+(e===P.e?`(${pNm(P)})`:' '+md2(e)+'까지'):(v.t===CP().t?'지난달':mI(P.t)+'월')+(e===P.e?'':' '+ +e.slice(8)+'일까지');
  return d?`${nm}보다 ${won(Math.abs(d))} ${d<0?'적게':'많이'} 썼습니다`:nm+'와 같은 금액을 썼습니다'}
 /* 기록을 파일로 저장한 지 한 달이 지났고 그 뒤에 적은 기록이 있으면 지출 탭에서 알림(저장한 적이 없으면 첫 기록부터 14일 뒤). '나중에'를 누르면 7일 동안 안 나옴(sb-bkask) */
-function bkAsk(){const R=spends.filter(x=>!/^s\d+$/.test(x.id)).map(x=>mkd(x.y,x.m,x.d)).sort(),l=load('sb-lastbackup',null),T=NOW(),b=/^\d+\.\d+\.\d+$/.test(l||'')?mkd(...l.split('.')):'',n=R.length?dayN(b||R[0],T):0;
- const on=R.length>9&&(b?n>30&&R[R.length-1]>b:n>13)&&(load('sb-bkask','')||'')<=T;$('bkAsk').hidden=!on;
- if(on)$('bkAskT').textContent=b?`기록을 파일로 저장한 지 ${n}일 지났습니다`:'기록을 아직 파일로 저장하지 않으셨습니다'}
-/* ── 공용 창 (12.20-168) ── 옮길 돈과 '통장이 하나라면'이 함께 씀. popR = 연 단추(닫으면 초점이 돌아감) */
-let popR='';
-function openPop(t,h,r){$('popT').textContent=t;$('popB').innerHTML=h;popR=r;$('pop').hidden=false;$('popBox').scrollTop=0;$('popBox').focus({preventScroll:true})}
-function closePop(){if($('pop').hidden)return;$('pop').hidden=true;$('popB').innerHTML='';const b=$(popR);popR='';if(b)b.focus({preventScroll:true})}
+function bkMsg(){const R=spends.filter(x=>!/^s\d+$/.test(x.id)).map(x=>mkd(x.y,x.m,x.d)).sort(),l=load('sb-lastbackup',null),T=NOW(),b=/^\d+\.\d+\.\d+$/.test(l||'')?mkd(...l.split('.')):'',n=R.length?dayN(b||R[0],T):0;
+ return R.length>9&&(b?n>30&&R[R.length-1]>b:n>13)&&(load('sb-bkask','')||'')<=T?b?`기록을 파일로 저장한 지 ${n}일 지났습니다`:'기록을 아직 파일로 저장하지 않으셨습니다':''}
+/* ── 공용 창 (12.20-168) ── 옮길 돈과 '통장이 하나라면'이 함께 씀. popR = 연 단추(닫으면 초점이 돌아감), popK = 화면을 다시 그릴 때 함께 다시 그릴 내용(nt 알림, td 그날 기록, an 연간 항목) */
+let popR='',popK='';
+function openPop(t,h,r,k=''){$('popT').textContent=t;$('popB').innerHTML=h;popR=r;popK=k;$('pop').hidden=false;$('popBox').scrollTop=0;$('popBox').focus({preventScroll:true})}
+function closePop(){if($('pop').hidden)return;$('pop').hidden=true;$('popB').innerHTML='';const b=$(popR);popR=popK='';if(b)b.focus({preventScroll:true})}
 $('popX').addEventListener('click',closePop);$('pop').addEventListener('click',e=>{if(e.target===$('pop'))closePop()});addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 /* 창을 닫고 다른 탭으로 감. 안드로이드는 창 때문에 넣은 주소 칸이 빠진 다음에 옮겨야 뒤로 가기가 어긋나지 않음 */
 const popGo=(h,f)=>{const go=()=>{location.hash=h;setTimeout(f,30)},w=AND&&(history.state||{}).sh;closePop();if(w)addEventListener('popstate',()=>setTimeout(go),{once:true});else go()};
-/* ── 옮길 돈 (12.20-168) ── 급여 계좌에서 다른 계좌로 옮기는 날(planP, 고정지출 탭의 옮기는 날과 같음)이 된 돈을 지출 탭 위쪽에 한 줄로 알리고, 누르면 계좌별 금액이 나옴. 엿새 전 것까지 봄.
+/* ── 옮길 돈 (12.20-168) ── 급여 계좌에서 다른 계좌로 옮기는 날(planP, 고정지출 탭의 옮기는 날과 같음)이 된 돈을 지출 탭의 알림 단추(NT)로 알리고, 누르면 계좌별 금액이 나옴. 엿새 전 것까지 봄.
    '옮겼음'(S.mvd, 열쇠 = 계좌@날짜)은 알림을 접는 표시일 뿐 계산에는 넣지 않음(계산은 옮기는 날이 지나면 옮긴 것으로 봄). S.mvOff = 자동이체로 옮겨서 알림을 끔.
    수시지출계좌로 자동으로 가는 돈은 이미 채워 보낸 만큼 줄임: 급여 → 수시지출 채움은 엿새 안에 지난 것부터, 남으면 다음 것에서. 급여 → 다른 계좌 채움(owe)은 그 뒤 것에서(balFlow와 같은 규칙) */
 function mvDue(){const s=salEnv(),AE=kindEnv('allow'),T=NOW(),F=addD(T,-6),C=CP(),P=[perAt(C.t-C.n),C],G=new Map();if(!s)return[];
@@ -2146,9 +2234,6 @@ function mvDue(){const s=salEnv(),AE=kindEnv('allow'),T=NOW(),F=addD(T,-6),C=CP(
  E.filter(o=>o.d>=F&&o.a>0).sort((p,q)=>(p.d>q.d)-(p.d<q.d)).forEach(({d,a,e})=>{const k=e.tid+'@'+d,g=G.get(k)||{k,id:e.tid,n:e.to,d,a:0,p:0,L:[]};G.set(k,g);if(e.w&&(g.w||!g.p))g.w=1;else delete g.w;g.a+=a;g.p+=e.a;g.L.push(...(e.aut?['수시지출에 쓸 돈']:e.n.split(', ')))});
  return[...G.values()]}
 const mvOn=g=>!!(S.mvd||{})[g.k];
-function mvView(){const L=S.mvOff?[]:mvDue().filter(g=>!mvOn(g)),b=$('mvBox');b.hidden=!L.length;
- b.innerHTML=L.length?`<span>${L.every(g=>g.d===NOW())?'오늘 옮길 돈':'옮길 돈, 옮기셨나요?'}<b class="num">${new Set(L.map(g=>g.id)).size}곳 ${won(sumOf(L))}</b></span><button type="button" class="essb y" id="mvGo">보기</button>`:'';
- if(popR==='mvGo')mvDraw()}
 /* 급여 계좌에 남겨 둘 돈 = 오늘까지 계획대로 드나든 뒤 급여 계좌에 남는 돈(앞으로 이 계좌에서 나갈 돈). 남는 돈이 가는 수시지출계좌가 없으면 뜻이 없어 안 적음 */
 function mvKeep(){if(!kindEnv('allow'))return'';const w=sumOf(crList(NOW()).filter(b=>b.env===salEnv().id)),T=NOW(),C=CP(),e=[perAt(C.t-C.n),C].flatMap(p=>planP(p).ev).filter(e=>!e.env&&e.dt<=T).reduce((r,e)=>!r||e.dt>=r.dt?e:r,null),b=e?e.bal:0,
  t=sumOf(fxOcc().filter(x=>!isTr(x)&&x.dt===T&&isSalE(envById(envOf(x)))));
@@ -2157,20 +2242,18 @@ function mvKeep(){if(!kindEnv('allow'))return'';const w=sumOf(crList(NOW()).filt
 const CPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>';
 /* 매일·매주 옮기는 돈(g.w)만 있는 날은 계좌마다 한 줄로 묶음(옮겼음을 누른 것과 안 누른 것은 따로): f 첫 날, c 번, k 열쇠들 */
 const mvRows=()=>{const R=new Map();mvDue().forEach(g=>{const k=g.w?g.id+mvOn(g):g.k,o=R.get(k);R.delete(k);R.set(k,o?{...g,k:o.k+' '+g.k,a:o.a+g.a,p:o.p+g.p,L:[...new Set(o.L.concat(g.L))],f:o.f,c:o.c+1}:{...g,f:g.d,c:1})});return[...R.values()]};
-function mvDraw(){const L=mvRows();if(!L.length){closePop();return}let d='';
- const h=`<p class="sub" style="margin:4px 0 0">${esc(salN())}에서 옮길 금액입니다. 금액을 누르면 복사됩니다.</p><div class="mvl">`+L.map(g=>{const on=mvOn({k:g.k.split(' ')[0]}),N=g.L.filter(n=>!n.includes(g.n)),m=N.length>2?N.slice(0,2).join(', ')+` 외 ${N.length-2}건`:N.join(', '),t=g.d===d?'':`<p class="mvh">${dayNm(d=g.d)}</p>`;
-  return t+`<div class="mvr${on?' dn':''}"><span>${esc(g.n)}${m?`<small>${esc(m)}</small>`:''}${g.c>1?`<small>${md1(g.f)}~${md1(g.d)}, ${g.c}번</small>`:''}${g.a<g.p?`<small>계획 ${won(g.p)} − 이미 채운 돈 ${won(g.p-g.a)}</small>`:''}</span><div class="mvb"><button type="button" class="mvc num" data-mc="${g.a}" aria-label="${esc(g.n)}에 옮길 금액 ${won(g.a)} 복사">${g.a.toLocaleString('ko-KR')}${CPY}</button><button type="button" class="essb" data-mk="${esc(g.k)}" aria-pressed="${on}" aria-label="${esc(g.n)} 옮겼음">옮겼음</button></div></div>`}).join('')+`</div>${mvKeep()}<button type="button" class="go" id="mvAll">모두 옮겼음</button><button type="button" class="link" id="mvStop">자동이체로 옮기고 있어 알림이 필요 없습니다</button>`;
- if($('popB').innerHTML!==h)$('popB').innerHTML=h}
+function mvHtml(){let d='';
+ return`<p class="sub" style="margin:4px 0 0">${esc(salN())}에서 옮길 금액입니다. 금액을 누르면 복사됩니다.</p><div class="mvl">`+mvRows().map(g=>{const on=mvOn({k:g.k.split(' ')[0]}),N=g.L.filter(n=>!n.includes(g.n)),m=N.length>2?N.slice(0,2).join(', ')+` 외 ${N.length-2}건`:N.join(', '),t=g.d===d?'':`<p class="mvh">${dayNm(d=g.d)}</p>`;
+  return t+`<div class="mvr${on?' dn':''}"><span>${esc(g.n)}${m?`<small>${esc(m)}</small>`:''}${g.c>1?`<small>${md1(g.f)}~${md1(g.d)}, ${g.c}번</small>`:''}${g.a<g.p?`<small>계획 ${won(g.p)} − 이미 채운 돈 ${won(g.p-g.a)}</small>`:''}</span><div class="mvb"><button type="button" class="mvc num" data-mc="${g.a}" aria-label="${esc(g.n)}에 옮길 금액 ${won(g.a)} 복사">${g.a.toLocaleString('ko-KR')}${CPY}</button><button type="button" class="essb" data-mk="${esc(g.k)}" aria-pressed="${on}" aria-label="${esc(g.n)} 옮겼음">옮겼음</button></div></div>`}).join('')+`</div>${mvKeep()}<button type="button" class="go" id="mvAll">모두 옮겼음</button><button type="button" class="link" id="mvStop">자동이체로 옮기고 있어 알림이 필요 없습니다</button>`}
 /* 표시는 석 달 지나면 지움. 모두 표시했으면 창을 닫음 */
-function mvMark(K){const old=addD(NOW(),-92);S.mvd=Object.fromEntries(Object.entries(S.mvd||{}).concat(K).filter(([k,v])=>v&&k.slice(-10)>old));persist();mvView()}
-$('mvBox').addEventListener('click',e=>{if(!e.target.closest('#mvGo'))return;openPop('옮길 돈','','mvGo');mvDraw()});
+function mvMark(K){const old=addD(NOW(),-92);S.mvd=Object.fromEntries(Object.entries(S.mvd||{}).concat(K).filter(([k,v])=>v&&k.slice(-10)>old));persist();ntView()}
 $('popB').addEventListener('click',async e=>{const c=e.target.closest('[data-mc]'),k=e.target.closest('[data-mk]'),id=e.target.id;
  if(c){const v=c.dataset.mc;try{await navigator.clipboard.writeText(v);toast(won(+v)+' 복사했습니다. 은행 앱의 금액 칸에 붙여 넣으세요')}catch(_){toast('복사하지 못했습니다. 금액을 보고 넣어 주세요')}return}
  if(!k&&id!=='mvAll'&&id!=='mvStop')return;const u=snap();
- if(id==='mvStop'){S.mvOff=1;persist();closePop();mvView();toast("알림을 껐습니다. 고정지출 탭의 '옮기는 날'에서 다시 켤 수 있습니다",undoTo(u));return}
+ if(id==='mvStop'){S.mvOff=1;persist();ntView();toast("알림을 껐습니다. 고정지출 탭의 '옮기는 날'에서 다시 켤 수 있습니다",undoTo(u));return}
  if(k){const v=k.getAttribute('aria-pressed')==='true'?0:1,q=k.dataset.mk.split(' ');mvMark(q.map(q=>[q,v]));if(!mvDue().every(mvOn)){const b=document.querySelector(`#popB [data-mk*="${CSS.escape(q[0])}"]`);if(b)b.focus({preventScroll:true});return}}
  else mvMark(mvDue().map(g=>[g.k,1]));
- closePop();toast('모두 옮긴 것으로 표시했습니다',undoTo(u))});
+ toast('모두 옮긴 것으로 표시했습니다',undoTo(u))});
 /* ── 카드값과 결제일 창 (12.20-173) ── 계산은 위의 신용카드(crOf) 참고. crLike = 이름으로 보아 신용카드일 수 있는 결제 방법, crPN = 이용 기간을 부르는 말.
    data-cset(결제 방법 이름, 비우면 알아서 고름)을 누르면 결제일 정하기, data-cq(결제 방법@결제일)를 누르면 그 카드값이 공용 창에 나옴 */
 /* 빠지는 날을 부르는 말: crDay '오늘'·'내일'·'1월 4일 (월)', crAt '내일 (빠질)'·'1월 4일에 (빠질)' */
@@ -2208,14 +2291,12 @@ function cbDraw(){const c=crOf(cb.n),b=crBill(cb.n,cb.q),T=NOW(),q0=prevD(b.q,c.
   `<button type="button" class="link wd" id="cbS" data-cset="${esc(cb.n)}">결제일 고치기</button>`}
 /* 카드값 여러 개를 빠지는 날끼리 묶은 목록. p = 단추 id 앞글자(창을 닫으면 누른 단추로 초점이 돌아감) */
 const cbRows=(L,p)=>[...new Set(L.map(b=>b.w))].map(w=>{const G=L.filter(b=>b.w===w);return`<p class="cbh"><span>${crDay(w)}</span>${G.length>1?`<b class="num">${won(sumOf(G))}</b>`:''}</p>`+G.map(b=>`<button type="button" class="cbr" id="${p+L.indexOf(b)}" data-cq="${esc(b.n)}@${b.q}"><span>${esc(b.n)}<small>${md1(b.s)}~${md1(b.e)}에 쓴 돈${b.end?'':' (오늘까지)'}${S.envs.length>1?' · '+esc(envName(b.env)):''}</small></span><span class="num">${won(b.a)}</span></button>`).join('')}).join('');
-/* 지출 탭 알림: 빠지는 날 사흘 전부터 이틀 뒤까지. 은행 알림을 보고 지출로 또 적기 쉬운 때라 알려 줌. '확인'(S.cbk, 열쇠 = 카드 id@결제일)을 누르면 접음.
-   모자라는 돈은 그 계좌의 지금 잔액을 알 때만 견줌(오늘 빠지는 것은 잔액에서 이미 뺐음) */
-const cbNear=()=>{const T=NOW();return crList(addD(T,-2),addD(T,3)).filter(b=>!(S.cbk||{})[b.id+'@'+b.q])};
-function cbView(){const L=cbNear(),B=$('cbBox'),T=NOW();B.hidden=!L.length;if(!L.length){B.innerHTML='';return}
- const W=new Set(L.map(b=>b.w)),w=L[0].w,lack=[...new Set(L.filter(b=>b.w>=T).map(b=>b.env))].map(id=>{const n=id===anId()?balHas(id)?annNow():null:balNow(id);return n?{n:envName(id),a:sumOf(L.filter(b=>b.env===id&&b.w>T))-n.now}:{a:0}}).filter(x=>x.a>0);
- B.innerHTML=`<div class="duer"><span>${W.size>1?'곧 빠질 카드값':w===T?'오늘 빠지는 카드값':`${crAt(w)} ${w<T?'빠진':'빠질'} 카드값`} <b class="num">${L.length>1?L.length+'건 ':''}${won(sumOf(L))}</b><small>쓴 날에 셌으니 또 적지 마세요</small></span><button type="button" class="essb y" id="cbGo">보기</button><button type="button" class="essb" id="cbOk">확인</button></div>${lack.map(x=>`<p>${esc(x.n)} 잔액이 ${won(x.a)} 모자랍니다</p>`).join('')}`}
-$('cbBox').addEventListener('click',e=>{const id=e.target.id,L=cbNear();if(id==='cbGo'){if(L.length===1)cbShow(L[0].n,L[0].q,'cbGo');else openPop('카드값',cbRows(L,'cbn'),'cbGo')}
- else if(id==='cbOk'){const u=snap(),old=addD(NOW(),-92);S.cbk=Object.fromEntries(Object.entries(S.cbk||{}).concat(L.map(b=>[b.id+'@'+b.q,1])).filter(([k])=>k.slice(-10)>old));persist();cbView();toast('확인했습니다. 카드값은 고정지출 탭에서 다시 볼 수 있습니다',undoTo(u))}});
+/* 지출 탭 알림(NT): 빠지는 날 사흘 전부터 이틀 뒤까지. 은행 알림을 보고 지출로 또 적기 쉬운 때라 알려 줌. '확인'(S.cbk, 열쇠 = 카드 id@결제일)을 누르면 접음.
+   모자라는 돈(cbLack)은 그 계좌의 지금 잔액을 알 때만 견줌(오늘 빠지는 것은 잔액에서 이미 뺐음) */
+const cbNear=()=>{const T=NOW();return crList(addD(T,-2),addD(T,3)).filter(b=>!(S.cbk||{})[b.id+'@'+b.q])},
+ cbLack=L=>{const T=NOW();return[...new Set(L.filter(b=>b.w>=T).map(b=>b.env))].map(id=>{const n=id===anId()?balHas(id)?annNow():null:balNow(id);return n?{n:envName(id),a:sumOf(L.filter(b=>b.env===id&&b.w>T))-n.now}:{a:0}}).filter(x=>x.a>0)},
+ cbHtml=(L,K)=>`<p class="sub" style="margin:4px 0 8px">쓴 날에 이미 셌으니 또 적지 마세요.</p>${K.map(x=>`<p class="cbk">${esc(x.n)} 잔액이 ${won(x.a)} 모자랍니다</p>`).join('')}${cbRows(L,'cbn')}<button type="button" class="ghost" id="cbOk">확인</button>`;
+$('popB').addEventListener('click',e=>{if(e.target.id!=='cbOk')return;const u=snap(),old=addD(NOW(),-92);S.cbk=Object.fromEntries(Object.entries(S.cbk||{}).concat(cbNear().map(b=>[b.id+'@'+b.q,1])).filter(([k])=>k.slice(-10)>old));persist();ntView();toast('확인했습니다. 카드값은 고정지출 탭에서 다시 볼 수 있습니다',undoTo(u))});
 /* 카드값으로 보이는 이름: 지출 메모는 cbName, 고정지출은 '신한카드'처럼 카드로 끝나는 이름도(cbFix). cbSeen = 요즘 두 달 안에 카드로 쓴 기록이 있음 */
 const cbName=t=>/카드\s*(값|비(?![가-힣])|비용|대금|요금|금액|청구)|(이용|결제|청구)\s*대금/.test(t),cbFix=t=>cbName(t)||/카드(\s*결제)?$/.test(t.trim())&&!/교통|충전|기프트|선불|체크|하이패스|지역|화폐|상품권|생활비|용돈/.test(t);
 const cbSeen=()=>{const F=addD(NOW(),-62);return spends.some(x=>!x.p&&x.pm&&(crOf(x.pm)||crLike(x.pm))&&mkd(x.y,x.m,x.d)>=F)};
@@ -2286,7 +2367,7 @@ function spendView(){
   (C.length?ln('= 충전해 쓸 돈 중 남은 돈',av.lc,' grn'+(av.lc<0?' minus':''))+'<div class="chg">'+C.map(c=>`<span class="cgn">└ ${esc(c.n)}</span><small>${c.net.toLocaleString('ko-KR')} − ${c.s.toLocaleString('ko-KR')}</small><span class="num">${won(c.net-c.s)}</span>`).join('')+'</div>':'')+(gapN()?`<div class="eln xl"><span class="sub">${gapN()}</span></div>`:'')}
  {const o=load('sb-hero',1);$('spBudget').hidden=!o;$('bgBtn').setAttribute('aria-expanded',!!o)}
  fitChg();
- heroMeter(av,tn);oneView(av);mvView();cbView();dueView();bkAsk();
+ heroMeter(av,tn);oneView(av);ntView();tdView();
  $('chips').innerHTML=splitCats(cats,c=>`<button type="button" data-ci="${cats.indexOf(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`);
  $('mLabel').textContent=(yI(v.t)!==Y&&vp!==null&&!(pN()>11&&pD()<2)?yI(v.t)+'년 ':'')+pNm(v)+' 지출 유형별 합계';
  $('mNext').disabled=v.t>=maxP();$('mPrev').setAttribute('aria-label',perOn()?'이전 기간':'이전 달');$('mNext').setAttribute('aria-label',perOn()?'다음 기간':'다음 달');
@@ -2304,14 +2385,20 @@ function spendView(){
   return`<div class="cg"><div class="gh${g?'':' g0'}"><span>${nm}</span><span class="num">${won(gs)}</span><button type="button" class="link" data-g="${g}" aria-pressed="${on}">${nm} ${on?'선택 해제':'전체 선택'}</button></div>${I.filter(i=>sums[i]>0||sel.has(cats[i])).map(csb).join('')}${(Z=>Z.length?`<p class="cs0">쓰지 않은 유형: ${Z.map(i=>esc(cats[i])).join(', ')}</p>`:'')(I.filter(i=>!(sums[i]>0||sel.has(cats[i]))))}</div>`}).join('');
  fillView();
  const LA=VA.filter(inS).sort((a,b)=>dk(b)-dk(a)||a.o-b.o);if(dsel&&(dsel<v.a||dsel>v.b))dsel=0;dayCal(v,VS,LA);
- const L=dsel?LA.filter(x=>dk(x)===dsel):LA,ds=dsel&&mkd(Math.floor(dsel/1e4),Math.floor(dsel/100)%100,dsel%100);
+ const L=dsel?LA.filter(x=>dk(x)===dsel):LA,ds=dsel&&dnS(dsel);
  {const n={};L.forEach(x=>n[dk(x)]=(n[dk(x)]||0)+1);$('listLabel').innerHTML=dsel?dayNm(ds)+' 수시지출'+(L.length>1?` <small class="hsub">(${L.length}건 ${won(sumOf(VS.filter(x=>dk(x)===dsel)))})</small>`:''):(sel.size?'선택한 지출 유형 수시지출':'수시지출')+(Object.values(n).some(v=>v>1)?' <small class="hsub">(길게 눌러 끌면 같은 날 안에서 순서 변경)</small>':'')}
  $('dayAll').hidden=$('dayAdd').hidden=!dsel;if(dsel)$('dayAdd').textContent=dayNm(ds)+(ds>NOW()?' 지출 예정 추가':'에 기록 추가');
  /* 최근 6건쯤만 먼저 보이고(같은 날은 나누지 않음) 나머지는 단추를 누르거나 달력에서 날을 고르면 보임. 몇 건 안 남으면 모두 보임 */
  let LN=L.length;if(!lsAll&&!dsel&&LN>9){LN=6;while(LN<L.length&&dk(L[LN])===dk(L[LN-1]))LN++;if(L.length-LN<4)LN=L.length}
  $('spMore').hidden=LN===L.length;$('spMore').textContent=`나머지 ${L.length-LN}건 보기`;
- $('spList').innerHTML=L.slice(0,LN).map(x=>`<button type="button" class="li${x.p?' pl':isAnn(x)?' an':''}" data-sp="${esc(x.id)}"><div class="d">${x.m}월<b>${x.d}</b></div><div class="t">${esc(x.c)}${x.p?' <span class="pill plan">예정</span>':''}${isAnn(x)&&!x.p?' <span class="pill xt">연간 탭에 적음</span>':''}<small>${esc(x.t||' ')}</small></div><div class="fr"><div class="a num">${x.p?'':'−'}${won(x.a)}</div><div class="fe">${x.pm?`<span class="pill">${esc(x.pm)}</span>`:''}</div></div></button>`).join('')||'<div class="li">기록이 없습니다</div>';
+ /* 날이 바뀔 때마다 제목 줄(.dh)을 넣음. 금액은 달력과 같음(고른 지출 유형만, 지출 예정과 연간 탭에 적은 것은 뺌). 달력에서 날을 골랐으면 위 제목에 날짜와 합계가 있으므로 안 넣음 */
+ {const G={};let k0=0;VS.forEach(x=>G[dk(x)]=(G[dk(x)]||0)+x.a);
+ $('spList').innerHTML=L.slice(0,LN).map(x=>{const k=dk(x),h=!dsel&&k!==k0;k0=k;return(h?dayHd(k,k in G?won(G[k]):x.p?'예정':'연간'):'')+spRow(x)}).join('')||'<div class="li">기록이 없습니다</div>'}
 }
+/* 20261223 → '2026-12-23' */
+const dnS=k=>mkd(Math.floor(k/1e4),Math.floor(k/100)%100,k%100);
+const dayHd=(k,v)=>{const ds=dnS(k),t=NOW(),w=ds===t?'오늘':ds===addD(t,-1)?'어제':'';return`<div class="dh"><span>${perOn()?md2(ds):k%100+'일'} ${'일월화수목금토'[new Date(ds.replace(/-/g,'/')).getDay()]}요일${w?`<small>${w}</small>`:''}</span><span class="num">${v}</span></div>`};
+const spRow=x=>`<button type="button" class="li${x.p?' pl':isAnn(x)?' an':''}" data-r="${esc(x.id)}" data-sp="${esc(x.id)}"><div class="t">${esc(x.c)}${x.p?' <span class="pill plan">예정</span>':''}${isAnn(x)&&!x.p?' <span class="pill xt">연간 탭에 적음</span>':''}<small>${esc(x.t||' ')}</small></div><div class="fr"><div class="a num">${x.p?'':'−'}${won(x.a)}</div><div class="fe">${x.pm?`<span class="pill">${esc(x.pm)}</span>`:''}</div></div></button>`;
 /* ── 채움: 고르기 표(보내는 계좌 | 받는 계좌), 안내 줄, 내역, 입력·수정 ── */
 let smode='spend',flSt=null,flSt2=null;
 const flDef=()=>{const s=salEnv()||S.envs[0],ok=e=>e&&s&&e.id!==s.id,L=S.lastFill||{};
@@ -2369,7 +2456,7 @@ function dragSort(root,onMove){
   /* 적던 칸이 있으면 먼저 저장(화면이 다시 그려질 수 있어 손잡이를 다시 찾음) */
   const ae=document.activeElement;if(ae&&root.contains(ae)&&ae.blur)ae.blur();
   if(!h.isConnected){h=document.elementFromPoint(e.clientX,e.clientY)?.closest('.hdl');if(!h||!root.contains(h))return}
-  const row=h.closest(root.id==='edit'?'.epair':'.er');dragRun(row,[...row.parentElement.children],h,e.pointerId,e.clientY,onMove)});
+  const row=h.closest('.epair')||h.closest('.er');dragRun(row,[...row.parentElement.children],h,e.pointerId,e.clientY,onMove)});
 }
 /* 끌기 본체: row를 L(서로 자리를 바꿀 수 있는 줄들) 안에서 옮김. h는 손가락을 붙잡아 둘 요소, y0는 끌기 시작한 화면 높이 */
 function dragRun(row,L,h,pid,y0,onMove){
@@ -2413,9 +2500,9 @@ function holdSort(root){let tm=0,held=false,x0=0,y0=0,pid=0,quiet=0;
 /* 그 날 기록 순서 바꾸기. 지출 유형을 골라 일부만 보일 때는 보이는 기록이 있던 자리끼리만 바꿈 */
 function daySort(k,ids,f,t){const all=dayList(k),slot=all.map((x,i)=>ids.includes(x.id)?i:-1).filter(i=>i>=0),v=slot.map(i=>all[i]),[x]=v.splice(f,1);v.splice(t,0,x);slot.forEach((i,j)=>all[i]=v[j]);all.forEach((x,i)=>x.o=i);saveSp()}
 holdSort($('spList'));
-dragSort($('edit'),(f,t,box)=>{if(box&&box.dataset.inc){if(f!==t){const it=incAll(ey,em),rest=S.income.filter(x=>!it.includes(x)),[x]=it.splice(f,1);it.splice(t,0,x);S.income=it.concat(rest);persist();toast('순서를 바꿨습니다')}renderAll();return}
+['edit','popB'].forEach(i=>dragSort($(i),(f,t,box)=>{if(box&&box.dataset.inc){if(f!==t){const it=incAll(ey,em),rest=S.income.filter(x=>!it.includes(x)),[x]=it.splice(f,1);it.splice(t,0,x);S.income=it.concat(rest);persist();toast('순서를 바꿨습니다')}renderAll();return}
  if(box&&box.dataset.am){const m=+box.dataset.am,it=S.annual.filter(x=>x.m===m);if(f!==t){const[x]=it.splice(f,1);it.splice(t,0,x);S.annual=S.annual.filter(x=>x.m!==m).concat(it).sort((a,b)=>a.m-b.m);persist();toast('순서를 바꿨습니다')}renderAll();return}
- if(f!==t){const[x]=S.envs.splice(f,1);S.envs.splice(t,0,x);persist();toast('순서를 바꿨습니다')}renderAll()});
+ if(f!==t){const[x]=S.envs.splice(f,1);S.envs.splice(t,0,x);persist();toast('순서를 바꿨습니다')}renderAll()}));
 dragSort($('catRows'),(f,t)=>{if(f!==t){const[c]=cats.splice(f,1);cats.splice(t,0,c);saveCats();spendView();edCatSync();toast('순서를 바꿨습니다')}catRows()});
 $('catEditBtn').addEventListener('click',e=>fsOpenEd('catEdit',e.target,catRows,'spCatHost'));
 $('edCatBtn').addEventListener('click',e=>fsOpenEd('catEdit',e.target,catRows,'edCatHost'));
@@ -2425,8 +2512,6 @@ const edCatSync=(old,nw)=>{if(edId){const v=$('edCat').value;edCats(v===old?nw:v
 $('catRows').addEventListener('change',e=>{const i=e.target.dataset.ri;if(i===undefined)return;const old=cats[+i],nw=e.target.value.trim();
  if(!nw||nw===old||cats.includes(nw)){e.target.value=old;if(nw&&nw!==old)toast('이미 있는 지출 유형입니다');return}
  cats[+i]=nw;S.ess=S.ess.map(x=>x===old?nw:x);persist();spends.forEach(x=>{if(x.c===old)x.c=nw});if(sel.delete(old))sel.add(nw);if(cat===old)cat=nw;saveCats();saveSp();spendView();edCatSync(old,nw);toast(old+' → '+nw+' 로 바꿨습니다')});
-$('catRows').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const i=+b.dataset.mv,j=i+ +b.dataset.dir;if(j<0||j>=cats.length)return;
- [cats[i],cats[j]]=[cats[j],cats[i]];saveCats();catRows();spendView();const nb=document.querySelector(`[data-mv="${j}"][data-dir="${b.dataset.dir}"]`);(nb&&!nb.disabled?nb:document.querySelector(`[data-ri="${j}"]`)).focus()});
 $('catRows').addEventListener('click',e=>{const i=e.target.dataset.es;if(i===undefined)return;const c=cats[+i];
  S.ess=S.ess.includes(c)?S.ess.filter(x=>x!==c):S.ess.concat(c);persist();catRows();spendView();edCatSync();const nb=document.querySelector(`[data-es="${i}"]`);nb&&nb.focus();toast(c+' → '+(S.ess.includes(c)?'필수':'줄일 수 있는'))});
 $('catRows').addEventListener('click',e=>{const i=e.target.dataset.ci2;if(i===undefined)return;const c=cats[+i];
@@ -2445,7 +2530,7 @@ $('selAll').addEventListener('click',()=>{sel=sel.size?new Set():new Set(cats);s
 /* 기록이 있는 마지막 기간(적어도 이번 기간)까지만 넘김 */
 const maxP=()=>{const k=Math.max(Y*10000+M*100+D,...spends.map(dk),...(S.fills||[]).map(dk));return perOf(Math.floor(k/10000),Math.floor(k/100)%100,k%100).t};
 const mvP=k=>{const v=VP(),t=v.t+k*v.n;if(k>0&&v.t>=maxP())return;vp=t===CP().t?null:t;lsAll=false;spendView()};
-$('spMore').addEventListener('click',()=>{const n=$('spList').children.length;lsAll=true;spendView();$('spList').children[n]?.focus({preventScroll:true})});
+$('spMore').addEventListener('click',()=>{const R=()=>$('spList').querySelectorAll('[data-sp]'),n=R().length;lsAll=true;spendView();R()[n]?.focus({preventScroll:true})});
 /* 맨 위 계산 과정: 접어 두면 다음에 열어도 접힌 채로 */
 $('bgBtn').addEventListener('click',()=>{save('sb-hero',$('spBudget').hidden?1:0);spendView()});
 $('mPrev').addEventListener('click',()=>mvP(-1));
@@ -2882,7 +2967,7 @@ function openFs(id){const x=S.fixed.find(x=>x.id===id);if(!x)return;fsId=id;fsAr
  $('fsEnv').innerHTML=S.envs.map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');$('fsEnv').value=envOf(x);
  $('fsPay').innerHTML=(S.pays.includes(x.pm)?S.pays:S.pays.concat(x.pm)).map(t=>`<option>${esc(t)}</option>`).join('');$('fsPay').value=x.pm;
  $('fsMv').value=x.mv===2?'2':isTr(x)?'1':'0';$('fsName').value=x.n;$('fsDay').value=x.d;$('fsAmt').value=x.a.toLocaleString('ko-KR');cyNew('fs');envLab();{const p=$('fsMvDay'),d=EFF[x.id];p.hidden=!d;p.textContent=d?`이 계좌는 1일에 결제한 기록이 있어, 1일 오전에 바로 쓸 수 있게 ${fd(x)}일에 옮기는 것으로 계산하고 있습니다.`:''}$('fxSheet').hidden=false;$('fsForm').scrollTop=0;$('fsForm').focus({preventScroll:true})}
-const closeFs=()=>{fsPark();$('fxSheet').hidden=true;const b=[...document.querySelectorAll(`#fixList [data-fe="${fsId}"],#edit [data-fw="${fsId}"]`)].find(b=>b.offsetParent);fsId=null;b&&b.focus({preventScroll:true})};
+const closeFs=()=>{fsPark();$('fxSheet').hidden=true;const b=[...document.querySelectorAll(`#fixList [data-fe="${fsId}"],#outBox [data-fe="${fsId}"],#edit [data-fw="${fsId}"]`)].find(b=>b.offsetParent);fsId=null;b&&b.focus({preventScroll:true})};
 $('fixList').addEventListener('click',e=>{const f=e.target.closest('[data-fe]');if(f)openFs(f.dataset.fe)});
 $('fsClose').addEventListener('click',closeFs);
 /* 수정 창 안에서 분류·결제 방법 편집: 편집 칸을 창 안으로 옮겨 와서 보여 줌 */
@@ -2952,7 +3037,8 @@ $('pyRows').addEventListener('change',e=>{const i=e.target.dataset.pe;if(i===und
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(()=>Object.keys(FIT).forEach(id=>{const g=document.querySelector('#'+id+' .pmg.fit');if(g&&g.clientWidth&&(g.clientWidth!==FIT[id].w||FIT[id].d))fitT(id)})));ro.observe($('acctBox'));ro.observe($('payBox'))}
 /* 계좌 잔액: 실제 잔액과 맞추기 · 되돌리기 */
 $('acctBox').addEventListener('click',e=>{const d=e.target.dataset;
- if(d.bfo){balFixOn=balFixOn===d.bfo?'':d.bfo;month();if(balFixOn)$('balFixV').focus()}
+ if(d.bset!==undefined)balGo(d.bset);
+ else if(d.bfo){balFixOn=balFixOn===d.bfo?'':d.bfo;month();if(balFixOn)$('balFixV').focus()}
  else if(d.bfg){const v=$('balFixV').value,id=d.bfg;if(!/\d/.test(v)){toast('실제 잔액을 넣어 주세요');$('balFixV').focus();return}
   const a=digits(v)-balNow(id).now;balFixOn='';if(a){(S.bal.fix=S.bal.fix||[]).push({e:id,y:Y,m:M,d:D,h:nowHM(),a,b:balKey()});persist()}month();toast(a?'실제 잔액에 맞췄습니다':'이미 실제 잔액과 같습니다')}
  else if(d.bun){const f=balFixes(d.bun).pop();S.bal.fix=S.bal.fix.filter(x=>x!==f);persist();month();toast('마지막으로 맞춘 금액을 되돌렸습니다')}});
@@ -2997,9 +3083,9 @@ document.addEventListener('submit',()=>setTimeout(syncChips),true);
 document.addEventListener('reset',()=>setTimeout(syncChips),true);
 /* 기간이 바뀌면(설정, 되살리기, 초기화) 보던 기간과 고른 막대를 이번 기간으로 되돌림 */
 let perSig='';
-function renderAll(){PC={};norm();migratePlan();{const k=[pD(),pN(),(S.per||{}).f].join();if(k!==perSig){perSig=k;vp=trSel=null}}if(!S.gen)genMigrate();effDays();histSnap();annSnap();balSnap();if(!$('pyEdit').hidden&&!$('pyEdit').contains(document.activeElement))pyRows();ftSel();if(fsId)fsFill();spendView();month();fixedView();annual();editView();syncChips()}
+function renderAll(){PC={};norm();migratePlan();{const k=[pD(),pN(),(S.per||{}).f].join();if(k!==perSig){perSig=k;vp=trSel=mp=null}}if(!S.gen)genMigrate();effDays();histSnap();annSnap();balSnap();if(!$('pyEdit').hidden&&!$('pyEdit').contains(document.activeElement))pyRows();ftSel();if(fsId)fsFill();spendView();month();fixedView();annual();editView();annPop();syncChips()}
 const views=['home','month','fixed','annual','edit','set'];
-function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';dsel=0;
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';dsel=0;mp=null;
  const ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur)ae.blur();renderAll();
  views.forEach(x=>$('v-'+x).hidden=x!==v);$('fxSw').style.minHeight='';
  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -3023,8 +3109,7 @@ $('zoomSeg').addEventListener('click',e=>{const z=e.target.dataset.zm;if(!z)retu
 /* 백업. 안드로이드 크롬은 .json 파일 공유를 막으므로(누르면 실패) 다운로드 폴더에 저장함 */
 const AND=document.documentElement.classList.contains('and');
 const stamp=()=>{const t=new Date(),z=n=>String(n).padStart(2,'0');return t.getFullYear()+z(t.getMonth()+1)+z(t.getDate())};
-const showLast=()=>{const l=load('sb-lastbackup',null);$('bkLast').textContent=l?'마지막 저장: '+l:'아직 저장한 적이 없습니다.';bkAsk()};showLast();
-$('bkAskY').addEventListener('click',()=>$('bkOut').click());$('bkAskN').addEventListener('click',()=>{save('sb-bkask',addD(NOW(),7));bkAsk()});
+const showLast=()=>{const l=load('sb-lastbackup',null);$('bkLast').textContent=l?'마지막 저장: '+l:'아직 저장한 적이 없습니다.';ntView()};showLast();
 $('bkOut').addEventListener('click',async()=>{
  const data=JSON.stringify({app:'saenghwalbi',v:2,at:new Date().toISOString(),state:S,spends,cats},null,1);
  const name='유돈노미-기록-'+stamp()+'.json',file=new File([data],name,{type:'application/json'});
@@ -3066,7 +3151,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-173';
+const VER='12.20-174';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -3400,7 +3485,7 @@ function newDay(){const oy=Y,om=M,op=CP().t,d0=DAY0,ae=document.activeElement;if
  if(oy!==Y||om!==M){if(ey===oy&&em===om){ey=Y;em=M}chartSel=M%12+1;openM.clear();openM.add(chartSel)}
  {const t=CP().t;if(t!==op)trSel=null;if(vp===t)vp=null}
  if(!$('spDate').value||$('spDate').value===d0)$('spDate').value=DAY0;
- if(popR==='oneBtn'||$('popB').querySelector('.cba,.cbr'))closePop();
+ if(popR==='oneBtn'||popK!=='nt'&&$('popB').querySelector('.cba,.cbr'))closePop();
  const m=$('main'),t=m.scrollTop;renderAll();m.scrollTop=t}
 function wake(){if(document.visibilityState!=='visible')return;theme();if(todayStr()!==DAY0)newDay()}
 document.addEventListener('visibilitychange',()=>{wake();if(document.visibilityState==='visible')navigator.serviceWorker?.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
