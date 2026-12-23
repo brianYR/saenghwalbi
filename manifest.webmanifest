@@ -1,6 +1,7 @@
 {
   "name": "유돈노미",
   "short_name": "유돈노미",
+  "description": "통장은 나누고, 쓸 돈은 한 숫자로 보는 가계부",
   "lang": "ko",
   "start_url": "./#home",
   "scope": "./",
