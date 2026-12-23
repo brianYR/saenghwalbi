@@ -62,7 +62,7 @@ h3{font-size:16px;margin:22px 0 10px;color:var(--mut);font-weight:700}
 .li:last-child{border-bottom:0}
 .li .d{width:40px;text-align:center;flex:none;font-size:13px;color:var(--mut);line-height:1.2}
 .li .d b{display:block;font-size:18px;color:var(--ink)}
-.li .t{flex:1}
+.li .t{flex:1;min-width:0}
 .li .t small{display:block;color:var(--mut);font-size:13px}
 .li .a{font-weight:700;white-space:nowrap}
 .pill{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--s2);color:var(--mut);white-space:nowrap}
@@ -141,7 +141,7 @@ nav{grid-template-columns:repeat(6,1fr)}nav a{font-size:12px}
 .sbox{width:100%;max-height:92%;overflow-y:auto;background:var(--s1);border-radius:22px 22px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px))}
 .sbox .sub{display:block;margin-top:12px}
 button.li{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:left;cursor:pointer}
-:is(#spList,#flList) button.li:last-child{border-bottom:0}
+:is(#spList,#flList,#fdList) button.li:last-child{border-bottom:0}
 .hdl{flex:none;width:40px;height:44px;display:grid;place-items:center;font-size:24px;color:var(--mut);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .epair.hi{background:var(--s2);background:color-mix(in srgb,var(--dusk) 12%,transparent);border-radius:12px;box-shadow:0 0 0 6px color-mix(in srgb,var(--dusk) 12%,transparent)}#popB .eg .items{padding:0}#popB .eg .axh.mh{border-top:0;margin-top:0}.epair.drag{background:var(--s2);border-radius:12px;box-shadow:0 8px 24px var(--shade);position:relative;z-index:2}
 details .items .esort,details .items .epair{display:block;padding:0;border:0}
@@ -182,12 +182,12 @@ p,.note,.hp,.rsl li,.guide li,.fslinks{word-break:keep-all;overflow-wrap:anywher
 .plk{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px;border-radius:12px;background:var(--s2);cursor:pointer}
 .plk input{width:22px;height:22px;margin:2px 0 0;accent-color:#f6c177;flex:none}
 .plk small{display:block;color:var(--mut);font-size:13px}
-:is(#spList,#flList) button.li.pl{background:#f6c17722;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
+:is(#spList,#flList,#fdList) button.li.pl{background:#f6c17722;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
 .pill.plan{background:#f6c177;color:#2a1a05;font-weight:700}
 .pill.xt{background:#cdbfe0;color:#2a1a35;font-weight:700}
-.pill.xt{display:inline-block;font-size:12px;line-height:1.3;padding:1px 5px;border-radius:4px;vertical-align:1px;margin-left:4px}
-#spList button.li.an{background:#80808026;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
-#spList button.li.an+button.li.an{margin-top:3px}
+.pill.xt{display:inline-block;font-size:12px;line-height:1.3;padding:1px 5px;border-radius:4px;vertical-align:1px;margin-left:4px}.li .t .pill.xt{white-space:normal}
+:is(#spList,#fdList) button.li.an{background:#80808026;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
+:is(#spList,#fdList) button.li.an+button.li.an{margin-top:3px}
 .apb{margin:8px 0 0}.apb .memo{margin-top:4px}.apb .note{margin:4px 2px 0}
 :is(#edit,#popB) .eg .axh{display:block;border:0;border-top:2px solid var(--line);margin-top:6px;padding:8px 0 2px;font-size:13px;font-weight:700;color:var(--mut)}
 :is(.ir,#edit summary .m,.axh) small{font-size:12px}#outBox .ir.sm{border-top:0;color:var(--mut);font-size:12px;padding:0 0 3px 22px;display:block;line-height:1.45}#outBox .ir.st{font-weight:700}
@@ -215,7 +215,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .ach{width:100%;height:auto;display:block;margin-top:6px;touch-action:manipulation}.ach text{font-size:13px;fill:var(--mut);font-family:inherit}.ach text.ax{font-size:13px;fill:var(--mut)}.ach text.bv{font-size:9px;fill:var(--ink)}.ach text.ng{fill:var(--rose)}
 .ach .hit{fill:transparent;cursor:pointer}.ach .sel{fill:var(--s2)}
 .cdet{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;margin-top:4px;min-height:20px}
-.eln.xl .sub{font-size:12px;line-height:1.5}.pmg{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:stretch}.pmg>span{padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}.pmg>span.num{text-align:right;white-space:nowrap;padding-left:9px}.pmg>.h{padding-left:9px}.pmg>.h{border-top:0;padding:0 0 6px;font-size:12px;color:var(--mut);text-align:right}.pmg>.h:first-child{text-align:left;padding-left:0!important}.pmg .pmn{font-size:12px;line-height:1.35;min-width:0}.pmg .pmn em{font-style:normal;color:var(--teal);font-size:11px;font-weight:700;margin-left:4px;white-space:nowrap}.pmg .pmn small.lvn{font-size:10.5px;margin-left:3px}.pmg .z{color:var(--mut)}.pmg>.t{font-weight:700;border-top:2px solid var(--line)}.pmg>.pmn.t{font-size:13px}.fxc{padding:12px 10px}.fxg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:stretch}.fxg>span{padding:9px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35;display:flex;align-items:center;flex-wrap:wrap}.fxg>.fp,.fxg>.fa,.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){justify-content:flex-end}.fxg>.fd{color:var(--mut);font-size:12px;padding:9px 7px 9px 3px;white-space:nowrap}.fxg>.fn{min-width:0;padding-right:6px;font-size:12px;letter-spacing:-.2px;word-break:keep-all}.fxg>.fn.ftr{color:var(--teal);font-weight:700}.fxg>.fp{font-size:10.5px;color:var(--mut);white-space:nowrap;padding-right:8px;text-align:right;letter-spacing:-.2px}.fxg>.fa{text-align:right;white-space:nowrap;font-weight:700;padding-right:3px;font-size:12.5px}.fxg>.h{border-top:0;padding:0 0 6px;font-size:12px;color:var(--mut);font-weight:500}.fxg>.h:nth-child(1){padding-left:3px}.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){text-align:right}.fxg>.h:nth-child(4){padding-right:3px}.fxg>[data-fe]{cursor:pointer;-webkit-tap-highlight-color:transparent}.fxg>.dn{color:var(--mut)}.fxg>.dn.ftr{color:var(--teal)}.fxg>.pl{background:#f6c17722}.fxg>.pl.fd{border-radius:8px 0 0 8px}.fxg>.pl.fa{border-radius:0 8px 8px 0}.fxg>.t{font-weight:700;border-top:2px solid var(--line)}.fxg>.fd.t{color:var(--ink);font-size:13px}.fxg>.wk1{border-top:1.5px solid var(--lilac)}.hsub{font-size:12px;font-weight:500;color:var(--mut)}@media (max-width:380px){.fxg>.fn{font-size:11.2px}.fxg>.fp{font-size:10px}.fxg>.fa{font-size:12px}}#fxSw{touch-action:pan-y pinch-zoom}.link[aria-expanded]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.link[aria-expanded]::before,summary::before{content:"";display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.15em;margin-right:4px;background:currentColor;-webkit-mask:var(--chv) center/contain no-repeat;mask:var(--chv) center/contain no-repeat;transition:transform .18s}summary::before{background:var(--dusk);margin-right:-4px}.link[aria-expanded=true]::before,details[open]>summary::before{transform:rotate(180deg)}summary .m{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--lilac)}:root{--chvt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='black' stroke-width='.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--chv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.tbtn{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:14px;border-radius:12px;padding:6px 14px;min-height:38px}:is(#spList,#flList){padding:2px 14px}:is(#spList,#flList) .li{font-size:14px;padding:9px 0;gap:8px}:is(#spList,#flList) .li.pl{padding-inline:10px}:is(#spList,#flList) .li .d{font-size:11px;width:32px}:is(#spList,#flList) .li .d b{font-size:15px}:is(#spList,#flList) .li .t{font-size:14px;line-height:1.35}:is(#spList,#flList) .li .t small{font-size:12px}:is(#spList,#flList) .li .a{font-size:14px}:is(#spList,#flList) .pill{font-size:12px;padding:1px 7px}:is(#spList,#flList) .fr{width:auto;max-width:120px}:is(#spList,#flList) .fe{min-height:0;margin-top:3px}#v-fixed .fxg>.fn{font-size:14px;letter-spacing:0}#v-fixed .fxg>.fa{font-size:14px}#v-fixed .fxg>.fd{font-size:12.5px}#v-fixed .fxg>.fp{font-size:12px}#v-fixed .fxg>.fd.t{font-size:14px}#incHero{margin-bottom:12px;background-size:100% 560px;background-repeat:no-repeat}.ixh{display:flex;justify-content:space-between;gap:8px;border-top:2px solid var(--line);margin-top:6px;padding-top:9px;font-size:13px;color:var(--mut)}.incf{border-top:1px solid var(--line);padding-top:10px}.incf .er.esub{padding-top:8px!important}.incf .seg{background:var(--s2);margin-bottom:8px}.incf .seg button{font-size:14px;min-height:38px;padding:6px}.incf .seg button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}#acctBox{padding-left:6px;padding-right:6px}#acctBox>.note{padding:0 6px}.pmg.fl{row-gap:5px}.pmg.fit{--flf:12.5px}.pmg.fit>span.num,.pmg.fit>.h{padding-left:5px}.pmg.fl>span{border-top:0}.pmg.fl>.h{padding-bottom:3px}.pmg.fl>.h:first-child,.pmg.fl>.pmn{padding-left:8px!important}.pmg.fl>.lc,.pmg.fl>.h:nth-child(4){padding-right:8px}.pmg.fl>span[data-acr]{background:var(--s2);background:color-mix(in srgb,var(--dusk) 11%,transparent)}.pmg.fl>.pmn[data-acr]{border-radius:10px 0 0 10px}.pmg.fl>.lc[data-acr]{border-radius:0 10px 10px 0}.pmg.fl>span.on{background:color-mix(in srgb,var(--dusk) 19%,transparent)}.pmg.fl>.pmn.on{border-radius:10px 0 0 0}.pmg.fl>.lc.on{border-radius:0 10px 0 0}.pmg.fl>span.t{border-top:2px solid var(--line);margin-top:3px}.pmg.fl>.fdet{margin:-5px 0 4px;border-radius:0 0 12px 12px;background:var(--s2);background:color-mix(in srgb,var(--dusk) 8%,transparent)}@keyframes swl{from{transform:translateX(28px);opacity:.35}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-28px);opacity:.35}to{transform:none;opacity:1}}.swl #typebars{animation:swl .22s ease-out}.swr #typebars{animation:swr .22s ease-out}.typebars div{font-size:13px}.pmg.fl>span[data-acr]{cursor:pointer;-webkit-tap-highlight-color:transparent}.pmg.fl .pmn[data-acr] em{color:color-mix(in srgb,var(--teal) 78%,var(--ink))}.pmg.fl>.num.minus[data-acr]{color:color-mix(in srgb,var(--rose) 80%,var(--ink))}.pmg.fl .chv{font-style:normal;color:var(--dusk);margin-right:3px;display:inline-block;width:1em;height:1em;vertical-align:-.15em;transition:transform .18s}.pmg.fl .chv svg{display:block;width:100%;height:100%}.pmg.fl .pmn.on .chv{transform:rotate(180deg)}.pmg.fit>span{font-size:var(--flf);white-space:nowrap;line-height:1.35}.pmg.fit>.pmn.t{font-size:var(--flf)}.pmg.fit>.h{font-size:max(12px,calc(var(--flf)*.86))}.pmg.fit>.pmn{display:flex;align-items:baseline;padding-right:calc(var(--flf)*.7)}.pmg.fit>.hn{display:flex;justify-content:space-between;padding-right:calc(var(--flf)*.7)}.pmg.fit .pmn .chv,.pmg.fit .pmn .acn,.pmg.fit .pmn .pnm,.pmg.fit .pmn small.lvn{flex:none}.pmg.fl .pmn .chv{align-self:center}.pmg.fit .pmn em{margin-left:auto;padding-left:.5em;font-size:.96em;flex:none}.pmg.fit .pmn small.lvn{font-size:.86em;margin-left:.2em}.pmg.fit.wrap>span{white-space:normal}.pmg.fit.wrap>.pmn{flex-wrap:wrap}
+.eln.xl .sub{font-size:12px;line-height:1.5}.pmg{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:stretch}.pmg>span{padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}.pmg>span.num{text-align:right;white-space:nowrap;padding-left:9px}.pmg>.h{padding-left:9px}.pmg>.h{border-top:0;padding:0 0 6px;font-size:12px;color:var(--mut);text-align:right}.pmg>.h:first-child{text-align:left;padding-left:0!important}.pmg .pmn{font-size:12px;line-height:1.35;min-width:0}.pmg .pmn em{font-style:normal;color:var(--teal);font-size:11px;font-weight:700;margin-left:4px;white-space:nowrap}.pmg .pmn small.lvn{font-size:10.5px;margin-left:3px}.pmg .z{color:var(--mut)}.pmg>.t{font-weight:700;border-top:2px solid var(--line)}.pmg>.pmn.t{font-size:13px}.fxc{padding:12px 10px}.fxg{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:stretch}.fxg>span{padding:9px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35;display:flex;align-items:center;flex-wrap:wrap}.fxg>.fp,.fxg>.fa,.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){justify-content:flex-end}.fxg>.fd{color:var(--mut);font-size:12px;padding:9px 7px 9px 3px;white-space:nowrap}.fxg>.fn{min-width:0;padding-right:6px;font-size:12px;letter-spacing:-.2px;word-break:keep-all}.fxg>.fn.ftr{color:var(--teal);font-weight:700}.fxg>.fp{font-size:10.5px;color:var(--mut);white-space:nowrap;padding-right:8px;text-align:right;letter-spacing:-.2px}.fxg>.fa{text-align:right;white-space:nowrap;font-weight:700;padding-right:3px;font-size:12.5px}.fxg>.h{border-top:0;padding:0 0 6px;font-size:12px;color:var(--mut);font-weight:500}.fxg>.h:nth-child(1){padding-left:3px}.fxg>.h:nth-child(3),.fxg>.h:nth-child(4){text-align:right}.fxg>.h:nth-child(4){padding-right:3px}.fxg>[data-fe]{cursor:pointer;-webkit-tap-highlight-color:transparent}.fxg>.dn{color:var(--mut)}.fxg>.dn.ftr{color:var(--teal)}.fxg>.pl{background:#f6c17722}.fxg>.pl.fd{border-radius:8px 0 0 8px}.fxg>.pl.fa{border-radius:0 8px 8px 0}.fxg>.t{font-weight:700;border-top:2px solid var(--line)}.fxg>.fd.t{color:var(--ink);font-size:13px}.fxg>.wk1{border-top:1.5px solid var(--lilac)}.hsub{font-size:12px;font-weight:500;color:var(--mut)}@media (max-width:380px){.fxg>.fn{font-size:11.2px}.fxg>.fp{font-size:10px}.fxg>.fa{font-size:12px}}#fxSw{touch-action:pan-y pinch-zoom}.link[aria-expanded]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.link[aria-expanded]::before,summary::before{content:"";display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.15em;margin-right:4px;background:currentColor;-webkit-mask:var(--chv) center/contain no-repeat;mask:var(--chv) center/contain no-repeat;transition:transform .18s}summary::before{background:var(--dusk);margin-right:-4px}.link[aria-expanded=true]::before,details[open]>summary::before{transform:rotate(180deg)}summary .m{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--lilac)}:root{--chvt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='black' stroke-width='.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--chv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.tbtn{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--ink);font:inherit;font-size:14px;border-radius:12px;padding:6px 14px;min-height:38px}:is(#spList,#flList,#fdList){padding:2px 14px}:is(#spList,#flList,#fdList) .li{font-size:14px;padding:9px 0;gap:8px}:is(#spList,#flList,#fdList) .li.pl{padding-inline:10px}:is(#spList,#flList,#fdList) .li .d{font-size:12px;width:34px}:is(#spList,#flList,#fdList) .li .d b{font-size:15px}:is(#spList,#flList,#fdList) .li .t{font-size:14px;line-height:1.35}:is(#spList,#flList,#fdList) .li .t small{font-size:12px}:is(#spList,#flList,#fdList) .li .a{font-size:14px}:is(#spList,#flList,#fdList) .pill{font-size:12px;padding:1px 7px}:is(#spList,#flList,#fdList) .fr{width:auto;max-width:120px}:is(#spList,#flList,#fdList) .fe{min-height:0;margin-top:3px}#v-fixed .fxg>.fn{font-size:14px;letter-spacing:0}#v-fixed .fxg>.fa{font-size:14px}#v-fixed .fxg>.fd{font-size:12.5px}#v-fixed .fxg>.fp{font-size:12px}#v-fixed .fxg>.fd.t{font-size:14px}#incHero{margin-bottom:12px;background-size:100% 560px;background-repeat:no-repeat}.ixh{display:flex;justify-content:space-between;gap:8px;border-top:2px solid var(--line);margin-top:6px;padding-top:9px;font-size:13px;color:var(--mut)}.incf{border-top:1px solid var(--line);padding-top:10px}.incf .er.esub{padding-top:8px!important}.incf .seg{background:var(--s2);margin-bottom:8px}.incf .seg button{font-size:14px;min-height:38px;padding:6px}.incf .seg button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}#acctBox{padding-left:6px;padding-right:6px}#acctBox>.note{padding:0 6px}.pmg.fl{row-gap:5px}.pmg.fit{--flf:12.5px}.pmg.fit>span.num,.pmg.fit>.h{padding-left:5px}.pmg.fl>span{border-top:0}.pmg.fl>.h{padding-bottom:3px}.pmg.fl>.h:first-child,.pmg.fl>.pmn{padding-left:8px!important}.pmg.fl>.lc,.pmg.fl>.h:nth-child(4){padding-right:8px}.pmg.fl>span[data-acr]{background:var(--s2);background:color-mix(in srgb,var(--dusk) 11%,transparent)}.pmg.fl>.pmn[data-acr]{border-radius:10px 0 0 10px}.pmg.fl>.lc[data-acr]{border-radius:0 10px 10px 0}.pmg.fl>span.on{background:color-mix(in srgb,var(--dusk) 19%,transparent)}.pmg.fl>.pmn.on{border-radius:10px 0 0 0}.pmg.fl>.lc.on{border-radius:0 10px 0 0}.pmg.fl>span.t{border-top:2px solid var(--line);margin-top:3px}.pmg.fl>.fdet{margin:-5px 0 4px;border-radius:0 0 12px 12px;background:var(--s2);background:color-mix(in srgb,var(--dusk) 8%,transparent)}@keyframes swl{from{transform:translateX(28px);opacity:.35}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-28px);opacity:.35}to{transform:none;opacity:1}}.swl #typebars{animation:swl .22s ease-out}.swr #typebars{animation:swr .22s ease-out}.typebars div{font-size:13px}.pmg.fl>span[data-acr]{cursor:pointer;-webkit-tap-highlight-color:transparent}.pmg.fl .pmn[data-acr] em{color:color-mix(in srgb,var(--teal) 78%,var(--ink))}.pmg.fl>.num.minus[data-acr]{color:color-mix(in srgb,var(--rose) 80%,var(--ink))}.pmg.fl .chv{font-style:normal;color:var(--dusk);margin-right:3px;display:inline-block;width:1em;height:1em;vertical-align:-.15em;transition:transform .18s}.pmg.fl .chv svg{display:block;width:100%;height:100%}.pmg.fl .pmn.on .chv{transform:rotate(180deg)}.pmg.fit>span{font-size:var(--flf);white-space:nowrap;line-height:1.35}.pmg.fit>.pmn.t{font-size:var(--flf)}.pmg.fit>.h{font-size:max(12px,calc(var(--flf)*.86))}.pmg.fit>.pmn{display:flex;align-items:baseline;padding-right:calc(var(--flf)*.7)}.pmg.fit>.hn{display:flex;justify-content:space-between;padding-right:calc(var(--flf)*.7)}.pmg.fit .pmn .chv,.pmg.fit .pmn .acn,.pmg.fit .pmn .pnm,.pmg.fit .pmn small.lvn{flex:none}.pmg.fl .pmn .chv{align-self:center}.pmg.fit .pmn em{margin-left:auto;padding-left:.5em;font-size:.96em;flex:none}.pmg.fit .pmn small.lvn{font-size:.86em;margin-left:.2em}.pmg.fit.wrap>span{white-space:normal}.pmg.fit.wrap>.pmn{flex-wrap:wrap}
 .pmg.fit.two{grid-template-columns:repeat(3,1fr)}.pmg.fit.two>:is(.pmn,.hn){grid-column:1/-1;padding-right:0;padding-bottom:0}.pmg.fit.two>.num{border-top:0;padding-top:2px;min-width:auto}.pmg.fit.two .pmn :is(.acn,.pnm){flex:0 1 auto;white-space:normal;overflow-wrap:anywhere}
 .pmg.fl.two{row-gap:0}.pmg.fl.two>:is(.pmn,.hn){padding-right:8px}.pmg.fl.two>.pmn{margin-top:5px}.pmg.fl.two>.fdet{margin-top:0}.pmg.fl.two>.pmn[data-acr]{border-radius:10px 10px 0 0}.pmg.fl.two>.num[data-acr]{border-radius:0}.pmg.fl.two>.pmn[data-acr]+.num:not(.on){border-radius:0 0 0 10px}.pmg.fl.two>.lc[data-acr]:not(.on){border-radius:0 0 10px 0}h3.hu{position:relative}.hunit{position:absolute;right:12px;bottom:-10px;font-size:13px;line-height:1.1;font-weight:500;color:var(--mut);white-space:nowrap}.pmg.fl>span[data-acr]{-webkit-user-select:none;user-select:none}.pmg>.fdet{grid-column:1/-1;background:var(--s2);border-radius:12px;padding:2px 12px 10px;margin:0 0 8px}.pmg>.fdet .eln{font-size:13px}.pmg>.fdet .elh{margin-top:8px}@media (max-width:370px){.pmg>span{font-size:11.5px}.pmg>span.num,.pmg>.h{padding-left:6px}.pmg .pmn{font-size:11px}.pmg .pmn em,.pmg .pmn small.lvn{font-size:10px}}.ann-end .num,.ann-end span{color:var(--teal);font-weight:700}#annualBox .eln{border-top-color:rgba(127,127,127,.25)}.figs .v{font-size:19px;white-space:nowrap}.tbw{display:flex;gap:2px;min-width:0;align-items:center}.tbw i{flex:none}.typebars small{display:block;font-size:12px;color:var(--mut);text-align:right}.typebars small.lvn{display:inline;flex:none;margin-left:4px;color:var(--mut);white-space:nowrap}
 .elh{font-size:12px;color:var(--mut);margin:10px 0 2px;font-weight:700}
@@ -246,7 +246,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 5px;text-align:center;font-size:11.5px;line-height:1.3;margin-top:0!important}.g4 .gb{padding:6px 1px}.gl{color:var(--mut)}.gu{background:var(--s2);border-radius:8px;padding:5px 1px}
 .gr{display:grid;grid-template-columns:minmax(0,2fr) 20px minmax(0,3fr);gap:4px}.gr+.gr{margin-top:5px}.gh2{font-size:12px;color:var(--mut);text-align:center}
 .g2{display:grid;grid-template-columns:auto minmax(0,1fr) 16px minmax(0,1.15fr) auto;gap:6px 5px;align-items:center;font-size:12.5px}.g2>b{color:var(--c)}.g2 em{font-style:normal;font-size:11.5px;text-align:center;border-radius:6px;padding:2px 5px;background:var(--s2)}.g2 em.y{color:var(--rose)}.g2 em.n{color:var(--mut)}
-.g3{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);gap:4px}.gt{margin:0;font-size:12px;color:var(--mut)}.gt.c{text-align:center}.gf>*+.gt{margin-top:8px}.gf>*+.gt:not(.c){margin-top:14px}.gr.eq{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) 16px minmax(0,1fr);gap:4px}.g3v{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.gt{margin:0;font-size:12px;color:var(--mut)}.gt.c{text-align:center}.gf>*+.gt{margin-top:8px}.gf>*+.gt:not(.c){margin-top:14px}.gr.eq{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}
 .gs{display:flex;gap:2px}.gs+.gs{margin-top:3px}.gs i{font-style:normal;text-align:center;font-size:11.5px;line-height:1.3;padding:5px 0;border-radius:6px;background:var(--s2);background:color-mix(in srgb,var(--c) 24%,transparent);white-space:nowrap}.gs b{display:block;font-size:12.5px}.gs i:not(.no){letter-spacing:-.07em}.gs i.no{background:none}.eg summary .num{white-space:nowrap;flex:none}#catRows .essb{padding:0 5px;letter-spacing:-.05em}.gs.lb i{color:var(--teal);font-weight:700;padding:0}
 .g6{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:3px;align-items:center}.g6 .gb{padding:6px 0;font-size:12px;letter-spacing:-.03em}.g6>b{font-size:14px;color:var(--mut)}
 details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;padding:10px 12px 4px;border-radius:12px;background:var(--s2);font-size:13px;line-height:1.5;color:var(--mut);word-break:keep-all}.bfb p{margin:0 0 8px}.bfb .ghost{background:var(--s1)}
@@ -261,7 +261,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 #quick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#quick button{padding:6px 0;font-size:14px;min-width:0}#quick button{white-space:nowrap}#fixTotal{white-space:nowrap;flex:none}.figs .v small{white-space:normal}:is(#edit,#popB) .eg .items{padding:0 12px 6px}:is(#edit,#popB) .eg .items .er{padding:5px 0;gap:5px;font-size:14px}:is(#edit,#popB) .eg .items .epair>.er:first-child{padding:6px 0 4px}:is(#edit,#popB) .eg .items .er.esub{padding:0 0 6px!important;gap:5px;min-height:0}:is(#edit,#popB) .eg .memo{height:32px;min-height:0;font-size:14px;padding:0 10px;border-radius:10px}:is(#edit,#popB) .eg .ein{height:32px;min-height:0;font-size:14px;padding:0 8px;border-radius:10px;width:96px}:is(#edit,#popB) .eg .ein.day{width:40px;padding:0 2px}:is(#edit,#popB) .eg .ein.day{-moz-appearance:textfield;appearance:textfield}:is(#edit,#popB) .eg .ein.day::-webkit-inner-spin-button,:is(#edit,#popB) .eg .ein.day::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}:is(#edit,#popB) .eg #envNewA{width:150px}:is(#edit,#popB) .eg .won{font-size:12px}:is(#edit,#popB) .eg .hdl{width:34px;height:32px;font-size:20px}:is(#edit,#popB) .eg .del{width:34px;height:32px;font-size:18px;border-radius:8px}:is(#edit,#popB) .eg .esub .del{height:32px}:is(#edit,#popB) .eg .essb{height:32px;min-width:40px}:is(#edit,#popB) .eg .amon{height:32px;font-size:14px}:is(#edit,#popB) .eg .addc{min-height:0;height:32px;font-size:14px;padding:0 12px;border-radius:10px}:is(#edit,#popB) .eg .ecalc{font-size:14px}:is(#edit,#popB) .eg .el{font-size:14px;line-height:1.3}:is(#edit,#popB) .eg .el small{font-size:12px;margin-top:1px}:is(#edit,#popB) .eg .note{font-size:12px;line-height:1.5}.fxe{flex-wrap:wrap;row-gap:4px}.fxe .el{flex:1 0 auto;max-width:100%;min-width:0}.fxe .fxi{display:flex;align-items:center;gap:5px;margin-left:auto;flex:none}.fxe.two .el small{display:inline;margin:0 0 0 6px}.chips.split .cgx button,.chips.pgrid button{font-size:14px;font-weight:700;line-height:1.5;min-height:0;padding-top:6px;padding-bottom:6px}.chips.split .cgh{font-size:12px}#spMemo{font-size:14px;font-weight:700;min-height:0;padding:6px 10px}#spMemo::placeholder{font-weight:500}@media (max-width:350px){#quick{gap:4px}#quick button{font-size:13px;letter-spacing:-.3px}}
 .ghost{margin-top:8px;border:1px solid var(--line);background:none;color:var(--mut)}
 .spt{display:flex;align-items:center;justify-content:space-between;gap:8px}.sw2{display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border-radius:10px;padding:2px;flex:none}.sw2 button{border:0;background:none;color:var(--mut);font:inherit;font-size:14px;min-height:32px;padding:0 16px;border-radius:8px}.sw2 button[aria-pressed=true]{background:var(--rose);color:var(--onrose);font-weight:700}.sw2 [data-sm=fill][aria-pressed=true]{background:var(--teal);color:var(--bg)}
-.chips.split.flp{margin-top:10px}.chips.split.flp .cgx button[aria-pressed=true]{background:var(--teal);color:var(--bg)}.chips.split.flp .cgx button:disabled{opacity:.35}#flList .a{color:var(--ink)}#flList .t b{color:var(--teal);font-weight:700}
+.chips.split.flp{margin-top:10px}.chips.split.flp .cgx button[aria-pressed=true]{background:var(--teal);color:var(--bg)}.chips.split.flp .cgx button:disabled{opacity:.35}.li[data-fl] .a{color:var(--ink)}.li[data-fl] .t b{color:var(--teal);font-weight:700}
 .lbe{display:flex;align-items:center;gap:10px;margin-top:10px}.lbr{justify-content:space-between;margin-top:14px}.lbr .link{padding-right:0}.lbt{margin-top:22px}.lbr~select+.chips.sc{margin-top:0}.lbr+.edhost:not(:empty){margin:0 0 8px!important}
 /* 지출 유형 표: 제목(필수·줄일 수 있는)은 위에, 고르는 칸만 결제 방법 표와 같은 둥근 테두리 */
 .chips.split.ct{display:block;margin-top:0}.chips.split.ct .cghs,.chips.split.ct .cgb{display:grid;grid-template-columns:1fr 1fr}.chips.split.ct .cgb{border:1px solid var(--line);border-radius:12px;overflow:hidden}.chips.split.ct .cgx{padding:0}.chips.split.ct .cgx button:first-child{border-top:0}
@@ -293,14 +293,25 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .mtr{position:relative;margin-top:10px}.mtr .bar{height:8px;border-radius:4px;margin:0;background:var(--s2);background:color-mix(in srgb,var(--pale) 26%,transparent)}.mtr .bar i{border-radius:4px;background:var(--pale)}.mtr.ov .bar i{background:var(--rose)}.mtr>b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
 .mtl{position:relative;display:flex;font-size:12px;line-height:16px;margin-top:4px;color:var(--mut)}.mtl em{position:absolute;transform:translateX(-50%);font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap}.mtl.r span{margin-left:auto}
 .hbg{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2px 10px}#spPer{margin:0 0 1px auto;text-align:right;font-size:12.5px;line-height:1.35;color:var(--mut)}#spPer b{display:block;font-size:14px;color:var(--ink)}#spPer:empty{display:none}.mtn{margin:4px 0 6px;font-size:13px;line-height:1.45}.mtn[hidden]{display:none}
-/* 알림 한 곳(12.20-174): 지출 탭 제목 오른쪽 단추. 자리가 모자라면(.s) 금액을 빼고 보임. 누르면 #pop에 모두 나옴(.nth 알림마다 제목) */
-.tth{display:flex;align-items:center;gap:10px;margin:4px 0 10px}.tth h2{margin:0;flex:none}.tth.w{flex-wrap:wrap}.tth.w .ntb{margin:0}
+/* 지출 탭의 세 화면(12.20-175): 제목 오른쪽의 적기·달력·유형별(.hvs). 자리가 모자라면 제목 아랫줄로 내려감 */
+.tth{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 10px;margin:4px 0 10px}.tth h2{margin:0;flex:none}.tth h2.pn{font-size:18px}
+.hvs{grid-template-columns:repeat(3,auto);margin:-5px 0 -5px auto}.hvs button{position:relative;padding:0 13px;white-space:nowrap}.hvs button::after{content:"";position:absolute;inset:-7px 0}#hvNav{margin:8px 0}#hvNav h3{text-align:center;text-wrap:balance}#selAll{flex:none;white-space:nowrap}#hvNav[hidden]{display:none}
+/* 오늘 적은 것(.tdl)과 알림(.ntb)이 한 줄에. 알림이 있으면(.nt) 오늘 것은 건수와 금액만 */
+.tdr{display:flex;align-items:center;gap:10px;margin:6px 0 -7px}.tdr.nt .tdl{flex:none;max-width:100%;padding-right:0}.tdr.nt .tdl small{display:none}.tdr .ntb{height:30px;margin:0 0 0 auto;border-radius:15px}.tdr.w{flex-wrap:wrap}.tdr.w .tdl{flex:1 0 100%;padding-right:6px}.tdr.w .ntb,.tdl[hidden]+.ntb{flex:1 0 100%;margin:0}:is(.tdr.w .ntb,.tdl[hidden]+.ntb) svg{margin-left:auto}
+/* 알림 한 곳(12.20-174): 자리가 모자라면(.s) 금액을 빼고 보임. 누르면 #pop에 모두 나옴(.nth 알림마다 제목) */
 .ntb{position:relative;display:flex;align-items:center;gap:5px;min-width:0;height:34px;margin:-4px 0 -4px auto;padding:0 12px;border:1px solid var(--rose);border-radius:17px;background:var(--h1);color:var(--rose);font:inherit;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden}.ntb[hidden]{display:none}.ntb::after{content:"";position:absolute;inset:-6px 0}.ntb>*{flex:none}.ntb b{color:var(--ink)}.ntb em{font-style:normal;font-size:13px;font-weight:500;color:var(--mut)}.ntb svg{flex:none;width:11px;height:11px;margin:0 -3px 0 -1px}.ntb.s b{display:none}
 .nth{margin:18px 0 6px;font-size:15px;line-height:1.35}.nth:first-child{margin-top:8px}
 /* 오늘 적은 것 한 줄: 맨 위 상자와 적는 칸 사이. 누르면 그날 기록이 #pop에 나옴 */
-.tdl{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:30px;margin:4px 0 -8px;padding:0 6px 0 14px;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.3;text-align:left;white-space:nowrap}.tdl[hidden]{display:none}.tdl::after{content:"";position:absolute;inset:-4px 0}.tdl>span{flex:none;font-weight:600}.tdl small{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:right;font-size:13px;color:var(--mut)}.tdl svg{flex:none;width:12px;height:12px;color:var(--mut)}
+.tdl{position:relative;display:flex;flex:1;align-items:center;gap:8px;min-height:30px;margin:0;padding:0 6px 0 14px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.3;text-align:left;white-space:nowrap}.tdl[hidden]{display:none}.tdl::after{content:"";position:absolute;inset:-4px 0}.tdl>span{flex:none;font-weight:600}.tdl small{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:right;font-size:13px;color:var(--mut)}.tdl svg{flex:none;width:12px;height:12px;color:var(--mut)}.tdl b{font-weight:800}
+/* 방금 적은 것(12.20-175): 오늘 줄은 7초 동안 금색, 목록에 새로 들어간 줄은 금색에서 서서히 옅어짐 */
+.tdl.nw{background:#f6c17755;background:color-mix(in srgb,var(--gold) 26%,transparent)}.tdl.nw>span{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}.tdr.nt .tdl.nw{flex:0 1 auto;padding-right:6px}
+@keyframes nw{from{background:#f6c17788}}.li.nw{border-radius:10px;animation:nw 2.4s ease-out}.tdn{margin:6px 0 0;text-align:center}
+/* 기록 찾기, 고른 지출 유형만 보는 중 안내, 달력 아래 합계 */
+.fnd{display:flex;align-items:center;gap:8px;height:42px;margin:0 0 12px;padding:0 3px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s2)}.fnd:focus-within{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}.fnd svg{flex:none;width:18px;height:18px;color:var(--mut)}.fnd input{flex:1;height:100%;padding:0;border:0;border-radius:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:15px}.fnd .del{flex:none;width:38px;height:38px}
+#fdBox h3{margin:4px 0 10px;color:var(--ink);overflow-wrap:anywhere}#fdN{margin:-4px 2px 10px;line-height:1.5}#fdN a{padding:0}.sln{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px;font-size:14px;line-height:1.4;font-weight:600}.sln[hidden]{display:none}.sln .link{flex:none;min-height:32px;padding:0}
+.dcf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin:10px 4px 0;font-size:13px;line-height:1.4;color:var(--mut)}.dcf b{margin-left:auto;color:var(--ink);white-space:nowrap}.ksum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;margin:2px 0}.ksum .big{font-size:32px}.ksum .link{flex:none;margin-left:auto}.ksum svg{width:11px;height:11px;margin-left:3px;vertical-align:-1px}
 /* 날짜별로 묶은 목록: 날 제목 줄에 요일과 그날 쓴 돈(달력과 같은 금액) */
-.dh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px -8px 0;padding:5px 8px;border-radius:9px;background:var(--s2);font-size:13px;line-height:1.4;font-weight:700}.dh small{margin-left:5px;font-size:12px;font-weight:500;color:var(--mut)}#spList .li:has(+.dh){border-bottom:0}#spList .li{gap:12px}#popB .li{font-size:14px;padding:9px 0}#popB .li:last-child{border-bottom:0}#popB .li .t small{font-size:12px}#popB .pill{font-size:12px;padding:1px 7px}
+.dh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px -8px 0;padding:5px 8px;border-radius:9px;background:var(--s2);font-size:13px;line-height:1.4;font-weight:700}.dh small{margin-left:5px;font-size:12px;font-weight:500;color:var(--mut)}:is(#spList,#fdList) .li:has(+.dh){border-bottom:0}#spList .li{gap:12px}#popB .li{font-size:14px;padding:9px 0}#popB .li:last-child{border-bottom:0}#popB .li .t small{font-size:12px}#popB .pill{font-size:12px;padding:1px 7px}
 .duer{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line)}.duer:first-child,.nth+.duer,p+.duer{border-top:0}.duer>span{flex:1;font-size:14px;line-height:1.35;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duer>span b{display:block}.duer .essb{height:34px;font-size:13px;padding:0 10px}.duer .essb.y{border-color:var(--rose);color:var(--rose);font-weight:700}
 #bkAskT{font-size:14px;font-weight:500;line-height:1.45;white-space:normal;word-break:keep-all}
 /* 기록하기: 금액을 넣으면 화면 아래에 따라옴. 고른 내용을 한 줄로 함께 보여 줌. 날짜 줄 아래만 감싼 상자 안에서 움직이므로 금액·빠른 금액·날짜는 가리지 않음 */
@@ -429,7 +440,8 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 <main id="main">
 
 <section id="v-home">
-  <div class="tth"><h2 id="spTitle">지출</h2><button type="button" class="ntb" id="ntBtn" hidden></button></div>
+  <div class="tth"><h2 id="spTitle">지출</h2><div class="sw2 hvs" id="hvSw" role="group" aria-label="지출 탭 화면"><button type="button" data-hv="w" aria-pressed="true">적기</button><button type="button" data-hv="c" aria-pressed="false">달력</button><button type="button" data-hv="k" aria-pressed="false">유형별</button></div></div>
+  <div id="hvW">
   <div class="card demo" id="demoNote" hidden><p class="sub" style="margin:0"><b class="ink">지금 보이는 금액과 기록은 예시입니다.</b> 질문에 하나씩 답하시면 내 금액으로 바뀝니다.</p><button type="button" class="go" id="demoTu">따라 하며 시작하기</button><button type="button" class="ghost" id="demoGo">예시 지우고 직접 넣기</button><button type="button" class="link" id="demoX">예시를 고쳐 쓰겠습니다 (안내 닫기)</button></div>
   <div class="card hero">
     <div class="row hrow"><span class="sub" id="spLbl">이번 달 더 쓸 수 있는 돈</span><button type="button" class="link" id="bgBtn" aria-expanded="true" aria-controls="spBudget">계산 과정</button></div>
@@ -439,7 +451,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
     <p class="mtn" id="spPlan" hidden></p>
     <div class="sub" id="spBudget" style="margin-top:4px"></div>
   </div>
-  <button type="button" class="tdl" id="tdLine" hidden></button>
+  <div class="tdr"><button type="button" class="tdl" id="tdLine" hidden></button><button type="button" class="ntb" id="ntBtn" hidden></button></div>
   <form class="card" id="spForm" style="margin-top:12px" novalidate>
     <div class="spt"><label class="sub" for="spAmt" id="spQ">얼마 쓰셨어요?</label><p class="gol" id="goL" hidden></p><div class="sw2" id="spSw" role="group" aria-label="기록 종류"><button type="button" data-sm="spend" aria-pressed="true">지출</button><button type="button" data-sm="fill" aria-pressed="false">채움</button></div></div>
     <div class="amw"><input class="amt num" id="spAmt" type="text" inputmode="numeric" placeholder="0" autocomplete="off" aria-labelledby="spQ" aria-describedby="goL"><button type="button" class="psg" id="psBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16V16h-8.5L7 20v-4H4zM8 8.5h8M8 12h5"/></svg>문자 붙여넣기</button></div>
@@ -467,25 +479,39 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
     </div>
   </form>
 
-  <div class="mnav">
+  </div>
+  <div class="mnav" id="hvNav" hidden>
     <button type="button" class="del" id="mPrev" aria-label="이전 달">‹</button>
     <h3 id="mLabel" style="margin:0;color:var(--ink)"></h3>
     <button type="button" class="del" id="mNext" aria-label="다음 달">›</button>
   </div>
-  <div class="card">
-    <div class="row"><span class="sub" id="selLabel">전체 합계</span><button type="button" class="link" id="selAll">전체 선택</button></div>
-    <div class="big num" id="selSum" style="font-size:32px;margin:2px 0 2px"></div><p class="note" id="cmpN" style="margin:2px 0 0"></p><p class="note" id="planNote" style="margin:0;color:var(--gold)"></p>
-    <div id="ctBar"></div>
-    <div class="cats" id="catSums"></div>
-    <p class="note" id="catN" style="margin-top:8px">지출 유형을 누르면 고른 것만 더하고, 아래 달력과 목록도 고른 것만 보여 드립니다.</p>
+  <div id="hvC" hidden>
+  <div class="fnd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="fdQ" type="text" inputmode="search" enterkeyhint="search" maxlength="40" placeholder="가게, 메모, 금액으로 찾기" aria-label="지난 달까지 모든 기록에서 찾기" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="del" id="fdX" aria-label="찾기 지우기" hidden>×</button></div>
+  <div id="fdBox" hidden>
+    <div class="lsh"><h3 id="fdT" role="status"></h3></div>
+    <p class="note" id="fdN" hidden></p>
+    <div class="list" id="fdList"></div>
+    <button type="button" class="ghost" id="fdMore" style="margin-top:12px" hidden></button>
   </div>
-  <div id="flBox" hidden><h3 id="flLabel">채움 내역</h3><div class="list" id="flList"></div></div>
-  <h3>날마다 쓴 돈 <small class="hsub">(날을 누르면 그날 기록)</small></h3>
-  <div class="card dcw"><div id="dcSeg" class="mpk" role="group" aria-label="볼 달" hidden></div><div class="dcal" id="dcal" role="group" aria-label="날마다 쓴 돈"></div></div>
+  <div id="hvCal">
+  <p class="sln" id="selNote" hidden><span></span><button type="button" class="link" id="selOff">전체 보기</button></p>
+  <div class="card dcw"><div id="dcSeg" class="mpk" role="group" aria-label="볼 달" hidden></div><div class="dcal" id="dcal" role="group" aria-label="날마다 쓴 돈"></div><p class="dcf"><span>날을 누르면 그날 기록만 나옵니다</span><b class="num" id="dcSum"></b></p></div>
   <div class="lsh"><h3 id="listLabel">수시지출</h3><button type="button" class="link" id="dayAll" hidden>전체 보기</button></div>
   <div class="list" id="spList"></div>
   <button type="button" class="ghost" id="dayAdd" style="margin-top:12px" hidden></button>
   <button type="button" class="ghost" id="spMore" hidden></button>
+  <div id="flBox" hidden><h3 id="flLabel">채움 내역</h3><div class="list" id="flList"></div></div>
+  </div>
+  </div>
+  <div id="hvK" hidden>
+  <div class="card">
+    <div class="row"><span class="sub" id="selLabel">전체 합계</span><button type="button" class="link" id="selAll">전체 선택</button></div>
+    <div class="ksum"><div class="big num" id="selSum"></div><button type="button" class="link" id="selGo" hidden>기록 보기</button></div><p class="note" id="cmpN" style="margin:2px 0 0"></p><p class="note" id="planNote" style="margin:0;color:var(--gold)"></p>
+    <div id="ctBar"></div>
+    <div class="cats" id="catSums"></div>
+    <p class="note" id="catN" style="margin-top:8px">지출 유형을 누르면 고른 것만 더합니다. '기록 보기'를 누르면 달력에도 고른 것만 나옵니다.</p>
+  </div>
+  </div>
 </section>
 
 <section id="v-month" hidden>
@@ -717,6 +743,12 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
       <li><b>두 번 적히지 않습니다</b>: 이미 적은 결제, 취소된 결제, 고정지출에 넣어 둔 돈, 카드값, 찾은 현금, 내 계좌로 옮긴 돈은 까닭과 함께 빼 둡니다. 필요하면 눌러서 켤 수 있습니다.</li>
       <li><b>취소 문자</b>를 넣으면 전에 적은 기록을 찾아 지웁니다.</li>
       <li>붙여넣은 글은 이 휴대폰 안에서만 읽고 저장하지 않습니다. 이 앱은 문자함을 볼 수 없고, 복사해서 넣은 글만 봅니다.</li></ul></details>
+      <h4>11. 지출 탭의 세 화면<small>지출 탭 맨 위의 적기 · 달력 · 유형별</small></h4>
+      <div class="gf" role="group" aria-label="적기는 지출을 적는 곳, 달력은 지난 기록을 보고 찾는 곳, 유형별은 어디에 얼마 썼는지 보는 곳임을 나타낸 그림"><div class="g3v"><span class="gb cG">적기<small>쓴 돈 적기</small></span><span class="gb cF">달력<small>지난 기록 보고 찾기</small></span><span class="gb cS">유형별<small>어디에 얼마 썼는지</small></span></div></div>
+      <details class="gm"><summary>자세한 설명</summary><ul><li><b>적기</b>: 앱을 켜면 늘 이 화면입니다. 적고 나면 방금 적은 것이 위쪽에 금색으로 나오고, 누르면 고치거나 지울 수 있습니다.</li>
+      <li><b>달력</b>: 날마다 쓴 돈이 나옵니다. 날을 누르면 그날 기록만 보이고, 그날 기록을 더 적을 수도 있습니다. 채움 내역은 맨 아래에 있습니다.</li>
+      <li><b>기록 찾기</b>: 달력 맨 위의 칸에 가게, 메모, 금액을 넣으면 지난 달 기록까지 모두 찾아 몇 건에 얼마인지 보여 드립니다. '11월 커피'처럼 띄어 쓰면 둘 다 맞는 기록만 나오고, 'ㅋㅍ'처럼 첫소리만 넣어도 됩니다.</li>
+      <li><b>유형별</b>: 지출 유형마다 쓴 돈이 나옵니다. 유형을 고르고 '기록 보기'를 누르면 달력에도 그 유형만 나옵니다.</li></ul></details>
     </div>
   </div>
   <h3>다른 사람과 함께 쓰기</h3>
@@ -2149,7 +2181,7 @@ function heroMeter(av,tn){const C=CP(),n=dayN(C.s,C.e)+1,k=dayN(C.s,NOW())+1,res
  const q=on?pl?`지출 예정 ${won(pl)}을 쓰면 ${left>=pl?won(left-pl)+' 남습니다':won(pl-left)+' 모자랍니다'}`:''
   :av.inc||av.fx?`수입에서 고정지출${av.sv?'과 모으는 돈':''}을 빼면 ${tn} 쓸 돈이 남지 않습니다`:`<a class="link" href="#edit" style="padding:0">초기설정 탭</a>에 수입과 고정지출을 넣으시면 계산됩니다${tuReal()?`<button type="button" class="go" data-tut>${tuHas()?'이어서 하기':'따라 하며 넣기'}</button>`:''}`;
  $('spPlan').hidden=!q;$('spPlan').innerHTML=q;$('spPlan').style.color=on?'var(--gold)':''}
-/* ── 알림 한 곳 (12.20-174) ── 지출 탭 제목 오른쪽 단추(#ntBtn) 하나에 가장 급한 것과 '외 N건'만 보이고, 누르면 창(#pop)에 모두 나옴. 급한 순서: 모자라는 카드값 → 옮길 돈 → 곧 빠질 카드값 → 그날이 된 지출 예정 → 기록을 파일로 저장.
+/* ── 알림 한 곳 (12.20-174) ── 적기 화면 맨 위 상자 아래의 단추(#ntBtn) 하나에 가장 급한 것과 '외 N건'만 보이고, 누르면 창(#pop)에 모두 나옴. 급한 순서: 모자라는 카드값 → 옮길 돈 → 곧 빠질 카드값 → 그날이 된 지출 예정 → 기록을 파일로 저장.
    새 알림은 NT에 한 줄만 더하면 됨: [제목, 단추에 함께 보일 금액, 건수, 창에 그릴 글(부를 때 만듦), 단추에만 쓸 제목(제목과 다를 때)] */
 const mvL=()=>S.mvOff?[]:mvDue().filter(g=>!mvOn(g)),dueL=()=>spends.filter(x=>x.p&&dk(x)<=dkS(NOW())).sort((a,b)=>dk(a)-dk(b));
 function NT(){const L=[],m=mvL(),c=cbNear(),k=cbLack(c),d=dueL(),b=bkMsg();
@@ -2160,26 +2192,35 @@ function NT(){const L=[],m=mvL(),c=cbNear(),k=cbLack(c),d=dueL(),b=bkMsg();
  return L}
 function ntView(){const L=NT(),b=$('ntBtn'),[t,v,c,,p]=L[0]||[],n=L.reduce((s,x)=>s+x[2],0)-c;b.hidden=!L.length;
  b.innerHTML=L.length?`<span>${p||t}</span>${v?`<b class="num">${v}</b>`:''}${n?`<em>외 ${n}건</em>`:''}${CHR}`:'';ntFit();if(popK==='nt')ntDraw()}
-/* 제목이 길거나(기간) 화면 크기를 키워 자리가 모자라면 금액을 빼고, 그래도 모자라면 제목 아랫줄로 내림 */
-function ntFit(){const b=$('ntBtn'),h=b.parentElement,big=()=>b.clientWidth&&b.scrollWidth>b.clientWidth+1;b.classList.remove('s');h.classList.remove('w');if(!big())return;b.classList.add('s');if(big()){b.classList.remove('s');h.classList.add('w')}}
-if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(ntFit)).observe(document.querySelector('.tth'));
+/* 오늘 적은 것과 한 줄에 다 들어가지 않으면 금액을 빼고, 그래도 모자라면 아랫줄로 내림 */
+function ntFit(){const b=$('ntBtn'),h=b.parentElement,big=()=>b.clientWidth&&b.scrollWidth>b.clientWidth+1;h.classList.toggle('nt',!b.hidden);b.classList.remove('s');h.classList.remove('w');if(!big())return;b.classList.add('s');if(big()){b.classList.remove('s');h.classList.add('w')}}
+if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(ntFit)).observe(document.querySelector('.tdr'));
 function ntDraw(){const L=NT();if(!L.length){closePop();return}$('popT').textContent=L.length>1?'알림':L[0][0];morph($('popB'),L.map(([t,,,h])=>(L.length>1?`<h4 class="nth">${t}</h4>`:'')+h()).join(''));if(!$('popBox').contains(document.activeElement))$('popBox').focus({preventScroll:true})}
 $('ntBtn').addEventListener('click',()=>{openPop('알림','','ntBtn','nt');ntDraw()});
 /* 예정한 날이 된 지출: 썼는지 물어보고, 누르면 쓴 돈으로 바꿈 */
 const dueHtml=L=>`<p class="sub" style="margin:4px 0 0">쓰셨으면 '썼음'을 눌러 주세요.</p>`+L.map(x=>`<div class="duer" data-r="${esc(x.id)}"><span>${x.m}/${x.d} ${esc(x.t||x.c)}<b class="num">${won(x.a)}</b></span><button type="button" class="essb y" data-du="${esc(x.id)}" aria-label="${esc(x.t||x.c)} 썼음">썼음</button><button type="button" class="essb" data-de="${esc(x.id)}" aria-label="${esc(x.t||x.c)} 고치기">고치기</button></div>`).join('');
-$('popB').addEventListener('click',e=>{const t=e.target,sp=t.closest('[data-sp]'),g=sp?sp.dataset.sp:t.dataset.de,x=t.dataset.du&&spends.find(o=>o.id===t.dataset.du);
- if(g){closePop();openEd(g);return}
+$('popB').addEventListener('click',e=>{const t=e.target,sp=t.closest('[data-sp]'),fl=t.closest('[data-fl]'),g=sp?sp.dataset.sp:t.dataset.de,x=t.dataset.du&&spends.find(o=>o.id===t.dataset.du);
+ if(g){closePop();openEd(g);return}if(fl){closePop();openEd(fl.dataset.fl,'fill');return}
+ if(t.dataset.tc!==undefined){const k=tdPop,{y,m,d}=ymd(dnS(k));closePop();goP(y,m,d);dsel=k;if(sel.size&&!spends.some(x=>dk(x)===k&&sel.has(x.c)))sel=new Set();homeGo('c');return}
  if(t.id==='bkAskY')$('bkOut').click();if(t.id==='bkAskN'){save('sb-bkask',addD(NOW(),7));ntView()}
  if(!x)return;const u=snap();delete x.p;Object.assign(x,hmIf(mkd(x.y,x.m,x.d)));saveSp();renderAll();toast(`${x.t||x.c} ${won(x.a)} 쓴 돈으로 적었습니다`+leftMsg(x),undoTo(u))});
 /* 오늘 적은 것 한 줄 (12.20-174): 무엇을 적었는지 맨 위에서 바로 보이고, 누르면 그 자리에서 고칠 수 있음. 오늘 적은 것이 없으면 마지막으로 적은 날을 알려 주어 빠뜨린 날이 보이게 함.
    금액은 달력·목록의 그날 금액과 같음(지출 예정과 연간 탭에 적은 것은 뺌) */
-let tdDay=0;
+let tdDay=0,tdPop=0,nwR=null,nwT=0;
 const tdSum=k=>sumOf(dayList(k).filter(x=>!x.p&&!isAnn(x)));
-function tdView(){const T=dkS(NOW()),b=$('tdLine');tdDay=spends.reduce((m,x)=>!x.p&&dk(x)<=T?Math.max(m,dk(x)):m,0);b.hidden=!tdDay;if(!tdDay)return;
- const L=dayList(tdDay).filter(x=>!x.p),n=`${L.length}건 ${won(tdSum(tdDay))}`,ds=dnS(tdDay);
- b.innerHTML=(tdDay===T?`<span>오늘 <span class="num">${n}</span></span><small>${L.map(x=>esc(x.t||x.c)).join(', ')}</small>`:`<span>오늘 적은 지출 없음</span><small>${ds===addD(NOW(),-1)?`어제 ${n}`:`마지막 ${dayN(ds,NOW())<300?crDay(ds):dayNm(ds)}`}</small>`)+CHR;if(popK==='td')tdDraw()}
-function tdDraw(){if(!tdDay){closePop();return}$('popT').innerHTML=`${dayNm(dnS(tdDay))} 적은 지출 <small class="hsub num">${won(tdSum(tdDay))}</small>`;morph($('popB'),dayList(tdDay).filter(x=>!x.p).map(spRow).join(''))}
-$('tdLine').addEventListener('click',()=>{openPop('','','tdLine','td');tdDraw()});
+/* 방금 적은 것 (12.20-175): 기록하고 나서 7초(되돌리기가 나오는 동안) 이 줄에 금색으로 보여 줌. 오늘이 아닌 날에 적었으면 그날을 보여 줌. k 's' 지출 · 'm' 채움, n 문자로 한꺼번에 적은 건수와 a 그 합계 */
+const nwGet=()=>nwR&&(nwR.k==='m'?S.fills||[]:spends).find(x=>x.id===nwR.id);
+function nwOn(k,x,n=1,a=x.a){clearTimeout(nwT);nwR={k,id:x.id,n,a};nwT=setTimeout(()=>{nwR=null;tdView()},7000);tdView();if(hv==='w')$('main').scrollTop=0}
+function tdView(){const T=dkS(NOW()),b=$('tdLine'),w=nwGet();tdDay=w?dk(w):spends.reduce((m,x)=>!x.p&&dk(x)<=T?Math.max(m,dk(x)):m,0);b.hidden=!tdDay;b.classList.toggle('nw',!!w);
+ if(tdDay){const L=dayList(tdDay).filter(x=>!x.p),n=`${L.length}건 ${won(tdSum(tdDay))}`,ds=dnS(tdDay);
+ b.innerHTML=(w?`<span>방금 <b class="num">${nwR.n>1?nwR.n+'건 '+won(nwR.a):nwR.k==='m'?esc(envName(flEnv(w.to)))+' '+won(w.a)+' 채움':esc(w.c)+' '+won(w.a)+(w.p?' 예정':'')}</b></span><small>${dayNm(ds)}${L.length?' '+n:''}</small>`
+  :tdDay===T?`<span>오늘 <span class="num">${n}</span></span><small>${L.map(x=>esc(x.t||x.c)).join(', ')}</small>`:`<span>오늘 적은 지출 없음</span><small>${ds===addD(NOW(),-1)?`어제 ${n}`:`마지막 ${dayN(ds,NOW())<300?crDay(ds):dayNm(ds)}`}</small>`)+CHR}
+ ntFit();if(popK==='td')tdDraw()}
+/* 누르면 그날 적은 것(지출과 채움)이 창에 나옴. 창이 열려 있는 동안에는 같은 날(tdPop)을 보여 줌 */
+function tdDraw(){const k=tdPop,ft=k>dkS(NOW()),L=dayList(k).filter(x=>ft||!x.p),F=(S.fills||[]).filter(x=>dk(x)===k);if(!L.length&&!F.length){closePop();return}
+ $('popT').innerHTML=dayNm(dnS(k))+(ft?' 지출 예정':L.length?` 적은 지출 <small class="hsub num">${won(tdSum(k))}</small>`:' 채움');
+ morph($('popB'),L.map(x=>spRow(x)).join('')+(F.length?(L.length?'<h4 class="nth">채움</h4>':'')+F.map(x=>flRow(x,1)).join(''):'')+'<p class="tdn"><button type="button" class="link" data-tc>달력에서 보기</button></p>')}
+$('tdLine').addEventListener('click',()=>{tdPop=tdDay;openPop('','','tdLine','td');tdDraw()});
 /* 기록하고 나면 바로 알려 줄 남은 돈: 충전해 쓰는 계좌로 썼으면 그 계좌, 아니면 더 쓸 수 있는 돈(수입과 고정지출을 아직 안 넣었으면 안 나옴) */
 const leftMsg=x=>{if(x.p||isAnn(x)||!inP(CP(),x))return'';const av=availNow(),c=av.CH.find(o=>o.id===pmEnv(x.pm));return c?`. ${c.n} 남은 돈 ${won(c.net-c.s)}`:av.inc||av.fx?`. 더 쓸 수 있는 돈 ${won(av.la)}`:''};
 /* 쓰기 전 미리 보기 (12.20-168): 금액을 넣으면 '얼마 쓰셨어요?' 자리에 쓰고 나서 남을 돈을 보여 줌(자판이 올라와도 보이는 자리). 적고 나면 맨 위에 나올 숫자와 같은 계산(지출 예정이면 맨 위의 지출 예정 줄과 같음).
@@ -2204,8 +2245,8 @@ function dayCal(v,V,R){const g={},T=dkS(NOW()),segs=Array.from({length:v.n},(_,i
 $('dcSeg').addEventListener('click',e=>{const b=e.target.closest('[data-dg]');if(!b)return;cseg=+b.dataset.dg;dsel=0;spendView();document.querySelector(`[data-dg="${cseg}"]`)?.focus({preventScroll:true})});
 $('dcal').addEventListener('click',e=>{const b=e.target.closest('[data-dy]');if(!b)return;const k=+b.dataset.dy;dsel=dsel===k?0:k;spendView();document.querySelector(`[data-dy="${k}"]`)?.focus({preventScroll:true})});
 $('dayAll').addEventListener('click',()=>{dsel=0;spendView()});
-/* 고른 날에 기록 추가: 날짜만 채우고 금액 칸으로 */
-$('dayAdd').addEventListener('click',()=>{$('spDate').value=dnS(dsel);goSync();$('spForm').scrollIntoView({block:'start'});$('spAmt').focus({preventScroll:true})});
+/* 고른 날에 기록 추가: 적기 화면으로 가서 날짜만 채우고 금액 칸으로. 적고 나면 달력의 그날로 돌아옴(hvD) */
+$('dayAdd').addEventListener('click',()=>{const k=dsel;if(smode!=='spend')smode='spend';homeGo('w');hvD=k;$('spDate').value=dnS(k);goSync();$('spForm').scrollIntoView({block:'start'});$('spAmt').focus({preventScroll:true})});
 /* 앞 기간의 같은 날까지와 견주기. 앞 기간 첫 주부터 적은 기록이 있을 때만(중간부터 적었으면 적게 나와 견줄 수 없음). 끝난 기간은 통째로 견주고, 아직 오지 않은 기간은 견주지 않음 */
 function cmpPrev(v,inS,sum){const own1=spends.filter(x=>!x.p&&!/^s\d+$/.test(x.id)).map(dk),P=perAt(v.t-v.n),T=NOW();if(v.s>T||!own1.length||Math.min(...own1)>dkS(addD(P.s,6)))return'';
  const cur=T<v.e,e=cur?[addD(P.s,dayN(v.s,T)),P.e].sort()[0]:P.e,b=sumOf(spends.filter(x=>!x.p&&!isAnn(x)&&inS(x)&&dk(x)>=P.a&&dk(x)<=dkS(e))),d=sum-b,
@@ -2220,7 +2261,7 @@ function openPop(t,h,r,k=''){$('popT').textContent=t;$('popB').innerHTML=h;popR=
 function closePop(){if($('pop').hidden)return;$('pop').hidden=true;$('popB').innerHTML='';const b=$(popR);popR=popK='';if(b)b.focus({preventScroll:true})}
 $('popX').addEventListener('click',closePop);$('pop').addEventListener('click',e=>{if(e.target===$('pop'))closePop()});addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 /* 창을 닫고 다른 탭으로 감. 안드로이드는 창 때문에 넣은 주소 칸이 빠진 다음에 옮겨야 뒤로 가기가 어긋나지 않음 */
-const popGo=(h,f)=>{const go=()=>{location.hash=h;setTimeout(f,30)},w=AND&&(history.state||{}).sh;closePop();if(w)addEventListener('popstate',()=>setTimeout(go),{once:true});else go()};
+const popGo=(h,f)=>{const go=()=>{location.hash=h;setTimeout(f,30)},w=AND&&(history.state||{}).sh&&hv==='w';closePop();if(w)addEventListener('popstate',()=>setTimeout(go),{once:true});else go()};
 /* ── 옮길 돈 (12.20-168) ── 급여 계좌에서 다른 계좌로 옮기는 날(planP, 고정지출 탭의 옮기는 날과 같음)이 된 돈을 지출 탭의 알림 단추(NT)로 알리고, 누르면 계좌별 금액이 나옴. 엿새 전 것까지 봄.
    '옮겼음'(S.mvd, 열쇠 = 계좌@날짜)은 알림을 접는 표시일 뿐 계산에는 넣지 않음(계산은 옮기는 날이 지나면 옮긴 것으로 봄). S.mvOff = 자동이체로 옮겨서 알림을 끔.
    수시지출계좌로 자동으로 가는 돈은 이미 채워 보낸 만큼 줄임: 급여 → 수시지출 채움은 엿새 안에 지난 것부터, 남으면 다음 것에서. 급여 → 다른 계좌 채움(owe)은 그 뒤 것에서(balFlow와 같은 규칙) */
@@ -2348,11 +2389,64 @@ $('oneBtn').addEventListener('click',()=>{const c=oneCut();if(!c)return;const g=
 /* 사용 설명서를 펼쳐 그 자리로 */
 const guideTo=id=>{if($('guide').hidden)$('guideBtn').click();const t=$(id);if(t)t.scrollIntoView({block:'start'})};
 let lsAll=false;
+/* ── 지출 탭의 세 화면 (12.20-175) ── 한 화면에 이어져 있던 것을 하는 일대로 나눔. hv: 'w' 적기(맨 위 상자, 오늘 적은 것과 알림, 적는 칸) · 'c' 달력(기록 찾기, 날마다 쓴 돈, 기록 목록, 채움 내역) · 'k' 유형별(지출 유형별 합계).
+   켜거나 다른 탭에서 오면 늘 적기(route). 달력과 유형별은 보는 기간(vp)과 고른 지출 유형(sel)을 함께 씀. hvD = 달력에서 '기록 추가'로 적기에 온 날: 적으면 그날로 돌아가고, 적지 않고 떠나면 날짜를 오늘로 되돌림 */
+let hv='w',hvD=0;
+const hvOut=()=>{if(hvD){hvD=0;if(!amtVal())resetDate()}};
+function homeGo(k){hvOut();hv=k;fq='';$('fdQ').value='';spendView();if(k==='w')document.querySelectorAll('#hvW .chips.pgrid').forEach(alignPg);$('main').scrollTop=0}
+const mainTop=()=>$('main').scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('hvSw').addEventListener('click',e=>{const k=e.target.dataset.hv;if(k)k===hv&&!fq?mainTop():homeGo(k)});
+/* 화면에 맞는 제목. 찾는 동안에는 모든 달에서 찾으므로 달 넘기기를 감춤 */
+function hvLab(v){const f=hv==='c'&&!!fq,t=$('spTitle');t.textContent=pNm(hv==='w'?CP():v)+' 지출';t.classList.toggle('pn',perOn());
+ $('mLabel').textContent=f?'모든 기록에서 찾기':(yI(v.t)!==Y&&vp!==null&&!(pN()>11&&pD()<2)?yI(v.t)+'년 ':'')+pNm(v)+(hv==='c'?' 날마다 쓴 돈':' 지출 유형별 합계');['mPrev','mNext'].forEach(i=>$(i).style.visibility=f?'hidden':'')}
+/* ── 기록 찾기 (12.20-175) ── 달력 화면 맨 위 칸. 지난 달 기록까지 모두 찾아 건수와 합계를 보여 줌(지출 예정은 합계에서 뺌).
+   띄어 쓴 말은 모두 맞아야 함. 말마다 메모·지출 유형·결제 방법·문자에 있던 가게에 들었는지, 금액(4500, 4천5백, 3만5천)이나 날짜(12월, 12/5, 5일, 2026년, 어제, 지난달)인지 봄.
+   금액은 똑같은 것이 없으면 그 숫자로 시작하는 것(3만은 3만 원대). 아무것도 안 맞을 때만 적는 중인 글자(컾 → 커피)와 첫소리(ㅅㅌㅂㅅ → 스타벅스)로 느슨하게 다시 찾음 */
+let fq='',fdAll=false;
+const fdS=t=>String(t||'').normalize('NFC').toLowerCase().replace(/[\s·ㆍᆞᆢ.,/()'"\-]/g,''),
+ JC=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],JV='ㅏ,ㅐ,ㅑ,ㅒ,ㅓ,ㅔ,ㅕ,ㅖ,ㅗ,ㅗㅏ,ㅗㅐ,ㅗㅣ,ㅛ,ㅜ,ㅜㅓ,ㅜㅔ,ㅜㅣ,ㅠ,ㅡ,ㅡㅣ,ㅣ'.split(','),JF=',ㄱ,ㄲ,ㄱㅅ,ㄴ,ㄴㅈ,ㄴㅎ,ㄷ,ㄹ,ㄹㄱ,ㄹㅁ,ㄹㅂ,ㄹㅅ,ㄹㅌ,ㄹㅍ,ㄹㅎ,ㅁ,ㅂ,ㅂㅅ,ㅅ,ㅆ,ㅇ,ㅈ,ㅊ,ㅋ,ㅌ,ㅍ,ㅎ'.split(','),
+ JX={},jam=(t,f)=>[...t].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?JC[n/588|0]+(f?'':JV[n%588/28|0]+JF[n%28]):JX[c]||c}).join('');
+{const L=JF.concat(JV).filter(x=>x.length>1);[...'ㄳㄵㄶㄺㄻㄼㄽㄾㄿㅀㅄㅘㅙㅚㅝㅞㅟㅢ'].forEach((c,i)=>JX[c]=L[i])}
+/* 금액으로 읽기: [금액, 똑같은 금액이 없을 때 볼 범위의 끝, 늘 범위로 볼지(3만원대)]. 숫자만 쓰면 범위 대신 그 숫자로 시작하는 것(0) */
+function fdWon(w){const t=w.replace(/,/g,''),k=t.match(/^(\d+)(원?)$/);if(k)return[+k[1],k[2]?+k[1]+1:0];
+ const m=/\d/.test(t)&&t.match(/^(?:(\d+(?:\.\d+)?)만)?(?:(\d+(?:\.\d+)?)천)?(?:(\d)백)?(\d{1,4})?(원?)(대?)$/);if(!m)return null;
+ const a=Math.round((+m[1]||0)*1e4+(+m[2]||0)*1e3+(+m[3]||0)*100+(+m[4]||0)),r=a+(m[3]?100:m[2]?1e3:1e4);return m[6]?[a,r,1]:[a,m[4]||m[5]?a+1:r]}
+function fdDay(w){const C=CP(),T=NOW(),on=k=>x=>dk(x)===dkS(k),K={오늘:on(T),어제:on(addD(T,-1)),이번달:x=>inP(C,x),지난달:x=>inP(perAt(C.t-C.n),x),올해:x=>x.y===Y,작년:x=>x.y===Y-1};if(K[w])return K[w];
+ const m=/\d/.test(w)&&(w.match(/^(?:(\d{4}|\d{2})년)?(?:(\d{1,2})월)?(?:(\d{1,2})일)?$/)||w.match(/^(?:(\d{4})[-/.])?(\d{1,2})[-/.](\d{1,2})$/));if(!m)return null;
+ const y=m[1]?+m[1]%100+2000:0;return x=>(!y||x.y===y)&&(!m[2]||x.m===+m[2])&&(!m[3]||x.d===+m[3])}
+function fdFind(q){const T=q.replace(/(만|천)\s+(?=\d)/g,'$1').replace(/(이번|지난)\s+(?=[달기])/g,'$1').replace(/(이번|지난)기간/g,'$1달').split(/\s+/).map(w=>{const s=fdS(w),n=fdWon(w),d=fdDay(w),j=jam(s);
+   /* 숫자와 날짜는 적힌 그대로(12/5가 125번 버스에 걸리지 않게), 나머지 말은 띄어쓰기와 점을 빼고 견줌 */
+   let ex=n&&!n[2]&&spends.some(x=>x.a===n[0]);return{s,j,c:/^[ㄱ-ㅎ]+$/.test(j),raw:n||d?w.toLowerCase():'',a:n?x=>ex?x.a===n[0]:n[1]?x.a>=n[0]&&x.a<n[1]:String(x.a).startsWith(n[0]):()=>false,d:d||(()=>false)}}).filter(t=>t.s||t.raw),
+  hay=A=>{const r=A.filter(Boolean).map(String);return[r.map(fdS).join('\n'),r.join('\n').toLowerCase()]},
+  run=(L,f,z)=>L.map(x=>[x,hay(f(x))]).filter(([x,[h,r]])=>{let j,c;return T.every(t=>(t.raw?r.includes(t.raw):h.includes(t.s))||t.a(x)||t.d(x)||z&&!t.raw&&((j=j||jam(h)).includes(t.j)||t.c&&(c=c||jam(h,1)).includes(t.j)))}).map(p=>p[0]),
+  A=x=>[x.t,x.c,x.pm,x.ms&&x.ms.s,x.ms&&x.ms.c,x.p&&'지출 예정'],B=x=>[x.t,envName(flEnv(x.from)),envName(flEnv(x.to)),'채움'],go=z=>[run(spends,A,z),run(S.fills||[],B,z)];
+ if(!T.length)return{L:[],F:[],O:[]};let[L,F]=go(0);if(!L.length&&!F.length)[L,F]=go(1);const by=(a,b)=>dk(b)-dk(a)||(a.o||0)-(b.o||0);
+ /* 고정지출이나 연간 항목은 다른 탭에 있으므로 이름만 알려 줌 */
+ const O=[['fixed','고정지출 탭',S.fixed],['annual','연간 탭',S.annual]].map(([h,n,A])=>[h,n,[...new Set(A.filter(x=>x.n&&T.every(t=>!t.raw&&fdS(x.n).includes(t.s))).map(x=>x.n))]]).filter(x=>x[2].length);
+ return{L:L.sort(by),F:F.sort(by),O}}
+function fdView(){const on=hv==='c'&&!!fq;$('fdBox').hidden=!on;$('hvCal').hidden=on;$('fdX').hidden=!$('fdQ').value;hvLab(VP());if(!on)return;
+ const{L,F,O}=fdFind(fq),Q=L.filter(x=>!x.p),P=L.filter(x=>x.p),G=new Map(),pk=x=>perOf(x.y,x.m,x.d).t,N=fdAll||L.length<36?L.length:30;let k0=null;
+ $('fdT').innerHTML=!L.length&&!F.length?'찾는 기록이 없습니다':`'${esc(fq)}' ${[L.length?L.length+'건':'',F.length?`채움 ${F.length}건`:''].filter(Boolean).join(', ')}${Q.length?` <small class="hsub num">합계 ${won(sumOf(Q))}</small>`:''}`;
+ const nt=[P.length?`지출 예정 ${P.length}건 ${won(sumOf(P))}은 합계에서 뺐습니다.`:'',!L.length&&!F.length&&!O.length?"메모의 한 부분이나 금액(4500, 3만5천), 날짜(12월, 12/5)로도 찾을 수 있습니다.":'',...O.map(([h,n,A])=>`<a class="link" href="#${h}">${n}에 있는 ${A.slice(0,3).map(x=>`'${esc(x)}'`).join(', ')}${A.length>3?` 외 ${A.length-3}개`:''} 보기</a>`)].filter(Boolean);
+ $('fdN').hidden=!nt.length;$('fdN').innerHTML=nt.join('<br>');$('fdList').hidden=!L.length&&!F.length;
+ Q.forEach(x=>{const k=pk(x),g=G.get(k)||[0,0];g[0]++;g[1]+=x.a;G.set(k,g)});
+ $('fdList').innerHTML=L.slice(0,N).map(x=>{const k=pk(x),h=k!==k0,g=G.get(k);k0=k;return(h?`<div class="dh"><span>${yI(k)!==Y?yI(k)+'년 ':''}${pNm(perAt(k))}</span><span class="num">${g?`${g[0]}건 ${won(g[1])}`:'예정'}</span></div>`:'')+spRow(x,1)}).join('')+
+  (F.length&&N===L.length?`<div class="dh"><span>채움<small>쓴 돈이 아닙니다</small></span><span class="num">${F.length}건 ${won(sumOf(F))}</span></div>`+F.map(x=>flRow(x)).join(''):'');
+ $('fdMore').hidden=N===L.length;$('fdMore').textContent=`나머지 ${L.length-N}건 보기`}
+$('fdQ').addEventListener('input',()=>{const q=$('fdQ').value.trim();$('fdX').hidden=!$('fdQ').value;if(q!==fq){fq=q;fdAll=false;fdView()}});
+$('fdQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('fdX').addEventListener('click',()=>{fq='';$('fdQ').value='';$('fdQ').blur();fdView()});
+$('fdMore').addEventListener('click',()=>{const n=$('fdList').querySelectorAll('[data-sp]').length;fdAll=true;fdView();$('fdList').querySelectorAll('[data-sp]')[n]?.focus({preventScroll:true})});
+$('fdList').addEventListener('click',e=>{const b=e.target.closest('[data-sp],[data-fl]');if(b)b.dataset.sp?openEd(b.dataset.sp):openEd(b.dataset.fl,'fill')});
+/* 찾은 목록을 밀어 볼 때는 자판을 내려 목록이 넓게 보이게 함 */
+$('main').addEventListener('touchmove',()=>{if(document.activeElement===$('fdQ'))$('fdQ').blur()},{passive:true});
+$('selGo').innerHTML='기록 보기'+CHR;$('selGo').addEventListener('click',()=>{dsel=0;homeGo('c')});
+$('selOff').addEventListener('click',()=>{sel=new Set();spendView()});
 function spendView(){
+ [['hvW','w'],['hvC','c'],['hvK','k']].forEach(([i,k])=>$(i).hidden=hv!==k);$('hvNav').hidden=hv==='w';document.querySelectorAll('#hvSw [data-hv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hv===hv)));
  $('demoNote').hidden=!S.demo;tuLab();
  const av=availNow(),left=av.la;
  const tn=tNow(),v=VP();$('spLbl').textContent=(perOn()?`${tn}(${pNm()})`:tn)+' 더 쓸 수 있는 돈';
- $('spTitle').textContent=pNm()+' 지출';
  $('spLeft').textContent=won(left);$('spLeft').classList.toggle('minus',left<0);
  {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;const fn=AN();
  const sb=(l,v)=>`<div class="eln esub"><span>└ ${l}</span><span class="num">${won(v)}</span></div>`,C=av.CH;
@@ -2367,9 +2461,8 @@ function spendView(){
   (C.length?ln('= 충전해 쓸 돈 중 남은 돈',av.lc,' grn'+(av.lc<0?' minus':''))+'<div class="chg">'+C.map(c=>`<span class="cgn">└ ${esc(c.n)}</span><small>${c.net.toLocaleString('ko-KR')} − ${c.s.toLocaleString('ko-KR')}</small><span class="num">${won(c.net-c.s)}</span>`).join('')+'</div>':'')+(gapN()?`<div class="eln xl"><span class="sub">${gapN()}</span></div>`:'')}
  {const o=load('sb-hero',1);$('spBudget').hidden=!o;$('bgBtn').setAttribute('aria-expanded',!!o)}
  fitChg();
- heroMeter(av,tn);oneView(av);ntView();tdView();
+ heroMeter(av,tn);oneView(av);ntView();tdView();hvLab(v);
  $('chips').innerHTML=splitCats(cats,c=>`<button type="button" data-ci="${cats.indexOf(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`);
- $('mLabel').textContent=(yI(v.t)!==Y&&vp!==null&&!(pN()>11&&pD()<2)?yI(v.t)+'년 ':'')+pNm(v)+' 지출 유형별 합계';
  $('mNext').disabled=v.t>=maxP();$('mPrev').setAttribute('aria-label',perOn()?'이전 기간':'이전 달');$('mNext').setAttribute('aria-label',perOn()?'다음 기간':'다음 달');
  if(!cats.includes(cat))cat=cats[0];
  const VA=spends.filter(x=>inP(v,x)),inS=x=>!sel.size||sel.has(x.c),V=VA.filter(x=>!x.p&&!isAnn(x)),anSum=VA.filter(x=>!x.p&&isAnn(x)&&inS(x)).reduce((s,x)=>s+x.a,0),planSum=VA.filter(x=>x.p&&(!sel.size||sel.has(x.c))).reduce((s,x)=>s+x.a,0),sums=cats.map(c=>V.filter(x=>x.c===c).reduce((s,x)=>s+x.a,0)),mx=Math.max(1,...sums),VS=V.filter(inS);
@@ -2383,8 +2476,11 @@ function spendView(){
  {const no=!(total>0||sel.size);$('catSums').hidden=$('catN').hidden=$('selAll').hidden=no}
  $('catSums').innerHTML=[[1,'필수'],[0,'줄일 수 있는']].map(([g,nm])=>{const I=cats.map((c,i)=>i).filter(i=>S.ess.includes(cats[i])===!!g);if(!I.length)return'';const gs=I.reduce((s,i)=>s+sums[i],0),on=I.every(i=>sel.has(cats[i]));
   return`<div class="cg"><div class="gh${g?'':' g0'}"><span>${nm}</span><span class="num">${won(gs)}</span><button type="button" class="link" data-g="${g}" aria-pressed="${on}">${nm} ${on?'선택 해제':'전체 선택'}</button></div>${I.filter(i=>sums[i]>0||sel.has(cats[i])).map(csb).join('')}${(Z=>Z.length?`<p class="cs0">쓰지 않은 유형: ${Z.map(i=>esc(cats[i])).join(', ')}</p>`:'')(I.filter(i=>!(sums[i]>0||sel.has(cats[i]))))}</div>`}).join('');
- fillView();
- const LA=VA.filter(inS).sort((a,b)=>dk(b)-dk(a)||a.o-b.o);if(dsel&&(dsel<v.a||dsel>v.b))dsel=0;dayCal(v,VS,LA);
+ $('selGo').hidden=!sel.size;
+ {const C=cats.filter(c=>sel.has(c)),on=C.length>0&&C.length<cats.length;$('selNote').hidden=!on;if(on)$('selNote').firstChild.textContent=C.slice(0,3).join(', ')+(C.length>3?` 외 ${C.length-3}개`:'')+'만 보는 중'}
+ $('dcSum').textContent=(v.n>1?pNm(v)+' ':'')+'합계 '+won(sel.size?selSum:total);
+ if(dsel&&(dsel<v.a||dsel>v.b))dsel=0;fillView();
+ const LA=VA.filter(inS).sort((a,b)=>dk(b)-dk(a)||a.o-b.o);dayCal(v,VS,LA);
  const L=dsel?LA.filter(x=>dk(x)===dsel):LA,ds=dsel&&dnS(dsel);
  {const n={};L.forEach(x=>n[dk(x)]=(n[dk(x)]||0)+1);$('listLabel').innerHTML=dsel?dayNm(ds)+' 수시지출'+(L.length>1?` <small class="hsub">(${L.length}건 ${won(sumOf(VS.filter(x=>dk(x)===dsel)))})</small>`:''):(sel.size?'선택한 지출 유형 수시지출':'수시지출')+(Object.values(n).some(v=>v>1)?' <small class="hsub">(길게 눌러 끌면 같은 날 안에서 순서 변경)</small>':'')}
  $('dayAll').hidden=$('dayAdd').hidden=!dsel;if(dsel)$('dayAdd').textContent=dayNm(ds)+(ds>NOW()?' 지출 예정 추가':'에 기록 추가');
@@ -2394,11 +2490,13 @@ function spendView(){
  /* 날이 바뀔 때마다 제목 줄(.dh)을 넣음. 금액은 달력과 같음(고른 지출 유형만, 지출 예정과 연간 탭에 적은 것은 뺌). 달력에서 날을 골랐으면 위 제목에 날짜와 합계가 있으므로 안 넣음 */
  {const G={};let k0=0;VS.forEach(x=>G[dk(x)]=(G[dk(x)]||0)+x.a);
  $('spList').innerHTML=L.slice(0,LN).map(x=>{const k=dk(x),h=!dsel&&k!==k0;k0=k;return(h?dayHd(k,k in G?won(G[k]):x.p?'예정':'연간'):'')+spRow(x)}).join('')||'<div class="li">기록이 없습니다</div>'}
+ fdView()
 }
 /* 20261223 → '2026-12-23' */
 const dnS=k=>mkd(Math.floor(k/1e4),Math.floor(k/100)%100,k%100);
 const dayHd=(k,v)=>{const ds=dnS(k),t=NOW(),w=ds===t?'오늘':ds===addD(t,-1)?'어제':'';return`<div class="dh"><span>${perOn()?md2(ds):k%100+'일'} ${'일월화수목금토'[new Date(ds.replace(/-/g,'/')).getDay()]}요일${w?`<small>${w}</small>`:''}</span><span class="num">${v}</span></div>`};
-const spRow=x=>`<button type="button" class="li${x.p?' pl':isAnn(x)?' an':''}" data-r="${esc(x.id)}" data-sp="${esc(x.id)}"><div class="t">${esc(x.c)}${x.p?' <span class="pill plan">예정</span>':''}${isAnn(x)&&!x.p?' <span class="pill xt">연간 탭에 적음</span>':''}<small>${esc(x.t||' ')}</small></div><div class="fr"><div class="a num">${x.p?'':'−'}${won(x.a)}</div><div class="fe">${x.pm?`<span class="pill">${esc(x.pm)}</span>`:''}</div></div></button>`;
+/* 기록 한 줄. w를 주면 왼쪽에 날짜를 넣음(찾은 목록) */
+const spRow=(x,w)=>`<button type="button" class="li${x.p?' pl':isAnn(x)?' an':''}${nwR&&nwR.id===x.id?' nw':''}" data-r="${esc(x.id)}" data-sp="${esc(x.id)}">${w?`<div class="d">${x.m}월<b>${x.d}</b></div>`:''}<div class="t">${esc(x.c)}${x.p?' <span class="pill plan">예정</span>':''}${isAnn(x)&&!x.p?' <span class="pill xt">연간 탭에 적음</span>':''}<small>${esc(x.t||' ')}</small></div><div class="fr"><div class="a num">${x.p?'':'−'}${won(x.a)}</div><div class="fe">${x.pm?`<span class="pill">${esc(x.pm)}</span>`:''}</div></div></button>`;
 /* ── 채움: 고르기 표(보내는 계좌 | 받는 계좌), 안내 줄, 내역, 입력·수정 ── */
 let smode='spend',flSt=null,flSt2=null;
 const flDef=()=>{const s=salEnv()||S.envs[0],ok=e=>e&&s&&e.id!==s.id,L=S.lastFill||{};
@@ -2416,9 +2514,12 @@ function fillView(){if(!flOk(flSt))flSt=flDef();
  const f=smode==='fill';$('flOnly').hidden=!f;$('spOnly').hidden=f;$('spQ').textContent=f?'얼마 채우셨어요?':'얼마 쓰셨어요?';spMax();goSync();
  document.querySelectorAll('#spSw [data-sm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sm===smode)));
  if(f)flDraw(flSt,'flPick','flNote');
- const L=fillsIn(VP()).sort((a,b)=>dk(b)-dk(a)||(b.id>a.id?1:-1));$('flBox').hidden=!L.length;
+ /* 달력에서 날을 골랐으면 그날 채움만. 지출 유형을 골라 보는 동안에는 유형이 없는 채움을 뺌 */
+ const L=fillsIn(VP()).filter(x=>!dsel||dk(x)===dsel).sort((a,b)=>dk(b)-dk(a)||(b.id>a.id?1:-1));$('flBox').hidden=!L.length||sel.size>0;
  $('flLabel').innerHTML=`채움 내역 <small class="hsub">(소비 아님 · 합계 ${won(L.reduce((s,x)=>s+x.a,0))})</small>`;
- $('flList').innerHTML=L.map(x=>`<button type="button" class="li" data-fl="${esc(x.id)}"><div class="d">${x.m}월<b>${x.d}</b></div><div class="t"><b>${esc(envName(flEnv(x.from)))} → ${esc(envName(flEnv(x.to)))}</b>${x.t?`<small>${esc(x.t)}</small>`:''}</div><div class="a num">${won(x.a)}</div></button>`).join('')}
+ $('flList').innerHTML=L.map(x=>flRow(x)).join('')}
+/* 채움 한 줄. nd면 날짜 칸을 뺌(그날 것만 보이는 창) */
+const flRow=(x,nd)=>`<button type="button" class="li${nwR&&nwR.id===x.id?' nw':''}" data-r="${esc(x.id)}" data-fl="${esc(x.id)}">${nd===1?'':`<div class="d">${x.m}월<b>${x.d}</b></div>`}<div class="t"><b>${esc(envName(flEnv(x.from)))} → ${esc(envName(flEnv(x.to)))}</b>${x.t?`<small>${esc(x.t)}</small>`:''}</div><div class="a num">${won(x.a)}</div></button>`;
 $('spSw').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b)return;smode=b.dataset.sm;fillView();if(smode==='spend')document.querySelectorAll('.chips.pgrid').forEach(alignPg)});
 $('flPick').addEventListener('click',e=>{if(flTap(flSt,e))flDraw(flSt,'flPick','flNote')});
 $('flPick2').addEventListener('click',e=>{if(flTap(flSt2,e))flDraw(flSt2,'flPick2','flNote2')});
@@ -2427,7 +2528,7 @@ const ymd=v=>{const[y,m,d]=v.split('-').map(Number);return{y,m,d}};
 function addFill(a){const ds=$('spDate').value||todayStr();if(ds>todayStr()){toast('앞으로의 날짜는 고를 수 없습니다');return}
  if(!flOk(flSt)){toast('보내는 계좌와 받는 계좌를 골라 주세요');return}
  const u=undoNew(snap()),x={id:nid('m'),...ymd(ds),a,from:flSt.from,to:flSt.to,t:$('spMemo').value.trim(),...hmIf(ds)};(S.fills=S.fills||[]).push(x);S.lastFill={from:x.from,to:x.to};persist();
- goP(x.y,x.m,x.d);setAmt(0);$('spMemo').value='';resetDate();renderAll();toast(`${envName(x.to)}에 ${won(a)} 채웠습니다`+balInMsg(x,'m',[x.from,x.to]),u)}
+ goP(x.y,x.m,x.d);hvD=0;setAmt(0);$('spMemo').value='';resetDate();renderAll();nwOn('m',x);toast(`${envName(x.to)}에 ${won(a)} 채웠습니다`+balInMsg(x,'m',[x.from,x.to]),u)}
 $('flList').addEventListener('click',e=>{const b=e.target.closest('[data-fl]');if(b)openEd(b.dataset.fl,'fill')});
 $('quick').innerHTML=[5000,10000,50000,100000,1000000].map(v=>`<button type="button" data-q="${v}">+${v>=10000?v/10000+'만':v/1000+'천'}</button>`).join('');
 const amtVal=()=>parseInt($('spAmt').value.replace(/\D/g,''),10)||0;
@@ -2556,14 +2657,14 @@ $('spYday').addEventListener('click',()=>{$('spDate').value=addD(todayStr(),-1)}
 /* 날짜를 부르는 말: 오늘·어제·내일, 나머지는 '12월 21일 (월)' */
 const dayNm=ds=>{const t=NOW();return ds===t?'오늘':ds===addD(t,-1)?'어제':ds===addD(t,1)?'내일':`${+ds.slice(0,4)===Y?'':+ds.slice(0,4)+'년 '}${md2(ds)} (${'일월화수목금토'[new Date(ds.replace(/-/g,'/')).getDay()]})`};
 /* 방금 적은 것을 되돌리면 적던 칸도 그대로 채워 둠(잘못 고른 것만 고쳐 다시 적게) */
-const undoNew=b=>{const a=amtVal(),t=$('spMemo').value,ds=$('spDate').value,ap=$('spAp').value,h=pmHand;return()=>{undoTo(b)();$('spMemo').value=t;$('spDate').value=ds;pmHand=h;apSync('sp',ap);setAmt(a)}};
+const undoNew=b=>{const a=amtVal(),t=$('spMemo').value,ds=$('spDate').value,ap=$('spAp').value,h=pmHand,k=hvD;return()=>{undoTo(b)();if(hv!=='w'&&!$('v-home').hidden)homeGo('w');hvD=k;$('spMemo').value=t;$('spDate').value=ds;pmHand=h;apSync('sp',ap);setAmt(a)}};
 $('spForm').addEventListener('submit',e=>{e.preventDefault();const a=amtVal();if(!a)return;if(smode==='fill'){addFill(a);return}
  if(cbStop(cbName($('spMemo').value+' '+cat),'spForm',()=>{setAmt(0);$('spMemo').value=''}))return;
  const ds=$('spDate').value||todayStr(),{y,m,d}=ymd(ds),pl=ds>todayStr(),pm=$('spPay').value,u=undoNew(snap());
  if(!pl&&!isAnn({pm})){S.lastPm=pm;persist()}
  const x={id:nid('u'),y,m,d,c:cat,a,pm,...apOf('sp'),...(pl?{p:true}:{}),t:$('spMemo').value.trim(),o:topOf(dkS(ds)),...hmIf(ds)};spends.push(x);saveSp();
  const inB=pl?'':balInMsg(x,'s',[pmEnv(pm)]),anR=isAnn(x),anP=annPlanOf(x);if(anR){$('spAp').value='';$('spPay').value=pmFor(cat)}
- pmHand=false;goP(y,m,d);if(dsel!==dk(x))dsel=0;setAmt(0);$('spMemo').value='';resetDate();renderAll();
+ const bk=hvD===dk(x);hvD=0;pmHand=false;goP(y,m,d);dsel=bk?dk(x):0;setAmt(0);$('spMemo').value='';resetDate();if(bk&&sel.size&&!sel.has(cat))sel=new Set();renderAll();nwOn('s',x);if(bk)homeGo('c');
  toast((ds===todayStr()?'':m+'월 '+d+'일 ')+cat+' '+won(a)+(pl?' 지출 예정으로 적었습니다':' 기록했습니다'+(inB||(anR?`. 연간 탭 ${m}월 ${anP?'계획으로':'별도지출로'} 적었습니다`:leftMsg(x)))),u)});
 /* 기록 수정 창: 지출과 채움을 한 창에서 고침. edKind = 원래 종류, edMd = 지금 고른 종류. 둘이 다르면 저장할 때 그 종류로 옮겨 적음 */
 let edId=null,edArm=false,edKind='spend',edMd='spend';
@@ -2586,7 +2687,7 @@ function apSync(k,set){const el=$(k+'Ap'),pm=$(k+'Pay').value,ds=$(k+'Date').val
  if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}el.value=v;if(el.selectedIndex<0)el.value='';
  const q=el.selectedOptions[0];$(k+'ApN').textContent=el.value?`${w.m}월 연간 계획 '${q.textContent.replace(/^계획: | [\d,]+원$/g,'')}'의 남은 돈에서 뺍니다. 수시지출 합계에는 넣지 않습니다.`:`연간 탭 ${w.m}월에 별도지출로 자동 기록됩니다. 다른 연간 계획은 줄지 않고, 수시지출 합계에는 넣지 않습니다.`}
 document.addEventListener('change',e=>{if(/^(sp|ed)(Pay|Date|Ap)$/.test(e.target.id))apSync(e.target.id.slice(0,2))});
-const closeEd=()=>{fsPark();$('sheet').hidden=true;const k=CSS.escape(edId||''),b=document.querySelector(`#spList [data-sp="${k}"],#flList [data-fl="${k}"]`);edId=null;b&&b.focus({preventScroll:true})};
+const closeEd=()=>{fsPark();$('sheet').hidden=true;const k=CSS.escape(edId||''),b=[...document.querySelectorAll(`#v-home :is([data-sp="${k}"],[data-fl="${k}"])`),$('tdLine')].find(e=>e.offsetWidth);edId=null;b&&b.focus({preventScroll:true})};
 $('edSw').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(b&&b.dataset.sm!==edMd){fsPark();edMode(b.dataset.sm)}});
 $('edAmt').addEventListener('input',e=>{const v=parseInt(e.target.value.replace(/\D/g,''),10);e.target.value=v?v.toLocaleString('ko-KR'):''});
 $('spList').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b)openEd(b.dataset.sp)});
@@ -2844,7 +2945,7 @@ function psFoot(){const L=psPut(),N=L.filter(r=>r.k!=='cxl'),X=L.filter(r=>r.k==
 /* 고른 것을 한꺼번에 적음. 되돌리기를 누르면 모두 함께 되돌아감 */
 function psSave(){const L=psPut();if(!L.length)return;const u=snap(),X=new Set(L.filter(r=>r.k==='cxl').map(r=>r.x)),N=L.filter(r=>r.k!=='cxl').sort((p,q)=>p.d+p.h<q.d+q.h?-1:1);let z=null;
  N.forEach(r=>{const pl=r.d>todayStr(),c=psC(r),pm=psP(r),v={...ymd(r.d),c,a:r.a,pm:pm||undefined,t:r.s.trim(),...(pl?{p:true}:r.h?{h:r.h}:hmIf(r.d)),ms:{...r.ms,...(r.c?{}:{q:c}),...(r.pm?{}:{w:pm})}},o=topOf(dkS(r.d)),p=r.p&&spends.find(x=>x.id===r.p);if(p){delete p.p;delete p.h;z=Object.assign(p,v,{o})}else spends.push(z={id:nid('u'),...v,o})});
- if(X.size)spends=spends.filter(x=>!X.has(x.id));saveSp();if(z)goP(z.y,z.m,z.d);dsel=0;ps=null;closePop();renderAll();const av=availNow();
+ if(X.size)spends=spends.filter(x=>!X.has(x.id));saveSp();if(z)goP(z.y,z.m,z.d);dsel=0;ps=null;closePop();renderAll();if(z)nwOn('s',z,N.length,sumOf(N));const av=availNow();
  toast(!N.length?`취소된 ${X.size}건을 지웠습니다`:N.length>1?`${N.length}건 ${won(sumOf(N))}을 기록했습니다${X.size?`. 취소된 ${X.size}건은 지웠습니다`:av.inc||av.fx?`. 더 쓸 수 있는 돈 ${won(av.la)}`:''}`:`${z.c} ${won(z.a)} `+(z.p?'지출 예정으로 적었습니다':'기록했습니다')+(X.size?`. 취소된 ${X.size}건은 지웠습니다`:z.p?'':balInMsg(z,'s',[pmEnv(z.pm)])||(isAnn(z)?'. 연간 탭에 별도지출로 적었습니다':leftMsg(z))),undoTo(u))}
 $('psBtn').addEventListener('click',async()=>{let t=null;try{t=await navigator.clipboard.readText()}catch(_){}psRead(t)});
 /* 금액 칸에 문자를 통째로 붙여넣어도 확인 창으로 감(숫자가 모두 이어 붙어 엉뚱한 금액이 되던 것) */
@@ -3085,14 +3186,14 @@ document.addEventListener('reset',()=>setTimeout(syncChips),true);
 let perSig='';
 function renderAll(){PC={};norm();migratePlan();{const k=[pD(),pN(),(S.per||{}).f].join();if(k!==perSig){perSig=k;vp=trSel=mp=null}}if(!S.gen)genMigrate();effDays();histSnap();annSnap();balSnap();if(!$('pyEdit').hidden&&!$('pyEdit').contains(document.activeElement))pyRows();ftSel();if(fsId)fsFill();spendView();month();fixedView();annual();editView();annPop();syncChips()}
 const views=['home','month','fixed','annual','edit','set'];
-function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';dsel=0;mp=null;
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';dsel=0;vp=mp=null;hvOut();hv='w';fq='';$('fdQ').value='';
  const ae=document.activeElement;if(ae&&ae!==document.body&&ae.blur)ae.blur();renderAll();
  views.forEach(x=>$('v-'+x).hidden=x!==v);$('fxSw').style.minHeight='';
  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v==='fixed')fitFxAll();if(v==='edit')fitFxe();if(v==='month')fitTr();$('main').scrollTop=0}
 addEventListener('hashchange',route);
-/* 보고 있는 탭을 다시 누르면 맨 위로 */
-document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a[aria-current]');if(!a)return;e.preventDefault();$('main').scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+/* 보고 있는 탭을 다시 누르면 맨 위로. 지출 탭의 달력·유형별에서는 적기로 */
+document.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a[aria-current]');if(!a)return;e.preventDefault();a.dataset.v==='home'&&hv!=='w'?homeGo('w'):mainTop()});
 let STAY=0;
 /* 앱을 새로 켜면 늘 지출 탭부터: 아이폰이 마지막 주소(#탭)를 되살려 열어도 지출 탭으로 바꿈. '최신 버전 받기'로 다시 열 때만 시스템 탭에 머묾 */
 {let t='home';try{if(sessionStorage.getItem('sb-stay')){t='set';STAY=1;sessionStorage.removeItem('sb-stay')}}catch(_){}
@@ -3151,7 +3252,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-174';
+const VER='12.20-175';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -3169,9 +3270,9 @@ $('updBtn').addEventListener('click',async()=>{$('updBtn').textContent='받는 �
  try{sessionStorage.setItem('sb-stay','1')}catch(_){}
  location.reload()});
 /* ── 안드로이드에서만 ── 문구, 백업 파일 고르기, 뒤로 가기 버튼 (아이폰에는 뒤로 가기 버튼이 없어 아래 코드가 돌지 않음)
-   뒤로 가기: 수정 창이 열려 있으면 창만 닫고, 다른 탭이면 지출 탭으로, 지출 탭이면 앱을 닫음.
+   뒤로 가기: 수정 창이 열려 있으면 창만 닫고, 지출 탭의 달력·유형별이면 적기로, 다른 탭이면 지출 탭으로, 지출 탭의 적기면 앱을 닫음.
    탭을 여러 번 옮겨도 한 번에 지출 탭으로 오도록, 지출이 아닌 탭끼리 옮길 때는 주소 기록을 쌓지 않고 바꿔치기함.
-   history.state.d = 지출 탭에서 몇 칸 들어왔는지, sh = 수정 창 때문에 넣은 칸 */
+   history.state.d = 지출 탭에서 몇 칸 들어왔는지, sh = 수정 창이나 달력·유형별 화면 때문에 넣은 칸(함께 열려 있어도 한 칸. 하나를 닫고도 남아 있으면 다시 넣음) */
 if(AND){
  document.querySelector('[data-th=auto]').textContent='휴대폰 시스템';
  $('thNote').textContent="'휴대폰 시스템'은 휴대폰의 다크 모드를 따라 바뀝니다.";
@@ -3187,11 +3288,11 @@ if(AND){
   if(now==='home')return;e.preventDefault();
   if(v==='home'){if(dep>0)history.go(-dep);else location.replace('#home');return}
   history.replaceState({d:dep},'','#'+v);route()});
- const SH=['sheet','fxSheet','intro','ask','pop','tut','coach'].map($),open=()=>SH.some(x=>!x.hidden);
+ const SH=['sheet','fxSheet','intro','ask','pop','tut','coach'].map($),shOn=()=>SH.some(x=>!x.hidden),open=()=>shOn()||hv!=='w';
  /* 창을 닫으면 창 때문에 넣은 칸을 한 번만 뺌. 빠지는 동안(bk) 또 부르면 두 칸이 빠져 앱까지 닫힐 수 있어 막음(12.20-168). 그 사이 다른 창이 열렸으면 칸을 다시 넣음 */
  let bk=0;const shIn=()=>history.pushState({d:dep,sh:1},'');
  new MutationObserver(()=>{if(bk)return;if(open()){if(!st().sh)shIn()}else if(st().sh){bk=setTimeout(()=>{bk=0},1000);history.back()}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
- addEventListener('popstate',()=>{const me=bk;clearTimeout(bk);bk=0;if(st().sh)return;if(me){if(open())shIn();return}if(tuPop()){shIn();return}if(!$('pop').hidden&&!($('sheet').hidden&&$('fxSheet').hidden)){closePop();shIn();return}if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs();closeIntro();closeAsk();closePop()})}
+ addEventListener('popstate',()=>{const me=bk;clearTimeout(bk);bk=0;if(st().sh)return;if(me){if(open())shIn();return}if(tuPop()){shIn();return}if(!$('pop').hidden&&!($('sheet').hidden&&$('fxSheet').hidden)){closePop();shIn();return}const w=shOn();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs();closeIntro();closeAsk();closePop();if(hv!=='w'){if(w)shIn();else homeGo('w')}})}
 /* ── 처음 안내 창 ── 설치 전(브라우저)에는 설치 방법, 설치한 앱에서는 따라 하기 버튼을 보여 줌. 컴퓨터에서는 따라 하기만.
    카카오톡 안에서 열렸으면 설치가 안 되므로 휴대폰의 기본 브라우저로 자동으로 넘기고(goOut), 안 넘어가면 여는 방법을 보여 줌 */
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,
@@ -3398,8 +3499,8 @@ function tuSave(){const u=!tu.sv&&tu.real&&(ownN()||S.demo&&demoEd())?snap():nul
 function tuDone(){tuShut();if(TUT)pracOut();if(tu.real){const o=load('sb-tut',null)||{};save('sb-tut',{snd:o.snd||0,end:todayStr()});tabEnd('home')}else tabTo('set')}
 /* ── 연습 모드 ── 시작할 때 모습과 지출 탭에 적던 칸을 들고 있다가 되돌림.
    저장된 기록은 연습 내내 그대로라, 되돌리다 잘못되면 다시 읽어 옴. 화면은 닫혔는데 연습이 안 끝난 채로 남으면 다음에 누를 때 먼저 되돌림(기록이 저장되지 않는 일을 막음) */
-function pracIn(){TUT=1;toastOff();const f=['spAmt','spMemo','spDate','spAp'].map(id=>$(id).value);tu.base={u:snap(),f,sm:smode,h:pmHand};fsPark();smode='spend';pmHand=false;$('spMemo').value='';resetDate();setAmt(0);dsel=0;vp=null;fxOpen=null;incEd=false;incNew=null;ey=Y;em=M}
-function pracOut(){const b=tu.base;if(!b)return;try{if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs();closePop();smode=b.sm;undoTo(b.u)();fxOpen=null;$('spMemo').value=b.f[1];$('spDate').value=b.f[2];$('spAp').value=b.f[3];pmHand=b.h;setAmt(digits(b.f[0]));fillView();tu.base=null;TUT=0}catch(_){location.reload()}}
+function pracIn(){TUT=1;toastOff();const f=['spAmt','spMemo','spDate','spAp'].map(id=>$(id).value);tu.base={u:snap(),f,sm:smode,h:pmHand};fsPark();smode='spend';pmHand=false;$('spMemo').value='';resetDate();setAmt(0);dsel=0;vp=null;hv='w';hvD=0;fq='';fxOpen=null;incEd=false;incNew=null;ey=Y;em=M}
+function pracOut(){const b=tu.base;if(!b)return;try{if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs();closePop();smode=b.sm;hv='w';hvD=0;fq='';$('fdQ').value='';dsel=0;undoTo(b.u)();fxOpen=null;$('spMemo').value=b.f[1];$('spDate').value=b.f[2];$('spAp').value=b.f[3];pmHand=b.h;setAmt(digits(b.f[0]));fillView();tu.base=null;TUT=0}catch(_){location.reload()}}
 /* 주소 기록을 쌓지 않고 탭만 바꿈(안드로이드 뒤로 가기가 어긋나지 않게) */
 const tabTo=v=>{if(location.hash!=='#'+v){history.replaceState(history.state,'','#'+v);route()}};
 /* 다 마친 뒤 탭으로 감. 안드로이드는 창 때문에 넣은 주소 칸이 빠진 다음에 옮김(popGo와 같은 까닭) */
@@ -3438,7 +3539,7 @@ document.addEventListener('click',e=>{if($('coach').hidden||e.target.closest('#c
 /* 칸에 글자를 대신 적어 보여 줌 */
 function typeIn(id,v){const el=typeof id==='string'?$(id):id;if(!el)return;const t=String(v),put=n=>{el.value=t.slice(0,n);el.dispatchEvent(new Event('input',{bubbles:true}))};if(noMo()){put(t.length);el.dispatchEvent(new Event('change',{bubbles:true}));return}
  let n=0;const h=setInterval(()=>{if(!TUT||!el.isConnected){clearInterval(h);return}put(++n);if(n>=t.length){clearInterval(h);el.dispatchEvent(new Event('change',{bubbles:true}))}},90)}
-const qs=q=>document.querySelector(q),liOf=()=>{const x=spends[spends.length-1];return x&&qs(`#spList [data-sp="${CSS.escape(x.id)}"]`)};
+const qs=q=>document.querySelector(q),liOf=()=>{const x=spends[spends.length-1];return x&&qs(`#popB [data-sp="${CSS.escape(x.id)}"]`)};
 /* 쓴 돈 적기. a0 = 적기 전 더 쓸 수 있는 돈(숫자가 내려가는 것을 보여 줌) */
 let coA=0;const heroDown=()=>{const to=availNow().la;count($('spLeft'),to,coA,won,1100);coA=to};
 const stAdd=[{tab:'home',el:()=>qs('#quick [data-q="10000"]'),q:'만 원을 썼다고 해 보겠습니다',t:"<b>'+1만'</b>을 눌러 보세요.",pre(){coA=availNow().la}},
@@ -3446,7 +3547,8 @@ const stAdd=[{tab:'home',el:()=>qs('#quick [data-q="10000"]'),q:'만 원을 썼�
  {tab:'home',el:()=>$('chips'),ok:'[data-ci]',q:'무엇에 썼나요?',t:'아무거나 하나를 눌러 보세요.'},
  {tab:'home',el:()=>$('spGo'),q:'이제 적습니다',t:"<b>'기록하기'</b>를 눌러 보세요."},
  {tab:'home',el:()=>qs('#v-home .hrow'),el2:()=>qs('#v-home .hbg'),nx:'다음',q:'쓸 돈이 만 원 줄었습니다',t:"앞으로는 맨 위의 <b>'더 쓸 수 있는 돈'</b>만 보시면 됩니다.",pre:heroDown}],
- stDel=[{tab:'home',el:liOf,til:()=>!$('sheet').hidden,q:'잘못 적었어도 괜찮습니다',t:'방금 적은 것을 눌러 보세요.'},
+ stDel=[{tab:'home',el:()=>$('tdLine'),til:()=>!$('pop').hidden,q:'잘못 적었어도 괜찮습니다',t:'오늘 적은 것이 여기에 나옵니다. 눌러 보세요.'},
+ {el:liOf,til:()=>!$('sheet').hidden,q:'방금 적은 기록을 누릅니다',t:'누르면 고치거나 지울 수 있습니다.'},
  {el:()=>$('edDel'),til:()=>$('sheet').hidden,q:'지울 때는 두 번 누릅니다',t:"<b>'이 기록 삭제'</b>를 눌러 보세요.",q2:'한 번 더 눌러 보세요',t2:'실수로 지우지 않게 두 번 누릅니다.'},
  {tab:'home',el:()=>qs('#v-home .hrow'),el2:()=>qs('#v-home .hbg'),nx:'마치기',q:'쓸 돈이 다시 돌아왔습니다',t:'틀려도 언제든 고치거나 지울 수 있습니다.',pre:heroDown}];
 /* 따라 하며 시작하기의 연습: 방금 넣은 내 금액으로. 끝나면 연습 기록은 지워짐 */
@@ -3454,8 +3556,9 @@ function tuPrac(){tuShut();if(tu.real)pracIn();tabTo('home');$('main').scrollTop
 /* ── 따라 하며 배우기 ── 시스템 탭의 짧은 연습들. 예시 금액으로 하고 저장하지 않음. [그림, 이름, 설명, 단계] */
 const fxLast=()=>[...document.querySelectorAll(`#fixList [data-fe="${(S.fixed[S.fixed.length-1]||{}).id}"]`)],navA=v=>()=>qs(`nav a[data-v="${v}"]`),TLS=[
  ['pen','쓴 돈 적기','금액을 넣고 기록하기',()=>stAdd],
- ['phone','결제 문자로 적기','문자를 복사해 붙여넣기',()=>[{tab:'home',el:()=>$('psBtn'),nx:'다음',q:'결제 문자를 복사한 뒤 여기를 누릅니다',t:'문자를 길게 누르면 복사할 수 있습니다. 지금은 예시 문자를 넣어 보겠습니다.'},{el:()=>qs('#popB .psr'),nx:'다음',q:'가게, 금액, 날짜가 저절로 들어갑니다',t:'밑줄이 있는 곳은 눌러서 고칠 수 있습니다.',pre:()=>psRead(`[Web발신]\n신한카드(1234)승인 홍*동\n8,500원 일시불\n${M}/${D} 12:30\n동네식당\n누적 345,600원`)},{el:()=>$('psGo'),til:()=>$('pop').hidden,q:"맞으면 <b>'기록하기'</b>를 눌러 보세요",t:'지출 유형과 결제 방법은 한 번 고르면 다음부터 저절로 골라집니다.'},{tab:'home',el:liOf,nx:'마치기',q:'목록에 들어갔습니다',t:'같은 문자를 또 붙여넣어도 두 번 적히지 않습니다.'}]],
- ['bin','적은 기록 고치기와 지우기','잘못 적었을 때',()=>[{tab:'home',el:liOf,til:()=>!$('sheet').hidden,q:'고칠 기록을 누릅니다',t:'이 기록을 눌러 보세요.'},{el:()=>$('edAmt'),nx:'다음',q:'금액을 새로 적으면 됩니다',t:'지금은 제가 적어 보겠습니다. 날짜, 지출 유형, 메모도 여기서 고칩니다.',pre:()=>typeIn('edAmt','15000')},{el:()=>qs('#edForm [type=submit]'),til:()=>$('sheet').hidden,q:"<b>'저장'</b>을 눌러 보세요",t:'누르면 바로 바뀝니다.'},...stDel]],
+ ['phone','결제 문자로 적기','문자를 복사해 붙여넣기',()=>[{tab:'home',el:()=>$('psBtn'),nx:'다음',q:'결제 문자를 복사한 뒤 여기를 누릅니다',t:'문자를 길게 누르면 복사할 수 있습니다. 지금은 예시 문자를 넣어 보겠습니다.'},{el:()=>qs('#popB .psr'),nx:'다음',q:'가게, 금액, 날짜가 저절로 들어갑니다',t:'밑줄이 있는 곳은 눌러서 고칠 수 있습니다.',pre:()=>psRead(`[Web발신]\n신한카드(1234)승인 홍*동\n8,500원 일시불\n${M}/${D} 12:30\n동네식당\n누적 345,600원`)},{el:()=>$('psGo'),til:()=>$('pop').hidden,q:"맞으면 <b>'기록하기'</b>를 눌러 보세요",t:'지출 유형과 결제 방법은 한 번 고르면 다음부터 저절로 골라집니다.'},{tab:'home',el:()=>$('tdLine'),nx:'마치기',q:'적은 것이 여기에 나옵니다',t:'누르면 고칠 수 있습니다. 같은 문자를 또 붙여넣어도 두 번 적히지 않습니다.'}]],
+ ['bin','적은 기록 고치기와 지우기','잘못 적었을 때',()=>[{tab:'home',el:()=>$('tdLine'),til:()=>!$('pop').hidden,q:'오늘 적은 것이 여기에 나옵니다',t:'눌러 보세요.'},{el:liOf,til:()=>!$('sheet').hidden,q:'고칠 기록을 누릅니다',t:"지난 기록은 맨 위의 <b>'달력'</b>에서 같은 방법으로 고칩니다."},{el:()=>$('edAmt'),nx:'다음',q:'금액을 새로 적으면 됩니다',t:'지금은 제가 적어 보겠습니다. 날짜, 지출 유형, 메모도 여기서 고칩니다.',pre:()=>typeIn('edAmt','15000')},{el:()=>qs('#edForm [type=submit]'),til:()=>$('sheet').hidden,q:"<b>'저장'</b>을 눌러 보세요",t:'누르면 바로 바뀝니다.'},{...stDel[0],q:'이번에는 지워 보겠습니다'},{...stDel[1],q:'지울 기록을 누릅니다'},...stDel.slice(2)]],
+ ['cal','지난 기록 보고 찾기','지출 탭의 달력',()=>[{tab:'home',el:()=>qs('#hvSw [data-hv=c]'),til:()=>hv==='c',q:"<b>'달력'</b>을 눌러 보세요",t:'날마다 쓴 돈과 적은 기록을 보는 곳입니다.'},{el:()=>qs('#dcal .td'),til:()=>dsel>0,q:'오늘 날짜를 눌러 보세요',t:'파란색이 진할수록 많이 쓴 날입니다.'},{el:()=>$('listLabel'),el2:()=>$('spList'),nx:'다음',q:'그날 적은 기록만 나옵니다',t:'기록을 누르면 고칠 수 있습니다.'},{el:()=>qs('.fnd'),nx:'다음',q:'지난 기록은 여기서 찾습니다',t:"가게, 메모, 금액을 넣으면 됩니다. 지금은 제가 <b>'점심'</b>을 적어 보겠습니다.",pre:()=>typeIn('fdQ','점심')},{el:()=>$('fdT'),el2:()=>$('fdList'),max:230,nx:'마치기',q:'지난달 기록까지 모두 나옵니다',t:'모두 몇 건이고 얼마인지도 함께 보입니다.'}]],
  ['pin','매달 나가는 돈 넣기','고정지출 탭',()=>[{tab:'home',el:navA('fixed'),nav:'fixed',q:"아래 <b>'고정지출'</b>을 눌러 보세요",t:'매달 같은 날 나가는 돈을 넣는 곳입니다.'},{tab:'fixed',el:()=>$('fxHead'),til:()=>!$('fixForm').hidden,q:"<b>'고정지출 추가'</b>를 눌러 보세요",t:'적는 칸이 펼쳐집니다.'},{tab:'fixed',el:()=>$('fixForm'),max:170,nx:'다음',q:'이름, 날짜, 금액을 적습니다',t:"지금은 제가 적어 보겠습니다. 매일이나 매주 나가는 돈은 이름 아래에서 <b>'매일', '매주'</b>를 고르면 됩니다.",pre(){cyNew('fx');typeIn('fxName','정수기');setTimeout(()=>TUT&&typeIn('fxDay','20'),450);setTimeout(()=>TUT&&typeIn('fxAmt','30000'),800)}},{tab:'fixed',el:()=>$('fxGo'),q:"맨 아래 <b>'등록'</b>을 눌러 보세요",t:'계좌와 지출 유형은 나중에 골라도 됩니다.'},{tab:'fixed',el:()=>fxLast()[0],el2:()=>fxLast().pop(),nx:'마치기',q:'목록에 들어갔습니다',t:'이제 매달 저절로 쓸 돈에서 먼저 빠집니다. 줄을 누르면 고칠 수 있습니다.'}]],
  ['card','신용카드 결제일 정하기','카드값이 두 번 빠지지 않게',()=>[{tab:'home',el:navA('fixed'),nav:'fixed',q:"아래 <b>'고정지출'</b>을 눌러 보세요",t:'카드값도 이 탭에서 봅니다.'},{tab:'fixed',el:()=>$('crGo'),til:()=>!$('pop').hidden,q:"<b>'신용카드 결제일 정하기'</b>를 눌러 보세요",t:'카드마다 한 번만 정하면 됩니다.'},{el:()=>qs('#popB .csf'),nx:'다음',q:'결제일과 이용 기간을 고릅니다',t:'지금은 제가 골라 보겠습니다. 이용 기간은 명세서나 카드 앱에 나옵니다.',pre(){const e=$('csD');e.value='1';e.dispatchEvent(new Event('change',{bubbles:true}))}},{el:()=>$('csGo'),til:()=>$('pop').hidden,q:"<b>'저장'</b>을 눌러 보세요",t:'언제든 다시 고칠 수 있습니다.'},{tab:'fixed',el:()=>qs('#crBox .card'),nx:'마치기',q:'빠질 날과 카드값이 나옵니다',t:'쓴 날에 이미 지출로 셌으니 카드값은 또 적지 않습니다.'}]],
  ['bill','들어오는 돈 바꾸기','초기설정 탭',()=>[{tab:'home',el:navA('edit'),nav:'edit',q:"아래 <b>'초기설정'</b>을 눌러 보세요",t:'들어오는 돈과 계좌를 정하는 곳입니다.'},{tab:'edit',el:()=>{const i=qs('#edit [data-k^="incm."]');return i&&i.closest('.er')},nx:'다음',q:'금액을 새로 적으면 됩니다',t:'지금은 제가 적어 보겠습니다. 적으면 바로 저장됩니다.',pre:()=>typeIn(qs('#edit [data-k^="incm."]'),'3200000')},{tab:'edit',el:()=>$('incHero'),nx:'마치기',q:'이번 달 수입이 바뀌었습니다',t:'다음 달에도 이 금액으로 이어집니다.',pre:()=>{$('main').scrollTop=0}}]],
