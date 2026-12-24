@@ -2508,7 +2508,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ? v-chat|여기에 물어본 내용은 어디로 가나요?
 ~ 챗봇 대화가 저장돼|질문한 거 누가 봐|대화 내용 유출|물어본 게 기록에 남아|질문 내용 삭제|내가 물어본 거 누가 봐|질문 내용 어디로 가|물어본 내용 저장돼|채팅 내용 보여|여기에 월급 얘기 써도 안 새나가요|여기 쓴 말은 어디에 남아요|챗봇에 물어본 거 저장되나요|질문하면 어디로 보내져요|지금 내가 치는 거 누가 보고 있어요|대화 내용을 누가 봐요|내가 여기 쓴 질문 누가 보나요|여기에 월급얘기 써도 안새나감?|지금 내가 치는 거 누가 보고 있어?|방금 물어본 거 어디에 저장돼?
 어디로도 가지 않습니다. 답은 **이 휴대폰 안에서** 찾아 드리고, 나눈 이야기는 앱을 닫으면 사라집니다.
-답을 못 드린 질문과, 보기에서 골라 주신 답만 이 휴대폰에 적어 둡니다. 다음에 더 잘 알아듣기 위해서입니다. 답을 못 드린 질문은 '자주 묻는 질문' 맨 아래에서 보고 지우실 수 있습니다.
+답을 못 드린 질문과, 보기에서 골라 주신 답만 이 휴대폰에 적어 둡니다. 다음에 더 잘 알아듣기 위해서입니다. 답을 못 드린 질문은 '자주 묻는 질문' 맨 아래에서 보고 지우실 수 있고, '모두 지우고 새로 시작하기'를 하시면 함께 지워집니다.
 > re=v-ai,v-where
 ? v-ai|답해 주는 것은 인공지능인가요, 사람인가요?
 ~ 너 누구야|챗봇이야|ai야|사람이랑 얘기하는 거야|챗gpt야|어떻게 답을 아는 거야|로봇이야|너는 누구야|사람이야 기계야|진짜 사람이야|인공지능이야|너 ai야|어떻게 대답하는 거야|대답하는 거 AI예요|혹시 상담원이신가요|지금 답하는 게 사람이에요|누가 답해 주는 거예요|넌 이름이 뭐야|네 이름이 뭐예요|너 이름이 뭐야|챗봇 이름이 뭐야|당신은 누구세요|너 사람이야 로봇이야|chatgpt야?|대답하는거 AI가 하는거임?|너 진짜 사람이냐|답변하는 게 챗지피티예요?
@@ -3383,7 +3383,7 @@ const item1=(q,c)=>{const on=V.o.has(q.id);return`<div class="fqx" id="fqx-${q.i
 function hits(t){const s=fkey(t);if(s.length<1)return[];const a=[],b=[];for(const q of Q){if(q.id[0]==='@')continue;const T=fkey(title(q));if(T.includes(s))a.push(q);else if(s.length>1&&(q.a.some(x=>fkey(x).includes(s))||fkey(plain(q.b)).includes(s)))b.push(q)}
  const e=(IX||MD)&&s.length>1?find(t).L.filter(x=>x.q.id[0]!=='@'&&x.p>=.03).map(x=>x.q):[];return[...new Set([...e.slice(0,1),...a,...e,...b])].slice(0,30)}
 function miHtml(){const M=missed();return M.length?`<div class="fqz"><h3>답을 찾지 못한 질문 ${M.length}개</h3><ul class="fqu">${M.slice().reverse().map(x=>`<li>${B.esc(x.t)}</li>`).join('')}</ul><p class="fqy">이 휴대폰에만 적혀 있습니다. 앱을 알려 준 분께 보내 주시면 답을 더하는 데 도움이 됩니다.</p><div class="fqg"><button type="button" class="ghost" data-fqz="cp">복사하기</button><button type="button" class="ghost" data-fqz="rm">지우기</button></div></div>`:''}
-function faqHtml(){if(V.s.trim()){const L=hits(V.s);return L.length?`<p class="fqy">찾은 질문 ${L.length}개</p><div class="fqli">${L.map(q=>item1(q,1)).join('')}</div>`:`<p class="fqy">'${B.esc(V.s.trim())}'에 맞는 질문이 없습니다.</p><div class="fqg"><button type="button" class="go" data-fqs>이 말로 물어보기</button></div>`}
+function faqHtml(){if(V.s.trim()){const L=hits(V.s);return L.length?`<p class="fqy">찾은 질문 ${L.length}개</p><div class="fqli">${L.map(q=>item1(q,1)).join('')}</div>${L.length<4?'<div class="fqg"><button type="button" class="ghost" data-fqs>이 말로 물어보기</button></div>':''}`:`<p class="fqy">'${B.esc(V.s.trim())}'에 맞는 질문이 없습니다.</p><div class="fqg"><button type="button" class="go" data-fqs>이 말로 물어보기</button></div>`}
  const c=C.find(x=>x.id===V.c);if(c)return`<button type="button" class="link fqbk" data-fqc="">‹ 모든 분야</button><h3 class="fqch"><i>${ic(IC[c.ic]||T.book)}</i>${B.esc(c.n)}</h3><p class="fqy">${B.esc(c.s)}</p><div class="fqli">${c.q.map(q=>item1(q)).join('')}</div>`;
  return`<div class="fqc">${NC().map(c=>`<button type="button" data-fqc="${c.id}"><i>${ic(IC[c.ic]||T.book)}</i><span>${B.esc(c.n)}<small>${c.q.length}개</small></span></button>`).join('')}</div>${miHtml()}`}
 const faqDraw=()=>{qs('#fqG').innerHTML=faqHtml()};

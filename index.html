@@ -2187,7 +2187,8 @@ const fresh=()=>{const d=DEF();
  S={gen:1,planV:2,incM:{},income:[{id:nid('i'),n:'월급',a:0,d:25}],plan:{annualNow:0},envs:[{id:'sal',n:'급여 계좌',k:'sal'},{id:'allow',n:'생활비 계좌',k:'allow'},{id:'save',n:'연간목돈계좌',k:'annual'}],
   pays:['이체','카드','현금'],payEnv:{'이체':'sal'},ftypes:d.ftypes,ess:d.ess,fixed:[],annual:[]};
  spends=[];cats=CATS0();cat=cats[0];return'모두 지웠습니다. 초기설정 탭에서 수입과 계좌부터 넣어 주세요'};
-twice('freshAll',fresh);
+/* 묻고 답하기가 이 휴대폰에 적어 둔 것(고르신 답 sb-hl, 답을 못 드린 질문 sb-hq)도 함께 비움 */
+twice('freshAll',()=>{['sb-hl','sb-hq'].forEach(k=>load(k,0)&&save(k,[]));return fresh()});
 twice('clearAll',()=>{delete S.demo;delete S.annBase;delete S.annH;delete S.annIn;delete S.annInD;delete S.annPre;delete S.annFix;delete S.annX;delete S.bal;delete S.balH;delete S.close;delete S.lkz;S.income.forEach(x=>x.a=0);S.fixed.forEach(x=>{x.a=0;delete x.wh});S.annual.forEach(x=>x.a=0);Object.keys(S.plan).forEach(k=>S.plan[k]=0);S.envs.forEach(e=>{if('a' in e)e.a=0});Object.values(S.payCr||{}).forEach(c=>delete c.b);return'모든 금액을 0원으로 비웠습니다'});
 twice('resetAll',()=>{S={...DEF(),ess:S.ess};return'예시 상태로 되돌렸습니다'});
 
