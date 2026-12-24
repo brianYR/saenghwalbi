@@ -353,7 +353,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .flw{display:flex;gap:2px;height:14px}.flw i{border-radius:3px;min-width:3px}.flg{display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between;gap:.25em .66em;margin-top:10px;font-size:15px}.flg span{font-size:.87em;line-height:1.4;color:var(--mut);white-space:nowrap}.flg span::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:2px;margin-right:.38em;background:var(--c)}.flg b{display:block;font-size:1.15em;color:var(--ink)}.flg b.minus{color:var(--rose)}
 .fxm{padding:2px 4px 10px}.fxm>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}.fxm b{font-size:14px;color:var(--ink);margin-left:3px}.fxm .bar{height:8px;border-radius:4px;margin:6px 0 0;background:var(--s2);background:color-mix(in srgb,var(--dusk) 24%,transparent)}.fxm .bar i{border-radius:4px;background:var(--dusk)}
 .lsh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.lsh .link{flex:none;min-height:30px}
-/* ── 통장 쪼개기 (12.20-168) ── 맨 위의 '통장이 하나라면' 줄, 금액 위의 미리 보기 줄('얼마 쓰셨어요?' 자리) */
+/* ── 통장 쪼개기 (12.20-168) ── 맨 위의 '쓸 곳이 정해진 돈' 줄, 금액 위의 미리 보기 줄('얼마 쓰셨어요?' 자리) */
 .onq{position:relative;display:block;width:100%;margin:6px 0 2px;padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;line-height:1.45;text-align:left;word-break:keep-all}.onq[hidden]{display:none}.onq::after{content:"";position:absolute;inset:-6px 0}.onq b{color:var(--ink);font-weight:700}.onq svg{width:.8em;height:.8em;margin-left:3px;vertical-align:-.06em}
 .gol{flex:1;min-width:0;margin:0;font-size:14px;line-height:19px;font-weight:600;color:var(--ink);word-break:keep-all}.gol small{display:block;font-size:12px;line-height:16px;font-weight:500;color:var(--mut)}.gol.minus{color:var(--rose)}
 /* 기록하기 막대가 따라다니는 상자. 첫 줄의 위 여백까지 상자에 넣어 막대가 날짜 바로 아래까지 올라올 수 있게 함 */
@@ -737,7 +737,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
       <li><b>나누기만 하면 헷갈립니다</b>: 통장이 여러 개면 모두 얼마인지 흐려져 오히려 더 쓴다는 연구도 있습니다. 그래서 이 앱은 나눈 계좌를 모아 '더 쓸 수 있는 돈' 한 숫자로 보여 드립니다. 은행이 서로 달라도 됩니다.</li>
       <li><b>월급날</b>: 어느 계좌로 얼마를 옮길지 지출 탭에서 알려 드립니다.</li>
       <li><b>쓰기 전</b>: 지출 탭에 금액을 넣으면 쓰고 나서 남을 돈이 그 위에 먼저 나옵니다.</li>
-      <li><b>내 돈으로 보기</b>: 지출 탭 맨 위의 '통장이 하나라면'을 누르면 내 금액으로 견줘 볼 수 있습니다.</li></ul></details>
+      <li><b>내 돈으로 보기</b>: 지출 탭 맨 위의 '쓸 곳이 정해진 돈'을 누르면 내 금액으로 견줘 볼 수 있습니다.</li></ul></details>
       <h4>1. 계좌 역할<small>초기설정 탭 → 계좌 목록에서 계좌마다 고름</small></h4>
       <div class="gf" role="group" aria-label="수입이 급여 계좌로 들어와 수시지출계좌, 충전해 쓰는 계좌, 고정지출 계좌, 연간목돈계좌로 나뉘어 나가는 그림"><div class="gc"><span class="gb cS">수입<small>월급 · 수당 · 보너스</small></span><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><span class="gb cS">급여 계좌<small>수입이 들어오는 곳</small></span></div><svg class="gk" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0V10M50 22V10H350V22M150 10V22M250 10V22"/></svg><div class="g4"><span class="gb cV">수시지출<br>계좌</span><span class="gb cC">충전해<br>쓰는 계좌</span><span class="gb cF">고정지출<br>계좌</span><span class="gb cA">연간목돈<br>계좌</span><span class="gl">남는 돈<br>전부</span><span class="gl">정해 둔<br>금액</span><span class="gl">정해 둔<br>금액</span><span class="gl">모아 둘<br>금액</span><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><svg class="gd1" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1v13M2 10l4 4 4-4"/></svg><span class="gu">생활비<br>카드</span><span class="gu">지역화폐<br>·페이</span><span class="gu">관리비<br>·보험</span><span class="gu">명절·세금<br>·생일</span></div></div>
       <details class="gm"><summary>자세한 설명과 따라 하기</summary><div data-g="env"></div><ul><li><b>급여 계좌</b>: 수입이 들어오는 계좌 하나. 여기서 다른 계좌로 돈을 옮기거나 바로 냅니다.</li>
@@ -2398,7 +2398,7 @@ function cmpPrev(v,inS,sum){const P=perAt(v.t-v.n),T=NOW();if(v.s>T||!recOk(P))r
 /* 기록을 파일로 저장한 지 한 달이 지났고 그 뒤에 적은 기록이 있으면 지출 탭에서 알림(저장한 적이 없으면 첫 기록부터 14일 뒤). '나중에'를 누르면 7일 동안 안 나옴(sb-bkask) */
 function bkMsg(){const R=spends.filter(x=>!/^s\d+$/.test(x.id)).map(x=>mkd(x.y,x.m,x.d)).sort(),l=load('sb-lastbackup',null),T=NOW(),b=/^\d+\.\d+\.\d+$/.test(l||'')?mkd(...l.split('.')):'',n=R.length?dayN(b||R[0],T):0;
  return R.length>9&&(b?n>30&&R[R.length-1]>b:n>13)&&(load('sb-bkask','')||'')<=T?b?`기록을 파일로 저장한 지 ${n}일 지났습니다`:'기록을 아직 파일로 저장하지 않으셨습니다':''}
-/* ── 공용 창 (12.20-168) ── 옮길 돈과 '통장이 하나라면'이 함께 씀. popR = 연 단추(닫으면 초점이 돌아감), popK = 화면을 다시 그릴 때 함께 다시 그릴 내용(nt 알림, td 그날 기록, an 연간 항목, cl 한 달 마감, lk 모자라는 계좌) */
+/* ── 공용 창 (12.20-168) ── 옮길 돈과 '쓸 곳이 정해진 돈'이 함께 씀. popR = 연 단추(닫으면 초점이 돌아감), popK = 화면을 다시 그릴 때 함께 다시 그릴 내용(nt 알림, td 그날 기록, an 연간 항목, cl 한 달 마감, lk 모자라는 계좌) */
 let popR='',popK='';
 /* 창마다 제목 옆 설명(b): 없으면 단추를 감춤. 열 때는 늘 접혀 있음 */
 const POPH={nt:'nt',td:'td',an:'an',cl:'cl',lk:'lk'};
@@ -2612,7 +2612,7 @@ $('popB').addEventListener('click',e=>{const id=e.target.id,n=e.target.dataset.c
  if(id==='cbSave'){if(!/\d/.test($('cbV').value)){toast('명세서에 적힌 금액을 넣어 주세요');$('cbV').focus();return}const v=digits($('cbV').value);crEdit(()=>{(c.b=c.b||{})[b.q]=v});cbDraw();toast('명세서 금액으로 맞췄습니다')}
  else if(id==='cbClr'){crEdit(()=>{delete c.b[b.q]});cbDraw();toast('적어 둔 지출 합계로 계산합니다')}
  else{const I=new Set(b.U.filter(x=>x.f&&x.e!==b.env).map(x=>x.f));crEdit(()=>S.fixed.forEach(x=>{if(I.has(x.id))x.env=b.env}));cbDraw();toast(`${envName(b.env)}에서 나가는 것으로 바꿨습니다`)}});
-/* ── 통장이 하나라면 (12.20-168) ── 통장 쪼개기가 왜 필요한지 내 금액으로 보여 줌. 이번 달 수입에서 지금까지 나간 돈을 뺀 금액(all = 통계 탭의 남은 돈 + 아직 안 보낸 '남에게 보내는 돈')을 한 덩어리로 두었다가 쓸 곳별로 가름.
+/* ── 쓸 곳이 정해진 돈 (12.20-168, 옛 이름 '통장이 하나라면') ── 통장 쪼개기가 왜 필요한지 내 금액으로 보여 줌. 이번 달 수입에서 지금까지 나간 돈을 뺀 금액(all = 통계 탭의 남은 돈 + 아직 안 보낸 '남에게 보내는 돈')을 한 덩어리로 두었다가 쓸 곳별로 가름.
    모으는 계좌에서 채워 온 돈이 더 많으면 그 몫은 0으로 봄. 가를 것이 없거나 수입을 안 넣었으면 null */
 function oneCut(av=availNow()){const fx=sumOf(perFix().filter(x=>!isTr(x)&&!x.on)),sv=Math.max(0,av.sv+av.af),la=av.la,all=fx+sv+av.lc+la;
  return av.inc>0&&all>0&&all>la?{all,la,L:[['아직 안 나간 고정지출',fx,'rose'],['모으는 돈',sv,'dusk'],['충전해 쓸 돈 중 남은 돈',av.lc,'gold'],['더 쓸 수 있는 돈',la,'teal']].filter((x,i)=>x[1]||i>2)}:null}
@@ -2621,10 +2621,10 @@ const onePic=c=>`<div class="onx"><div class="sub"></div><div class="big num"></
 function oneSet(w,c,two,fast){const[l,b,,t]=w.children,z=two?c.la:c.all,a=w.v===undefined?z:w.v,t0=performance.now(),id=w.id_=(w.id_||0)+1;w.classList.toggle('two',two);
  l.textContent=two?'더 쓸 수 있는 돈':'쓸 수 있는 돈으로 보이는 금액';t.children[0].setAttribute('aria-hidden',two);t.children[1].setAttribute('aria-hidden',!two);
  const st=n=>{if(w.id_!==id||!w.isConnected)return;const k=fast?1:Math.min(1,Math.max(0,n-t0)/650);w.v=k<1?a+(z-a)*(1-(1-k)**3):z;b.textContent=won(w.v);b.classList.toggle('minus',w.v<0);if(k<1)requestAnimationFrame(st)};st(t0)}
-function oneView(av){const c=oneCut(av);$('oneBtn').hidden=!c;if(c)$('oneBtn').innerHTML=`통장이 하나라면 <b class="num">${won(c.all)}</b>으로 보입니다${CHR}`}
+function oneView(av){const c=oneCut(av);$('oneBtn').hidden=!c;if(c)$('oneBtn').innerHTML=`쓸 곳이 정해진 돈 <b class="num">${won(c.all-c.la)}</b>은 뺐습니다${CHR}`}
 const CHR='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.3 2.2 8.1 6 4.3 9.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $('oneBtn').addEventListener('click',()=>{const c=oneCut(),cy=carry();if(!c)return;const g=c.all-c.la,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- openPop('통장이 하나라면',`<div class="sw2 onw" role="group" aria-label="비교해 보기"><button type="button" data-on="0">통장 하나</button><button type="button" data-on="1">나눠 두면</button></div>${onePic(c)}<p class="onm">${c.la<0?`통장이 하나라면 ${won(c.all)}이 남은 것으로 보이지만, 쓸 돈은 이미 <b>${won(-c.la)}</b> 넘었습니다.`:`${won(c.all)} 중 <b>${won(g)}</b>은 쓸 곳이 이미 정해진 돈입니다. 통장을 나눠 두면 이 돈을 모르고 쓰는 일을 막을 수 있습니다.`}</p><p class="note" style="margin:8px 2px 0;font-size:12px">${tNow()} 수입${cy>0?`과 ${pvN()}에 남은 돈`:''}에서 지금까지 나간 돈${cy<0?`과 ${pvN()}에 넘겨 쓴 돈`:''}을 뺀 금액입니다. 실제 계좌 잔액과는 다를 수 있습니다.</p><button type="button" class="ghost" id="oneWhy">통장을 왜 나누나요?</button>`,'oneBtn');
+ openPop('쓸 곳이 정해진 돈',`<div class="sw2 onw" role="group" aria-label="비교해 보기"><button type="button" data-on="0">통장 하나</button><button type="button" data-on="1">나눠 두면</button></div>${onePic(c)}<p class="onm">${c.la<0?`통장 하나에 두면 ${won(c.all)}이 남은 것으로 보이지만, 쓸 돈은 이미 <b>${won(-c.la)}</b> 넘었습니다.`:`${won(c.all)} 중 <b>${won(g)}</b>은 쓸 곳이 이미 정해진 돈입니다. 통장을 나눠 두면 이 돈을 모르고 쓰는 일을 막을 수 있습니다.`}</p><p class="note" style="margin:8px 2px 0;font-size:12px">${tNow()} 수입${cy>0?`과 ${pvN()}에 남은 돈`:''}에서 지금까지 나간 돈${cy<0?`과 ${pvN()}에 넘겨 쓴 돈`:''}을 뺀 금액입니다. 실제 계좌 잔액과는 다를 수 있습니다.</p><button type="button" class="ghost" id="oneWhy">통장을 왜 나누나요?</button>`,'oneBtn');
  const w=$('popB').querySelector('.onx'),set=(v,f)=>{$('popB').querySelectorAll('[data-on]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.on===v));oneSet(w,c,!!v,f)};
  set(0,1);const h=setTimeout(()=>{if(w.isConnected)set(1,rm)},rm?0:900);
  $('popB').querySelector('.onw').addEventListener('click',e=>{const v=e.target.dataset.on;if(v===undefined)return;clearTimeout(h);set(+v,rm)});
@@ -3631,7 +3631,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-187';
+const VER='12.20-188';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4030,7 +4030,7 @@ Object.assign(HX,{
   d:`<p>지출 유형마다 모두 얼마를 썼는지 보는 화면입니다.</p><ul><li>막대는 가장 많이 쓴 유형에 견준 길이입니다.</li><li>유형을 누르면 고른 것만 더합니다. 여러 개를 골라도 됩니다.</li><li>'기록 보기'를 누르면 달력에도 고른 유형만 나옵니다. 달력의 '전체 보기'를 누르면 풀립니다.</li></ul>`,
   t:()=>{const i=(qs('#catSums [data-si]')||{dataset:{}}).dataset.si;return[tap('home',`#catSums [data-si="${i}"]`,'유형을 하나 눌러 보세요','막대가 길수록 많이 쓴 유형입니다.',{til:()=>sel.size>0}),look('home','#selLabel','고른 유형만 더한 금액이 나옵니다','여러 개를 골라 함께 더해 볼 수도 있습니다.',{el2:()=>qs('#hvK .ksum')}),
    tap('home','#selGo',`${qE('기록 보기',eul)} 눌러 보세요`,'달력으로 가서 고른 유형의 기록만 보여 줍니다.',{til:()=>hv==='c'}),look('home','#listLabel','그 유형의 기록만 나옵니다',"맨 위의 <b>'전체 보기'</b>를 누르면 모두 나옵니다.",{el2:()=>$('spList'),max:230})]}},
- one:{h:'통장이 하나라면',g:'home',v:'w',n:'통장을 나누면 좋은 점 보기',s:'지출 탭 맨 위',i:'bank',m:()=>!!oneCut(),d:`<p>통장이 하나일 때와 나눠 두었을 때 쓸 돈이 어떻게 달라 보이는지 내 금액으로 견줘 봅니다.</p><ul><li>통장이 하나면 곧 나갈 돈까지 써도 되는 돈처럼 보입니다.</li><li>나눠 두면 낼 돈과 모을 돈이 먼저 빠지고 진짜 쓸 돈만 보입니다.</li></ul>`,
+ one:{h:'쓸 곳이 정해진 돈',g:'home',v:'w',n:'통장을 나누면 좋은 점 보기',s:'지출 탭 맨 위',i:'bank',m:()=>!!oneCut(),d:`<p>고정지출이나 모으는 돈처럼 쓸 곳이 이미 정해진 돈입니다. '더 쓸 수 있는 돈'에서는 미리 뺐습니다. 누르면 통장이 하나일 때와 나눠 두었을 때를 내 금액으로 견줘 봅니다.</p><ul><li>통장이 하나면 곧 나갈 돈까지 써도 되는 돈처럼 보입니다.</li><li>나눠 두면 낼 돈과 모을 돈이 먼저 빠지고 진짜 쓸 돈만 보입니다.</li></ul>`,
   t:()=>[tap('home','#oneBtn','여기를 눌러 보세요','통장이 하나일 때와 나눴을 때를 견줘 봅니다.',{til:()=>!$('pop').hidden}),look(undefined,'#popB .onx','나눠 두면 진짜 쓸 돈이 보입니다','쓸 곳이 정해진 돈을 모르고 쓰는 일을 막아 줍니다.')]},
  cl:{h:'한 달 마감',g:'home',v:'w',n:'한 달 마감하기',s:'지난달 남은 돈 정하기',i:'safe',x:(s,sp)=>exPv(sp,1),
   d:()=>`<p>${clN()}에 남은 돈(또는 넘겨 쓴 돈)을 어떻게 할지 정하는 창입니다. 한 번만 정하면 됩니다.</p><ul><li><b>모으는 계좌</b>: 남은 돈을 보내 모아 두거나, 넘겨 쓴 만큼 채워 옵니다. 실제로 옮기는 일은 은행 앱에서 하셔야 합니다.</li><li><b>${clNx()} 쓸 돈</b>: 남은 만큼 더하거나 넘겨 쓴 만큼 뺍니다.</li><li><b>그대로</b>: 아무것도 바꾸지 않습니다.</li><li>나중에 통계 탭에서 그달을 열면 다시 고칠 수 있습니다.</li></ul>`,
