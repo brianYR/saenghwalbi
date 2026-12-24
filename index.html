@@ -170,7 +170,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 .terms dl{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--s2);font-size:13px;line-height:1.5}.terms dt{font-weight:700}.terms dd{margin:1px 0 10px;color:var(--mut)}.terms dd:last-child{margin-bottom:0}
 /* 안내 글은 낱말 가운데에서 줄이 바뀌지 않게 */
 p,.note,.hp,.rsl li,.guide li,.fslinks{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
-.rst{margin-top:0;word-break:keep-all}.rsti{padding:0 16px 16px}#edit summary .m small{display:inline-block;word-break:keep-all}.items>.hp{display:block;border:0;padding:10px 12px;font-size:13px}.hp[hidden]{display:none!important}#edit summary .essb.hb{height:26px;margin-left:4px}.hp :is(ul,ol)+p,.hp p+:is(ul,ol){margin-top:6px}
+.rst{margin-top:0;word-break:keep-all}.rsti{padding:0 16px 16px}.rst summary small{display:inline-block;font-weight:500;font-size:13px;line-height:1.4;color:var(--mut)}#edit summary .m small{display:inline-block;word-break:keep-all}.items>.hp{display:block;border:0;padding:10px 12px;font-size:13px}.hp[hidden]{display:none!important}#edit summary .essb.hb{height:26px;margin-left:4px}.hp :is(ul,ol)+p,.hp p+:is(ul,ol){margin-top:6px}
 /* 제목을 눌러 펼치는 칸, 맨 위 계산 과정 */
 #fixForm[hidden]{display:none}.hf{margin:16px 0 4px}.hf .link{color:var(--ink);font-size:17px;font-weight:700;padding:0}.hrow{min-height:26px}.hrow .link{min-height:26px;padding:0;font-size:13px;position:relative}.hrow .link::after{content:"";position:absolute;inset:-10px -8px}
 /* 연간 항목 월 고르기 */
@@ -641,7 +641,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 
 <section id="v-set" hidden>
   <h2>시스템</h2>
-  <details class="rst"><summary><span class="m" style="width:auto">처음 사용 시 반드시 초기화</span></summary><div class="rsti">
+  <details class="rst"><summary><span class="m" style="width:auto">처음 사용 시 반드시 초기화<br><small>이미 쓰고 계시면 누르지 마세요</small></span></summary><div class="rsti">
     <p class="sub" style="margin:0"><b class="ink">해당 월만이 아니라 입력한 모든 달이 초기화됩니다.</b> 버튼은 한 번 더 눌러야 실행됩니다. 바꾸기 전 기록은 이 휴대폰에 30일 동안 남아 있어 '기록 저장과 되살리기'에서 되돌릴 수 있습니다.</p>
     <ul class="rsl">
       <li><b>모두 지우고 새로 시작하기</b>: 모든 달의 수입과 지출·채움 기록, 고정지출, 연간 항목을 지우고 계좌·결제 방법·지출 유형·기간(시작일·끝일)도 기본값으로 바꿉니다.</li>
@@ -3562,7 +3562,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-180';
+const VER='12.20-181';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
