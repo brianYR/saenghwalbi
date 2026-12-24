@@ -18,8 +18,8 @@ rem:남은돈|남은금액|남은거|남은것|남은게|남은|남았|남음|�
 acct:계좌|통장|어카운트|구좌
 outacct acct:돈이빠져나가는계좌|빠져나가는계좌|출금계좌|연결계좌|나가는계좌|빠지는계좌|돈나가는계좌|빠져나갈계좌
 acct sal:급여계좌|월급통장|급여통장|월급계좌
-acct live:수시지출계좌|생활비통장|생활비계좌|변동지출계좌
-acct annacc ann:연간목돈계좌|연간목돈통장|연간계좌|연간통장|목돈통장|목돈계좌
+acct live:수시지출계좌|수시지출통장|생활비통장|생활비계좌|변동지출계좌|용돈계좌|용돈통장|개인용돈계좌|개인용돈통장|개인용돈지출계좌|용돈지출계좌
+acct annacc ann:연간목돈계좌|연간목돈통장|연간계좌|연간통장|연간수입계좌|연간수입통장|목돈통장|목돈계좌
 annacc ann lump:연간목돈
 acct save:모으는계좌|저축계좌|저축통장|적금통장|적금계좌|적립계좌|모으는통장
 acct save emerg:비상금통장|비상금계좌|예비비통장|예비비계좌
@@ -592,6 +592,7 @@ both sync:남편한테는안보|저희둘다|둘다폰
 exch refund:교환했|교환|차액
 manual:글로정리|정리해놓은|안내글
 choose:정하|정해|정할|정함|정했|정한|정하는|정하면|지정|지정하|고르|고를|고른|골랐|고르는|선택|선택하|설정하|설정해|설정할|설정은|세팅|세팅하
+under:이름밑|이름아래|계좌밑|통장밑|밑에작은글씨|아래작은글씨|밑에작은글자|밑에적|밑에써|아래에적|아래에써|작은글씨로나
 avail:쓸수있는액수|여윳돈|여유돈|여유자금|잔여예산|굴릴돈
 rem:잔여|남아있|남길|남겨둔
 acct:입출금통장|입출금계좌|자유입출금|씨엠에이|통장별|계좌별
@@ -1021,7 +1022,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 다만 휴대폰 저장 공간이 완전히 가득 차면 새 기록이 저장되지 않을 수 있습니다. 그때는 화면 아래에 알림이 나옵니다.
 > re=z-nosave
 ? i-del|앱을 지우면 기록도 지워지나요?
-~ 아이콘 지우면 기록이 사라져|앱 삭제하면|어플 지웠어|실수로 앱을 지웠어|지우고 다시 깔면 기록이 남아|앱 삭제하면 기록 사라져|앱 지우면 어떻게 돼|아이콘 삭제하면 데이터 지워져|앱 지웠더니 기록이 없어|실수로 앱 지웠는데 기록 남아 있나요|앱을 지웠다가 다시 깔았더니 다 없어요|홈 화면에서 지우면 기록도 없어져요|앱 없애려면|앱 삭제하면 데이터 날아가요?|어플 삭제했다가 다시 깔았더니 다 날라감|바탕화면 아이콘을 지웠더니 데이터까지 없어진 건가요|앱 지우면 기록 어떻게 돼
+~ 아이콘 지우면 기록이 사라져|앱 삭제하면|어플 지웠어|실수로 앱을 지웠어|지우고 다시 깔면 기록이 남아|앱 삭제하면 기록 사라져|앱 지우면 어떻게 돼|아이콘 삭제하면 데이터 지워져|앱 지웠더니 기록이 없어|실수로 앱 지웠는데 기록 남아 있나요|앱을 지웠다가 다시 깔았더니 다 없어요|홈 화면에서 지우면 기록도 없어져요|앱 없애려면|앱 삭제는 어디서 해요|앱 삭제 방법|앱을 지우고 싶어요|앱 삭제하면 데이터 날아가요?|어플 삭제했다가 다시 깔았더니 다 날라감|바탕화면 아이콘을 지웠더니 데이터까지 없어진 건가요|앱 지우면 기록 어떻게 돼
 네. **함께 지워집니다.** 지우기 전에 시스템 탭에서 '기록을 파일로 저장'을 먼저 눌러 주세요.
 이미 지우셨다면 전에 저장해 둔 파일로만 되살릴 수 있습니다. 앱을 다시 설치하고 '파일에서 되살리기'를 눌러 그 파일을 고르세요.
 > go=bk re=k-save,k-load,i-re
@@ -1742,12 +1743,12 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 초기설정 탭 맨 위의 **'월 수입'** 에 넣으시면 됩니다. 들어오는 날과 금액을 칸에 적으면 바로 저장됩니다. 한 번 넣으면 다음 달에도 이어집니다.
 > go=inc les=incs re=n-item,n-net,n-month
 ? n-item|수당이나 부업처럼 들어오는 돈이 더 있습니다
-~ 수입 항목 추가하기|수당 추가|부업 수입 넣기|월급이 두 번 들어와|투잡|부수입 매달|임대 수입|수입이 두 군데야|수당 넣는 곳|알바비 추가|부업으로 번 돈|수입 항목 더 넣기|월급 말고 다른 수입|월급 말고 매달 받는 수당이 있어요|주말에 대리운전도 해요|부업해서 버는 돈도 넣고 싶어요|월급이 두 군데서 들어와요|아이 수당도 받아요|주말 알바비도 같이 넣고 싶어요|부업 수입도 넣고 싶어요|월급 말고 다른 수입 칸 만들기|투잡 수입을 따로 넣으려면|수입이 두 군데서 들어와요|알바비도 추가하고 싶은데|수당이 여러개예요|월급 말고 매달 받는 수당이 있는데요|주말에 대리운전도 하는데 추가하려면|알바 두 개 뛰는데
+~ 수입 항목 추가하기|수당 추가|부업 수입 넣기|월급이 두 번 들어와|투잡|부수입 매달|임대 수입|수입이 두 군데야|수당 넣는 곳|알바비 추가|부업으로 번 돈|수입 항목 더 넣기|월급 말고 다른 수입|월급 말고 매달 받는 수당이 있어요|주말에 대리운전도 해요|부업해서 버는 돈도 넣고 싶어요|월급이 두 군데서 들어와요|아이 수당도 받아요|주말 알바비도 같이 넣고 싶어요|부업 수입도 넣고 싶어요|월급 말고 다른 수입 칸 만들기|투잡 수입을 따로 넣으려면|수입이 두 군데서 들어와요|수입 항목 어떻게 넣어|수입 항목은 어떻게 넣어요|수입 항목 넣는 방법|알바비도 추가하고 싶은데|수당이 여러개예요|월급 말고 매달 받는 수당이 있는데요|주말에 대리운전도 하는데 추가하려면|알바 두 개 뛰는데
 초기설정 탭의 '월 수입'에서 '수입 항목 추가'를 누르세요. **'계속 들어오는 수입'** 을 고르고 이름, 들어오는 날, 금액을 적은 뒤 '추가'를 누르시면 됩니다.
 한 번만 들어온 돈이면 '○월만 (별도)'를 고르세요.
 > go=incadd les=incs re=n-extra,n-ev,n-acct
 ? n-extra|한 번만 들어온 돈은 어떻게 넣나요?
-~ 별도 수입 넣기|이번 달만 들어온 돈|보너스 이번 달만|임시 수입|갑자기 들어온 돈|추가 수입 한번|용돈 받았어|공돈 생겼어|이번 달만 들어온 수입|한 번만 받은 돈|갑자기 생긴 돈 넣기|이번 달에만 받은 돈|한 번 들어온 돈|이번에 한 번만 받은 포상금|이번 달만 들어온 돈 어디에 넣어요|어쩌다 들어온 돈|딱 한 번 받은 돈 적기|이번에만 상금 50만원 받았어요|이번 달에만 들어온 돈 적기|한 번만 받은 돈은 어디에 넣어요|뜻밖에 생긴 돈 어디에 적어요|이번 달에만 들어온 돈 있어|이번에 한번만 받은 포상금 어떻게 넣어요|당근으로 5만원 범
+~ 별도 수입 넣기|이번 달만 들어온 돈|보너스 이번 달만|임시 수입|갑자기 들어온 돈|추가 수입 한번|용돈 받았어|공돈 생겼어|이번 달만 들어온 수입|한 번만 받은 돈|갑자기 생긴 돈 넣기|이번 달에만 받은 돈|한 번 들어온 돈|이번에 한 번만 받은 포상금|이번 달만 들어온 돈 어디에 넣어요|어쩌다 들어온 돈|딱 한 번 받은 돈 적기|이번에만 상금 50만원 받았어요|이번 달에만 들어온 돈 적기|한 번만 받은 돈은 어디에 넣어요|뜻밖에 생긴 돈 어디에 적어요|별도 수입을 넣고 싶어요|별도 수입은 어떻게 넣어요|별도수입 추가하는 법|이번 달에만 들어온 돈 있어|이번에 한번만 받은 포상금 어떻게 넣어요|당근으로 5만원 범
 초기설정 탭 → '수입 항목 추가' → **'○월만 (별도)'** 를 고르고 넣으시면 됩니다. 그 달 쓸 돈에만 더해지고 다음 달로 이어지지 않습니다.
 > go=incadd les=incs re=n-item,h-lump,h-sell
 ? n-month|달마다 수입 금액이 다르면 어떻게 하나요?
@@ -1759,7 +1760,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 그 달 수입을 아직 넣지 않아서 **앞 달 금액을 이어 쓰고 있다**는 뜻입니다. 금액이 같으면 그대로 두셔도 되고, 다르면 초기설정 탭에서 고치시면 됩니다.
 > go=inc les=incs re=n-month,q-gray
 ? n-edit|수입의 이름이나 날짜를 바꾸려면 어떻게 하나요?
-~ 월급날 바꾸기|월급 들어오는 날 수정|수입 이름 변경|월급을 용돈으로 바꾸기|수입 순서 바꾸기|월급날 변경|월급날 고치기|수입 날짜 바꾸기|수입 이름 고치기|들어오는 날 바꾸기|월급날이 10일로 바뀌었어요|회사 옮겨서 월급날이 달라졌어요|수당 이름을 바꾸고 싶어요|들어오는 날짜를 잘못 넣었어요|월급 들어오는 날이 바뀌었어요|급여일이 바뀌었는데 고치려면|월급날 날짜 바꾸기|수입 고치는 건|월급날 바꾸는 법
+~ 월급날 바꾸기|월급 들어오는 날 수정|수입 이름 변경|월급을 용돈으로 바꾸기|수입 순서 바꾸기|월급날 변경|월급날 고치기|수입 날짜 바꾸기|수입 이름 고치기|들어오는 날 바꾸기|월급날이 10일로 바뀌었어요|회사 옮겨서 월급날이 달라졌어요|수당 이름을 바꾸고 싶어요|들어오는 날짜를 잘못 넣었어요|월급 들어오는 날이 바뀌었어요|급여일이 바뀌었는데 고치려면|월급날 날짜 바꾸기|수입 고치는 건|수입 어떻게 바꿔요|수입 어떻게 바꿔|수입을 고치고 싶어요|월급날 바꾸는 법
 날짜는 초기설정 탭의 '월 수입'에서 '일' 앞의 숫자를 고치시면 됩니다. 이름과 순서는 **'항목 편집'** 을 누르고 바꾸세요.
 월급날에 맞춰 한 달을 세고 싶으시면 '생활비·고정지출 기간'도 함께 바꿔 주세요.
 > go=inc les=incs re=d-set,n-del
@@ -2010,23 +2011,38 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > go=crset les=cr re=c-set,b-card
 == acct|계좌와 옮길 돈|swap|계좌 나누기, 월급날 옮길 돈, 채움
 ? e-add|계좌를 추가하려면 어떻게 하나요?
-~ 통장 추가|새 계좌 만들기|통장 등록|비상금 통장 추가|계좌 넣는 법|은행 계좌 등록|계좌 추가|통장 새로 만들기|계좌 하나 더 넣기|계좌 등록하는 법|통장 하나 더 추가|통장 하나 더 넣고 싶어요|케이뱅크 통장도 추가하고 싶어요|새로 만든 통장 넣기|통장이 하나 더 생겼어요|공동 생활비 통장을 새로 만들었어요 어떻게 등록해요|새 통장 등록하기|계좌 어디서 넣어요|계좌 입력은 어디서 해요|통장 어떻게 넣어|통장은 어떻게 넣어요|통장 어디서 넣어요|통장 입력은 어디서 해요|통장 추가하기|새 계좌 만드는 법|통장 하나 더 넣고 싶은데요|케뱅 통장도 추가하고싶음
+~ 통장 추가|새 계좌 만들기|통장 등록|비상금 통장 추가|계좌 넣는 법|은행 계좌 등록|계좌 추가|통장 새로 만들기|계좌 하나 더 넣기|계좌 등록하는 법|통장 하나 더 추가|통장 하나 더 넣고 싶어요|케이뱅크 통장도 추가하고 싶어요|새로 만든 통장 넣기|통장이 하나 더 생겼어요|공동 생활비 통장을 새로 만들었어요 어떻게 등록해요|새 통장 등록하기|계좌 어디서 넣어요|계좌 입력은 어디서 해요|통장 어떻게 넣어|통장은 어떻게 넣어요|통장 어디서 넣어요|통장 입력은 어디서 해요|계좌 등록하려면|통장 등록하려면|계좌 등록은 어디서 해요|통장 추가하기|새 계좌 만드는 법|통장 하나 더 넣고 싶은데요|케뱅 통장도 추가하고싶음
 초기설정 탭 → '계좌 목록' 맨 아래에 이름을 적고 **'계좌 추가'** 를 누르시면 됩니다. 이름은 14자까지입니다. 계좌번호는 넣지 않습니다.
 그 옆 칸에 '매월 1일 이체 금액'을 넣으면 매달 1일에 그만큼 옮기는 고정지출이 함께 만들어집니다. 다른 날 옮기시면 비워 두고 고정지출 탭에서 따로 넣으세요.
 > go=envadd re=e-role,e-save,e-charge
 ? e-role|계좌의 '역할'은 무엇인가요?
-~ 역할이 뭐야|계좌 역할 고르기|급여 계좌 수시지출계좌 차이|통장 종류|역할을 뭘로 해야 해|계좌 용어 설명|계좌 역할 뜻|역할 뭘 골라|수시지출계좌 연간목돈계좌 차이|계좌마다 역할|생활비 통장은 역할 뭐로 해요|수시지출계좌 급여계좌 이런 거 뭘로 골라요|제 통장은 어떤 역할이에요|역할을 잘못 고르면 어떻게 돼요|아내 명의 통장은 역할을 뭐로 해요|남편 통장은 무슨 역할이에요|이 통장은 역할이 뭐예요|계좌 역할이 뭐죠|역할이 무슨 뜻?|수시지출계좌 급여계좌 이런거 뭘로 골라야돼요|생활비통장은 역할 뭐로 해|아내 명의 통장은 어떤 역할로 두면 되나요|공동 생활비 통장을 새로 만들었는데 앱에서 어떻게 등록하나요
+~ 역할이 뭐야|계좌 역할 고르기|급여 계좌 수시지출계좌 차이|통장 종류|역할을 뭘로 해야 해|계좌 용어 설명|계좌 역할 뜻|역할 뭘 골라|수시지출계좌 연간목돈계좌 차이|계좌마다 역할|생활비 통장은 역할 뭐로 해요|수시지출계좌 급여계좌 이런 거 뭘로 골라요|제 통장은 어떤 역할이에요|역할을 잘못 고르면 어떻게 돼요|아내 명의 통장은 역할을 뭐로 해요|남편 통장은 무슨 역할이에요|이 통장은 역할이 뭐예요|계좌마다 하는 일 정하기|역할이라는 게 뭐예요|계좌 역할 종류가 뭐가 있어요|계좌 역할이 뭐죠|역할이 무슨 뜻?|수시지출계좌 급여계좌 이런거 뭘로 골라야돼요|생활비통장은 역할 뭐로 해|아내 명의 통장은 어떤 역할로 두면 되나요|공동 생활비 통장을 새로 만들었는데 앱에서 어떻게 등록하나요
 그 계좌로 **무엇을 하는지** 정하는 것입니다. 역할에 따라 돈이 저절로 나뉩니다.
 - **급여 계좌**: 월급이 들어오는 계좌 (하나)
 - **수시지출계좌**: 생활비를 쓰는 계좌 (하나)
 - **연간목돈계좌**: 명절, 세금에 쓸 돈을 모으는 계좌 (하나)
 - 나머지는 쓰는 방법에 따라 **충전해 쓰는 계좌, 모으는 계좌, 고정지출 계좌**로 저절로 정해집니다.
-> go=env les=env re=e-change,m-count,e-charge
+> n=role go=env les=env re=e-change,e-which,m-count
 ? e-change|계좌의 역할이나 이름을 바꾸려면 어떻게 하나요?
-~ 역할 변경|계좌 이름 수정|통장 이름 바꾸기|급여 계좌를 다른 통장으로|생활비 통장 바꿨어|계좌 이름 고치기|통장 이름 변경|역할 바꾸기|월급 통장 바꿨어|계좌 역할 바꾸는 법|월급 통장을 다른 은행으로 바꿨어요|계좌 이름이 틀려서 고치고 싶어요|생활비 통장을 다른 걸로 바꾸려면|통장 이름이랑 역할 다시 고르기|계좌 이름 바꾸기|계좌 역할을 다른 걸로 바꾸고 싶어요|계좌 고치는 건|계좌를 잘못 넣었어요|계좌 어떻게 고쳐|계좌 어떻게 바꿔요|통장 이름 고치기|통장 바꾸고 싶어요|월급통장을 국민에서 하나로 바꿈
+~ 역할 변경|계좌 이름 수정|통장 이름 바꾸기|급여 계좌를 다른 통장으로|생활비 통장 바꿨어|계좌 이름 고치기|통장 이름 변경|역할 바꾸기|월급 통장 바꿨어|계좌 역할 바꾸는 법|월급 통장을 다른 은행으로 바꿨어요|계좌 이름이 틀려서 고치고 싶어요|생활비 통장을 다른 걸로 바꾸려면|통장 이름이랑 역할 다시 고르기|계좌 이름 바꾸기|계좌 역할을 다른 걸로 바꾸고 싶어요|계좌 고치는 건|계좌를 잘못 넣었어요|계좌 어떻게 고쳐|계좌 어떻게 바꿔요|통장 이름 고치기|통장 바꾸고 싶어요|월급 통장이 바뀌었어요|생활비 통장이 바뀌었어요|월급 통장을 다른 은행으로 옮겼어요|주거래 은행이 바뀌었어요|통장을 새로 만들어서 바꾸려고요|계좌 이름 어떻게 바꿔|계좌 이름 어떻게 바꿔요|통장 이름 어떻게 고쳐요|계좌 이름 바꾸는 법|계좌 이름 고치는 곳|계좌 이름을 고치고 싶어요|월급통장을 국민에서 하나로 바꿈
 초기설정 탭 → '계좌 목록'에서 하시면 됩니다. 이름은 눌러서 고치고, 역할은 이름 아래의 칸에서 고릅니다.
 급여, 수시지출, 연간목돈 역할은 **한 계좌에만** 줄 수 있습니다. 다른 계좌에 주면 앞의 계좌는 저절로 다른 역할이 됩니다.
-> go=env re=e-role,e-del
+> go=env re=e-name,e-role,e-del
+? e-name|계좌 이름을 마음대로 지어도 되나요?
+~ 계좌 이름 바꿔도 괜찮아|이름을 바꾸면 계산이 달라져|이름 바꾸면 기록도 바뀌나|통장 이름을 은행 이름으로 해도 돼|이름이 역할이랑 달라도 돼|계좌 이름은 뭐라고 지어|계좌 이름 아무렇게나 지어도 돼요|통장 이름을 마음대로 써도 되나요|계좌 이름을 바꿔도 되는지|계좌 이름 바꿔도 계산은 그대로야|이름 바꿔도 역할은 그대로인가요|계좌 이름이 급여계좌가 아니어도 돼|이름을 꼭 급여계좌로 해야 하나요|통장 이름 바꾸면 돈 계산이 틀어지나요|계좌 이름을 바꾸면 기록이 없어지나요|이름을 바꿨는데 금액은 그대로인가요|계좌 이름 추천해줘|계좌 이름 자유롭게 써도 되나|통장 별명으로 적어도 돼요|이름만 바꾸면 역할도 바뀌나요|계좌 이름이 계산에 영향을 주나요|이름을 다르게 지어도 돈 나누는 건 똑같나요|이름이 달라도 나누는 건 같나요
+네. 계산은 이름이 아니라 **역할**로 합니다. 이름을 바꾸셔도 금액과 기록은 그대로입니다.
+'카카오 생활비'처럼 알아보기 쉽게 지으시면 됩니다. 무슨 일을 하는 계좌인지는 이름 밑에 작은 글씨로 나옵니다.
+> go=env re=e-change,e-small,e-bankdiff
+? e-small|계좌 이름 밑의 작은 글씨는 무엇인가요?
+~ 이름 아래 수시지출계좌라고 나와|계좌 밑에 작은 글씨|통장 이름 밑에 적힌 말|이름 밑에 회색으로 써 있는 거|작은 글씨가 안 나오는 계좌|계좌 이름 아래 역할|계좌 이름 밑에 써 있는 게 뭐예요|이름 밑에 연간목돈계좌라고 적혀 있어요|제목 옆에 역할이라고 나와요|작은 글씨로 고정지출 계좌라고 나오는데|계좌 이름 밑에 있는 글자|통장 이름 아래 작은 글자|어떤 계좌는 작은 글씨가 있고 어떤 건 없어요|왜 어떤 계좌만 역할이 안 나와|계좌 밑에 역할 표시가 없는 게 있어요|이름 밑에 모으는 계좌라고 되어 있어|계좌 버튼에 작은 글씨|계좌 이름 밑에 회색 글씨
+그 계좌가 맡은 **역할**입니다. 이름을 어떻게 지으셨든 무슨 일을 하는 계좌인지 알아보시라고 적어 둔 것입니다.
+이름이 역할과 같으면 적지 않습니다. 역할은 초기설정 탭 → '계좌 목록'에서 바꾸실 수 있습니다.
+> go=env re=e-role,e-which,e-change
+? e-which|어느 계좌가 생활비(용돈) 계좌인지 어디서 보나요?
+~ 용돈 계좌가 어느 거야|생활비 계좌가 뭐로 되어 있어|급여 계좌가 어떤 통장이야|계좌마다 역할 보기|수시지출계좌가 어느 계좌야|연간목돈계좌는 어느 통장이야|내 계좌 역할 보여 줘|개인용돈지출계좌가 어느 거예요|개인 용돈 계좌는 어디에 있어요|용돈 쓰는 통장이 뭐예요|생활비 쓰는 계좌가 어떤 거예요|생활비가 어느 통장에서 나가|용돈 계좌 확인하기|내 월급 통장이 뭐로 되어 있지|급여 계좌가 뭘로 설정돼 있어|연간수입계좌가 어느 계좌예요|연간 계좌가 어떤 통장으로 되어 있어|수시지출계좌가 뭘로 되어 있지|어떤 계좌가 어떤 역할이에요|계좌별 역할 확인|내 계좌들 역할이 뭐로 되어 있어|역할이 뭐로 되어 있는지 보려면|계좌 역할 확인하는 곳|이 계좌가 무슨 계좌인지 어디서 봐요|어느 통장이 무슨 통장인지 모르겠어요|통장마다 무슨 역할인지 알려줘
+초기설정 탭 → '계좌 목록'에 나옵니다. 생활비나 용돈을 쓰는 계좌의 역할은 **수시지출계좌**이고, 명절이나 세금에 쓸 돈을 모으는 계좌의 역할은 **연간목돈계좌**입니다.
+통계, 고정지출, 연간 탭에서도 계좌 이름 옆이나 밑에 역할이 작은 글씨로 나옵니다.
+> n=role go=env re=e-role,e-change,e-small
 ? e-del|계좌를 지우면 어떻게 되나요?
 ~ 통장 삭제|안 쓰는 계좌 없애기|계좌 지우기|해지한 통장|계좌 삭제|통장 지우기|계좌 지우면 기록은|안 쓰는 통장 지워도 돼|안 쓰는 통장 지우려고 하는데 괜찮나요|해지한 통장 빼고 싶어요|계좌를 지우면 돈 계산이 달라져요|카카오뱅크 해지해서 빼려고요|통장 해지했어요|안 쓰는 통장을 목록에서 빼기|계좌 없애면 기록은 남나요|통장 지워도 기록 남아요|계좌 지우면 쓴 거도 지워지나|계좌 지우는 건|통장 삭제하면 어떻게 돼요
 그 계좌에 넣어 둔 고정지출은 **급여 계좌로 옮겨집니다.** 지출 기록은 지워지지 않습니다. 계좌 목록에서 그 계좌의 ×를 누르시면 됩니다.
@@ -2069,7 +2085,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 휴대폰 알림으로는 보내지 않으니, 앱을 여셔야 지출 탭에서 보입니다.
 > n=move go=mv re=e-move,x-push
 ? e-fill|'채움'은 무엇이고 언제 쓰나요?
-~ 채움 적는 법|채움이란|계좌끼리 옮긴 돈 적기|생활비 더 채웠어|충전 기록하기|내 통장끼리 이체|채움이 뭐야|채움 쓰는 법|채움은 언제 써|내 통장끼리 옮긴 거 적기|통장에서 통장으로 옮겼어|채움으로 적기|생활비 모자라서 다른 통장에서 옮겼어요 어떻게 적어|통장끼리 돈 옮긴 거 적는 법|생활비 통장에 돈 더 넣었어요|내 돈 옮긴 거 지출 아니죠|생활비 떨어져서 월급 통장에서 더 가져왔어요|생활비 통장에 10만원 보탰어요|다른 통장에서 돈을 가져왔어요|채움 안 하면 어떻게 돼|채움 꼭 해야 해|채움은 언제 해|채움 안 적으면|채움 어디에 적어요|채움은 언제 써요|채움 뜻|생활비 모자라서 비상금에서 10만원 옮겼는데 그건 어떻게 적어|생활비 떨어져서 월급 통장에서 10만원 더 가져왔어요|생활비 통장 바닥나서 내 통장에서 20 넣었어
+~ 채움 적는 법|채움이란|계좌끼리 옮긴 돈 적기|생활비 더 채웠어|충전 기록하기|내 통장끼리 이체|채움이 뭐야|채움 쓰는 법|채움은 언제 써|내 통장끼리 옮긴 거 적기|통장에서 통장으로 옮겼어|채움으로 적기|생활비 모자라서 다른 통장에서 옮겼어요 어떻게 적어|통장끼리 돈 옮긴 거 적는 법|생활비 통장에 돈 더 넣었어요|내 돈 옮긴 거 지출 아니죠|생활비 떨어져서 월급 통장에서 더 가져왔어요|생활비 통장에 10만원 보탰어요|다른 통장에서 돈을 가져왔어요|채움 안 하면 어떻게 돼|채움 꼭 해야 해|채움은 언제 해|채움 안 적으면|채움 어디에 적어요|채움 사용법|채움 사용하는 방법|채움 어떻게 써요|채움 설명해 주세요|채움은 언제 써요|채움 뜻|생활비 모자라서 비상금에서 10만원 옮겼는데 그건 어떻게 적어|생활비 떨어져서 월급 통장에서 10만원 더 가져왔어요|생활비 통장 바닥나서 내 통장에서 20 넣었어
 내 계좌에서 내 다른 계좌로 **한 번 옮긴 돈**을 적는 것입니다. 쓴 돈으로 세지 않습니다.
 1) 지출 탭의 '얼마 쓰셨어요?' 오른쪽에서 '채움'을 누릅니다.
 2) 금액을 넣고 보내는 계좌와 받는 계좌를 고릅니다.
@@ -2183,7 +2199,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > n=bal go=bal les=acct re=b-now,h-stock
 == annual|연간 목돈|gift|명절, 세금, 생일처럼 해마다 나가는 큰돈
 ? y-what|연간 탭은 무엇을 하는 곳인가요?
-~ 연간 탭 설명|연간목돈계좌가 뭐야|연간이 뭐하는 데야|1년 계획 보는 곳|목돈 관리|연간 탭이 뭐야|연간 탭은 뭐 하는 곳|연간목돈이 뭐야|연간 화면 설명|연간은 언제 써|연간 탭은 왜 있는 거예요|연간에 뭐가 나와요|1년 치 큰돈 보는 화면|연간탭은 뭐하는데야|연간목돈계좌가 뭐예요
+~ 연간 탭 설명|연간목돈계좌가 뭐야|연간이 뭐하는 데야|1년 계획 보는 곳|목돈 관리|연간 탭이 뭐야|연간 탭은 뭐 하는 곳|연간목돈이 뭐야|연간 화면 설명|연간은 언제 써|연간 탭은 왜 있는 거예요|연간에 뭐가 나와요|1년 치 큰돈 보는 화면|연간 탭 뜻|연간 탭은 뭐 하는 거예요|연간탭은 뭐하는데야|연간목돈계좌가 뭐예요
 명절, 자동차세, 생일처럼 **1년에 한두 번 나가는 큰돈**을 미리 준비하는 곳입니다.
 달마다 무엇이 나갈지 적어 두면 앞으로 12개월 동안 잔액이 어떻게 될지 그래프로 보여 드립니다. 모자랄 달이 있으면 매달 얼마씩 더 모으면 되는지도 알려 드립니다.
 > go=ann les=yr re=y-add,y-short,m-lumpsum
@@ -2291,7 +2307,12 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 - **이번 달 흐름**: 이번 달 수입이 계좌마다 얼마씩 가고, 그중 얼마가 나갔는지 봅니다.
 - **지금 잔액**: 계좌에 실제로 얼마 있어야 하는지 봅니다. 기준일에 통장에 있던 돈을 넣은 계좌만 나옵니다.
 계좌를 누르시면 무엇이 드나들었는지 펼쳐집니다.
-> go=acct les=acct re=b-now,e-howmuch
+> go=acct les=acct re=b-now,e-howmuch,q-noann
+? q-noann|연간목돈계좌가 '계좌별 돈 흐름'에 보이지 않습니다
+~ 통계에 연간 계좌가 없어|연간목돈계좌가 표에 없어|계좌별 표에 계좌 하나가 빠졌어|연간 계좌가 통계에 안 나와|연간수입계좌는 왜 통계에 안 보여|목돈 계좌만 표에서 빠져 있어|연간목돈계좌가 안 보여요|연간 계좌 어디 갔어요|연간수입계좌가 안 보이는데요|통계 탭에 연간목돈계좌가 없어요|계좌별 돈 흐름에 연간목돈계좌는 왜 없어요|계좌가 네 개인데 표에는 세 개만 나와요|표 아래에 계좌가 따로 한 줄 있어요|계좌별 돈 흐름 아래에 있는 줄은 뭐예요|통계 표에 계좌가 다 안 나와요|계좌별 표에 안 나오는 계좌가 있어요|연간 통장만 따로 떨어져 있어요|통계에 제 계좌 하나가 안 보여요|연간목돈계좌 잔액을 통계에서 보려면
+**표 바로 아래에 한 줄로** 따로 있습니다. 이번 달에 이 계좌로 옮기는 돈이 없으면 표에 넣을 금액이 없기 때문입니다. 그 줄을 누르시면 연간 탭으로 갑니다.
+'지금 잔액'으로 바꿔 보시면 다른 계좌와 함께 한 표에 나옵니다.
+> go=acct re=y-what,q-acct,y-save
 ? q-print|통계를 인쇄하거나 엑셀로 내보낼 수 있나요?
 ~ 통계 출력|pdf로 저장|엑셀 내보내기|보고서로 뽑기|프린트|엑셀로 받기|인쇄하기|통계 엑셀로|통계 뽑기|출력하고 싶어|엑셀로 내려받기|엑셀로 뽑기|표를 엑셀로 뽑고 싶어|가계부를 종이로 뽑고 싶어요|통계를 파일로 받고 싶어요|표를 인쇄해서 붙이고 싶어요|엑셀로 뽑을 수 있어?|프린트 하고 싶은데
 없습니다. 필요하시면 화면을 캡처해 주세요. '기록을 파일로 저장'으로 만든 파일은 되살리기에 쓰는 것이라 엑셀로 보기에는 알맞지 않습니다.
@@ -2490,7 +2511,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 답을 못 드린 질문과, 보기에서 골라 주신 답만 이 휴대폰에 적어 둡니다. 다음에 더 잘 알아듣기 위해서입니다. 답을 못 드린 질문은 '자주 묻는 질문' 맨 아래에서 보고 지우실 수 있습니다.
 > re=v-ai,v-where
 ? v-ai|답해 주는 것은 인공지능인가요, 사람인가요?
-~ 너 누구야|챗봇이야|ai야|사람이랑 얘기하는 거야|챗gpt야|어떻게 답을 아는 거야|로봇이야|너는 누구야|사람이야 기계야|진짜 사람이야|인공지능이야|너 ai야|어떻게 대답하는 거야|대답하는 거 AI예요|혹시 상담원이신가요|지금 답하는 게 사람이에요|누가 답해 주는 거예요|너 사람이야 로봇이야|chatgpt야?|대답하는거 AI가 하는거임?|너 진짜 사람이냐|답변하는 게 챗지피티예요?
+~ 너 누구야|챗봇이야|ai야|사람이랑 얘기하는 거야|챗gpt야|어떻게 답을 아는 거야|로봇이야|너는 누구야|사람이야 기계야|진짜 사람이야|인공지능이야|너 ai야|어떻게 대답하는 거야|대답하는 거 AI예요|혹시 상담원이신가요|지금 답하는 게 사람이에요|누가 답해 주는 거예요|넌 이름이 뭐야|네 이름이 뭐예요|너 이름이 뭐야|챗봇 이름이 뭐야|당신은 누구세요|너 사람이야 로봇이야|chatgpt야?|대답하는거 AI가 하는거임?|너 진짜 사람이냐|답변하는 게 챗지피티예요?
 사람도, 챗GPT 같은 인공지능도 아닙니다. 미리 적어 둔 답 가운데 **물어보신 말에 가장 가까운 것**을 찾고, 금액은 앱이 계산한 숫자를 그대로 보여 드립니다. 그래서 인터넷이 없어도 되고 질문이 밖으로 나가지 않습니다.
 대신 앱과 돈 관리 밖의 일은 답해 드리지 못합니다.
 > re=v-chat,z-ask
@@ -2974,6 +2995,8 @@ function when(t,f){const s=gl(t),T=B.NOW(),y=+T.slice(0,4),mo=+T.slice(5,7),C=B.
 /* 이름 고르기: 묻는 글(s) 안에 이름이 들어 있거나, 묻는 낱말이 이름 안에 들어 있는 것 */
 const nk=s=>gl(s).replace(/[^0-9a-z가-힣]/g,''),part=n=>[nk(n),...String(n).split(/[·\/,()]/).map(nk)].filter((x,i,a)=>x.length>1&&a.indexOf(x)===i);
 const inNm=(L,s,f=x=>x)=>{let b=[];for(const x of L){const k=Math.max(0,...part(f(x)).filter(p=>s.includes(p)).map(p=>p.length));if(k)b.push([k,x])}const m=Math.max(0,...b.map(x=>x[0]));return b.filter(x=>x[0]===m).map(x=>x[1])};
+/* 계좌 고르기: 넣어 두신 이름으로 찾고, 없으면 '용돈 통장', '월급 통장'처럼 하는 일로 부른 말을 역할로 알아들음 */
+const inEv=t=>{const s=nk(t),E=inNm(B.S.envs,s,x=>x.n);if(E.length)return E;const e=/수시지출|변동지출|생활비|용돈/.test(s)?B.kindEnv('allow'):/급여|월급/.test(s)?B.salEnv():/연간|목돈/.test(s)?B.kindEnv('annual'):null;return e?[e]:[]};
 const ITW=/^(얼마|언제|이번|지난|저번|다음|오늘|내일|나가|나갈|빠져|빠질|지출|고정|고정지출|매달|매월|한달|월급날|급여일|날짜|며칠|들어|수입|계좌|통장|잔액|카드|카드값|금액|남은|남아|자동|이체|보내|결제|결제일|연간|올해|기록|유형|저축|모으|있어|있나|이거|저거|그거)/;
 const words=t=>jo(t).split(/\s+/).map(w=>w.replace(/(에서|에게|한테|으로|이랑|까지|부터|이고|인데|은|는|이|가|을|를|에|로|도|만|의|랑)$/,'')).filter(w=>w.length>1&&!ITW.test(w));
 /* 명절과 생일은 부르는 말이 여러 가지라 하나로 맞춤 */
@@ -2995,7 +3018,7 @@ function slots(k,t){const s=gl(t),n=nk(t),w=when(t),wf=when(t,1),S=B.S,o={k,t,w}
  if(k==='cmp')return{...o,c:inNm(B.cats,n)};
  if(k==='up')return{...o,f:wf&&wf.b>=B.NOW()?wf:null};
  if(k==='ann')return{...o,y:/연말|년뒤|해뒤/.test(s),nx:/다음|나갈|뭐|큰돈/.test(s)};
- if(k==='bal'){const E=inNm(S.envs,n,x=>x.n),an=B.kindEnv('annual');return an&&(E.length===1&&E[0].id===an.id||!E.length&&/연간|목돈/.test(s))?{...o,k:'ann',y:/연말|년뒤|해뒤/.test(s),nx:0}:{...o,E}}
+ if(k==='bal'){const E=inEv(t),an=B.kindEnv('annual');return an&&E.length===1&&E[0].id===an.id?{...o,k:'ann',y:/연말|년뒤|해뒤/.test(s),nx:0}:{...o,E}}
  if(k==='inc')return{...o,I:item(S.income,t),d:/언제|며칠|몇일|남았/.test(s)};
  if(k==='item'||k==='aitem'){const N=item(S.annual,t),F0=item(S.fixed,t),F=F0.length||N.length?F0:byT(t);if(k==='item'?F.length||!N.length:F.length&&!N.length){if(F.length)return{...o,k:'item',F};const c=inNm(B.cats,n);return c.length?slots('spent',t):{...o,k:'item',F,nm:words(t)[0]||''}}return{...o,k:'aitem',N,nm:words(t)[0]||''}}
  if(k==='spent'){const es=/줄일(수있|만한)/.test(s)?'줄일 수 있는 유형':/필수(로|유형|지출|항목)/.test(s)?'필수 유형':'',c=es?B.cats.filter(x=>S.ess.includes(x)===(es[0]==='필')):inNm(B.cats,n),pm=inNm(S.pays,n),q=c.length||pm.length?'':term(t,w);
@@ -3079,13 +3102,15 @@ const NO=new Set();
 function next(t,L){if(!L)return null;const s=gl(t).replace(/^(그럼|그러면|그리고|또|아니)/,'');if(s.length>16||howq(s))return null;const m=s.match(/^(.+?)(은|는|에는|엔|도|만|으로는|로는|에서는|에선|에서|에)?(얼마(야|예요|지|에요|인가요)?|요|얼마썼어|썼어)?$/);if(!m)return null;
  const w=when(t),c=inNm(B.cats,nk(s)),p=inNm(B.S.pays,nk(s)),rest=w?s.replace(w.x,''):s;
  if(/^(spent|top|big|avg)$/.test(L.k)){if(w&&/^(은|는|에는|엔|도|에|만)?(요|얼마.*|썼어.*)?$/.test(rest))return{...L,t,w};if(L.k!=='spent')return null;if(c.length)return{...L,t,w:w||L.w,c,q:'',pm:[]};if(p.length)return{...L,t,w:w||L.w,c:[],q:'',pm:p};if(m[2]&&!w&&m[1].length>1&&m[1].length<9&&!TQ.test(m[1])){const q=m[1];if(rec(q).length)return{...L,t,c:[],pm:[],q}}}
- if(L.k==='bal'){const E=inNm(B.S.envs,nk(s),x=>x.n);if(E.length)return{...L,t,E}}
+ if(L.k==='bal'){const E=inEv(s);if(E.length)return slots('bal',t+' 잔액')}
  if(/^(item|inc)$/.test(L.k)){const F=item(B.S.fixed,s);if(F.length)return{t,k:'item',F};const I=item(B.S.income,s);if(I.length)return{t,k:'inc',I,d:1}}
  if(L.k==='can'){const a=amt(t);if(a)return{...L,t,a}}
  if(L.k==='up'&&when(t,1))return{...L,t,f:when(t,1)};
  return null}
 /* ── 답 만들기 ── */
 const b=x=>`<b>${x}</b>`,W2=v=>b(sg(v))+'이',W=v=>b(B.won(v)),sg=v=>(v<0?'−':'')+B.won(Math.abs(v)),li=L=>L.length?`<ul class="fql">${L.map(([n,v,s])=>`<li><span>${n}${s?` <small>${s}</small>`:''}</span><span class="num">${v}</span></li>`).join('')}</ul>`:'',p=(...a)=>a.filter(Boolean).map(x=>/^<(ul|p)/.test(x)?x:`<p>${x}</p>`).join('');
+/* 계좌의 역할(이름이 역할과 같으면 빈 글자): 화면의 작은 글씨와 같은 함수 */
+const rE=e=>e?B.roleX(e):'',rI=id=>rE(B.S.envs.find(e=>e.id===id)),nE=e=>b(B.esc(e.n))+(r=>r?` (${r})`:'')(rE(e));
 const isD=x=>B.mkd(x.y,x.m,x.d),inW=(x,w)=>{const d=isD(x);return d>=w.a&&d<=w.b},real=()=>B.spends.filter(x=>!x.p&&!B.isAnn(x));
 const hay=x=>[x.t,x.c,x.pm,x.ms&&x.ms.s].filter(Boolean).map(nk).join('\n'),rec=q=>{for(const v of[nk(q),nk(q).replace(/(값|비|료|대)$/,'')]){if(v.length<2)continue;const L=B.spends.filter(x=>!x.p&&hay(x).includes(v));if(L.length)return L}return[]};
 const roE=n=>B.esc(n)+B.ro(n).slice(String(n).length),at=w=>w.n+(w.to||/^(오늘|어제|내일|지금까지|지난주|이번 주|다음 주|지지난 주|올해|작년|최근.*)$/.test(w.n)?'':'에');
@@ -3138,14 +3163,14 @@ const SAY={
  bal(o){const S=B.S;if(!S.bal||!B.salEnv())return{h:p(`아직 '통장에 있는 돈'을 넣지 않으셔서 잔액을 셀 수 없습니다.`,'기준일에 통장에 있던 돈을 한 번 넣으시면, 그 뒤로는 기록대로 세어 알려 드립니다.'),go:'baldate',re:['b-start','b-now']};
   const E=((o.E||[]).length?o.E:S.envs).filter(e=>B.balHas(e.id)),L=E.map(e=>({e,v:(e.k==='annual'?B.annNow():B.balNow(e.id)).now}));if(!L.length)return{h:p(`${(o.E||[]).map(e=>B.esc(e.n)).join(', ')}에는 기준일에 통장에 있던 돈을 넣지 않으셨습니다.`),go:'baldate',re:['b-start']};
   const s=L.reduce((a,x)=>a+x.v,0),k=B.crN().length?B.sumOf(B.crList(B.addD(B.NOW(),1)).filter(x=>E.some(e=>e.id===x.env))):0;
-  return{h:p(L.length>1?`기록대로 세면 모두 ${W(s)}이 있습니다.`:`${b(B.esc(L[0].e.n))}에는 기록대로 세면 ${b(sg(L[0].v))}이 있습니다.`,L.length>1?li(L.map(x=>[B.esc(x.e.n),sg(x.v)])):'',k?`앞으로 빠질 카드값 ${B.won(k)}은 아직 빼지 않은 금액입니다.`:'','실제 통장과 다르면 통계 탭에서 맞추실 수 있습니다.'),go:'bal',re:['b-diff','b-fix']}},
+  return{h:p(L.length>1?`기록대로 세면 모두 ${W(s)}이 있습니다.`:`${nE(L[0].e)}에는 기록대로 세면 ${b(sg(L[0].v))}이 있습니다.`,L.length>1?li(L.map(x=>[B.esc(x.e.n),sg(x.v),rE(x.e)])):'',k?`앞으로 빠질 카드값 ${B.won(k)}은 아직 빼지 않은 금액입니다.`:'','실제 통장과 다르면 통계 탭에서 맞추실 수 있습니다.'),go:'bal',re:['b-diff','b-fix']}},
  ann(o){const e=B.kindEnv('annual');if(!e)return{h:p('연간목돈계좌를 만들지 않으셨습니다.'),go:'env',re:['y-no','y-what']};const N=B.annNow(),pj=B.proj(),T=B.NOW(),m=+T.slice(5,7);
   const nx=B.S.annual.filter(x=>!x.in&&x.a).map(x=>({...x,k:(x.m-m+12)%12})).sort((p,q)=>p.k-q.k||q.a-p.a).filter(x=>x.k>0||N.left>0).slice(0,3);
-  return{h:p(`${b(B.esc(e.n))}에는 기록대로 세면 ${b(sg(N.now))}이 있습니다.`,o.y&&/올해|연말/.test(gl(o.t))?`계획대로라면 올해 12월 말에는 ${W2(m>11?pj.start:pj.bal[11-m])} 남습니다.`:!o.nx?`계획대로라면 ${+T.slice(0,4)+1}년 ${m}월 말에는 ${W2(pj.end)} 남습니다.`:'',nx.length?'다음에 나갈 연간 항목입니다.':'',nx.length?li(nx.map(x=>[`${x.m}월 ${B.esc(x.n)}`,B.won(x.a)])):''),go:'ann',re:['y-end','y-short']}},
- short(){if(!B.S.bal||!B.salEnv())return SAY.bal({});const L=B.lkAll().filter(x=>x.d0);return L.length?{h:p(`2주 안에 모자랄 계좌가 ${b(L.length+'개')} 있습니다.`,...L.slice(0,4).map(x=>`${B.lkWhen(x)} ${b(B.esc(B.iga(x.n)))} ${W(x.need)} 모자랍니다.`)),go:'nt',re:['b-act','b-alert']}:{h:p('앞으로 2주 안에 모자랄 계좌는 없습니다.'),go:'bal',re:['b-alert','b-now']}},
- move(){const L=B.mvDue().filter(g=>!B.mvOn(g));return L.length?{h:p(`지금 옮길 돈은 ${L.length>1?`${L.length}건, `:''}${W(B.sumOf(L))}입니다.`,li(L.map(g=>[`${B.esc(B.ro(g.n))} <small>${B.md2(g.d)}</small>`,B.won(g.a)])),`은행 앱에서 옮기신 다음 '옮겼음'을 눌러 주세요.`),go:'nt',re:['e-move','e-moved']}:(()=>{const C=B.CP(),T=B.NOW(),V=B.salEnv()?[C,B.perAt(C.t+C.n)].flatMap(x=>B.planP(x).ev).filter(e=>e.k==='out'&&e.tr&&e.a>0&&e.dt>T).sort((p,q)=>(p.dt>q.dt)-(p.dt<q.dt)).slice(0,4):[];return{h:p('지금 옮길 돈은 없습니다.',V.length?'다음에 옮길 돈입니다.':'',V.length?li(V.map(e=>[`${B.md2(e.dt)} ${B.esc(B.ro(e.to))}`,B.won(e.a)])):''),go:'mv',re:['e-move','e-howmuch']}})()},
+  return{h:p(`${nE(e)}에는 기록대로 세면 ${b(sg(N.now))}이 있습니다.`,o.y&&/올해|연말/.test(gl(o.t))?`계획대로라면 올해 12월 말에는 ${W2(m>11?pj.start:pj.bal[11-m])} 남습니다.`:!o.nx?`계획대로라면 ${+T.slice(0,4)+1}년 ${m}월 말에는 ${W2(pj.end)} 남습니다.`:'',nx.length?'다음에 나갈 연간 항목입니다.':'',nx.length?li(nx.map(x=>[`${x.m}월 ${B.esc(x.n)}`,B.won(x.a)])):''),go:'ann',re:['y-end','y-short']}},
+ short(){if(!B.S.bal||!B.salEnv())return SAY.bal({});const L=B.lkAll().filter(x=>x.d0);return L.length?{h:p(`2주 안에 모자랄 계좌가 ${b(L.length+'개')} 있습니다.`,...L.slice(0,4).map(x=>`${B.lkWhen(x)} ${(r=>r?`${b(B.esc(x.n))} (${r})가`:b(B.esc(B.iga(x.n))))(rI(x.id))} ${W(x.need)} 모자랍니다.`)),go:'nt',re:['b-act','b-alert']}:{h:p('앞으로 2주 안에 모자랄 계좌는 없습니다.'),go:'bal',re:['b-alert','b-now']}},
+ move(){const L=B.mvDue().filter(g=>!B.mvOn(g));return L.length?{h:p(`지금 옮길 돈은 ${L.length>1?`${L.length}건, `:''}${W(B.sumOf(L))}입니다.`,li(L.map(g=>[B.esc(B.ro(g.n)),B.won(g.a),[B.md2(g.d),rI(g.id)].filter(Boolean).join(' · ')])),`은행 앱에서 옮기신 다음 '옮겼음'을 눌러 주세요.`),go:'nt',re:['e-move','e-moved']}:(()=>{const C=B.CP(),T=B.NOW(),V=B.salEnv()?[C,B.perAt(C.t+C.n)].flatMap(x=>B.planP(x).ev).filter(e=>e.k==='out'&&e.tr&&e.a>0&&e.dt>T).sort((p,q)=>(p.dt>q.dt)-(p.dt<q.dt)).slice(0,4):[];return{h:p('지금 옮길 돈은 없습니다.',V.length?'다음에 옮길 돈입니다.':'',V.length?li(V.map(e=>[`${B.md2(e.dt)} ${B.esc(B.ro(e.to))}`,B.won(e.a),rI(e.tid)])):''),go:'mv',re:['e-move','e-howmuch']}})()},
  per(o={}){const C=B.CP(),n=B.restN(),I=B.inOcc().filter(x=>x.a&&x.d).sort((p,q)=>q.a-p.a)[0],r=I?SAY.inc({d:1}).h:'',h=p(`${B.eun(B.tNow())} ${b(B.md2(C.s))}부터 ${b(B.md2(C.e))}까지입니다.`,n>1?`오늘을 포함해 ${b(n+'일')} 남았습니다.`:'오늘이 마지막 날입니다.');return{h:/월급|급여|수입/.test(gl(o.t||''))?r+h:h+r,go:'per',re:['d-now','d-set']}},
- save(){const v=B.availNow(),L=v.SV.filter(x=>x.sv>0);return L.length?{h:p(`${B.tNow()}에 모으는 돈은 ${W(v.sv)}입니다.`,li(L.map(x=>[B.esc(x.n),B.won(x.sv)])),v.inc?`수입 ${B.won(v.inc)}의 ${Math.round(v.sv/v.inc*100)}%입니다.`:''),go:'mv',re:['m-howmuch','e-save']}:{h:p('매달 모으는 계좌로 옮기는 돈을 넣지 않으셨습니다.','비상금이나 적금 계좌를 만들고 고정지출에 옮기는 돈으로 넣으시면 여기에서 알려 드립니다.'),go:'envadd',re:['e-save','m-howmuch']}},
+ save(){const v=B.availNow(),L=v.SV.filter(x=>x.sv>0);return L.length?{h:p(`${B.tNow()}에 모으는 돈은 ${W(v.sv)}입니다.`,li(L.map(x=>[B.esc(x.n),B.won(x.sv),rI(x.id)])),v.inc?`수입 ${B.won(v.inc)}의 ${Math.round(v.sv/v.inc*100)}%입니다.`:''),go:'mv',re:['m-howmuch','e-save']}:{h:p('매달 모으는 계좌로 옮기는 돈을 넣지 않으셨습니다.','비상금이나 적금 계좌를 만들고 고정지출에 옮기는 돈으로 넣으시면 여기에서 알려 드립니다.'),go:'envadd',re:['e-save','m-howmuch']}},
  bk(){const l=B.load('sb-lastbackup',null),d=/^\d+\.\d+\.\d+$/.test(l||'')?B.mkd(...l.split('.').map(Number)):'',n=d?B.dayN(d,B.NOW()):0;return{h:p(d?`마지막으로 파일에 저장하신 날은 ${b(B.dayNm(d))}입니다${n>0?` (${n}일 전)`:''}.`:'아직 기록을 파일로 저장하신 적이 없습니다.',!d||n>30?'지금 한 번 저장해 두시는 것이 좋습니다.':''),go:'bk',re:['k-save','k-often']}},
  ver:()=>({h:p(`지금 쓰시는 버전은 ${b(B.VER)}입니다.`),go:'ver',re:['x-update','x-ver']}),
  cnt(){const L=B.spends.filter(x=>!x.p),f=L.map(isD).sort()[0],C=B.CP();return{h:p(`지금까지 적은 지출은 ${b(L.length+'건')}입니다.`,L.length?`${B.tNow()}에 ${L.filter(x=>B.inP(C,x)).length}건을 적으셨고, 가장 오래된 기록은 ${B.dayNm(f)}입니다.`:'',(B.S.fills||[]).length?`채움은 ${B.S.fills.length}건입니다.`:''),go:'c',re:['l-past','l-find']}},
@@ -3169,6 +3194,7 @@ const SNO={
  cards:()=>{const L=B.crN().length?B.crList(B.NOW()):[];return L.length?`다음 카드값은 ${B.esc(L[0].n)} ${W(L[0].a)}, ${dn(L[0].w)} 빠집니다.`:''},
  move:()=>{const L=B.mvDue().filter(g=>!B.mvOn(g));return L.length?`지금 옮길 돈은 ${W(B.sumOf(L))}입니다.`:'지금 옮길 돈은 없습니다.'},
  bal:()=>{if(!B.S.bal||!B.salEnv())return'아직 기준일에 통장에 있던 돈을 넣지 않으셨습니다.';const L=B.S.envs.filter(e=>B.balHas(e.id)).map(e=>`${B.esc(e.n)} ${sg((e.k==='annual'?B.annNow():B.balNow(e.id)).now)}`);return L.length?`지금 잔액은 ${L.join(', ')}입니다.`:''},
+ role:()=>{const L=B.S.envs.filter(e=>/^(sal|allow|annual)$/.test(e.k)),X=L.filter(rE);return X.length?`${X.map(e=>`${B.roleN(e)}는 ${b(B.esc(e.n))}`).join(', ')}입니다.`:L.length?'지금은 계좌 이름이 역할과 같습니다.':''},
  short:()=>{if(!B.S.bal||!B.salEnv())return'';const L=B.lkAll().filter(x=>x.d0);return L.length?`${B.lkWhen(L[0])} ${B.esc(B.iga(L[0].n))} ${W(L[0].need)} 모자랍니다.`:'지금은 2주 안에 모자랄 계좌가 없습니다.'},
  annual:()=>B.kindEnv('annual')?`지금 ${B.esc(B.AN())} 잔액은 ${b(sg(B.annNow().now))}입니다.`:'',
  top:()=>{const L=byC(real().filter(x=>B.inP(B.CP(),x)));return L.length?`${B.tNow()}에 가장 많이 쓴 유형은 ${b(B.esc(L[0][0]))} ${B.won(L[0][1])}입니다.`:''},
@@ -3265,7 +3291,7 @@ const SK={'c-set':'c-diff','c-many':'c-diff','c-period':'c-diff','k-save':'k-oft
  't-ess':"바꾸지 않으셔도 됩니다. 쓸 돈 계산은 그대로이고, 줄일 수 있는 돈이 얼마였는지 보실 때만 쓰입니다.",'x-update':"지금 버전을 그대로 쓰셔도 기록은 그대로 있습니다. 다만 새 기능과 고친 것이 들어오지 않습니다.",
  'w-add':"적지 않으시면 그만큼 '더 쓸 수 있는 돈'이 실제보다 많게 나옵니다. 나중에 날짜를 골라 적으셔도 됩니다.",'w-late':"적지 않으시면 그만큼 '더 쓸 수 있는 돈'이 실제보다 많게 나옵니다.",
  'f-add':"넣지 않으시면 매달 나갈 돈을 빼지 못해 '더 쓸 수 있는 돈'이 실제보다 많게 나옵니다.",'f-what':"넣지 않으시면 매달 나갈 돈을 빼지 못해 '더 쓸 수 있는 돈'이 실제보다 많게 나옵니다.",'n-add':"수입을 넣지 않으시면 이번 달 쓸 돈을 셀 수 없습니다. 들어올 돈에서 나갈 돈을 빼서 세기 때문입니다.",
- 't-payacct':'고르지 않으시면 수시지출계좌에서 빠지는 것으로 봅니다.','w-ap':'계획해 둔 항목을 낸 것인데 고르지 않으시면, 계획과 지출이 둘 다 빠져 두 번 나간 것이 됩니다.','w-memo':'비워 두셔도 됩니다. 적어 두시면 나중에 찾기 쉽습니다.','d-set':'정하지 않으시면 매달 1일부터 말일까지를 한 달로 셉니다.'};
+ 'e-role':'정하지 않으신 계좌는 쓰는 방법에 따라 저절로 정해집니다. 급여 계좌와 수시지출계좌만 하나씩 정해 두시면 생활비가 맞는 계좌에서 빠집니다.','t-payacct':'고르지 않으시면 수시지출계좌에서 빠지는 것으로 봅니다.','w-ap':'계획해 둔 항목을 낸 것인데 고르지 않으시면, 계획과 지출이 둘 다 빠져 두 번 나간 것이 됩니다.','w-memo':'비워 두셔도 됩니다. 적어 두시면 나중에 찾기 쉽습니다.','d-set':'정하지 않으시면 매달 1일부터 말일까지를 한 달로 셉니다.'};
 function follow(t,s){const L=last;if(!L||s.length>14)return null;const q=L.q;if(SKQ.test(s)&&!/뭐|무엇|어떤|어디|언제|얼마|몇/.test(s)&&loose(t)){const v=SK[q?q.id:L.o?'@'+L.o.k:''];/* keep: 앞에서 하던 이야기를 그대로 두어 이어서 또 물을 수 있게 함 */if(v)return ID[v]?{...faq(ID[v],{al:[],t}),keep:1}:{k:'talk',h:p(v)};if(q&&q.re.length)return{k:'talk',h:p('바로 위의 답에서 찾지 못하셨으면 아래에서 골라 보세요.'),ch:q.re.slice(0,4)}}
  if(/^(왜(요|그래요?|그런가요?|그렇죠?|(이렇게|이리|갑자기|자꾸)?(줄|적|작|부족|모자라|마이너스)[가-힣]{0,6})?|이유(는|가뭐(야|예요|에요)))$/.test(s)&&L.o&&/^(left|day|week|can|sum|why)$/.test(L.o.k))return live({t,k:'why'});
  if(/^(그게|그건|거기|그거)?(어디(서|에|예요|야|에요|있어요?|에있어요?|서봐요?|서해요?|로가요?|로들어가요?)?)$/.test(s)&&(L.go||q&&q.go)&&PL[L.go||q.go])return{k:'talk',h:p('아래 버튼을 누르시면 바로 그 자리로 갑니다.'),go:L.go||q.go,les:L.les,x:L.x};
@@ -3341,7 +3367,7 @@ function bub(r){const n=MS.push(r)-1,x=r.k==='faq'?`<p class="fqt">${B.esc(r.q.g
 const L0=()=>{const b=qs('#v-home:not([hidden])')?'home':(qs('main>section:not([hidden])')||{id:'v-home'}).id.slice(2);return B.S.demo&&b==='home'?['s-first','s-demo','w-add','a-calc','p-how']:START[b]||START.home};
 function hello(){MS.length=0;last=asked=null;qs('#fqL').innerHTML=`<div class="fqm">${HELLO()}${rows(L0(),'이런 것을 물어보실 수 있습니다')}</div>`;qs('#fqC').scrollTop=0}
 /* 설명란의 '더 물어보기'로 열었을 때: 그 항목(HX의 키)에서 물어볼 만한 것을 보여 줌. KX는 '설명의 키|찾을 때 앞에 붙일 말|질문들'. last에 넣어 두어 '언제 해?'처럼 짧게 물어도 그 항목으로 알아들음 */
-const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-diff b-noalert e-fill/st|통계 탭|q-past q-most q-print q-flow/flow|수입이 간 곳|q-flow a-saveout m-howmuch/inc|수입|n-month n-extra n-guess/out|지출 내역|q-out l-fixed f-sum/acct|계좌별 잔액|b-start b-diff b-fix e-howmuch/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-split f-twice f-done f-vary/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-del f-end f-vary/fxe|고정지출|f-change f-del f-stop f-end/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay e-role e-add/fpm|고정지출 결제 방법|f-pay c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-install c-prepay c-holiday/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-high f-sum/yr|연간 항목|y-add y-short y-pay y-no/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-must s-forget e-role/incs|월 수입|n-month n-extra n-net n-acct/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-role b-start b-date m-count/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|k-save x-size x-update s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
+const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-diff b-noalert e-fill/st|통계 탭|q-past q-most q-print q-flow/flow|수입이 간 곳|q-flow a-saveout m-howmuch/inc|수입|n-month n-extra n-guess/out|지출 내역|q-out l-fixed f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-split f-twice f-done f-vary/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-del f-end f-vary/fxe|고정지출|f-change f-del f-stop f-end/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay e-role e-add/fpm|고정지출 결제 방법|f-pay c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-install c-prepay c-holiday/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-high f-sum/yr|연간 항목|y-add y-short y-pay y-no/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-must s-forget e-role/incs|월 수입|n-month n-extra n-net n-acct/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-name e-which b-start m-count/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|k-save x-size x-update s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
 function about(k){const x=B.HX[k];if(!x)return;const f=!MS.length&&!qs('#fqL .me'),{t,L}=KX[k]||{t:x.h,L:[]},h=`<div class="fqm fqab"><p><b>${x.h}</b>에 대해 궁금한 것을 적어 주세요.</p>${f?SAFE:''}${rows(L,'이런 것을 물어보실 수 있습니다')}</div>`,z=qs('#fqL').lastElementChild;last={k:'about',q:ID[L[0]],tp:t,L,...(k==='hero'?{o:{k:'left',t:''}}:{})};asked=null;if(f)qs('#fqL').innerHTML=h;else{if(z&&z.matches('.fqab'))z.remove();top(add(h))}}
 const add=h=>{const L=qs('#fqL');L.insertAdjacentHTML('beforeend',h);return L.lastElementChild};
 /* 방금 물은 말이 맨 위에 오게 옮김. 글자 크기(zoom)에 따라 자리 값이 달라져 비율로 맞춤 */
