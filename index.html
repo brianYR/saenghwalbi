@@ -297,13 +297,18 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .mtr{position:relative;margin-top:10px}.mtr .bar{height:8px;border-radius:4px;margin:0;background:var(--s2);background:color-mix(in srgb,var(--pale) 26%,transparent)}.mtr .bar i{border-radius:4px;background:var(--pale)}.mtr.ov .bar i{background:var(--rose)}.mtr>b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
 .mtl{position:relative;display:flex;font-size:12px;line-height:16px;margin-top:4px;color:var(--mut)}.mtl em{position:absolute;transform:translateX(-50%);font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap}.mtl.r span{margin-left:auto}
 .hbg{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2px 10px}#spPer{margin:0 0 1px auto;text-align:right;font-size:12.5px;line-height:1.35;color:var(--mut)}#spPer b{display:block;font-size:14px;color:var(--ink)}#spPer:empty{display:none}.mtn{margin:4px 0 6px;font-size:13px;line-height:1.45}.mtn[hidden]{display:none}
+/* 탭 제목 옆 물음표(궁금한 것 물어보기). 지출 탭은 제목 줄에 자리가 없으면 맨 위 상자로 옮김 */
+.qbt{position:relative;flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--rose)}.qbt[hidden]{display:none}.qbt::after{content:"";position:absolute;inset:-6px}.qbt svg{width:20px;height:20px}.tth .qbt,.mnav .qbt{margin:-3px 0}#v-home .tth .qbt,.hrow .qbt{align-self:center;width:26px;height:26px;margin:-2px auto -2px -4px}.hrow .qbt{margin-right:-4px}.hrow .qbt+.link{margin-left:auto;white-space:nowrap}.hrow.nc .link svg,.hrow.nc .link::before{display:none}#hvNav .qbt{width:26px;height:26px;margin:0 0 0 6px}#hvNav .qbt svg{width:16px;height:16px}:is(#v-home .tth,.hrow) .qbt svg{width:16px;height:16px}
+/* 연간 탭: 역할 글씨가 아랫줄로 가도 물음표는 제목 줄 오른쪽 끝에 그대로 둠. 계좌 이름이 길면 이름이 두 줄이 됨 */
+#v-annual .tth{position:relative;padding-right:42px}#v-annual .tth .qbt{position:absolute;right:0;top:0}#v-annual .tth .hbx{min-width:0;max-width:100%}#v-annual .tth h2{flex:0 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.hq{display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;margin:4px 0 -6px auto;padding:4px 2px;border:0;background:none;color:var(--rose);font:inherit;font-size:13px;font-weight:700;line-height:1.3}.hq svg{flex:none;width:16px;height:16px}
 /* 지출 탭의 세 화면(12.20-175): 제목 오른쪽의 적기·달력·유형별(.hvs). 자리가 모자라면 제목 아랫줄로 내려감 */
 .tth{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 10px;margin:4px 0 10px}.tth h2{margin:0;flex:none}.tth h2.pn{font-size:18px}
 /* 계좌의 역할(12.20-183): 이름 밑의 작은 글씨 */
 .rl{display:block;font-size:12px;line-height:1.3;font-weight:500;letter-spacing:-.03em;color:var(--mut);white-space:nowrap}button[aria-pressed=true]>.rl,button[aria-pressed=true] span>.rl{color:inherit}/* 흐름표에서는 글자 맞춤(fitT)이 재는 한 줄에 끼지 않게 줄 아래에 따로 놓음 */.pmg.fl.fit>.pmn.hr{position:relative;padding-bottom:24px}.pmg.fl.fit>.pmn>.rl{position:absolute;left:calc(var(--flf) + 11px);right:0;bottom:7px;overflow:hidden;text-overflow:ellipsis}.pmg.fl.fit.wrap>.pmn>.rl{left:8px}#v-fixed .fxg>.fn.hr{flex-wrap:wrap;align-content:center}#v-fixed .fxg>.fn>.rl{flex:0 0 100%;white-space:normal}
 .rls{flex:0 0 100%;display:flex;flex-direction:column;gap:3px;padding:8px 0 2px;border-top:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--mut)}.rls span{display:flex;justify-content:space-between;gap:10px}.rls b{color:var(--ink);font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}summary:has(>.rls){flex-wrap:wrap}summary:has(>.rls)>.m{flex:1 1 0;min-width:0}summary:has(>.rls)>.io{display:none}
 .anr2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;padding:8px;min-height:44px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px}.anr2>.num{white-space:nowrap;text-align:right}
-.hvs{grid-template-columns:repeat(3,auto);margin:-5px 0 -5px auto}.hvs button{position:relative;padding:0 13px;white-space:nowrap}.hvs button::after{content:"";position:absolute;inset:-7px 0}#hvNav{margin:8px 0}#hvNav h3{text-align:center;text-wrap:balance}#selAll{flex:none;white-space:nowrap}#hvNav[hidden]{display:none}
+.hvs{grid-template-columns:repeat(3,auto);margin:-5px 0 -5px auto}.hvs button{position:relative;padding:0 11px;white-space:nowrap}.hvs button::after{content:"";position:absolute;inset:-7px 0}#hvNav{margin:8px 0}#hvNav h3{text-align:center;text-wrap:balance}#selAll{flex:none;white-space:nowrap}#hvNav[hidden]{display:none}
 /* 오늘 적은 것(.tdl)과 알림(.ntb)이 한 줄에. 알림이 있으면(.nt) 오늘 것은 건수와 금액만 */
 .tdr{display:flex;align-items:center;gap:10px;margin:6px 0 -7px}.tdr.nt .tdl{flex:none;max-width:100%;padding-right:0}.tdr.nt .tdl small{display:none}.tdr .ntb{height:30px;margin:0 0 0 auto;border-radius:15px}.tdr.w{flex-wrap:wrap}.tdr.w .tdl{flex:1 0 100%;padding-right:6px}.tdr.w .ntb,.tdl[hidden]+.ntb{flex:1 0 100%;margin:0}:is(.tdr.w .ntb,.tdl[hidden]+.ntb) svg{margin-left:auto}
 /* 알림 한 곳(12.20-174): 자리가 모자라면(.s) 금액을 빼고 보임. 누르면 #pop에 모두 나옴(.nth 알림마다 제목) */
@@ -698,6 +703,12 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
       <button type="button" class="ghost" id="cpUrl">앱 주소 복사</button>
     </details>
   </div>
+  <h3>궁금한 것 물어보기</h3>
+  <div class="card">
+    <p class="sub" style="margin:0 0 4px">쓰시다가 모르는 것을 적으시면 바로 답해 드립니다. 이번 달 커피값 같은 내 기록도 물어보실 수 있습니다. 탭 제목 옆의 물음표를 누르셔도 됩니다.</p>
+    <button type="button" class="go" id="hqAsk">물어보기</button>
+    <button type="button" class="ghost" id="hqFaq">자주 묻는 질문 보기</button>
+  </div>
   <h3 id="tuH">따라 하며 배우기</h3>
   <div class="card">
     <p class="sub" id="tuSub" style="margin:0 0 4px"></p>
@@ -926,6 +937,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
     <div class="tuf" id="coF"><button type="button" id="tuB2" hidden></button><button type="button" id="tuG2">다음</button></div>
   </div></div>
 </div>
+<div class="fq" id="help" role="dialog" aria-modal="true" aria-labelledby="fqT" hidden></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button type="button" id="toastU" hidden>되돌리기</button></div>
 </div>
 
@@ -936,11 +948,12 @@ const won=n=>Math.round(n||0).toLocaleString('ko-KR')+'원';
 /* 펼치기 꺾쇠(아래로 꺾인 모양, 글자 크기 1em) */
 /* 표 제목 줄 오른쪽에 붙이는 금액 단위 */
 const UNIT='<small class="hunit">금액 단위: 원</small>';
-/* ── 항목마다 '설명' ── 제목 옆 단추(HB)를 누르면 바로 아래에 설명란(HP)이 열리고, 그 안의 '따라 하기'(tryB)를 누르면 실제 화면에서 눌러 보며 배움.
+/* ── 항목마다 '설명' ── 제목 옆 단추(HB)를 누르면 바로 아래에 설명란(HP)이 열리고, 그 안의 '따라 하기'(tryB)를 누르면 실제 화면에서 눌러 보며 배움. '더 물어보기'(data-hq)는 그 항목에 대해 묻는 화면을 엶(맨 아래 fqOpen).
    글과 연습은 HX에 키마다 한 번만 적음(맨 아래 '항목마다 설명과 따라 하기'). 그리는 코드가 그때 숫자에 맞춘 글을 HP(키,글)로 넘기면 그 글을 씀(hpT). 키의 점 뒤는 같은 설명을 다른 곳에 한 번 더 둔 것(fe.s).
    열어 둔 것은 helpOn에 적어 화면을 다시 그려도 그대로 있고, 닫혀 있으면 내용을 만들지 않음. HTML에 바로 적은 설명란은 hpSync가 열려 있는 것만 다시 채움 */
+const CHQ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.8h16v12.7h-8L7.5 20.5v-4H4z"/><path d="M9.9 8.2a2.1 2.1 0 1 1 3.2 1.8c-.7.4-1.1.8-1.1 1.5M12 13.7h.01"/></svg>';
 const HX={},hpT={},helpOn=new Set(),hxK=k=>k.split('.')[0],hbL=k=>{const x=HX[hxK(k)];return x?` aria-label="${x.h} 설명"`:''},
- hpIn=k=>{const x=HX[hxK(k)]||{},d=hpT[k]||x.d||'';return(typeof d==='function'?d():d)+(x.t||x.w?tryB(k):'')},
+ hpIn=k=>{const x=HX[hxK(k)]||{},d=hpT[k]||x.d||'';return(typeof d==='function'?d():d)+(x.t||x.w?tryB(k):'')+`<button type="button" class="hq" data-hq="${hxK(k)}">${CHQ}더 물어보기</button>`},
  HB=k=>`<button type="button" class="essb hb" data-hb="${k}" aria-expanded="${helpOn.has(k)}"${hbL(k)}>설명</button>`,
  HP=(k,h)=>{if(h)hpT[k]=h;const on=helpOn.has(k);return`<div class="hp" data-hp="${k}"${on?'':' hidden'}>${on?hpIn(k):''}</div>`},
  hpFill=(p,on)=>{const h=on?hpIn(p.dataset.hp):'';if(p.h_!==h){p.innerHTML=h;p.h_=h}p.hidden=!on},
@@ -2174,7 +2187,8 @@ const fresh=()=>{const d=DEF();
  S={gen:1,planV:2,incM:{},income:[{id:nid('i'),n:'월급',a:0,d:25}],plan:{annualNow:0},envs:[{id:'sal',n:'급여 계좌',k:'sal'},{id:'allow',n:'생활비 계좌',k:'allow'},{id:'save',n:'연간목돈계좌',k:'annual'}],
   pays:['이체','카드','현금'],payEnv:{'이체':'sal'},ftypes:d.ftypes,ess:d.ess,fixed:[],annual:[]};
  spends=[];cats=CATS0();cat=cats[0];return'모두 지웠습니다. 초기설정 탭에서 수입과 계좌부터 넣어 주세요'};
-twice('freshAll',fresh);
+/* 묻고 답하기가 이 휴대폰에 적어 둔 것(고르신 답 sb-hl, 답을 못 드린 질문 sb-hq)도 함께 비움 */
+twice('freshAll',()=>{['sb-hl','sb-hq'].forEach(k=>load(k,0)&&save(k,[]));return fresh()});
 twice('clearAll',()=>{delete S.demo;delete S.annBase;delete S.annH;delete S.annIn;delete S.annInD;delete S.annPre;delete S.annFix;delete S.annX;delete S.bal;delete S.balH;delete S.close;delete S.lkz;S.income.forEach(x=>x.a=0);S.fixed.forEach(x=>{x.a=0;delete x.wh});S.annual.forEach(x=>x.a=0);Object.keys(S.plan).forEach(k=>S.plan[k]=0);S.envs.forEach(e=>{if('a' in e)e.a=0});Object.values(S.payCr||{}).forEach(c=>delete c.b);return'모든 금액을 0원으로 비웠습니다'});
 twice('resetAll',()=>{S={...DEF(),ess:S.ess};return'예시 상태로 되돌렸습니다'});
 
@@ -3611,7 +3625,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-183';
+const VER='12.20-184';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -3647,11 +3661,11 @@ if(AND){
   if(now==='home')return;e.preventDefault();
   if(v==='home'){if(dep>0)history.go(-dep);else location.replace('#home');return}
   history.replaceState({d:dep},'','#'+v);route()});
- const SH=['sheet','fxSheet','intro','ask','pop','tut','coach'].map($),shOn=()=>SH.some(x=>!x.hidden),open=()=>shOn()||hv!=='w';
+ const SH=['sheet','fxSheet','intro','ask','pop','tut','coach','help'].map($),shOn=()=>SH.some(x=>!x.hidden),open=()=>shOn()||hv!=='w';
  /* 창을 닫으면 창 때문에 넣은 칸을 한 번만 뺌. 빠지는 동안(bk) 또 부르면 두 칸이 빠져 앱까지 닫힐 수 있어 막음(12.20-168). 그 사이 다른 창이 열렸으면 칸을 다시 넣음 */
  let bk=0;const shIn=()=>history.pushState({d:dep,sh:1},'');
  new MutationObserver(()=>{if(bk)return;if(open()){if(!st().sh)shIn()}else if(st().sh){bk=setTimeout(()=>{bk=0},1000);history.back()}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
- addEventListener('popstate',()=>{const me=bk;clearTimeout(bk);bk=0;if(st().sh)return;if(me){if(open())shIn();return}if(tuPop()){shIn();return}if(!$('pop').hidden&&!($('sheet').hidden&&$('fxSheet').hidden)){closePop();shIn();return}const w=shOn();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs();closeIntro();closeAsk();closePop();if(hv!=='w'){if(w)shIn();else homeGo('w')}})}
+ addEventListener('popstate',()=>{const me=bk;clearTimeout(bk);bk=0;if(st().sh)return;if(me){if(open())shIn();return}if(!$('help').hidden){FQ.pop();if(open())shIn();return}if(tuPop()){shIn();return}if(!$('pop').hidden&&!($('sheet').hidden&&$('fxSheet').hidden)){closePop();shIn();return}const w=shOn();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs();closeIntro();closeAsk();closePop();if(hv!=='w'){if(w)shIn();else homeGo('w')}})}
 /* ── 처음 안내 창 ── 설치 전(브라우저)에는 설치 방법, 설치한 앱에서는 따라 하기 버튼을 보여 줌. 컴퓨터에서는 따라 하기만.
    카카오톡 안에서 열렸으면 설치가 안 되므로 휴대폰의 기본 브라우저로 자동으로 넘기고(goOut), 안 넘어가면 여는 방법을 보여 줌 */
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,
@@ -4214,6 +4228,20 @@ addEventListener('pageshow',wake);
 /* 켜 둔 채 자정을 넘긴 경우. 적는 중이면 다음 번에 */
 setInterval(()=>{const a=document.activeElement;if(!sorting&&!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)))wake()},30000);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+/* ── 궁금한 것 물어보기 ── 묻고 답하는 화면(#help)과 자주 묻는 질문은 faq.js에 있음. 처음 누를 때 불러오고, 기록과 계산 함수(fqB)만 넘겨주므로 답에 나오는 숫자는 늘 화면과 같음.
+   ★ 화면의 말이나 기능을 바꾸면 faq.js의 답도 함께 고칠 것. 다른 곳에서 열 때는 fqOpen({q:'물을 말'}), fqOpen({id:'질문 이름표'}), fqOpen({c:'분야'}), fqOpen({k:'설명의 키'}) */
+let FQ=null,fqP=null;
+const fqB=()=>({get S(){return S},get hv(){return hv},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,roleN,roleX,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,balHas,balNow,annNow,proj,lkAll,lkWhen,mvDue,mvOn,planP,NT,cmpPrev,clAsk,clN,TIC,CHR,homeGo,crSet,tuOpen,HX,lesson,lsN,tryB,
+ clr(){closePop();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs()},
+ see(d){homeGo('c');goP(+d.slice(0,4),+d.slice(5,7),+d.slice(8));dsel=dkS(d);spendView()}});
+const fqLoad=()=>fqP||(fqP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='faq.js?v='+VER;s.onload=()=>{try{ok(FQ=fqMake(fqB()))}catch(e){no(e)}};s.onerror=no;document.head.append(s)}).catch(e=>{fqP=null;throw e}));
+const fqOpen=(o={})=>{const w=FQ?0:setTimeout(()=>toast('읽어 오는 중입니다'),600);return fqLoad().then(q=>{clearTimeout(w);toastOff();q.open(o)},()=>{clearTimeout(w);toast('읽어 오지 못했습니다. 인터넷에 연결한 뒤 다시 눌러 주세요')})};
+$('hqAsk').addEventListener('click',()=>fqOpen());$('hqFaq').addEventListener('click',()=>fqOpen({v:'faq'}));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hq]');if(b)fqOpen({k:b.dataset.hq})});
+{const mk=()=>{const b=document.createElement('button');b.type='button';b.className='qbt';b.setAttribute('aria-label','궁금한 것 물어보기');b.innerHTML=CHQ;b.addEventListener('click',()=>fqOpen());return b},T=document.querySelector('#v-home .tth'),A=mk(),Z=mk(),N=mk(),R=$('bgBtn').parentNode;
+ document.querySelectorAll('main>section>.tth').forEach(t=>{if(t!==T)t.append(mk())});$('stNav').append(mk());$('hvSw').before(A);$('bgBtn').before(Z);$('hvNav').querySelector('.hbx').append(N);
+ /* 지출 탭: 제목 줄에 넣어서 적기·달력·유형별이 아랫줄로 밀리면(폭 355~386) 그 아래 줄로(적기는 맨 위 상자, 달력·유형별은 달 넘기는 줄). 맨 위 상자의 이름이 두 줄이 되면 '계산 과정'의 꺾쇠를 뺌(nc) */
+ const wr=()=>$('hvSw').offsetTop>$('spTitle').offsetTop+$('spTitle').offsetHeight,fit=()=>{if(!T.offsetWidth)return;A.hidden=Z.hidden=true;R.classList.remove('nc');const w=wr(),h=R.offsetHeight;A.hidden=false;const o=wr()!==w;A.hidden=o;Z.hidden=N.hidden=!o;if(o&&R.offsetHeight>h)R.classList.add('nc')};if(window.ResizeObserver){const o=new ResizeObserver(fit);[T,$('spTitle'),R].forEach(e=>o.observe(e))}fit()}
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));</script>

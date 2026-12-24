@@ -1,6 +1,8 @@
-const CACHE='saenghwalbi-v183';
+const CACHE='saenghwalbi-v184';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+const FAQ='./faq.js';
+// 묻고 답하는 파일(faq.js)은 크고 없어도 앱이 열리므로, 내려받지 못해도 설치를 막지 않고 처음 물어볼 때 다시 받습니다.
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))).then(()=>c.add(new Request(FAQ,{cache:'reload'})).catch(()=>{}))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // 온라인이면 항상 서버에 새 버전이 있는지 확인하고(브라우저 캐시 무시), 오프라인이면 저장된 버전으로 엽니다.
 // 잠에서 깬 직후처럼 통신이 응답 없이 멈춰 있으면 WAIT만큼만 기다리고 저장된 버전으로 엽니다(빈 화면으로 멈추지 않게). 늦게 온 응답은 다음 번을 위해 저장됩니다.
@@ -17,5 +19,8 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
   // 화면 열기(탐색) 요청은 요청 그대로 보내 리디렉트(opaqueredirect)를 그대로 돌려줌: 로그인(Cloudflare Access) 기간이 끝나면 로그인 화면이 나오도록.
   if(e.request.mode==='navigate'){e.respondWith(answer(e,()=>fetch(e.request),r=>r.ok&&r.type==='basic'));return}
-  e.respondWith(answer(e,()=>fetch(u.href,{cache:'no-cache'}),r=>r.ok));
+  // faq.js?v=12.20-183처럼 주소에 버전이 붙어 있어, 저장해 둔 것과 같은 버전이면 기다리지 않고 바로 엽니다.
+  const net=()=>answer(e,()=>fetch(u.href,{cache:'no-cache'}),r=>r.ok);
+  if(u.pathname.endsWith('/faq.js')&&(u.searchParams.get('v')||'').endsWith('-'+CACHE.split('-v')[1])){e.respondWith(caches.open(CACHE).then(c=>c.match(FAQ)).then(r=>r||net()));return}
+  e.respondWith(net());
 });
