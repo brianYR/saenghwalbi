@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<meta name="theme-color" content="#1a0f1f" id="tc">
+<meta name="theme-color" content="#1b1526" id="tc">
 <script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and');try{var t=localStorage.getItem('sb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.mode=t;var z=+localStorage.getItem('sb-zoom');if(z>=80&&z<=130)document.documentElement.style.setProperty('--z',z/100)}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -23,9 +23,9 @@
 <meta name="apple-mobile-web-app-title" content="유돈노미">
 <style>
 /* 색: 흰바탕은 상자까지 순백 + 얇은 테두리(--ring), 보조 글자(--mut)도 진하게. 아래 두 줄(시스템 흰바탕·직접 고른 흰바탕)은 늘 같은 값 */
-:root{color-scheme:dark;--bg:#1a0f1f;--s1:#24162b;--s2:#2f1f38;--line:#553f62;--ink:#fff;--mut:#e3d8ec;--rose:#ff8fa3;--dusk:#8f7aa8;--teal:#7fd1c7;--pale:#ffc2cf;--vs:#4d8fef;--lilac:#e2d6ee;--nav:#1e1224;--h1:#3a2142;--h2:#24162b;--onrose:#2a0f18;--gold:#f6c177;--shade:#000a;--blu:#7db4ff;--ph:#b3a2c0;--ring:0 0 #0000;--p5:#f4a6c0;--p6:#b3e5de;--p7:#a593b8}
-@media(prefers-color-scheme:light){:root:not([data-mode=dark]){color-scheme:light;--bg:#ffffff;--s1:#ffffff;--s2:#f1f2f6;--line:#d3d5de;--ink:#08080c;--mut:#3d3a47;--rose:#cf1f4b;--dusk:#5b45a0;--teal:#00766a;--pale:#f0648a;--vs:#1d62e8;--lilac:#9d80c8;--nav:#ffffff;--h1:#ffeaf0;--h2:#ffffff;--onrose:#fff;--gold:#8f5300;--shade:#0003;--blu:#1557d8;--ph:#6c6977;--ring:0 0 0 1px var(--line);--p5:#ec6f9b;--p6:#5cc4b6;--p7:#8f75b3}}
-:root[data-mode=light]{color-scheme:light;--bg:#ffffff;--s1:#ffffff;--s2:#f1f2f6;--line:#d3d5de;--ink:#08080c;--mut:#3d3a47;--rose:#cf1f4b;--dusk:#5b45a0;--teal:#00766a;--pale:#f0648a;--vs:#1d62e8;--lilac:#9d80c8;--nav:#ffffff;--h1:#ffeaf0;--h2:#ffffff;--onrose:#fff;--gold:#8f5300;--shade:#0003;--blu:#1557d8;--ph:#6c6977;--ring:0 0 0 1px var(--line);--p5:#ec6f9b;--p6:#5cc4b6;--p7:#8f75b3}
+:root{color-scheme:dark;--bg:#1b1526;--s1:#2a213a;--s2:#392e4d;--line:#48395a;--ink:#fbf9ff;--mut:#e3d8ec;--rose:#ff8fa3;--dusk:#8f7aa8;--teal:#7fd1c7;--pale:#ffc2cf;--vs:#4d8fef;--lilac:#e2d6ee;--nav:#211a2e;--h1:#432640;--h2:#23304a;--onrose:#2a0f18;--gold:#f6c177;--shade:#000a;--blu:#7db4ff;--ph:#b3a2c0;--ring:0 0 #0000;--p5:#f4a6c0;--p6:#b3e5de;--p7:#a593b8}
+@media(prefers-color-scheme:light){:root:not([data-mode=dark]){color-scheme:light;--bg:#ffffff;--s1:#ffffff;--s2:#f5f6fb;--line:#e9ebf3;--ink:#17161f;--mut:#4c4a5e;--rose:#e11d48;--dusk:#6d4fc4;--teal:#007a6a;--pale:#ff7d9c;--vs:#2f6ff0;--lilac:#cdbff2;--nav:#ffffff;--h1:#ffeef0;--h2:#eef6ff;--onrose:#fff;--gold:#8f5300;--shade:#1c275a26;--blu:#1f5fe0;--ph:#6c6a7c;--ring:0 0 0 1px #1c275a0d,0 1px 2px #1c275a0a,0 8px 24px #1c275a12;--p5:#f27fa8;--p6:#5ecbbb;--p7:#a08be0}}
+:root[data-mode=light]{color-scheme:light;--bg:#ffffff;--s1:#ffffff;--s2:#f5f6fb;--line:#e9ebf3;--ink:#17161f;--mut:#4c4a5e;--rose:#e11d48;--dusk:#6d4fc4;--teal:#007a6a;--pale:#ff7d9c;--vs:#2f6ff0;--lilac:#cdbff2;--nav:#ffffff;--h1:#ffeef0;--h2:#eef6ff;--onrose:#fff;--gold:#8f5300;--shade:#1c275a26;--blu:#1f5fe0;--ph:#6c6a7c;--ring:0 0 0 1px #1c275a0d,0 1px 2px #1c275a0a,0 8px 24px #1c275a12;--p5:#f27fa8;--p6:#5ecbbb;--p7:#a08be0}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 button,a,summary,label,select,input{touch-action:manipulation}
 .sbox:focus{outline:none}
@@ -188,7 +188,7 @@ p,.note,.hp,.rsl li,.guide li,.fslinks{word-break:keep-all;overflow-wrap:anywher
 .plk small{display:block;color:var(--mut);font-size:13px}
 :is(#spList,#flList,#fdList) button.li.pl{background:var(--plb);border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
 /* 아직 쓰지 않은 돈(지출 예정, 안 나간 고정지출)의 색(12.20-187): 파랑. --pln 글자와 이름표, --plb 줄 바탕, --plt 이름표 글자, --plg 그 줄의 초록 글씨 */
-:root{--pln:#7db4ff;--plb:#3d4668;--plt:#0e1a33;--plg:#8fdcd2}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--pln:#1557d8;--plb:#d3e2ff;--plt:#fff;--plg:#006258}}:root[data-mode=light]{--pln:#1557d8;--plb:#d3e2ff;--plt:#fff;--plg:#006258}
+:root{--pln:#7db4ff;--plb:#2f3d63;--plt:#0e1a33;--plg:#8fdcd2}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--pln:#1f5fe0;--plb:#d6e5ff;--plt:#fff;--plg:#006a5c}}:root[data-mode=light]{--pln:#1f5fe0;--plb:#d6e5ff;--plt:#fff;--plg:#006a5c}
 .pill.plan{background:var(--pln);color:var(--plt);font-weight:700}
 .pill.xt{background:#cdbfe0;color:#2a1a35;font-weight:700}
 .pill.xt{display:inline-block;font-size:12px;line-height:1.3;padding:1px 5px;border-radius:4px;vertical-align:1px;margin-left:4px}.li .t .pill.xt{white-space:normal}
@@ -203,7 +203,7 @@ p,.note,.hp,.rsl li,.guide li,.fslinks{word-break:keep-all;overflow-wrap:anywher
 .edhost{background:var(--s2);border-radius:12px;padding:0 10px}.edhost:empty{display:none}.edhost .memo{background:var(--s1)}#spForm .edhost{margin-top:6px}
 .unit{display:flex;align-items:center;gap:8px;margin-top:12px}.unit input{margin-top:0!important;flex:1;min-width:0}.unit span{flex:none;color:var(--mut);font-size:15px}
 select[data-chips]{display:none!important}
-.chips.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.chips.split .cgx{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;border:1px solid var(--line);border-radius:12px;padding:6px 8px 8px;min-width:0}.cgh{width:100%;font-size:12px;font-weight:700;color:var(--mut)}.chips.split .cgx{flex-direction:column;flex-wrap:nowrap;gap:0;padding:6px 0 0;overflow:hidden}.chips.split .cgx button{display:block;width:100%;text-align:center;padding:9px 6px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;min-height:40px}.chips.split .cgx button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.chips.split .cgh{padding-bottom:6px}.chips.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}.chips.pgrid button{border:0;border-bottom:1px solid var(--line);margin-bottom:-1px;border-radius:0;background:none;text-align:left;padding-right:6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:9px 6px;min-height:40px;min-width:0}.chips.pgrid .pcol{display:flex;flex-direction:column;min-width:0}.chips.pgrid .pcol+.pcol{border-left:1px solid var(--line)}.chips.pgrid .pnone{text-align:center;grid-column:1/-1;border-right:0!important;border-top:1px solid var(--line)}.chips.pgrid button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.chips.split{gap:0;align-items:stretch;border:0;border-radius:0;overflow:hidden}.chips.split .cgx{border:0;border-radius:0}.chips.split .cgx.ln0 button{border-right:3px solid #9ca3af}.chips.split .cgx.ln1 button{border-left:3px solid #9ca3af}.chips.split .cgx button:last-child{border-bottom:1px solid var(--line);margin-bottom:-1px}.chips.split .cgh{text-align:center}
+.chips.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.chips.split .cgx{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;border:1px solid var(--line);border-radius:12px;padding:6px 8px 8px;min-width:0}.cgh{width:100%;font-size:12px;font-weight:700;color:var(--mut)}.chips.split .cgx{flex-direction:column;flex-wrap:nowrap;gap:0;padding:6px 0 0;overflow:hidden}.chips.split .cgx button{display:block;width:100%;text-align:center;padding:9px 6px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;min-height:40px}.chips.split .cgx button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.chips.split .cgh{padding-bottom:6px}.chips.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}.chips.pgrid button{border:0;border-bottom:1px solid var(--line);margin-bottom:-1px;border-radius:0;background:none;text-align:left;padding-right:6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:9px 6px;min-height:40px;min-width:0}.chips.pgrid .pcol{display:flex;flex-direction:column;min-width:0}.chips.pgrid .pcol+.pcol{border-left:1px solid var(--line)}.chips.pgrid .pnone{text-align:center;grid-column:1/-1;border-right:0!important;border-top:1px solid var(--line)}.chips.pgrid button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.chips.split{gap:0;align-items:stretch;border:0;border-radius:0;overflow:hidden}.chips.split .cgx{border:0;border-radius:0}.chips.split .cgx.ln0 button{border-right:3px solid var(--mid)}.chips.split .cgx.ln1 button{border-left:3px solid var(--mid)}.chips.split .cgx button:last-child{border-bottom:1px solid var(--line);margin-bottom:-1px}.chips.split .cgh{text-align:center}
 .chips.sc{margin-top:6px}.chips.sc button{padding:8px 12px;font-size:15px}
 .fr{text-align:right;flex:none;width:90px}#fixList .li{gap:8px}.fe{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
 .ir{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.ir>.num{flex:none}.ir>span:first-child{word-break:keep-all}.ir.ih{border-top:0;padding-top:0;color:var(--mut);font-size:13px}.ir.it{font-weight:700;border-top:2px solid var(--line)}.ir.ig{border-top:2px solid var(--line);font-weight:700;font-size:15px}
@@ -285,12 +285,12 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .fnt{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}.fxg.ms .fnt{flex:none;overflow:visible}.fnt small{font-size:.86em;font-weight:500;color:var(--mut)}#v-fixed .fxg>.off{color:var(--mut);opacity:.72}
 :is(#edit,#popB) .eg .fxe.sm .ein{width:80px;padding:0 6px}:is(#edit,#popB) .eg .fxe.sm .ein.day{width:32px}:is(#edit,#popB) .eg .fxe.sm .fxi{gap:3px}:is(#edit,#popB) .eg .fxe.sm .del{width:26px}
 /* 날짜별·유형별 단추만 구분 색(그래프 왼쪽 날짜·유형 이름은 보통 글자색) */
-:root{--cdt:#7db4ff;--cty:#f6c177}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--cdt:#1d5fd0;--cty:#a05a00}}:root[data-mode=light]{--cdt:#1d5fd0;--cty:#a05a00}
+:root{--cdt:#7db4ff;--cty:#f6c177}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--cdt:#1f66f0;--cty:#a65b00}}:root[data-mode=light]{--cdt:#1f66f0;--cty:#a65b00}
 .seg .cdt,.seg .cdt[aria-pressed=true]{color:var(--cdt)}.seg .cty,.seg .cty[aria-pressed=true]{color:var(--cty)}.typebars .tbn{font-weight:700}
 /* 고정지출 목록: 한 줄에 최대한 크게 */
 #fixList .fxc{padding:12px 6px;margin:0 -10px}#v-fixed .fxg.fx5>.fn.ftr{font-weight:600}#v-fixed .fxg.fx5>.ft,#v-fixed .fxg.fx5>.fp{font-size:calc(var(--fx)*.9);letter-spacing:-.03em;padding-right:6px}#v-fixed .fxg.fx5>.fn{letter-spacing:-.03em}#v-fixed .fxg.fx5>.fd{font-size:calc(var(--fx)*.92);letter-spacing:-.03em;padding-left:2px;padding-right:5px}#v-fixed .fxg.fx5>.fa{padding-right:2px;letter-spacing:-.02em}#v-fixed .fxg.fx5>.h{font-size:12px;letter-spacing:-.03em}
 /* 고정지출 고르기 표: 지출 탭의 지출 유형(가운데 굵은 선·글자 가운데)·결제 방법 표와 같은 모양 */
-.chips.pgrid.pty button{text-align:center;padding-left:6px}.chips.pgrid.pty .pcol+.pcol{border-left:3px solid #9ca3af}
+.chips.pgrid.pty button{text-align:center;padding-left:6px}.chips.pgrid.pty .pcol+.pcol{border-left:3px solid var(--mid)}
 .chips.pgrid.pmv{grid-template-columns:repeat(3,1fr)}.chips.pgrid.pmv button{text-align:center;padding:6px 2px!important;margin:0;border-bottom:0}.chips.pgrid.pmv button+button{border-left:1px solid var(--line)}.pmv small{display:block;font-size:12px;letter-spacing:-.05em;font-weight:500}
 :is(#fixForm,#fsForm) .lbr{--lb:1}:is(#fixForm,#fsForm) .lbr>*{white-space:nowrap;flex:none;font-size:calc(14px*var(--lb))}:is(#fixForm,#fsForm) .lbr{min-height:36px}#fixForm>.edhost{grid-column:1/-1}
 /* ── 그림과 기록 편의 (12.20-167) ── --cut 줄일 수 있는(필수는 --vs), --d1~5 날마다 쓴 돈 달력(많을수록 진하게). 색은 색각 이상·명암 검사를 거친 값 */
@@ -305,7 +305,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 #v-annual .tth{position:relative;padding-right:90px}#v-annual .tth .qbt{position:absolute;right:0;top:0}#v-annual .tth .hbx{min-width:0;max-width:100%}#v-annual .tth h2{flex:0 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 .hq{display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;margin:4px 0 -6px auto;padding:4px 2px;border:0;background:none;color:var(--rose);font:inherit;font-size:13px;font-weight:700;line-height:1.3}.hq svg{flex:none;width:16px;height:16px}
 /* 지출 탭의 세 화면(12.20-175): 제목 아랫줄의 적기·달력·유형별(.hvs). 버튼마다 색이 다르고(12.20-185), 보고 있는 화면은 색을 가득 채움 */
-:root{--vw:#ff8fa3;--vc:#7db4ff;--vk:#cdabff;--von:#1c0f22}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--vw:#cf1f4b;--vc:#1557d8;--vk:#6b35b8;--von:#fff}}:root[data-mode=light]{--vw:#cf1f4b;--vc:#1557d8;--vk:#6b35b8;--von:#fff}
+:root{--vw:#ff8fa3;--vc:#7db4ff;--vk:#cdabff;--von:#1c0f22}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--vw:#e11d48;--vc:#1f66f0;--vk:#7a45d6;--von:#fff}}:root[data-mode=light]{--vw:#e11d48;--vc:#1f66f0;--vk:#7a45d6;--von:#fff}
 .tth{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 10px;margin:4px 0 10px}.tth h2{margin:0;flex:none}.tth h2.pn{font-size:18px}
 /* 계좌의 역할(12.20-183): 이름 밑의 작은 글씨 */
 .rl{display:block;font-size:12px;line-height:1.3;font-weight:500;letter-spacing:-.03em;color:var(--mut);white-space:nowrap}button[aria-pressed=true]>.rl,button[aria-pressed=true] span>.rl{color:inherit}/* 흐름표에서는 글자 맞춤(fitT)이 재는 한 줄에 끼지 않게 줄 아래에 따로 놓음 */.pmg.fl.fit>.pmn.hr{position:relative;padding-bottom:24px}.pmg.fl.fit>.pmn>.rl{position:absolute;left:calc(var(--flf) + 11px);right:0;bottom:7px;overflow:hidden;text-overflow:ellipsis}.pmg.fl.fit.wrap>.pmn>.rl{left:8px}#v-fixed .fxg>.fn.hr{flex-wrap:wrap;align-content:center}#v-fixed .fxg>.fn>.rl{flex:0 0 100%;white-space:normal}
@@ -423,7 +423,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .tux.in{animation:tuin .35s ease-out}@keyframes tuin{from{opacity:0;transform:translateY(10px)}}
 .tut .rs{color:var(--rose)}.tut .ds{color:var(--dusk)}.tut .ts{color:var(--teal)}.tut :is(.rs,.ds,.ts){white-space:nowrap}.tut .rew{margin:13px 0 9px}.tut .rew+.ghost{margin:0}
 /* 검은바탕에서는 보라색이 어두워 읽기 어려워서 따라 하기 화면에서만 밝게 */
-.tut,.tuc{--dusk:#b7a3d2}@media(prefers-color-scheme:light){:root:not([data-mode=dark]) :is(.tut,.tuc){--dusk:#5b45a0}}:root[data-mode=light] :is(.tut,.tuc){--dusk:#5b45a0}
+.tut,.tuc{--dusk:#b7a3d2}@media(prefers-color-scheme:light){:root:not([data-mode=dark]) :is(.tut,.tuc){--dusk:#6d4fc4}}:root[data-mode=light] :is(.tut,.tuc){--dusk:#6d4fc4}
 .tuf{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:10px}.tuf button{word-break:keep-all;line-height:1.25;min-height:56px;border-radius:16px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:17px;font-weight:700;padding:0 20px}.tuf button:last-child{border-color:transparent;background:var(--rose);color:var(--onrose);font-size:19px}.tuf button:last-child:disabled{opacity:1;background:var(--s2);color:var(--ph);font-size:16.5px;font-weight:600}.tuf button.soft:last-child{border-color:var(--line);background:none;color:var(--mut);font-size:16.5px}.tuf button[hidden]{display:none}.tuf button[hidden]+button{grid-column:1/-1}
 /* 물통 그림: 칸 너비가 몫, 물 높이가 남은 돈 */
 .tup{--k:1;position:relative;flex:0 1 252px;display:flex;flex-direction:column;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:center;width:100%}.tup[hidden]{display:none}.tup.fc{padding-top:calc(45px*var(--k))}.tup.big{--k:1.4;flex-basis:470px}
@@ -464,7 +464,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 /* 작은 휴대폰에서 글자를 크게 하면 연간 탭의 '이번 달' 줄 금액 둘이 겹치던 것 */
 #v-annual summary .io{min-width:min-content}#v-annual summary .sub{flex:none}
 /* ── 고르는 버튼의 빈 쪽 (12.20-191) ── 둘(또는 몇 개) 중 하나를 고르는 버튼에서 고른 쪽·권하는 쪽은 진한 색, 나머지는 모두 연보라(--alt)로 채움. 이미 한 것·켠 것은 연한 초록, 바로 누를 것은 연한 빨강. '최신 버전 받기'만 다른 색 계열(연한 초록, 사용자 지정). 지출 유형·결제 방법 표도 같음. '설명' 버튼은 연한 파랑(--hb, 사용자 지정, 12.20-194) */
-:root{--alt:#46356a;--altl:#6f5a9c;--altk:#efe8ff;--hb:#1d3350;--hbl:#3d6391;--hbk:#cfe3ff;--rsf:#4d2438;--tlf:#1c4440}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--alt:#ece7fa;--altl:#c5b9e8;--altk:#3d2f70;--hb:#e6f1ff;--hbl:#b3d0f5;--hbk:#1b4a8a;--rsf:#fdeaef;--tlf:#e0f3f0}}:root[data-mode=light]{--alt:#ece7fa;--altl:#c5b9e8;--altk:#3d2f70;--hb:#e6f1ff;--hbl:#b3d0f5;--hbk:#1b4a8a;--rsf:#fdeaef;--tlf:#e0f3f0}
+:root{--alt:#44376b;--altl:#5f4f94;--altk:#efe8ff;--hb:#1d3350;--hbl:#3d6391;--hbk:#cfe3ff;--rsf:#4d2438;--tlf:#1c4440}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--alt:#f1edfd;--altl:#dcd3f6;--altk:#46367f;--hb:#e8f2ff;--hbl:#c9dffa;--hbk:#1b4a8a;--rsf:#ffeef1;--tlf:#e3f6f2}}:root[data-mode=light]{--alt:#f1edfd;--altl:#dcd3f6;--altk:#46367f;--hb:#e8f2ff;--hbl:#c9dffa;--hbk:#1b4a8a;--rsf:#ffeef1;--tlf:#e3f6f2}
 .ghost,.bfb .ghost,.link.wd,.tuo2 .link,.tuf button:not(:last-child),.tuf button.soft:last-child,.mvn .link{border:1px solid var(--altl);background:var(--alt);color:var(--altk)}
 .link.wd{min-height:40px;border-radius:12px;font-weight:600}:is(#popB,#crBox) .link.wd{min-height:40px;margin-top:8px}
 .tuo2 .link{padding:0 14px;border-radius:12px;text-decoration:none}.mvn .link{padding:0 10px;border-radius:8px;font-weight:600}
@@ -478,6 +478,54 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .seg button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.seg .cdt[aria-pressed=true]{background:var(--cdt);color:var(--bg)}.seg .cty[aria-pressed=true]{background:var(--cty);color:var(--bg)}
 .mpk button,.tlt button,.chips:is(.sc,.csc) button,.clq,.tug button:not(.on){border-color:var(--altl);background:var(--alt);color:var(--altk)}.chips.split .cgx button{border-top-color:var(--altl);background:var(--alt);color:var(--altk)}:is(.chips.pgrid,.chips.split.ct .cgb){border-color:var(--altl)}.pgrid .pcol button+button{box-shadow:inset 0 1px var(--altl)}.chips.pgrid.pmv button+button{border-left-color:var(--altl)}
 .mpk button[aria-pressed=true],.tlt button[aria-pressed=true],.chips:is(.sc,.csc) button[aria-pressed=true]{border-color:var(--rose);background:var(--rose);color:var(--onrose)}.chips.split .cgx button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.tug button[aria-pressed=true]{border-color:var(--rose);background:var(--rsf);color:var(--ink)}.chips.split.flp .cgx button[aria-pressed=true]{background:var(--teal);color:var(--bg)}.mpk [aria-pressed=true] small{color:inherit}.clq[aria-pressed=true]{background:var(--rsf);color:var(--ink)}
+/* ── 밝고 부드러운 모양 (12.20-197) ── 나누는 일은 테두리 대신 여백·연한 바탕·옅은 그림자가 맡음.
+   ① 상자는 순백 + 옅은 그림자(--ring), 모서리 24 ② 칸과 버튼은 테두리 없이 색으로만, 모서리 12~14 ③ 줄은 아주 연하게(--line), 합계 줄만 조금 진하게(--mid)
+   ④ 진한 색은 한 화면에서 고른 것·눌러야 할 것에만 ⑤ 누르면 살짝 들어감. 색을 바꿀 때는 위의 색 변수만 고칠 것. --rosk 연한 빨강 바탕 위의 글자, --tek 연한 초록 바탕 위의 글자, --ckb 빈 네모 칸 */
+:root{--mid:#6b5a86;--rosk:#ffb3c1;--tek:#9fe3da;--ckb:#7d6c93;--h3:#2d2340;--gt:#7fd1c7;--gr:#ff8fa3}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--mid:#cbc4e6;--rosk:#be1540;--tek:#00665a;--ckb:#b4b7c9;--h3:#fdf3fb;--gt:#12a08c;--gr:#f2476c}}:root[data-mode=light]{--mid:#cbc4e6;--rosk:#be1540;--tek:#00665a;--ckb:#b4b7c9;--h3:#fdf3fb;--gt:#12a08c;--gr:#f2476c}
+.card,.list{border-radius:24px}details{border-radius:20px;margin-bottom:12px}.gm,#outBox details,.terms{margin-bottom:0}
+.hero,.tusm,.tun{background:linear-gradient(135deg,var(--h1),var(--h3) 52%,var(--h2));box-shadow:none}.hero{--line:color-mix(in srgb,var(--ink) 9%,transparent)}#annualBox .big{margin:3px 0 6px}.hero .big{font-weight:700;letter-spacing:-.02em}
+h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;color:var(--ink);margin-top:28px}.hbh{margin-top:28px}
+/* 그래프의 막대와 범례는 글자보다 한 단계 밝은 색(--gt 초록, --gr 빨강), 숫자는 진한 색 그대로 */
+.ach,.trc,.cleg,.trk,.flw,.flg{--teal:var(--gt);--rose:var(--gr)}.ach text.ng,.trc text.lv.ng{fill:var(--rosk)}.trc text.lv{fill:var(--tek)}.flg b.minus{color:var(--rosk)}
+/* 합계 줄과 머리줄 */
+.eln.elt,.ir.it,.ir.ig,.pmg>.t,.trg>.tt,.avg,:is(#edit,#popB) .eg .axh{border-top:1.5px solid var(--mid)}
+/* 글자를 넣는 칸: 연한 바탕만. 넣는 동안에는 흰 바탕에 빨간 테두리 */
+.memo,.f input,.f select,.ein,.amon,.fnd,.psg,.mvc,.tua input,.tunm{border-color:transparent}
+.memo,.f input,.f select,.fnd,.psg{border-radius:13px}
+:is(.memo,.f input,.f select,.ein,.amon):focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 1px var(--rose);background-color:var(--s1)}
+.edhost :is(.memo,.ein),.cbv .ein{border-color:var(--line)}
+.amt{border-bottom-color:var(--line);font-weight:700}
+.ck{border-color:var(--ckb);border-radius:7px}
+/* 버튼: 테두리 없이 바탕색으로 구분 */
+.go,.ghost,.link.wd,#crBox .link.wd{border-radius:14px}
+.quick button,.tbtn{border-color:transparent;border-radius:12px;background:var(--s2)}
+.ghost,.bfb .ghost,.link.wd,.tuo2 .link,.tuf button:not(:last-child),.tuf button.soft:last-child,.mvn .link,.essb:not(.hb),#incGo,.essb.hb,.essb.y,#annNeed .essb,.mvr .essb,.essb:not(.anr,.hb)[aria-pressed=true],.essb.aki,.essb.anr[aria-pressed=true],.mvr .essb[aria-pressed=true],#updBtn,.mpk button,.tlt button,.chips:is(.sc,.csc) button,.tryb,.tug button:not(.on),.tuh button,.tud button,.ntb,:is(.duer,.crx) .essb.y{border-color:transparent}
+.essb{border-radius:10px}.mpk button,.tlt button,.tryb{border-radius:12px}.essb.hb:not(#incGo){border-radius:11px}
+.essb.y,#annNeed .essb,.mvr .essb,.essb:not(.anr,.hb)[aria-pressed=true],.essb.hb[aria-expanded=true],:is(.duer,.crx) .essb.y{background:var(--rsf);color:var(--rosk)}
+.essb.aki,.essb.anr[aria-pressed=true],.mvr .essb[aria-pressed=true],#updBtn{background:var(--tlf);color:var(--tek)}
+.ntb{background:var(--rsf);color:var(--rosk)}
+.clq{border-color:transparent;border-radius:16px;padding:10px 14px}.clq i{border-color:var(--ckb)}.clq[aria-pressed=true]{border-color:var(--rose)}
+/* 고르는 버튼 묶음 */
+.seg{gap:6px;padding:0;background:none;box-shadow:none;border-radius:0}.seg button{border-radius:13px}.gseg button{border-radius:11px}
+.sw2:not(.hvs){padding:0;gap:4px;background:none}.sw2:not(.hvs) button{border-radius:11px}
+.hvs button{border-color:transparent;border-radius:13px;background:color-mix(in srgb,var(--c) 9%,var(--s1));color:color-mix(in srgb,var(--c) 86%,var(--ink))}.hvs button[aria-pressed=true]{background:var(--c);color:var(--von)}
+.qbt{background:#ffd24a;box-shadow:none}
+/* 지출 유형·결제 방법 표: 줄은 흰 실선, 가운데 굵은 선은 연보라 */
+.chips.split.ct .cgb,.chips.pgrid{border-radius:16px;border-color:var(--altl)}
+.flp .cgx:first-child button:first-of-type{border-top-left-radius:14px}.flp .cgx:first-child button:last-of-type{border-bottom-left-radius:14px}.flp .cgx:last-child button:first-of-type{border-top-right-radius:14px}.flp .cgx:last-child button:last-of-type{border-bottom-right-radius:14px}
+/* 안내 상자 */
+.pmg>.fdet{--rose:var(--rosk)}
+.hp,.plk,.terms dl,.bfb,.shp,.edhost,.onm,.css,.cbv,.cbx,.cpq,.cyw .cyl,.note.tip,.pmg>.fdet,#outBox .od,.dh{border-radius:14px}
+.rew{border:0;background:var(--rsf)}.rew b{color:var(--rosk)}details .items .er.ebd{border-color:transparent;background:var(--rsf);border-radius:16px}.er.ebd .ein,.er.ebd .memo{background:var(--s1)}
+.card.demo{border:0;background:color-mix(in srgb,#ffc93c 13%,var(--s1))}.gf{border:0;background:var(--s2);border-radius:18px}.gb{border-color:transparent;background:color-mix(in srgb,var(--c) 14%,var(--s1))}.hero .hp .tryb{background:var(--s2)}
+.dcal>button{border-radius:12px}.anr2{border:0;background:var(--s2);border-radius:13px}
+.link,.hq,.fslinks .link{color:var(--altk)}.link[aria-expanded]{text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+/* 아래 탭 메뉴: 줄 대신 옅은 그림자, 보고 있는 탭은 그림에 연한 바탕 */
+nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -6px 20px #1c275a0a}nav a{gap:1px;padding:6px 0 8px;font-weight:600}nav a svg{box-sizing:content-box;padding:3px 13px;border-radius:14px;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{font-weight:700}nav a[aria-current] svg{background:var(--rsf)}
+.sbox{border-radius:28px 28px 0 0}:is(#intro,#ask) .sbox{border-radius:26px}.sheet{background:#17142b80}.toast{border-radius:16px;box-shadow:0 8px 24px var(--shade)}
+.gow.on{border-radius:0 0 24px 24px}
+/* 누르는 동안 살짝 들어감 */
+@media(prefers-reduced-motion:no-preference){:is(.go,.ghost,.essb,.addc,.tbtn,.qbt,.psg,.tryb,.link.wd,.clq,.quick button,.seg button,.sw2 button,.mpk button,.tlt button,.tuf button,.tuq button,.ntb):not(:disabled){transition:transform .12s ease-out}:is(.go,.ghost,.essb,.addc,.tbtn,.qbt,.psg,.tryb,.link.wd,.clq,.quick button,.seg button,.sw2 button,.mpk button,.tlt button,.tuf button,.tuq button,.ntb):not(:disabled):active{transform:scale(.965)}}
 </style>
 </head>
 <body>
@@ -1632,9 +1680,9 @@ function trend(){let n=+(load('sb-trend',6))||6;if(![3,6,9,12].includes(n))n=6;
   ft=L=>Math.max(9,Math.min(13,(cw-1.5)/Math.max(1,...L.map(s=>[...s].reduce((a,c)=>a+(/\d/.test(c)?.61:/[,./]/.test(c)?.3:c==='−'?.6:.93),0))))).toFixed(2),fa=ft(T.map(tk)),fb=ft(D.map(x=>man(x.left)));
  let g='';T.forEach((x,i)=>{const X=L0+i*cw,cx=X+cw/2,bw=Math.min(14,cw*0.32),on=!x.none&&x.t===trSel;
   if(on)g+=`<rect x="${X+1}" y="0" width="${cw-2}" height="${B1+33}" rx="5" fill="var(--s2)"/>`;
-  if(!x.none){g+=`<rect x="${cx-bw-1}" y="${B1-x.inc*sc}" width="${bw}" height="${x.inc*sc}" rx="2" fill="var(--teal)"/>`+
-   `<rect x="${cx+1}" y="${B1-x.fx*sc}" width="${bw}" height="${x.fx*sc}" rx="2" fill="var(--rose)"/>`+
-   `<rect x="${cx+1}" y="${B1-x.out*sc}" width="${bw}" height="${x.vs*sc}" rx="2" fill="var(--vs)"/>`+
+  if(!x.none){g+=`<rect x="${cx-bw-1}" y="${B1-x.inc*sc}" width="${bw}" height="${x.inc*sc}" rx="3" fill="var(--teal)"/>`+
+   `<rect x="${cx+1}" y="${B1-x.fx*sc}" width="${bw}" height="${x.fx*sc}" rx="3" fill="var(--rose)"/>`+
+   `<rect x="${cx+1}" y="${B1-x.out*sc}" width="${bw}" height="${x.vs*sc}" rx="3" fill="var(--vs)"/>`+
    `<text x="${cx}" y="${Math.min(B1-Math.max(x.inc,x.out)*sc-4,B1-4)}" text-anchor="middle" style="font-size:${fb}px" class="lv${x.left<0?' ng':''}">${man(x.left)}</text>`}
   g+=`<text x="${cx}" y="${B1+15}" text-anchor="middle" style="font-size:${fa}px"${on?' class="on"':''}>${tk(x)}</text>`+(i===0||x.y!==T[i-1].y?`<text x="${cx}" y="${B1+29}" text-anchor="middle" style="font-size:${fa}px">${String(x.y).slice(2)}년</text>`:'')+
    (x.none?'':`<rect data-tm="${x.t}" x="${X}" y="0" width="${cw}" height="${B1+33}" fill="transparent" style="cursor:pointer"><title>${x.y}년 ${cu?pNm(x.p):x.m+'월'} 수입 ${won(x.inc)}, 지출 ${won(x.out)}, 남은 돈 ${won(x.left)}</title></rect>`)});
@@ -1690,7 +1738,7 @@ function fixedView(){effDays();fxForm();crView();
  /* 옮기는 날 (자동): 급여계좌에서 각 계좌로 언제 얼마 옮기는지. 직접 넣은 옮긴 돈 항목이 있는 계좌는 그 항목대로(1일에 쓰는 계좌는 전날까지로 당김) */
  /* 매일·매주 옮기는 돈은 항목마다 한 줄(c 번)로 묶어 맨 앞에 */
  {const P0=CP(),g0=(segNow()-P0.t)*31,V0=planP(P0).ev.filter(e=>e.k==='out'&&e.tr&&e.g>=g0&&e.g<g0+31).sort((p,q)=>p.g-q.g),V=[...V0.filter(e=>e.w).reduce((G,e)=>{const o=G.get(e.fid);if(o){o.a+=e.a;o.c++}else G.set(e.fid,{...e,c:1});return G},new Map()).values(),...V0.filter(e=>!e.w)],on=e=>!e.w&&mvOn({k:e.tid+'@'+e.dt}),dd=e=>+e.dt.slice(8),AE=kindEnv('allow'),P=V.filter(e=>e.d0&&e.at!==e.d0),W=P.filter(e=>e.lack);
-  $('mvAuto').innerHTML=V.length?`<h3 style="margin-top:4px">옮기는 날 · 자동 계산 <small class="hsub">(${esc(salN())}에서 해당 계좌로)</small>${HB('mvd')}</h3>${HP('mvd',`<p>급여가 들어온 뒤 어느 계좌로 언제, 얼마를 옮기면 되는지 앱이 계산한 표입니다.</p><ul><li><b>금액</b>: 그 계좌에서 나갈 고정지출에 맞춥니다.${AE?` ${esc(eun(AE.n))} 이번 달 쓸 돈에 맞춥니다.`:''}</li><li><b>날짜</b>: 돈이 나가기 전에 옮기도록 잡습니다. 1일에 나가는 돈이 있으면 전날까지 옮깁니다.</li><li><b>내가 적은 것</b>: 고정지출에 '내 계좌로 옮기는 돈'으로 넣은 항목입니다.</li><li>자동이체로 옮기고 있으면 아래에서 알림을 끄셔도 됩니다.</li></ul>`)}${C.n>1?`<p class="note" style="margin:0 0 6px">${sgN}에 옮기는 돈입니다.</p>`:''}`+
+  $('mvAuto').innerHTML=V.length?`<h3 style="margin-top:14px">옮기는 날 · 자동 계산 <small class="hsub">(${esc(salN())}에서 해당 계좌로)</small>${HB('mvd')}</h3>${HP('mvd',`<p>급여가 들어온 뒤 어느 계좌로 언제, 얼마를 옮기면 되는지 앱이 계산한 표입니다.</p><ul><li><b>금액</b>: 그 계좌에서 나갈 고정지출에 맞춥니다.${AE?` ${esc(eun(AE.n))} 이번 달 쓸 돈에 맞춥니다.`:''}</li><li><b>날짜</b>: 돈이 나가기 전에 옮기도록 잡습니다. 1일에 나가는 돈이 있으면 전날까지 옮깁니다.</li><li><b>내가 적은 것</b>: 고정지출에 '내 계좌로 옮기는 돈'으로 넣은 항목입니다.</li><li>자동이체로 옮기고 있으면 아래에서 알림을 끄셔도 됩니다.</li></ul>`)}${C.n>1?`<p class="note" style="margin:0 0 6px">${sgN}에 옮기는 돈입니다.</p>`:''}`+
    `<div class="card fxc"><div class="fxg"><span class="h">날짜</span><span class="h">받는 계좌</span><span class="h">종류</span><span class="h">금액</span>`+
    V.map(e=>`<span class="fd">${e.w?wS(e):dd(e)+'일'}</span><span class="fn${roleX(envById(e.tid))?' hr':''}"><span class="fnt">${esc(e.to)}${e.c>1?` <small>${e.c}번</small>`:''}</span>${rl(e.tid)}</span><span class="fp${on(e)?' mvo':''}">${on(e)?'옮겼음':e.own?'내가 적은 것':'자동 계산'}</span><span class="fa num">${e.a.toLocaleString('ko-KR')}</span>`).join('')+
    `<span class="fd t">합계</span><span class="fn t"></span><span class="fp t"></span><span class="fa num t">${V.reduce((s,e)=>s+e.a,0).toLocaleString('ko-KR')}</span></div></div>`+
@@ -1928,8 +1976,8 @@ function drawChart(){const W=340,L=4,cw=(W-L*2)/12,D=chartData;if(!D.length)retu
  const man=v=>{const m=Math.round(v/10000);return(m<0?'−':'')+Math.abs(m).toLocaleString('ko-KR')};
  let h='';D.forEach((d,i)=>{const x=L+i*cw,cx=x+cw/2,bw=cw*0.62;
   if(d.m===chartSel)h+=`<rect class="sel" x="${x+1}" y="2" width="${cw-2}" height="${B2+30}" rx="5"/>`;
-  if(d.inc)h+=`<rect x="${cx-bw/2}" y="${z-d.inc*sc}" width="${bw}" height="${d.inc*sc}" rx="2" fill="var(--teal)"/>`;
-  if(d.out)h+=`<rect x="${cx-bw/2}" y="${z}" width="${bw}" height="${d.out*sc}" rx="2" fill="var(--rose)"/>`;
+  if(d.inc)h+=`<rect x="${cx-bw/2}" y="${z-d.inc*sc}" width="${bw}" height="${d.inc*sc}" rx="3" fill="var(--teal)"/>`;
+  if(d.out)h+=`<rect x="${cx-bw/2}" y="${z}" width="${bw}" height="${d.out*sc}" rx="3" fill="var(--rose)"/>`;
   h+=`<text x="${cx}" y="${B2+26}" text-anchor="middle">${d.m}</text>`});
  h+=`<line x1="${L}" x2="${W-L}" y1="${z}" y2="${z}" stroke="var(--mut)" stroke-width="1"/>`;
  h+=`<text x="${L}" y="${B1+19}" class="ax">월말 잔액 (만원)</text>`;
@@ -3719,15 +3767,17 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-196';
+const VER='12.20-197';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
  const r=document.documentElement;if(t==='auto')delete r.dataset.mode;else r.dataset.mode=t;
  document.querySelectorAll('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));
- const light=t==='light'||(t==='auto'&&mq.matches),c=light?'#ffffff':'#1a0f1f';if($('tc').content!==c){$('tc').content=c;repaint()}}
+ const light=t==='light'||(t==='auto'&&mq.matches),c=light?'#ffffff':'#1b1526';if($('tc').content!==c){$('tc').content=c;repaint()}}
 /* 밝기가 바뀐 뒤 스크롤 영역이 옛 화면 그대로 굳지 않도록 한 번 새로 그리게 함 (위치는 그대로) */
 function repaint(){const m=$('main'),t=m.scrollTop;m.style.overflowY='hidden';void m.offsetHeight;m.style.overflowY='';m.scrollTop=t}
+/* 아이폰은 이것이 있어야 누르는 동안의 모양(:active)이 보임 */
+document.addEventListener('touchstart',()=>{},{passive:true});
 document.querySelector('.seg3').addEventListener('click',e=>{const t=e.target.dataset.th;if(!t)return;try{localStorage.setItem('sb-theme',t)}catch(_){}theme()});
 /* 아이폰은 앱이 뒤에 있을 때도 밝기 신호를 여러 번 보내므로, 화면에 보일 때만 바꾸고 나머지는 다시 켤 때(wake) 맞춤 */
 const mqOn=()=>{if(document.visibilityState==='visible')theme()};
