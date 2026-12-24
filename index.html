@@ -3871,7 +3871,7 @@ const coBox=(s,e)=>{const p=seat2(e,s.el2&&s.el2());if(s.max&&p.h>s.max)p.h=s.ma
 function coSee(){const s=co.L[co.i],e=coEl();if(!e)return;const c=e.closest('main,.sbox');if(!c)return;const p=seat(e),q=seat(c),to=b=>{e.scrollIntoView({block:b});return coRm(coBox(s,e))};let w=0;
  if(p.h>q.h*.5)w=to('start');else if(p.y<q.y+70||p.y+p.h>q.y+q.h-70)w=to('center');else w=coRm(coBox(s,e));
  if(w){const a=to('start');if(a&&to('end')>=a)to('start')}co.k=''}
-function coText(again){const s=co.L[co.i],n=co.L.length,a=co.ask;q=cv(again&&s.q2||s.q),t=cv(again&&s.t2||s.t);$('coN').textContent=a?'':`연습 ${co.i+1} / ${n}${co.m?' · '+co.m:''}`;$('coQ').innerHTML=a?'연습을 그만할까요?':q;$('coT').innerHTML=a?'여기까지 한 내용은 저장되지 않습니다.':t;$('coT').hidden=!$('coT').innerHTML;
+function coText(again){const s=co.L[co.i],n=co.L.length,a=co.ask,q=cv(again&&s.q2||s.q),t=cv(again&&s.t2||s.t);$('coN').textContent=a?'':`연습 ${co.i+1} / ${n}${co.m?' · '+co.m:''}`;$('coQ').innerHTML=a?'연습을 그만할까요?':q;$('coT').innerHTML=a?'여기까지 한 내용은 저장되지 않습니다.':t;$('coT').hidden=!$('coT').innerHTML;
  $('coF').hidden=!a&&!s.nx&&!co.no;$('tuB2').hidden=!a;$('tuB2').textContent='그만하기';$('tuG2').textContent=a?'계속하기':co.i===n-1?'마치기':s.nx||'다음';$('coX').hidden=!!a;if(!a){say(q+'. '+t);$('coQ').focus({preventScroll:true})}co.k=''}
 function coTick(){cancelAnimationFrame(co.raf);const go=()=>{if($('coach').hidden)return;coPos();
  /* 밝힐 곳이 끝내 없으면 막히지 않게 '다음'을 보여 줌 */
@@ -4147,7 +4147,7 @@ const gdDraw=()=>document.querySelectorAll('#guide [data-g]').forEach(d=>{d.inne
 const lsAllDraw=()=>{lsDraw();gdDraw()};lsAllDraw();
 document.querySelectorAll('[data-hb]').forEach(b=>{const x=HX[hxK(b.dataset.hb)];if(x)b.setAttribute('aria-label',x.h+' 설명')});
 /* ── 보던 자리 ── 연습을 시작하기 전의 자리(탭, 화면, 펼친 줄, 적던 칸, 열린 창, 내린 만큼)를 들고 있다가 그대로 되돌리는 함수를 돌려줌 */
-const PLF=['spPay','spDate','spMemo','spAp'],PLO=['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn'];
+const PLO=['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn'];
 const plKey=e=>e.id||(Object.keys(e.dataset).length?JSON.stringify(e.dataset):''),plIn=()=>[...document.querySelectorAll('main,#sheet,#fxSheet')].flatMap(r=>[...r.querySelectorAll('input:not([type=file]),select,textarea')]);
 function plTake(){const m=$('main'),u=location.href,y=m.scrollTop,h=[...helpOn],F=new Map(plIn().map(e=>[plKey(e),e.type==='checkbox'?e.checked:e.value])),D=[...m.querySelectorAll('details')].map(d=>d.open),ac=[...document.querySelectorAll('#acctBox .fdet:not([hidden])')].map(d=>d.dataset.acd),ob=PLO.find(i=>$(i).getAttribute('aria-expanded')==='true'),ae=document.activeElement&&document.activeElement.closest('[data-try]'),af=ae&&ae.dataset.try,
   v={vp,sel:new Set(sel),mp,acV,trSel,mode,annPreOn,annFixOn,balFixOn,curOpen,chartSel,apM,apId,incEd,incNew,incArm,balDayOn,am,dsel,cseg,lsAll,hv,hvD,fq,fdAll,smode,flSt,pmHand,fxOpen,ey,em,bgOn,cat},oM=[...openM],cf=JSON.stringify(cy.fx),
