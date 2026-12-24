@@ -512,8 +512,8 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 .qbt{background:#ffd24a;box-shadow:none}
 /* 지출 유형·결제 방법 표 */
 .chips.split.ct .cgb,.chips.pgrid{border-radius:16px;border-color:var(--altl)}
-/* 고르는 표(12.20-202, 사용자 지정): 고르지 않은 칸은 다른 버튼보다 훨씬 더 연하게(--altp), 두 칸짜리 표의 가운데 선은 모두 2px. 바깥 테두리와 칸 사이 선은 연한 검은색(--tln, 사용자 지정 12.20-204) */
-.chips.split,.chips.pgrid{--altl:var(--tln);--line:var(--tln)}.flp .cgx:first-child button{border-left:1px solid var(--altl)}.flp .cgx:last-child button{border-right:1px solid var(--altl)}.chips.split .cgx button:last-child{border-bottom-color:var(--altl)}.chips.split.flp .cgx button:last-child{margin-bottom:0}:is(.chips.split .cgx,.chips.pgrid) button:not([aria-pressed=true]){background:var(--altp)}.chips.split .cgx.ln0 button{border-right:2px solid var(--altl)}.chips.split .cgx.ln1 button{border-left:2px solid var(--altl)}.chips.pgrid .pcol+.pcol,.chips.pgrid.pty .pcol+.pcol{border-left:2px solid var(--altl)}
+/* 고르는 표(12.20-202, 사용자 지정): 고르지 않은 칸은 다른 버튼보다 훨씬 더 연하게(--altp), 선은 가운데까지 모두 1px(사용자 지정 12.20-210). 바깥 테두리와 칸 사이 선은 연한 검은색(--tln, 사용자 지정 12.20-204) */
+.chips.split,.chips.pgrid{--altl:var(--tln);--line:var(--tln)}.flp .cgx:first-child button{border-left:1px solid var(--altl)}.flp .cgx:last-child button{border-right:1px solid var(--altl)}.chips.split .cgx button:last-child{border-bottom-color:var(--altl)}.chips.split.flp .cgx button:last-child{margin-bottom:0}:is(.chips.split .cgx,.chips.pgrid) button:not([aria-pressed=true]){background:var(--altp)}.chips.split .cgx.ln0 button{border-right:1px solid var(--altl)}.chips.split .cgx.ln1 button{border-left:1px solid var(--altl)}.chips.pgrid .pcol+.pcol,.chips.pgrid.pty .pcol+.pcol{border-left:1px solid var(--altl)}
 .flp .cgx:first-child button:first-of-type{border-top-left-radius:14px}.flp .cgx:first-child button:last-of-type{border-bottom-left-radius:14px}.flp .cgx:last-child button:first-of-type{border-top-right-radius:14px}.flp .cgx:last-child button:last-of-type{border-bottom-right-radius:14px}
 /* 안내 상자 */
 .pmg>.fdet{--rose:var(--rosk)}
@@ -3788,7 +3788,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-209';
+const VER='12.20-210';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
