@@ -1315,6 +1315,8 @@ const salN=()=>(salEnv()||{n:'급여 계좌'}).n;
 /* 바로 들어오는 수입이 있으면: 옮기는 항목이 있는 계좌는 그만큼 더 들어오고, 없는 계좌는 고정지출에서 모자란 만큼만 급여 계좌에서 옮기므로 둘 중 큰 쪽.
    고정지출을 내고 남는 돈은 그 계좌에 그대로 둠 */
 const envIn=id=>{const F=fxOcc().filter(x=>envOf(x)===id);if(isSalE(envById(id)))return F.filter(x=>!isTr(x)).reduce((s,x)=>s+x.a,0);const T=F.filter(isTr),a=(T.length?T:F).reduce((s,x)=>s+x.a,0),d=dirSum(id);return T.length?a+d:Math.max(a,d)};
+/* 바로 들어오는 수입이 있는 계좌의 금액이 무엇인지 적는 말(초기설정 계좌 목록). envIn과 같은 갈래 */
+const dirHow=e=>{const F=fxOcc().filter(x=>envOf(x)===e.id);return F.some(isTr)?'옮겨 받는 돈<br>+ 바로 받는 수입':sumOf(F)>dirSum(e.id)?'고정지출 합계':'바로 받는 수입'};
 const allowPlan=id=>incTotal()-[...new Set([...fxOcc().map(envOf),...dirL().map(x=>x.e)])].filter(k=>k!==id).reduce((s,k)=>s+envIn(k),0);
 const envs=()=>{const L=S.envs.map((e,i)=>({id:e.id,k:e.k,n:e.n,c:envPal[i%envPal.length],a:e.k==='rest'?0:e.k==='allow'?allowPlan(e.id):envIn(e.id)}));
  const r=L.find(e=>e.k==='rest');if(r)r.a=incTotal()-L.filter(e=>e.k!=='rest').reduce((s,e)=>s+e.a,0);return L};
@@ -2139,7 +2141,7 @@ function editView(){incHero();
   `<div class="er ebd"><div class="ebt"><b>기준일 · 시각</b><small>모든 계좌에 함께 적용</small></div><input class="memo" id="balD" type="date" value="${S.bal?S.bal.d:todayStr()}" max="${todayStr()}" aria-label="기준일"><input class="memo" id="balT" type="time" value="${S.bal?S.bal.t||'':nowHM()}" aria-label="기준 시각"></div>
   <p class="note" style="margin:0 0 6px">이 날짜와 시각의 실제 잔액을 계좌마다 넣어 주세요. 기준일을 바꾸시면 금액도 그때 잔액으로 고쳐 주세요.${salEnv()?'':' <b style="color:var(--gold)">역할이 \'급여 계좌\'인 계좌가 있어야 잔액을 계산합니다.</b>'}</p><div id="balDayBox">${balDayHtml()}</div>`+
   `<div class="esort">`+envs().map(e=>{const own=S.envs.find(x=>x.id===e.id),del=true;
-   const how=e.k==='rest'||e.k==='allow'?'수입 − 다른 계좌':dirSum(e.id)?'들어올 돈':isSalE(e)?'이 계좌 고정지출':e.k==='annual'?'매달 모으는 돈':S.fixed.some(x=>envOf(x)===e.id&&isTr(x))?'옮겨 받는 돈':'고정지출 합계';
+   const how=e.k==='rest'||e.k==='allow'?'수입 − 다른 계좌':dirSum(e.id)?dirHow(e):isSalE(e)?'이 계좌 고정지출':e.k==='annual'?'매달 모으는 돈':S.fixed.some(x=>envOf(x)===e.id&&isTr(x))?'옮겨 받는 돈':'고정지출 합계';
    const amt=`<span class="eamt"><span class="num ecalc ${e.a<0?'minus':''}">${won(e.a)}</span><small>${how}</small></span>`;
    return`<div class="epair" data-r="${e.id}"><div class="er"><b class="edot" style="background:${e.c}"></b><input class="memo cin" data-en="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="계좌 이름" style="margin:0;flex:1"><span class="hdl" aria-hidden="true">≡</span></div>
    <div class="er esub">${roleSel(e)}${amt}${del?delB('envs.'+e.id,e.n):''}</div>
@@ -3813,7 +3815,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-230';
+const VER='12.20-231';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
