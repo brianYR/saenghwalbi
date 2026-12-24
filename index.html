@@ -268,9 +268,9 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .ghost{margin-top:8px;border:1px solid var(--line);background:none;color:var(--mut)}
 .spt{display:flex;align-items:center;justify-content:space-between;gap:8px}.sw2{display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border-radius:10px;padding:2px;flex:none}.sw2 button{border:0;background:none;color:var(--mut);font:inherit;font-size:14px;min-height:32px;padding:0 16px;border-radius:8px}.sw2 button[aria-pressed=true]{background:var(--rose);color:var(--onrose);font-weight:700}.sw2 [data-sm=fill][aria-pressed=true]{background:var(--teal);color:var(--bg)}
 .chips.split.flp{margin-top:10px}.chips.split.flp .cgx button[aria-pressed=true]{background:var(--teal);color:var(--bg)}.chips.split.flp .cgx button:disabled{opacity:.35}.li[data-fl] .a{color:var(--ink)}.li[data-fl] .t b{color:var(--teal);font-weight:700}
-.lbe{display:flex;align-items:center;gap:10px;margin-top:10px}.lbr{justify-content:space-between;margin-top:14px}.lbr .link{padding-right:0}.lbt{margin-top:22px}.lbr~select+.chips.sc{margin-top:0}.lbr+.edhost:not(:empty),.lbr+.hp+.edhost:not(:empty){margin:0 0 8px!important}
+.lbe{display:flex;align-items:center;gap:10px;margin-top:10px}.lbr{justify-content:space-between;margin-top:14px}.lbr .link{padding-right:0}.lbt{margin-top:22px}.lbp{margin:9px 0 5px}.lbr~select+.chips.sc{margin-top:0}.lbr+.edhost:not(:empty),.lbr+.hp+.edhost:not(:empty){margin:0 0 8px!important}
 /* 지출 유형 표: 제목(필수·줄일 수 있는)은 위에, 고르는 칸만 결제 방법 표와 같은 둥근 테두리 */
-.chips.split.ct{display:block;margin-top:0}.chips.split.ct .cghs,.chips.split.ct .cgb{display:grid;grid-template-columns:1fr 1fr}.chips.split.ct .cgb{border:1px solid var(--line);border-radius:12px;overflow:hidden}.chips.split.ct .cgx{padding:0}.chips.split.ct .cgx button:first-child{border-top:0}
+.chips.split.ct{display:block;margin-top:0}.chips.split.ct .cghs,.chips.split.ct .cgb{display:grid;grid-template-columns:1fr 1fr}.chips.split.ct .cgb{border:1px solid var(--line);border-radius:12px;overflow:hidden}.chips.split.ct .cgx{padding:0}.chips.split.ct .cgh{padding:5px 0 1px}.chips.split.ct .cgx button:first-child{border-top:0}
 /* 이번 달 쓸 돈 상자: '= ( 이번 달 쓸 돈 / 충전해 쓸 돈' 묶음, 두 칸(1em) 들여쓰기, 충전해 쓰는 계좌별 수식 세로 맞춤 */
 .avg{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:.3em;border-top:2px solid var(--line);color:var(--blu)}.avg>b{padding:2px 0;font-weight:700}.avg>svg{width:.5em;height:calc(100% - 6px);align-self:center;overflow:visible}#spBudget .avg .eln{border-top:0}.avg .eln:first-child{font-weight:700}
 #spBudget .eln.in2>span:first-child{padding-left:1em}
@@ -497,7 +497,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
       <div class="er"><input class="memo" id="catNew" placeholder="새 지출 유형 이름 (예: 커피)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="catAdd">추가</button></div>
       <p class="note" style="margin-top:6px">≡ 를 끌어 순서를 바꿉니다. 이름을 고치면 지난 기록도 함께 바뀌고, 지우면 그 기록은 기타로 옮겨집니다. 필수/줄일 수 있는 버튼으로 표에서 놓일 칸을 고릅니다.</p>
     </div>
-    <div class="lbe lbr"><span class="hbx"><span class="sub">결제 방법</span><button type="button" class="essb hb" data-hb="pm" aria-expanded="false">설명</button></span><button type="button" class="link" id="spPyBtn" aria-expanded="false">결제 방법 편집</button></div><div class="hp" data-hp="pm" hidden></div>
+    <div class="lbe lbr lbp"><span class="hbx"><span class="sub">결제 방법</span><button type="button" class="essb hb" data-hb="pm" aria-expanded="false">설명</button></span><button type="button" class="link" id="spPyBtn" aria-expanded="false">결제 방법 편집</button></div><div class="hp" data-hp="pm" hidden></div>
     <div id="spEdHost" class="edhost"></div>
     <select id="spPay" data-chips aria-label="결제 방법"></select>
     <div class="apb" id="spApB" hidden><span class="hbx"><span class="sub">연간 탭에 적을 곳</span><button type="button" class="essb hb" data-hb="ap" aria-expanded="false">설명</button></span><div class="hp" data-hp="ap" hidden></div><select class="memo" id="spAp" aria-label="연간 탭에 적을 곳"></select><p class="note" id="spApN"></p></div>
@@ -865,7 +865,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
     <div class="lbe lbr"><span class="hbx"><span class="sub">지출 유형</span><button type="button" class="essb hb" data-hb="cat.s" aria-expanded="false">설명</button></span><button type="button" class="link" id="edCatBtn" aria-expanded="false">지출 유형 편집</button></div><div class="hp" data-hp="cat.s" hidden></div>
     <div id="edCatHost" class="edhost"></div>
     <select class="memo" id="edCat" data-chips aria-label="지출 유형"></select>
-    <div class="lbe lbr"><span class="hbx"><span class="sub">결제 방법</span><button type="button" class="essb hb" data-hb="pm.s" aria-expanded="false">설명</button></span><button type="button" class="link" id="edPyBtn" aria-expanded="false">결제 방법 편집</button></div><div class="hp" data-hp="pm.s" hidden></div>
+    <div class="lbe lbr lbp"><span class="hbx"><span class="sub">결제 방법</span><button type="button" class="essb hb" data-hb="pm.s" aria-expanded="false">설명</button></span><button type="button" class="link" id="edPyBtn" aria-expanded="false">결제 방법 편집</button></div><div class="hp" data-hp="pm.s" hidden></div>
     <div id="edEdHost" class="edhost"></div>
     <select class="memo" id="edPay" data-chips aria-label="결제 방법"></select>
     <div class="apb" id="edApB" hidden><span class="hbx"><span class="sub">연간 탭에 적을 곳</span><button type="button" class="essb hb" data-hb="ap.s" aria-expanded="false">설명</button></span><div class="hp" data-hp="ap.s" hidden></div><select class="memo" id="edAp" aria-label="연간 탭에 적을 곳"></select><p class="note" id="edApN"></p></div>
@@ -3631,7 +3631,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-189';
+const VER='12.20-190';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
