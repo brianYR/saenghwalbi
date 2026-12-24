@@ -274,7 +274,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 /* 이번 달 쓸 돈 상자: '= ( 이번 달 쓸 돈 / 충전해 쓸 돈' 묶음, 두 칸(1em) 들여쓰기, 충전해 쓰는 계좌별 수식 세로 맞춤 */
 .avg{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:.3em;border-top:2px solid var(--line);color:var(--blu)}.avg>b{padding:2px 0;font-weight:700}.avg>svg{width:.5em;height:calc(100% - 6px);align-self:center;overflow:visible}#spBudget .avg .eln{border-top:0}.avg .eln:first-child{font-weight:700}
 #spBudget .eln.in2>span:first-child{padding-left:1em}
-.chg{--cf:12.5px;--cg:.6em;display:grid;grid-template-columns:minmax(0,max-content) max-content minmax(max-content,1fr);column-gap:var(--cg);align-items:baseline;font-size:var(--cf);line-height:1.6;color:var(--mut);padding-left:8px;white-space:nowrap}.chg>.num{text-align:right}.chg>.cgn{overflow:hidden;text-overflow:ellipsis}.chg small{font-size:.92em;font-variant-numeric:tabular-nums}.chg.ms{width:max-content;grid-template-columns:repeat(3,max-content)}
+.chg{--cf:13.5px;--cs:12.5px;--cg:.6em;display:grid;grid-template-columns:minmax(0,max-content) max-content minmax(max-content,1fr);column-gap:var(--cg);align-items:baseline;font-size:var(--cf);line-height:20px;color:var(--mut);padding-left:8px;white-space:nowrap}.chg>.num{text-align:right}.chg>.cgn{overflow:hidden;text-overflow:ellipsis}.chg small{font-size:var(--cs);line-height:1;font-variant-numeric:tabular-nums}.chg.ms{width:max-content;grid-template-columns:repeat(3,max-content)}
 .plk[hidden]{display:none}.edh{align-items:center}.edh h3{flex:1;min-width:2.2em;word-break:keep-all;overflow-wrap:anywhere}.edh .sw2{flex:0 99999 124px;min-width:92px}.edh .sw2 button{padding:0 4px}
 #spList{user-select:none;-webkit-user-select:none}#spList .li{-webkit-touch-callout:none}#spList .li.drag{background:var(--s2);border-radius:12px;box-shadow:0 8px 24px var(--shade);position:relative;z-index:2;opacity:1;will-change:transform}.lbe .sub{margin:0!important}.lbe .link{min-height:36px}:is(.f,.sbox) :is(.lbe,.lbe+.hp)+select+.chips.sc{margin-top:0}
 .dayamt{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:0 12px}.note.tip{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:var(--s2);line-height:1.5}.edhost .note.tip{background:var(--s1)}
@@ -2394,12 +2394,13 @@ function availNow(){const C=CP(),PF=fxOcc(C),AN_=kindEnv('annual'),inc=incTotal(
  /* cy = 지난 기간 마감에서 넘어온 돈(빼는 돈이면 음수). 넘어온 돈이 있으면 쓸 돈과 두 잔액의 합에 그만큼 더해짐 */
  const cy=carry(),fa=inc-fx-ch-af-sv+cy+((clO(C)||{}).z||0),vr=vs-vc;
  return{inc,fx,vs,fv,cy,mv:pMv(),CH:CN,ch,cov,keep:ch-cov,left:inc-fx-vs+cy,af,sv,SV,cf:CN.reduce((s,c)=>s+c.f,0),fa,vc,vr,la:fa-vr,lc:ch-vc}}
-/* 충전해 쓰는 계좌별 수식은 늘 한 줄: 먼저 칸 사이 여백을 줄이고, 그래도 넘치면 글자를 함께 줄임(9px까지). 더 길면 계좌 이름 끝만 …로 줄임 */
+/* 충전해 쓰는 계좌별 수식은 늘 한 줄: 계좌 이름과 금액은 윗줄과 같은 13.5px가 기준(사용자 지정, 12.20-212).
+   넘치면 칸 사이 여백 → 가운데 수식(10px까지) → 이름과 금액(11.5px까지) → 수식 → 이름과 금액(9px까지) 순으로 줄임. 더 길면 계좌 이름 끝만 …로 줄임 */
 function fitChg(){const g=document.querySelector('#spBudget .chg'),W=g&&g.parentNode.clientWidth;if(!W)return;
- const set=(f,c)=>{g.style.setProperty('--cf',f+'px');g.style.setProperty('--cg',c+'em')},ok=()=>g.offsetWidth<=W;
- g.classList.add('ms');let f=12.5,c=.6;set(f,c);
- while(!ok()&&c>.35)set(f,c=+(c-.05).toFixed(2));
- while(!ok()&&f>9)set(f=+(f-.25).toFixed(2),c);
+ let f=13.5,m=12.5,c=.6;const set=()=>{g.style.setProperty('--cf',f+'px');g.style.setProperty('--cs',m+'px');g.style.setProperty('--cg',c+'em')},ok=()=>g.offsetWidth<=W;
+ g.classList.add('ms');set();
+ while(!ok()&&c>.35){c=+(c-.05).toFixed(2);set()}
+ for(const [fm,mm] of [[13.5,10],[11.5,10],[11.5,8.25],[9,8.25]])while(!ok()&&(f>fm||m>mm)){if(m>mm)m-=.25;else f-=.25;set()}
  g.classList.remove('ms')}
 if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(fitChg)).observe($('spBudget'));
 /* 화면 크기를 키웠을 때 칸보다 긴 글자(빠른 금액 단추, 연간 계획 금액, 수입이 간 곳)는 칸에 맞게 조금 줄임 */
@@ -3788,7 +3789,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-211';
+const VER='12.20-212';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
