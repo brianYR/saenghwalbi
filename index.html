@@ -463,13 +463,13 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 @media(prefers-reduced-motion:reduce){:is(.tut,.tuc) *,:is(.tut,.tuc) ::before,:is(.tut,.tuc) ::after{animation:none!important;transition:none!important}.tufl{display:none}}
 /* 작은 휴대폰에서 글자를 크게 하면 연간 탭의 '이번 달' 줄 금액 둘이 겹치던 것 */
 #v-annual summary .io{min-width:min-content}#v-annual summary .sub{flex:none}
-/* ── 고르는 버튼의 빈 쪽 (12.20-191) ── 둘(또는 몇 개) 중 하나를 고르는 버튼에서 고른 쪽·권하는 쪽은 진한 색, 나머지는 모두 연보라(--alt)로 채움. 이미 한 것·켠 것은 연한 초록, 바로 누를 것은 연한 빨강. '최신 버전 받기'만 다른 색 계열(연한 초록, 사용자 지정). 지출 유형·결제 방법 표도 같음. '설명' 버튼은 아주 연한 보라(--hb, 사용자 지정, 12.20-192) */
-:root{--alt:#46356a;--altl:#6f5a9c;--altk:#efe8ff;--hb:#35244c;--hbl:#5d4a78;--rsf:#4d2438;--tlf:#1c4440}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--alt:#ece7fa;--altl:#c5b9e8;--altk:#3d2f70;--hb:#f8f4ff;--hbl:#d9cdf0;--rsf:#fdeaef;--tlf:#e0f3f0}}:root[data-mode=light]{--alt:#ece7fa;--altl:#c5b9e8;--altk:#3d2f70;--hb:#f8f4ff;--hbl:#d9cdf0;--rsf:#fdeaef;--tlf:#e0f3f0}
+/* ── 고르는 버튼의 빈 쪽 (12.20-191) ── 둘(또는 몇 개) 중 하나를 고르는 버튼에서 고른 쪽·권하는 쪽은 진한 색, 나머지는 모두 연보라(--alt)로 채움. 이미 한 것·켠 것은 연한 초록, 바로 누를 것은 연한 빨강. '최신 버전 받기'만 다른 색 계열(연한 초록, 사용자 지정). 지출 유형·결제 방법 표도 같음. '설명' 버튼은 연한 파랑(--hb, 사용자 지정, 12.20-194) */
+:root{--alt:#46356a;--altl:#6f5a9c;--altk:#efe8ff;--hb:#1d3350;--hbl:#3d6391;--hbk:#cfe3ff;--rsf:#4d2438;--tlf:#1c4440}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--alt:#ece7fa;--altl:#c5b9e8;--altk:#3d2f70;--hb:#e6f1ff;--hbl:#b3d0f5;--hbk:#1b4a8a;--rsf:#fdeaef;--tlf:#e0f3f0}}:root[data-mode=light]{--alt:#ece7fa;--altl:#c5b9e8;--altk:#3d2f70;--hb:#e6f1ff;--hbl:#b3d0f5;--hbk:#1b4a8a;--rsf:#fdeaef;--tlf:#e0f3f0}
 .ghost,.bfb .ghost,.link.wd,.tuo2 .link,.tuf button:not(:last-child),.tuf button.soft:last-child,.mvn .link{border:1px solid var(--altl);background:var(--alt);color:var(--altk)}
 .link.wd{min-height:40px;border-radius:12px;font-weight:600}:is(#popB,#crBox) .link.wd{min-height:40px;margin-top:8px}
 .tuo2 .link{padding:0 14px;border-radius:12px;text-decoration:none}.mvn .link{padding:0 10px;border-radius:8px;font-weight:600}
 .essb:not(.hb){border-color:var(--altl);background:var(--alt);color:var(--altk)}
-.essb.hb{border-color:var(--hbl);background:var(--hb);color:var(--altk)}.essb.hb[aria-expanded=true]{border-color:var(--rose);color:var(--rose)}
+.essb.hb{border-color:var(--hbl);background:var(--hb);color:var(--hbk)}#incGo{border-color:var(--altl);background:var(--alt);color:var(--altk)}.essb.hb[aria-expanded=true]{border-color:var(--rose);color:var(--rose)}
 .essb.y,#annNeed .essb,.mvr .essb,.essb:not(.anr,.hb)[aria-pressed=true]{border-color:var(--rose);background:var(--rsf);color:var(--rose)}
 .essb.aki,.essb.anr[aria-pressed=true],.mvr .essb[aria-pressed=true]{border-color:var(--teal);background:var(--tlf);color:var(--teal)}
 .seg{gap:4px}.sw2:not(.hvs){gap:2px}.seg button,.sw2:not(.hvs) button{background:var(--alt);color:var(--altk)}.sw2:not(.hvs) button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.sw2:not(.hvs) [data-sm=fill][aria-pressed=true]{background:var(--teal);color:var(--bg)}
@@ -3718,7 +3718,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-193';
+const VER='12.20-194';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
