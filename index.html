@@ -217,7 +217,7 @@ main,.sbox,.toast{zoom:var(--z,1)}
 .ai{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:15px;padding:7px 0;text-align:left}
 details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .row.tag>span:last-child{white-space:nowrap;flex:none}
-.cleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}.cleg span{display:flex;align-items:center;gap:5px}.cleg.one{flex-wrap:nowrap;white-space:nowrap;margin-top:0}.cdet .cbal{margin-left:auto}.cend{text-align:right;font-size:13px;color:var(--mut);margin-top:4px}.cend b{color:var(--ink)}.cleg b{width:9px;height:9px;border-radius:2px}.cleg b.ln{width:14px;height:3px;border-radius:2px;background:var(--ink)}
+.cleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}.cleg span{display:flex;align-items:center;gap:5px}.cleg.one{flex-wrap:nowrap;white-space:nowrap;margin-top:0}.cdet .cbal{margin-left:auto}.cend{text-align:right;font-size:13px;color:var(--mut);margin-top:4px}.cend b{color:var(--ink)}/* 잔액이 가장 적은 때(12.20-192): 이름은 왼쪽, 때와 금액은 오른쪽, 아랫줄에 결과. 폭이 모자라면 때와 금액이 통째로 아랫줄 오른쪽으로 */.clow{border-top:1px solid var(--line);margin-top:10px;padding-top:9px;font-size:13px;color:var(--mut)}.clow p{margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px}.clow p span{white-space:nowrap}.clow p span+span{margin-left:auto}.clow b{color:var(--ink);margin-left:4px}.clow p+p{margin-top:4px;color:var(--teal);font-weight:600}.cleg b{width:9px;height:9px;border-radius:2px}.cleg b.ln{width:14px;height:3px;border-radius:2px;background:var(--ink)}
 .ach{width:100%;height:auto;display:block;margin-top:6px;touch-action:manipulation}.ach text{font-size:13px;fill:var(--mut);font-family:inherit}.ach text.ax{font-size:13px;fill:var(--mut)}.ach text.bv{font-size:9px;fill:var(--ink)}.ach text.ng{fill:var(--rose)}
 .ach .hit{fill:transparent;cursor:pointer}.ach .sel{fill:var(--s2)}
 .cdet{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;margin-top:4px;min-height:20px}
@@ -668,7 +668,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
     <svg class="ach" id="chart" viewBox="0 0 340 252" role="img" aria-label="달마다 연간목돈계좌 수입, 지출, 월말 잔액 그래프"></svg>
     <div class="cdet" id="chartDet"></div>
     <div class="cend"><span id="aEndL">연말 예상</span> <b class="num" id="aEnd"></b></div>
-    <p class="note" id="annOk" style="margin:6px 0 0" hidden></p>
+    <div class="clow" id="annOk" hidden></div>
   </div>
   <h3>월별 수입·지출<button type="button" class="essb hb" data-hb="mon" aria-expanded="false">설명</button></h3>
   <div class="hp" data-hp="mon" hidden></div>
@@ -1873,7 +1873,7 @@ const annMore=(B=proj().bal)=>{const m=B.indexOf(Math.min(...B));return B.reduce
 const annMv=()=>{const e=kindEnv('annual');return e&&S.fixed.find(x=>envOf(x)===e.id&&isTr(x)&&!(x.ev>1)&&!x.w&&x.a>0)};
 function annNeed(B){const on=!!kindEnv('annual')&&A().length>0,r=annMore(B),R=RM[r.n?B.findIndex(b=>b<0):r.i],m=(R.y===Y?'':'내년 ')+R.m+'월 말';$('annNeed').hidden=!on||!r.n;$('annOk').hidden=!on||r.n>0;
  $('annNeed').innerHTML=r.n?`<p><b class="ink">${m}에 잔액이 모자랍니다.</b><br>다음 달부터 매달 <b class="ink">${won(r.n)}</b>씩 더 모으면 됩니다.</p><button type="button" class="essb y" id="annNeedGo">${annMv()?'모으는 돈 늘리기':'매달 모으기'}</button>`:'';
- $('annOk').textContent=r.n?'':`잔액이 가장 적은 때는 ${m}(${won(r.b)})입니다. 지금처럼 모으면 모자라지 않습니다.`}
+ $('annOk').innerHTML=r.n?'':`<p><span>잔액이 가장 적은 때</span><span>${m}<b class="num">${won(r.b)}</b></span></p><p>지금처럼 모으면 모자라지 않습니다</p>`}
 /* 고정지출 탭으로 가서 고칠 금액을 미리 넣어 둠. 저장은 사용자가 누름 */
 $('annNeed').addEventListener('click',e=>{if(e.target.id!=='annNeedGo')return;const r=annMore(),x=annMv(),E=kindEnv('annual');if(!r.n||!E)return;location.hash='#fixed';
  setTimeout(()=>{if(x){openFs(x.id);$('fsAmt').value=(x.a+r.n).toLocaleString('ko-KR');syncChips();toast(`금액을 ${won(x.a)}에서 ${won(x.a+r.n)}으로 바꿔 두었습니다. '저장'을 누르면 반영됩니다`);return}
@@ -3644,7 +3644,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-191';
+const VER='12.20-192';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
