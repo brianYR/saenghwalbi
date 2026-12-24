@@ -676,7 +676,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 <section id="v-set" hidden>
   <div class="tth"><span class="hbx"><h2>시스템</h2><button type="button" class="essb hb" data-hb="sys" aria-expanded="false">설명</button></span></div>
   <div class="hp" data-hp="sys" hidden></div>
-  <details class="rst"><summary><span class="m" style="width:auto">처음 사용 시 반드시 초기화<br><small>이미 쓰고 계시면 누르지 마세요</small></span><button type="button" class="essb hb" data-hb="rst" aria-expanded="false">설명</button></summary><div class="rsti">
+  <details class="rst"><summary><span class="m" style="width:auto">처음 사용 시 반드시 초기화 클릭!<br><small>이미 쓰고 계시면 누르지 마세요</small></span><button type="button" class="essb hb" data-hb="rst" aria-expanded="false">설명</button></summary><div class="rsti">
     <div class="hp" data-hp="rst" hidden></div>
     <p class="sub" style="margin:0"><b class="ink">해당 월만이 아니라 입력한 모든 달이 초기화됩니다.</b> 버튼은 한 번 더 눌러야 실행됩니다. 바꾸기 전 기록은 이 휴대폰에 30일 동안 남아 있어 '기록 저장과 되살리기'에서 되돌릴 수 있습니다.</p>
     <ul class="rsl">
@@ -3631,7 +3631,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-190';
+const VER='12.20-191';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4144,10 +4144,10 @@ Object.assign(HX,{
    tap('edit',()=>{const e=qs('#edit .annd [data-nadd]');return e&&e.closest('.er')},'이름과 금액을 적고 추가합니다',"제가 <b>'여름휴가'</b>를 적었습니다. <b>'추가'</b>를 눌러 보세요.",{ok:'[data-nadd]',el2:()=>qs('#edit .annd [data-nn]').closest('.er'),pre(){typeIn(qs('#edit .annd [data-nn]'),'여름휴가');setTimeout(()=>TUT&&typeIn(qs('#edit .annd [data-na]'),'500000'),450)},til:()=>A().some(x=>x.n==='여름휴가')}),
    look('edit',()=>{const x=A().find(x=>x.n==='여름휴가');return x&&qs(`#edit .annd .epair[data-r="${CSS.escape(x.id)}"]`)},'해마다 8월에 나가는 돈이 되었습니다','연간 탭의 12개월 계획에도 바로 들어갑니다.')]},
  /* ── 시스템 탭 ── */
- sys:{h:'시스템 탭',d:`<p>기록을 지키고, 쓰는 법을 보고, 화면을 내 눈에 맞추는 곳입니다.</p><ul><li><b>처음 사용 시 반드시 초기화</b>: 처음 들어 있는 예시 금액을 비우고 내 금액으로 시작합니다.</li><li><b>기록 저장과 되살리기</b>: 휴대폰을 바꾸거나 앱을 지울 때 필요합니다.</li><li><b>따라 하며 배우기, 사용 설명서</b>: 쓰는 법을 눌러 보고 읽어 봅니다.</li><li><b>화면 크기, 배경색</b>: 글자 크기와 바탕색을 바꿉니다.</li></ul>`},
- rst:{h:'처음 사용 시 반드시 초기화',g:'set',n:'예시 금액 비우고 시작하기',s:'처음 쓰실 때 한 번만 합니다',i:'trash',
+ sys:{h:'시스템 탭',d:`<p>기록을 지키고, 쓰는 법을 보고, 화면을 내 눈에 맞추는 곳입니다.</p><ul><li><b>처음 사용 시 반드시 초기화 클릭!</b>: 처음 들어 있는 예시 금액을 비우고 내 금액으로 시작합니다.</li><li><b>기록 저장과 되살리기</b>: 휴대폰을 바꾸거나 앱을 지울 때 필요합니다.</li><li><b>따라 하며 배우기, 사용 설명서</b>: 쓰는 법을 눌러 보고 읽어 봅니다.</li><li><b>화면 크기, 배경색</b>: 글자 크기와 바탕색을 바꿉니다.</li></ul>`},
+ rst:{h:'처음 사용 시 반드시 초기화 클릭!',g:'set',n:'예시 금액 비우고 시작하기',s:'처음 쓰실 때 한 번만 합니다',i:'trash',
   d:`<p>처음에는 보기로 넣은 <b>예시 금액</b>이 들어 있습니다. 먼저 비워야 내 돈만 셉니다.</p><ul><li>내 항목을 하나씩 새로 넣으시려면 '모두 지우고 새로 시작하기'를 누릅니다.</li><li>예시 항목의 이름은 두고 금액만 바꾸시려면 '예시 금액 모두 0원으로 비우기'를 누릅니다.</li><li>'따라 하며 시작하기'를 끝내셨으면 이미 비워져 있으니 누르지 않으셔도 됩니다.</li><li>이미 쓰고 계시면 누르지 마세요. 넣어 둔 금액이 지워집니다.</li></ul>`,
-  t:()=>[tap('set','#v-set .rst summary',`${qE('처음 사용 시 반드시 초기화',eul)} 눌러 보세요`,'버튼 세 개가 나옵니다.',{f:'.m',pre(){qs('#v-set .rst').open=false},til:()=>qs('#v-set .rst').open}),
+  t:()=>[tap('set','#v-set .rst summary',`<b>'처음 사용 시 반드시 초기화 클릭!'</b>을 눌러 보세요`,'버튼 세 개가 나옵니다.',{f:'.m',pre(){qs('#v-set .rst').open=false},til:()=>qs('#v-set .rst').open}),
    look('set','#v-set .rst .rsl','버튼마다 지우는 것이 다릅니다','내 항목을 새로 넣으려면 첫째 버튼, 예시 이름은 두고 금액만 비우려면 둘째 버튼을 누릅니다.'),
    tap('set','#freshAll',`${qE('모두 지우고 새로 시작하기',eul)} 눌러 보세요`,'연습이라 내 기록은 지워지지 않습니다.',{til:()=>$('freshAll').textContent.startsWith('한 번 더')}),
    tap('set','#freshAll','한 번 더 누르면 지워집니다','잘못 눌렀을 때는 3초만 기다리시면 처음 글로 돌아갑니다.',{til:()=>!S.fixed.length}),
