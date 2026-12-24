@@ -293,6 +293,8 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .mtr{position:relative;margin-top:10px}.mtr .bar{height:8px;border-radius:4px;margin:0;background:var(--s2);background:color-mix(in srgb,var(--pale) 26%,transparent)}.mtr .bar i{border-radius:4px;background:var(--pale)}.mtr.ov .bar i{background:var(--rose)}.mtr>b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
 .mtl{position:relative;display:flex;font-size:12px;line-height:16px;margin-top:4px;color:var(--mut)}.mtl em{position:absolute;transform:translateX(-50%);font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap}.mtl.r span{margin-left:auto}
 .hbg{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2px 10px}#spPer{margin:0 0 1px auto;text-align:right;font-size:12.5px;line-height:1.35;color:var(--mut)}#spPer b{display:block;font-size:14px;color:var(--ink)}#spPer:empty{display:none}.mtn{margin:4px 0 6px;font-size:13px;line-height:1.45}.mtn[hidden]{display:none}
+/* 탭 제목 옆 물음표(궁금한 것 물어보기). 지출 탭은 제목 줄에 자리가 없으면 맨 위 상자로 옮김 */
+.qbt{position:relative;flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:var(--rose)}.qbt[hidden]{display:none}.qbt::after{content:"";position:absolute;inset:-6px}.qbt svg{width:20px;height:20px}main>section>.qbt{float:right;margin:0 0 0 10px}.hrow .qbt{align-self:center;width:26px;height:26px;margin:0 auto 0 -2px}.hrow .qbt svg{width:16px;height:16px}
 /* 지출 탭의 세 화면(12.20-175): 제목 오른쪽의 적기·달력·유형별(.hvs). 자리가 모자라면 제목 아랫줄로 내려감 */
 .tth{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 10px;margin:4px 0 10px}.tth h2{margin:0;flex:none}.tth h2.pn{font-size:18px}
 .hvs{grid-template-columns:repeat(3,auto);margin:-5px 0 -5px auto}.hvs button{position:relative;padding:0 13px;white-space:nowrap}.hvs button::after{content:"";position:absolute;inset:-7px 0}#hvNav{margin:8px 0}#hvNav h3{text-align:center;text-wrap:balance}#selAll{flex:none;white-space:nowrap}#hvNav[hidden]{display:none}
@@ -670,6 +672,12 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
       <button type="button" class="ghost" id="cpUrl">앱 주소 복사</button>
     </details>
   </div>
+  <h3>궁금한 것 물어보기</h3>
+  <div class="card">
+    <p class="sub" style="margin:0 0 4px">쓰시다가 모르는 것을 적으시면 바로 답해 드립니다. 이번 달 커피값 같은 내 기록도 물어보실 수 있습니다. 탭 제목 옆의 물음표를 누르셔도 됩니다.</p>
+    <button type="button" class="go" id="hqAsk">물어보기</button>
+    <button type="button" class="ghost" id="hqFaq">자주 묻는 질문 보기</button>
+  </div>
   <h3 id="tuH">따라 하며 배우기</h3>
   <div class="card">
     <p class="sub" id="tuSub" style="margin:0 0 4px"></p>
@@ -894,6 +902,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
     <div class="tuf" id="coF"><button type="button" id="tuB2" hidden></button><button type="button" id="tuG2">다음</button></div>
   </div></div>
 </div>
+<div class="fq" id="help" role="dialog" aria-modal="true" aria-labelledby="fqT" hidden></div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button type="button" id="toastU" hidden>되돌리기</button></div>
 </div>
 
@@ -3589,11 +3598,11 @@ if(AND){
   if(now==='home')return;e.preventDefault();
   if(v==='home'){if(dep>0)history.go(-dep);else location.replace('#home');return}
   history.replaceState({d:dep},'','#'+v);route()});
- const SH=['sheet','fxSheet','intro','ask','pop','tut','coach'].map($),shOn=()=>SH.some(x=>!x.hidden),open=()=>shOn()||hv!=='w';
+ const SH=['sheet','fxSheet','intro','ask','pop','tut','coach','help'].map($),shOn=()=>SH.some(x=>!x.hidden),open=()=>shOn()||hv!=='w';
  /* 창을 닫으면 창 때문에 넣은 칸을 한 번만 뺌. 빠지는 동안(bk) 또 부르면 두 칸이 빠져 앱까지 닫힐 수 있어 막음(12.20-168). 그 사이 다른 창이 열렸으면 칸을 다시 넣음 */
  let bk=0;const shIn=()=>history.pushState({d:dep,sh:1},'');
  new MutationObserver(()=>{if(bk)return;if(open()){if(!st().sh)shIn()}else if(st().sh){bk=setTimeout(()=>{bk=0},1000);history.back()}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
- addEventListener('popstate',()=>{const me=bk;clearTimeout(bk);bk=0;if(st().sh)return;if(me){if(open())shIn();return}if(tuPop()){shIn();return}if(!$('pop').hidden&&!($('sheet').hidden&&$('fxSheet').hidden)){closePop();shIn();return}const w=shOn();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs();closeIntro();closeAsk();closePop();if(hv!=='w'){if(w)shIn();else homeGo('w')}})}
+ addEventListener('popstate',()=>{const me=bk;clearTimeout(bk);bk=0;if(st().sh)return;if(me){if(open())shIn();return}if(!$('help').hidden){FQ.pop();if(open())shIn();return}if(tuPop()){shIn();return}if(!$('pop').hidden&&!($('sheet').hidden&&$('fxSheet').hidden)){closePop();shIn();return}const w=shOn();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs();closeIntro();closeAsk();closePop();if(hv!=='w'){if(w)shIn();else homeGo('w')}})}
 /* ── 처음 안내 창 ── 설치 전(브라우저)에는 설치 방법, 설치한 앱에서는 따라 하기 버튼을 보여 줌. 컴퓨터에서는 따라 하기만.
    카카오톡 안에서 열렸으면 설치가 안 되므로 휴대폰의 기본 브라우저로 자동으로 넘기고(goOut), 안 넘어가면 여는 방법을 보여 줌 */
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,
@@ -3897,6 +3906,18 @@ addEventListener('pageshow',wake);
 /* 켜 둔 채 자정을 넘긴 경우. 적는 중이면 다음 번에 */
 setInterval(()=>{const a=document.activeElement;if(!sorting&&!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)))wake()},30000);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+/* ── 궁금한 것 물어보기 ── 묻고 답하는 화면(#help)과 자주 묻는 질문은 faq.js에 있음. 처음 누를 때 불러오고, 기록과 계산 함수(fqB)만 넘겨주므로 답에 나오는 숫자는 늘 화면과 같음.
+   ★ 화면의 말이나 기능을 바꾸면 faq.js의 답도 함께 고칠 것. 다른 곳에서 열 때는 fqOpen({q:'물을 말'}), fqOpen({id:'질문 이름표'}), fqOpen({c:'분야'}) */
+let FQ=null,fqP=null;
+const fqB=()=>({get S(){return S},get hv(){return hv},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,balHas,balNow,annNow,proj,lkAll,lkWhen,mvDue,mvOn,planP,NT,cmpPrev,clAsk,clN,TIC,CHR,homeGo,crSet,tuOpen,
+ see(d){homeGo('c');goP(+d.slice(0,4),+d.slice(5,7),+d.slice(8));dsel=dkS(d);spendView()}});
+const fqLoad=()=>fqP||(fqP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='faq.js?v='+VER;s.onload=()=>{try{ok(FQ=fqMake(fqB()))}catch(e){no(e)}};s.onerror=no;document.head.append(s)}).catch(e=>{fqP=null;throw e}));
+const fqOpen=(o={})=>{const w=FQ?0:setTimeout(()=>toast('읽어 오는 중입니다'),600);return fqLoad().then(q=>{clearTimeout(w);toastOff();q.open(o)},()=>{clearTimeout(w);toast('읽어 오지 못했습니다. 인터넷에 연결한 뒤 다시 눌러 주세요')})};
+$('hqAsk').addEventListener('click',()=>fqOpen());$('hqFaq').addEventListener('click',()=>fqOpen({v:'faq'}));
+{const mk=()=>{const b=document.createElement('button');b.type='button';b.className='qbt';b.setAttribute('aria-label','궁금한 것 물어보기');b.innerHTML=ic('<path d="M4 3.8h16v12.7h-8L7.5 20.5v-4H4z"/><path d="M9.9 8.2a2.1 2.1 0 1 1 3.2 1.8c-.7.4-1.1.8-1.1 1.5M12 13.7h.01"/>').replace('<svg ','<svg aria-hidden="true" ');b.addEventListener('click',()=>fqOpen());return b},T=document.querySelector('#v-home .tth'),A=mk(),Z=mk();
+ document.querySelectorAll('main>section>h2').forEach(h=>h.before(mk()));$('stNav').append(mk());$('spTitle').after(A);$('spLbl').after(Z);Z.hidden=true;
+ /* 지출 탭: 제목 줄에 넣어서 적기·달력·유형별이 아랫줄로 밀리면 맨 위 상자로 */
+ const wr=()=>$('hvSw').offsetTop>$('spTitle').offsetTop+$('spTitle').offsetHeight,fit=()=>{if(!T.offsetWidth)return;A.hidden=true;const w=wr();A.hidden=false;A.hidden=wr()!==w;Z.hidden=!A.hidden};if(window.ResizeObserver){const o=new ResizeObserver(fit);o.observe(T);o.observe($('spTitle'))}fit()}
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));</script>
