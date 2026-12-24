@@ -522,9 +522,9 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 .card.demo{border:0;background:color-mix(in srgb,#ffc93c 13%,var(--s1))}.gf{border:0;background:var(--s2);border-radius:18px}.gb{border-color:transparent;background:color-mix(in srgb,var(--c) 14%,var(--s1))}.hero .hp .tryb{background:var(--s2)}
 .dcal>button{border-radius:12px}.anr2{border:0;background:var(--s2);border-radius:13px}
 .link,.hq,.fslinks .link{color:var(--altk)}.link[aria-expanded]{text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
-/* 노란 글 버튼(사용자 지정, 12.20-227): 수입 항목 추가·항목 편집, 지출 유형 편집, 결제 방법 편집, 이미 들어 있는 ○월 항목, 실제 잔액과 맞추기. 흰바탕은 읽히도록 조금 진한 노랑 */
-:root{--yel:#ffd54a}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--yel:#b88700}}:root[data-mode=light]{--yel:#b88700}
-.link:is(#incAddBtn,#incEdBtn,#catEditBtn,#ftEditBtn,#edCatBtn,#fsFtBtn,#spPyBtn,#pyEditBtn,#edPyBtn,#fsPyBtn,#annPreBtn,#annFixBtn,#lkX,[data-bfo]){color:var(--yel)}
+/* 주황 글 버튼(사용자 지정, 12.20-228. 227의 노랑은 잘 안 보여 바꿈): 수입 항목 추가·항목 편집, 지출 유형 편집, 결제 방법 편집, 이미 들어 있는 ○월 항목, 실제 잔액과 맞추기. 흰바탕은 읽히도록 조금 진한 주황 */
+:root{--org:#ffa24d}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--org:#c74a00}}:root[data-mode=light]{--org:#c74a00}
+.link:is(#incAddBtn,#incEdBtn,#catEditBtn,#ftEditBtn,#edCatBtn,#fsFtBtn,#spPyBtn,#pyEditBtn,#edPyBtn,#fsPyBtn,#annPreBtn,#annFixBtn,#lkX,[data-bfo]){color:var(--org)}
 /* 아래 탭 메뉴: 줄 대신 옅은 그림자, 보고 있는 탭은 그림에 연한 바탕 */
 nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -6px 20px #1c275a0a}nav a{gap:1px;padding:6px 0 8px;font-weight:600}nav a svg{box-sizing:content-box;padding:3px 13px;border-radius:14px;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{font-weight:700}nav a[aria-current] svg{background:var(--rsf)}
 .sbox{border-radius:28px 28px 0 0}:is(#intro,#ask) .sbox{border-radius:26px}.sheet{background:#17142b80}.toast{border-radius:16px;box-shadow:0 8px 24px var(--shade)}
@@ -3807,7 +3807,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-227';
+const VER='12.20-228';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
