@@ -3732,7 +3732,7 @@ let STAY=0;
 /* 앱을 새로 켜면 늘 지출 탭부터: 아이폰이 마지막 주소(#탭)를 되살려 열어도 지출 탭으로 바꿈. '최신 버전 받기'로 다시 열 때만 시스템 탭에 머묾 */
 {let t='home';try{if(sessionStorage.getItem('sb-stay')){t='set';STAY=1;sessionStorage.removeItem('sb-stay')}}catch(_){}
  if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
-/* ── 마지막에 보던 모습 (12.20-211) ── 접고 편 것과 고른 보기를 sb-view에 적어 두었다가 다시 켤 때 그대로 되살림. 기준: 앱을 켠 채 탭을 오갈 때 남아 있는 것은 다시 켜도 남음.
+/* ── 마지막에 보던 모습 (12.20-212) ── 접고 편 것과 고른 보기를 sb-view에 적어 두었다가 다시 켤 때 그대로 되살림. 기준: 앱을 켠 채 탭을 오갈 때 남아 있는 것은 다시 켜도 남음.
    일부러 안 적는 것: 지출 탭의 화면(늘 적기)과 지출·채움, 적다 만 금액, 열린 창, 지난 달 보기·찾기·고른 날짜(탭을 옮기면 풀리는 것), 다시 접는 버튼이 없는 '나머지 보기'(lsAll).
    고른 달(ey·em, am, chartSel, trSel, openM)은 이번 달과 이번 기간이 적을 때와 같을 때만 되살림(새 달에 지난달 칸을 고치는 일이 없게).
    여기서는 변수만 넣고, 화면에만 있는 것(details, 설명란, 편집 칸)은 맨 아래(vwKeep 옆)에서 엶. 보기 상태를 담는 새 변수를 만들면 vwNow와 여기, plTake·plZero에도 넣을 것 */
@@ -3797,7 +3797,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-211';
+const VER='12.20-212';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
