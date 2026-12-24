@@ -885,7 +885,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 기록은 지출 탭의 '달력' 화면 목록에 있습니다. 방금 적은 것은 맨 위 상자 아래의 금색 줄을 누르시면 됩니다.
 > go=c les=2 re=w-del,w-just
 ? w-del|적은 기록을 지우려면 어떻게 하나요?
-~ 지출 삭제|기록 지우기|잘못 적은 거 없애기|기록 삭제하는 법|지출 취소|적은 거 빼기|지출 지우기|잘못 적은 지출 삭제|기록 하나 지우기|적은 거 지우는 법|필요 없는 기록 지우기|잘못 넣은 기록 지우기|똑같은 거 두 개 들어가서 하나 지우고 싶어요|이 기록 아예 빼 버리고 싶어요|잘못 들어간 거 없애 줘|적은 걸 지우려면 어디 눌러요|환불돼서 기록 지우려고요|안 쓴 건데 적혀서 지우고 싶어요|아까 넣은 거 없애고 싶어요|이거 빼 주세요 잘못 넣었어요|잘못 넣은 지출 삭제하고 싶어|똑같은거 두개 들어가서 하나 지우고싶은데요|환불돼서 그 기록 아예 빼버리고 싶은데
+~ 지출 삭제|기록 지우기|잘못 적은 거 없애기|기록 삭제하는 법|지출 취소|적은 거 빼기|지출 지우기|잘못 적은 지출 삭제|기록 하나 지우기|적은 거 지우는 법|필요 없는 기록 지우기|잘못 넣은 기록 지우기|똑같은 거 두 개 들어가서 하나 지우고 싶어요|이 기록 아예 빼 버리고 싶어요|잘못 들어간 거 없애 줘|적은 걸 지우려면 어디 눌러요|환불돼서 기록 지우려고요|안 쓴 건데 적혀서 지우고 싶어요|아까 넣은 거 없애고 싶어요|이거 빼 주세요 잘못 넣었어요|기록 어떻게 지워|기록은 어떻게 지워요|기록 하나 지우고 싶어|적은 기록 삭제하기|기록 삭제 어떻게 해|이거 어떻게 지워|잘못 넣은 지출 삭제하고 싶어|똑같은거 두개 들어가서 하나 지우고싶은데요|환불돼서 그 기록 아예 빼버리고 싶은데
 달력 화면의 목록에서 그 기록을 누르고, 맨 아래의 '이 기록 삭제'를 **두 번** 누르시면 됩니다. 실수로 지우지 않도록 한 번 더 여쭤봅니다.
 지운 직후에는 '되돌리기'로 살릴 수 있습니다.
 > go=c les=2 re=w-undo,w-edit
@@ -1091,7 +1091,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 가끔 드리는 돈은 지출 탭에 적으시면 됩니다.
 > go=fxadd re=f-kind,f-send,h-transfer
 ? h-kid|아이 용돈이나 학원비는 어디에 적나요?
-~ 자녀 용돈|학원비|과외비|어린이집 비용|유치원비|교육비|기저귀 분유|아이 학원비 적는 곳|아이 용돈 준 거|자녀 교육비|어린이집 비용 넣기|아이한테 쓴 돈|태권도 학원 보내요|아이 학습지 매달 나가요|유치원비 냈어요|애들 용돈 줬어요|손주 용돈 줬어요|애들 학원비|태권도 학원 보내는데|손주한테용돈준거는어떻게해요|애 학원비 어디|유치원 원비랑 특활비
+~ 자녀 용돈|학원비|과외비|어린이집 비용|유치원비|교육비|기저귀 분유|아이 학원비 적는 곳|아이 용돈 준 거|자녀 교육비|어린이집 비용 넣기|아이한테 쓴 돈|태권도 학원 보내요|아이 학습지 매달 나가요|유치원비 냈어요|애들 용돈 줬어요|손주 용돈 줬어요|아들 학원비|딸 용돈|애들 학원비|태권도 학원 보내는데|손주한테용돈준거는어떻게해요|애 학원비 어디|유치원 원비랑 특활비
 매달 같은 날 나가면 고정지출에 넣으세요. 과외비처럼 매주 나가면 주기를 '매주'로 고르고 한 번 금액을 넣으시면 됩니다.
 그때그때 쓰는 돈은 지출 탭에 적습니다. '육아'나 '교육' 같은 지출 유형을 새로 만들어 두시면 한눈에 모아 볼 수 있습니다.
 > go=fxadd re=f-daily,t-add
@@ -1961,7 +1961,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 달마다 무엇이 나갈지 적어 두면 앞으로 12개월 동안 잔액이 어떻게 될지 그래프로 보여 드립니다. 모자랄 달이 있으면 매달 얼마씩 더 모으면 되는지도 알려 드립니다.
 > go=ann les=8 re=y-add,y-short,m-lumpsum
 ? y-add|명절이나 세금 같은 연간 항목은 어떻게 넣나요?
-~ 연간 항목 추가|생일 선물 예산|설날 추석 비용|재산세 넣기|1년에 한 번 나가는 돈 등록|어버이날|크리스마스 선물|연간 항목 넣기|명절 비용 넣는 곳|생일 선물 어디에 넣어|해마다 나가는 돈 넣기|매년 나가는 돈 등록|1년에 한 번 내는 돈 넣는 곳|명절에 쓸 돈 넣기|엄마 생신마다 20만원 드리는 거 등록하고 싶어요|매년 5월에 내는 세금 미리 넣기|결혼기념일 선물값 넣기|1년에 한 번 내는 보험료 넣기|김장 비용 해마다 나가요|명절비 넣는 곳|부모님 결혼기념일 넣기|해마다 하는 김장비|생일선물 매년 나가는데 어디에 등록해|명절비용 추가|엄마 생신때마다 20만원 드리는거 등록하고 싶어요|1년에 한번 내는 자동차보험은 어디 넣어요|매년 5월에 내는 종소세 미리 넣어두기|명절비 넣는곧|매년 4월에 부모님 결혼기념일 챙겨요|양가 부모님 생신이 일 년에 네 번인데 미리 챙겨 두고 싶어요
+~ 연간 항목 추가|생일 선물 예산|설날 추석 비용|재산세 넣기|1년에 한 번 나가는 돈 등록|어버이날|크리스마스 선물|연간 항목 넣기|명절 비용 넣는 곳|생일 선물 어디에 넣어|해마다 나가는 돈 넣기|매년 나가는 돈 등록|1년에 한 번 내는 돈 넣는 곳|명절에 쓸 돈 넣기|엄마 생신마다 20만원 드리는 거 등록하고 싶어요|매년 5월에 내는 세금 미리 넣기|결혼기념일 선물값 넣기|1년에 한 번 내는 보험료 넣기|김장 비용 해마다 나가요|명절비 넣는 곳|부모님 결혼기념일 넣기|해마다 하는 김장비|연간 항목은 어떻게 넣어|연간 항목 어떻게 추가해|연간 지출 추가하는 법|연간 항목 넣는 법|생일선물 매년 나가는데 어디에 등록해|명절비용 추가|엄마 생신때마다 20만원 드리는거 등록하고 싶어요|1년에 한번 내는 자동차보험은 어디 넣어요|매년 5월에 내는 종소세 미리 넣어두기|명절비 넣는곧|매년 4월에 부모님 결혼기념일 챙겨요|양가 부모님 생신이 일 년에 네 번인데 미리 챙겨 두고 싶어요
 1) 연간 탭의 '월별 수입·지출'에서 그 달을 누르고 '○월 항목 고치기·추가'를 누릅니다.
 2) '해마다 되풀이' 칸에 이름과 금액을 넣고 '추가'를 누릅니다. 이름 옆 버튼으로 수입인지 지출인지 고릅니다.
 초기설정 탭의 '연간 항목'에서도 똑같이 하실 수 있습니다.
@@ -2711,7 +2711,7 @@ lexIn(LXT);parse(TXT);
 const jo=t=>String(t||'').normalize('NFC').toLowerCase().replace(/[?!.~…,'"“”‘’]+(?=\s|$)/g,' ').replace(/(\d),(?=\d{3})/g,'$1'),gl=t=>jo(t).replace(/\s+/g,'');
 /* 금액 읽기: 5만원, 3만5천원, 십만원, 1,200,000원, 30만 */
 const KN={일:1,이:2,삼:3,사:4,오:5,육:6,칠:7,팔:8,구:9},kn=t=>{if(!t)return 0;if(/^[\d.]+$/.test(t))return+t;let s=0,n=0;for(const c of t){if(KN[c])n=KN[c];else if(c==='십'||c==='백'||c==='천'){s+=(n||1)*{십:10,백:100,천:1000}[c];n=0}else return NaN}return s+n};
-function amt(t){const s=gl(t),m=s.match(/(\d+(?:\.\d+)?|[일이삼사오육칠팔구십백천]+)?(만|억)(\d+|[일이삼사오육칠팔구십백]+)?(천|백)?(\d{1,3})?(?=원|짜리|정도|쯤|만|을|를|은|도|[^가-힣\d]|$|[가-힣])|(\d{3,})(?=원|짜리|정도|쯤|을|를|$)|(\d+|[일이삼사오육칠팔구십백]+)?(천)(\d+|[일이삼사오육칠팔구]백)?원/);
+function amt(t){const s=gl(t).replace(/(^|[^\d일이삼사오육칠팔구십백천.])만(?!원)/g,'$1 '),m=s.match(/(\d+(?:\.\d+)?|[일이삼사오육칠팔구십백천]+)?(만|억)(\d+|[일이삼사오육칠팔구십백]+)?(천|백)?(\d{1,3})?(?=원|짜리|정도|쯤|만|을|를|은|도|[^가-힣\d]|$|[가-힣])|(\d{3,})(?=원|짜리|정도|쯤|을|를|$)|(\d+|[일이삼사오육칠팔구십백]+)?(천)(\d+|[일이삼사오육칠팔구]백)?원/);
  if(!m)return 0;if(m[2]){const h=m[1]?kn(m[1]):1;let r=h*(m[2]==='억'?1e8:1e4);if(m[3]){const u=kn(m[3]);r+=m[4]?u*(m[4]==='천'?1e3:100):u<10?u*1e3:u}return Number.isFinite(r)?Math.round(r):0}
  if(m[6])return+m[6];return(m[7]?kn(m[7]):1)*1e3+(m[9]?kn(m[9])*(/^\d$/.test(m[9])?100:1):0)}
 /* 때 읽기 → {a, b 첫날과 끝날, n 부르는 말, x 글에서 뺄 말}. f=1이면 앞으로의 날(내일, 다음 주) */
@@ -2747,6 +2747,7 @@ function term(t,w){let s=gl(t);if(w&&w.x)s=s.replace(w.x,'');const m=s.match(/^(
  if(!m)return'';let q=m[1].replace(/^(에|의|에는|은|는|엔|동안)/,'').replace(/(쪽|관련|같은거|같은데|종류)$/,'');for(let i=0;i<2;i++)if(!/^(편의점|시장|병원|식당|학원)$/.test(q))q=q.replace(/(에서|에|은|는|이|가)$/,'');return q.length>1&&!TQ.test(q)&&!/^(\d+|얼마.*)$/.test(q)?q:''}
 /* 숫자를 묻는 말인지 가려냄. '어떻게', '어디서 봐요'처럼 방법을 묻는 말은 자주 묻는 질문으로 보냄 */
 const HOWQ=/어떻게|방법|하려면|보려면|려면|려고|는법|법좀|볼수있|보는데가|보는곳|보는데|어디서|어디에서|어디로가|어디있|어디에있|어디나와|설정|바꾸|바꿔|고치|고쳐|추가|지우|삭제|등록|의미|무슨뜻|무슨말|뭐예요|무엇인가|무엇을|기능|왜안|안나와|안나오|안보|안떠|안뜨|틀리|틀림|틀려|다르|다른|달라|안맞|안돼|안되|이상해|맞춰|맞추|맞췄|적어야|적나|적지|적어|적는|적으|넣어|넣나|넣는|넣으|넣었|추천|좋아요|좋을까|좋은가|적당|추가로|나오게|알려주는|알림오|한꺼번에|미리적|미리입력|입력해|입력하|자동으로|헷갈|늘리|늘려|늘어|막아|예상되|필요없|없앨|기준이|계산법|계산식|계산방|뭔지모르|이해가|이해안/;
+const howq=s=>HOWQ.test(s.replace(/(전체|전반|종합)적으로/g,''));
 /* 의도 k에 맞게 때·유형·결제 방법·계좌·이름·금액을 꺼냄 */
 function slots(k,t){const s=gl(t),n=nk(t),w=when(t),wf=when(t,1),S=B.S,o={k,t,w};
  if(k==='can')return{...o,a:amt(t)};
@@ -2754,7 +2755,7 @@ function slots(k,t){const s=gl(t),n=nk(t),w=when(t),wf=when(t,1),S=B.S,o={k,t,w}
  if(k==='cmp')return{...o,c:inNm(B.cats,n)};
  if(k==='up')return{...o,f:wf&&wf.b>=B.NOW()?wf:null};
  if(k==='ann')return{...o,y:/연말|년뒤|해뒤/.test(s),nx:/다음|나갈|뭐|큰돈/.test(s)};
- if(k==='bal'){const E=inNm(S.envs,n,x=>x.n),an=B.kindEnv('annual');return E.length===1&&an&&E[0].id===an.id?{...o,k:'ann'}:{...o,E}}
+ if(k==='bal'){const E=inNm(S.envs,n,x=>x.n),an=B.kindEnv('annual');return an&&(E.length===1&&E[0].id===an.id||!E.length&&/연간|목돈/.test(s))?{...o,k:'ann',y:/연말|년뒤|해뒤/.test(s),nx:0}:{...o,E}}
  if(k==='inc')return{...o,I:item(S.income,t),d:/언제|며칠|몇일|남았/.test(s)};
  if(k==='item'||k==='aitem'){const N=item(S.annual,t),F0=item(S.fixed,t),F=F0.length||N.length?F0:byT(t);if(k==='item'?F.length||!N.length:F.length&&!N.length){if(F.length)return{...o,k:'item',F};const c=inNm(B.cats,n);return c.length?slots('spent',t):{...o,k:'item',F,nm:words(t)[0]||''}}return{...o,k:'aitem',N,nm:words(t)[0]||''}}
  if(k==='spent'){const c=inNm(B.cats,n),pm=inNm(S.pays,n),q=c.length||pm.length?'':term(t,w);
@@ -2762,9 +2763,9 @@ function slots(k,t){const s=gl(t),n=nk(t),w=when(t),wf=when(t,1),S=B.S,o={k,t,w}
  return o}
 /* 낱말 규칙으로 고른 의도. 배운 점수표(guess)가 자신 없을 때 이것을 씀 */
 const DEFQ=/(이란|란|은|는|이|가|이라는게|라는게)?(뭐야|뭐지|뭐임|뭐예요|뭐에요|뭔가요|뭔가|뭔데|뭐죠|뭔지|무슨뜻(이야|인가요|이에요)?|뜻이뭐야|뜻|의미)$/,NMQ=/^(카드값|수시지출|변동지출|고정지출|고정비|지금잔액|잔액|남은돈|쓸돈|이번달쓸돈|더쓸수있는돈|옮길돈|모으는돈|충전해쓸돈|연말예상|가용자금|지출예정|연간목돈계좌|연간계좌)$/;
-function asks(t){const s=gl(t);if(s.length<2||s.length>60)return null;if(DEFQ.test(s)&&NMQ.test(s.replace(DEFQ,'')))return null;const w=when(t),wf=when(t,1),how=HOWQ.test(s),a=amt(t),S=B.S,has=r=>r.test(s),K=k=>slots(k,t);
+function asks(t){const s=gl(t);if(s.length<2||s.length>60)return null;if(DEFQ.test(s)&&NMQ.test(s.replace(DEFQ,'')))return null;const w=when(t),wf=when(t,1),how=howq(s),a=amt(t),S=B.S,has=r=>r.test(s),K=k=>slots(k,t);
  /* 이 금액을 써도 되는지 */
- if(a&&has(/(써|쓰|사|질러|지르|시켜|먹어|긁어|결제해|해|구매해|사먹어|주문해|결제하|시키|먹으|긁으|지르|주문하)(도|면)(돼|되|될|괜찮|안될|안돼|안되|상관|어때|남|얼마|어떻게)|질러말아|살까말까|사말아|사도|써도/)&&!has(/모으|저축|적금|비상금|투자|적어/))return K('can');
+ if(a&&has(/(써|쓰|사|질러|지르|시켜|먹어|긁어|결제해|해|구매해|사먹어|주문해|결제하|시키|먹으|긁으|지르|주문하)(도|면)(돼|되|될|괜찮|안될|안돼|안되|상관|어때|남|얼마|어떻게(돼|되))|질러말아|살까말까|사말아|사도|써도/)&&!has(/모으|저축|적금|비상금|투자|적어/))return K('can');
  if(has(/(제일|가장|젤|최고로)(비싼|비쌌|큰|크게)/)&&!has(/어떻게|방법|왜/))return K('big');
  if(has(/다음(에)?(나갈|나가는)?(연간|목돈)/)&&!has(/어떻게|방법|왜|추가|넣/))return K('ann');
  if(has(/(이번달|이달|이번기간|요즘).*(어떻게되(고|가)|어때$|어떤가|상황|현황)/)&&!has(/마감|넘어/))return K('sum');
@@ -2801,12 +2802,13 @@ function asks(t){const s=gl(t);if(s.length<2||s.length>60)return null;if(DEFQ.te
  /* 그 밖의 것 */
  if(has(/(백업|저장).*(언제|마지막|며칠|몇일)|마지막.*(백업|저장)/)&&!has(/해야|자주|하면/))return K('bk');
  if(has(/버전/)&&(has(/몇|뭐|뭔|알려|확인|지금|무슨|이야|인가|번호/)||s.length<6)&&!has(/새|최신|나온|나왔/))return K('ver');
+ if(has(/(첫|처음|제일오래|가장오래|맨처음).*(기록|적은|적었|지출)/)&&has(/언제|며칠|몇일|날짜|몇월/)&&!has(/어떻게|부터적/))return K('cnt');
  if(has(/(기록|적은(거|것|게)).*(몇|개수)|몇(건|개|번)(이나)?(적|기록|썼|썻)/)&&!has(/유형|카드|계좌|몇년|까지/))return K('cnt');
  if(has(/할일|해야할|해야하는|뭐해야|알림(이|에|은)?(뭐|무엇|있|떠|몇|알려|보여)|뜬알림/)&&has(/있|뭐|떠|무엇|알려|오늘|지금|뜬/)&&!has(/월급|매일|매달|달바|새달|처음|초에|월말/))return K('todo');
- if(has(/요약|브리핑|한눈에정리|결산|정리해(줘|주)/)&&has(/달|기간|현황|요약|브리핑/)&&!has(/통장|파일|기록/))return K('sum');
+ if(has(/요약|브리핑|한눈에정리|결산|정리(좀)?해(줘|주)/)&&has(/달|기간|현황|요약|브리핑|전체|전반|한번에|돈|살림/)&&!has(/통장|파일|기록/)||has(/(전체적|전반적|종합적)으로.*(정리|알려|보여|어때|요약)/))return K('sum');
  /* 남은 돈: 계좌나 유형을 대지 않았을 때 */
  const c=inNm(B.cats,nk(t)),pm=inNm(S.pays,nk(t)),spent=has(/썼|쓴|썻|지출|사용(했|한)|나갔|나간|소비|들었|들어갔|들어간|결제한|산거|샀|냈|갖다바/);
- if(!spent&&!c.length&&has(/얼마|몇|쓸돈|남은돈|남은금액|잔액|잔여|쓸수있는(돈|금액)/)&&has(/남|잔여|쓸수있|더써|더쓸|쓸돈|쓸수/)&&!has(/왜|카드|연간|모으|벌|다음주|다음달|담달|넘어|이월|이래|래요|라는데|없잖|충전|빼|넣|적금|잠금|화면/))return K('left');
+ if(!spent&&!c.length&&has(/얼마|몇|쓸돈|남은돈|남은금액|잔액|잔여|쓸수있는(돈|금액)/)&&has(/남|잔여|쓸수있|더써|더쓸|쓸돈|쓸수|(지를|긁을|살)수있/)&&!has(/왜|카드|연간|모으|벌|다음주|다음달|담달|넘어|이월|이래|래요|라는데|없잖|충전|빼|넣|적금|잠금|화면/))return K('left');
  /* 쓴 돈 */
  const q=!c.length&&spent?term(t,w):'';
  if(spent&&(has(/얼마|총|합|몇|뭐|무엇|알려|보여/)||w||c.length)&&!has(/왜|많이|이미|어디에적|도되|도돼|고정|언제|이제야|일일이|총액만|출장|까이|채움/)||c.length&&(has(/얼마|총|합/)||w&&s.length<=(w.x||'').length+c[0].length+4)||q&&has(/얼마|몇/)||w&&s.length<=(w.x||'').length+3&&has(/지출|쓴돈|내역/)||pm.length&&has(/얼마/)&&spent)return K('spent');
@@ -2818,12 +2820,12 @@ for(const k in NEAR)NEAR[k]=new Set(NEAR[k].split(' '));
 const SURE=/얼마(나|를|나를)?(썼|썻|냈|샀|들었|나갔|줬|보냈|질렀|긁었|빠졌)(지|어|더라|나|니|죠|나요|을까)?(요)?$/;
 function lively(t,L){const k=asks(t),s=gl(t),a=L[0],nm=x=>x&&x.q.id[0]==='@'?x.q.id.slice(1):'',b=nm(a),P=n=>{const x=L.find(x=>x.q.id==='@'+n);return x?x.p:0};
  if(b)return!k?a.p>=.34||a.p>=.2&&(!L[1]||L[1].p<a.p*.5)?slots(b,t):null:b===k.k||a.p<.5&&a.p<2*P(k.k)+.4?k:slots(b,t);
- if(k&&(!a||a.p<.6||k.k==='spent'&&SURE.test(s)||NEAR[k.k]&&NEAR[k.k].has(a.q.id)))return k;
- if(!k&&a&&!HOWQ.test(s)&&!DEFQ.test(s)){const x=L.slice(1,4).find(x=>nm(x)&&x.p>=.1&&(NEAR[nm(x)]||NO).has(a.q.id));if(x)return slots(nm(x),t)}
+ if(k&&(!a||a.p<.6||k.k==='can'&&k.a||k.k==='spent'&&SURE.test(s)||NEAR[k.k]&&NEAR[k.k].has(a.q.id)))return k;
+ if(!k&&a&&!howq(s)&&!DEFQ.test(s)){const x=L.slice(1,4).find(x=>nm(x)&&x.p>=.1&&(NEAR[nm(x)]||NO).has(a.q.id));if(x)return slots(nm(x),t)}
  return null}
 const NO=new Set();
 /* 이어 묻기: '지난달은?', '식비는?', '커피는?'처럼 때나 이름만 바꾼 짧은 말 */
-function next(t,L){if(!L)return null;const s=gl(t).replace(/^(그럼|그러면|그리고|또|아니)/,'');if(s.length>16||HOWQ.test(s))return null;const m=s.match(/^(.+?)(은|는|에는|엔|도|만|으로는|로는|에서는|에선|에서|에)?(얼마(야|예요|지|에요|인가요)?|요|얼마썼어|썼어)?$/);if(!m)return null;
+function next(t,L){if(!L)return null;const s=gl(t).replace(/^(그럼|그러면|그리고|또|아니)/,'');if(s.length>16||howq(s))return null;const m=s.match(/^(.+?)(은|는|에는|엔|도|만|으로는|로는|에서는|에선|에서|에)?(얼마(야|예요|지|에요|인가요)?|요|얼마썼어|썼어)?$/);if(!m)return null;
  const w=when(t),c=inNm(B.cats,nk(s)),p=inNm(B.S.pays,nk(s)),rest=w?s.replace(w.x,''):s;
  if(/^(spent|top|big|avg)$/.test(L.k)){if(w&&/^(은|는|에는|엔|도|에|만)?(요|얼마.*|썼어.*)?$/.test(rest))return{...L,t,w};if(L.k!=='spent')return null;if(c.length)return{...L,t,w:w||L.w,c,q:'',pm:[]};if(p.length)return{...L,t,w:w||L.w,c:[],q:'',pm:p};if(m[2]&&!w&&m[1].length>1&&m[1].length<9&&!TQ.test(m[1])){const q=m[1];if(rec(q).length)return{...L,t,c:[],pm:[],q}}}
  if(L.k==='bal'){const E=inNm(B.S.envs,nk(s),x=>x.n);if(E.length)return{...L,t,E}}
@@ -2951,14 +2953,16 @@ const TALK=[
  [/^((너무|정말|진짜|요즘|요새|사는게|사는게너무|많이)*(힘들어요?|힘드네요?|힘들다|우울해요?|우울하다|지쳤어요?|지친다|막막해요?|막막하다|걱정(돼요?|이에요|이야|됩니다)))$/,TK('많이 힘드셨겠습니다. 돈 걱정 때문이시라면 아래에서 골라 보세요.',['m-short','m-cut','m-debt'])],
  [/^(사랑해요?|심심해요?|놀아줘요?|놀자|농담해줘?|노래(해|불러)줘?|재밌는(얘기|이야기)(해줘)?|배고파요?|졸려요?|잘자요?|뭐해요?|밥먹었어요?|몇살이(야|에요)|결혼했어요?|끝말잇기.*)$/,TK('저는 유돈노미 사용법과 적어 두신 기록에 대해서만 답할 수 있습니다. 돈에 대해 궁금하신 것을 적어 주세요.',['@이번 달에 얼마 남았어?','@어디에 제일 많이 썼어?'])],
  [/^([ㄱ-ㅎㅏ-ㅣ]+|(asdf|qwer|test|테스트|아+|음+|흠+|\d{1,2}|\.+))$/,TK('무엇이 궁금하신지 조금만 더 적어 주세요. 낱말 하나만 적으셔도 됩니다.',['s-first','w-add','a-calc'])]];
-const RUDE=/바보|멍청|꺼져|짜증|답답(해|하|하네)|쓸모없|못알아듣|말귀|시발|씨발|ㅅㅂ|병신|개같|엉터리|거지같|형편없|돌대가리|왜이렇게(못해|몰라)/;
+const RUDE=/바보|멍청|꺼져|짜증|답답(해|하|하네)|쓸모없|못알아(듣|들|먹)|이해를못|말귀|시발|씨발|ㅅㅂ|병신|개같|엉터리|거지같|형편없|돌대가리|왜이렇게(못해|몰라)/;
 /* 앱 밖의 일: 아는 척하지 않고 답할 수 없다고 함 */
-const OFFT=/날씨|기온|미세먼지|맛집|주가|시세|코스피|코스닥|나스닥|환율|로또(번호|당첨|1등)|복권번호|막차|첫차|지하철(시간|노선)|버스(시간|노선|언제)|길찾기|가는길|대통령|국회|선거|뉴스|운세|사주|꿈해몽|레시피|요리(법|하는)|끓이는법|숙제|번역|영작|영어로|노래(추천|가사)|가사|영화(추천|순위)|드라마|축구|야구|올림픽|월드컵|게임추천|기차표|비행기표|표예매|티켓|몇시까지해|영업시간|수도(는|가)어디|인구|역사|연애|남자친구|여자친구|소개팅|다이어트|두통|감기|병원추천|약국어디|택배(조회|언제)|주식(뭐|추천|종목)|종목추천|코인추천|비트코인(전망|오를)|아파트시세|집값|전세가/;
+const OFFT=/날씨|기온|미세먼지|맛집|주가|시세|코스피|코스닥|나스닥|환율|로또(번호|당첨|1등)|복권번호|막차|첫차|지하철(시간|노선)|버스(시간|노선|언제)|길찾기|가는길|대통령|국회|선거|뉴스|운세|사주|꿈해몽|레시피|요리(법|하는)|끓이는법|숙제|번역|영작|영어로|노래(추천|가사)|가사|영화(추천|순위)|드라마|축구|야구|올림픽|월드컵|게임추천|기차표|비행기표|표예매|티켓|몇시까지해|영업시간|수도(는|가)어디|인구|역사|연애|남자친구|여자친구|소개팅|다이어트|두통|감기|병원추천|약국어디|택배(조회|언제)|까지(얼마나|몇시간|몇분)걸|주식(뭐|추천|종목)|종목추천|코인추천|비트코인(전망|오를)|아파트시세|집값|전세가/;
 /* 스스로를 해치려는 말: 무엇보다 먼저 */
 const SOS=/죽고싶|죽어버리고|죽을래|자살|자해|살기싫|살고싶지않|사라지고싶|목숨(을|끊)|극단적(선택|인선택|생각)|세상을(떠나|등지)/;
 const sos=()=>({k:'sos',h:p('많이 힘드셨겠습니다. 혼자 견디지 마시고 지금 바로 이야기를 나눠 주세요.','<ul class="fqu"><li><b><a href="tel:109">109</a></b> 자살예방 상담전화 (24시간, 무료)</li><li><b><a href="tel:112">112</a></b>, <b><a href="tel:119">119</a></b> 위급할 때</li><li><b><a href="tel:1600-5500">1600-5500</a></b> 신용회복위원회 (빚 때문에 힘드실 때)</li></ul>','돈 문제는 함께 풀 방법이 있습니다. 먼저 마음을 돌봐 주세요.')});
+/* 낱말 하나만 적었을 때: 그 분야에서 많이 묻는 것을 보여 줌 → [글, 분야, 보기] */
+const WIDE=[[/^(신용)?카드(는|요)?$/,'card',['c-when','@다음 카드값 얼마야?','c-set','t-payadd']],[/^(계좌|통장)(은|는|요)?$/,'acct',['@통장에 얼마 있어?','e-add','m-why','m-what']],[/^(수입|월급|급여|봉급)(은|는|요)?$/,'income',['@이번 달 수입 얼마야?','n-add','n-month','n-extra']],[/^(지출|쓴돈|수시지출|변동지출)(은|는|요)?$/,'spend',['w-add','@이번 달에 얼마 썼어?','@어디에 제일 많이 썼어?','l-past']],[/^(고정지출|고정비|자동이체|공과금)(은|는|요)?$/,'fixed',['f-add','@이번 달 고정지출 얼마야?','@앞으로 나갈 돈 뭐 있어?','f-what']],[/^(연간|연간지출|연간목돈|연간탭|목돈|연간목돈계좌)(은|는|요)?$/,'annual',['y-what','y-add','@연간목돈계좌에 얼마 있어?','y-short']],[/^통계(는|요|탭)?$/,'stat',['q-what','q-most','@지난달보다 많이 썼어?','q-flow']],[/^(기록|내역|내기록)(은|는|요)?$/,'find',['w-add','l-past','w-edit','k-save']],[/^(문자|알림|문자알림|결제문자|붙여넣기|푸시|푸시알림)(은|는|요)?$/,'paste',['p-how','p-push','p-which','p-auto']],[/^(유형|지출유형|카테고리|분류)(은|는|요)?$/,'tag',['t-add','t-ren','t-del','@어디에 제일 많이 썼어?']],[/^(결제방법|결제수단)(은|는|요)?$/,'tag',['t-payadd','t-payren','t-paydel','l-pay']],[/^(잔액|잔고|통장잔액|계좌잔액)(은|는|요)?$/,'bal',['@통장에 얼마 있어?','b-start','b-fix','b-diff']],[/^(기간|기준일|월급날|시작일)(은|는|요)?$/,'period',['d-set','d-now','b-date','a-payday']],[/^(화면|글자|글씨)(는|은|요)?$/,'screen',['x-size','x-dark','z-layout']],[/^(저축|적금|비상금|저금|투자)(은|는|요)?$/,'money',['h-saving','e-save','m-emerg','m-howmuch']],[/^(앱|어플|유돈노미|가계부|사용법|설명서|사용방법)(은|는|요)?$/,'start',['s-what','s-first','s-daily','s-learn']],[/^(설치|아이폰|갤럭시|안드로이드)(는|은|요)?$/,'install',['i-how','i-web','i-offline','k-phone']],[/^(보험|통신비|구독|구독료|관리비|월세)(는|은|요)?$/,'fixed',['f-add','@이번 달 고정지출 얼마야?','h-sub','h-rent']]];
 /* 날짜와 시각 */
-function today(s){const m=s.match(/^(오늘|지금|현재)(이|은)?(며칠|몇일|무슨요일|날짜|몇월며칠|몇시|시간|몇시몇분)(이야|야|이지|지|인가요?|예요|에요|이에요|이죠|입니까|알려줘요?)?$/);if(!m)return null;const d=new Date(B.NOW().replace(/-/g,'/')),n=new Date(),h=n.getHours();
+function today(s){const m=s.match(/^(오늘|지금|현재|여기)?(이|은)?(며칠|몇일|무슨요일|날짜|몇월며칠|몇시|시간|몇시몇분)(이야|야|이지|지|인가요?|예요|에요|이에요|이죠|입니까|알려줘요?)?$/);if(!m)return null;const d=new Date(B.NOW().replace(/-/g,'/')),n=new Date(),h=n.getHours();
  return{k:'talk',h:p(/시/.test(m[3])?`지금은 ${h<12?'오전':'오후'} ${h%12||12}시 ${n.getMinutes()}분입니다.`:`오늘은 ${d.getFullYear()}년 ${B.md2(B.NOW())} ${'일월화수목금토'[d.getDay()]}요일입니다.`)}}
 /* ── 답 글 꾸미기 ── 줄머리: '1) ' 순서, '- ' 점, '= ' 셈, '@i '·'@a ' 아이폰·안드로이드만(컴퓨터에서는 둘 다 제목을 달아 보여 줌) */
 const live1=id=>{const e=document.getElementById(id);return e?e.textContent.trim():''},ids=t=>t.replace(/\{#(\w+)\}/g,(m,i)=>live1(i)||'문자·알림 붙여넣기');
@@ -2989,21 +2993,23 @@ function follow(t,s){const L=last;if(!L||s.length>14)return null;const q=L.q;
  return null}
 /* 묻는 말 하나에 답하기 */
 function talk(raw){const t=String(raw).trim().slice(0,200),s=lean(t);if(!s)return{k:'talk',h:p('무엇이 궁금하신지 적어 주세요.')};
- if(asked){const r=choose(s);if(r)return r}if(SOS.test(s))return sos();const f0=follow(t,s);if(f0)return f0;const tk=TALK.find(x=>x[0].test(s));if(tk)return tk[1]();const d=today(s);if(d)return d;const q0=taught(t);if(q0)return show(q0);
+ if(asked){const r=choose(s);if(r)return r}if(SOS.test(s))return sos();const f0=follow(t,s);if(f0)return f0;const tk=TALK.find(x=>x[0].test(s));if(tk)return tk[1]();const d=today(s);if(d)return d;const q0=taught(t);if(q0)return show(q0);const wd=WIDE.find(x=>x[0].test(s));if(wd)return{k:'wide',t,h:p('무엇이 궁금하신가요? 아래에서 고르시거나 조금 더 적어 주세요.'),ch:wd[2],cat:wd[1]};
  try{const k=asks(t),n=last&&last.o?next(t,last.o):null;if(n&&(!k||k.k==='spent'||k.k===n.k))return live(n)}catch(_){}
- let r=find(t),L=r.L;try{const o=lively(t,L);if(o)return live(o)}catch(_){}
+ let r=find(t),L=r.L,num=null;try{num=asks(t)}catch(_){}
+ if(OFFT.test(s)&&!num){const a=L.find(x=>x.q.id[0]!=='@');if(!a||a.p<(/환율|시세|주가/.test(s)?.6:.9)||r.un>.3||/숙제|날씨|맛집/.test(s))return off()}
+ try{const o=lively(t,L);if(o)return live(o)}catch(_){}
  L=L.filter(x=>x.q.id[0]!=='@');
  /* 짧게 이어 묻는 말은 앞에서 이야기하던 것과 묶어서도 찾아봄 */
  if(last&&last.q&&s.length<=14&&(!L[0]||L[0].p<.6)){const q=last.q,m=find(topic(q)+' '+t).L.filter(x=>x.q.id[0]!=='@'&&x.q!==q).map(x=>({...x,p:Math.min(.95,x.p*(q.re.includes(x.q.id)?1.6:x.q.c===q.c?1.2:.8))})).sort((a,b)=>b.p-a.p);if(m[0]&&m[0].p>(L[0]?L[0].p:0)+.1)L=m}
- const a=L[0],p1=a?a.p:0;if(OFFT.test(s)&&!(p1>=.7&&r.un<.25))return off();if(RUDE.test(s)&&p1<.6)return{k:'talk',h:p('답답하게 해 드려 죄송합니다. 짧은 말로 다시 적어 주시거나, 위의 \'자주 묻는 질문\'에서 분야를 골라 보세요.'),faq:1};
+ const a=L[0],p1=a?a.p:0;if(RUDE.test(s)&&p1<.85)return{k:'talk',h:p('답답하게 해 드려 죄송합니다. 짧은 말로 다시 적어 주시거나, 위의 \'자주 묻는 질문\'에서 분야를 골라 보세요.'),faq:1};
  const al=L.slice(1,5).filter(x=>x.p>=.04).map(x=>x.q.id);
  if(p1>=.42||p1>=.3&&p1>2.2*(L[1]?L[1].p:0)){const q=a.alt||a.q;return faq(q,{al:p1<.85?al.filter(i=>i!==q.id).slice(0,3):[],t})}
- const ch=L.filter(x=>x.p>=.05).slice(0,4).map(x=>x.q.id);if(!ch.length||r.un>.6&&p1<.2)return{k:'none0',t,h:p('무엇을 물으셨는지 알아듣지 못했습니다. 짧은 말로 다시 적어 주시겠어요?'),ch:ch.slice(0,3),ask:ch.length?1:0,faq:1};
+ const ch=L.filter(x=>x.p>=.05).slice(0,4).map(x=>x.q.id);if(!ch.length||r.un>.6&&p1<.25){if(s.length>3)miss(t);return{k:'none0',t,h:p('무엇을 물으셨는지 알아듣지 못했습니다. 짧은 말로 다시 적어 주시겠어요?'),faq:1}}
  return{k:'ask',t,h:p(ch.length>1?'이 가운데 물어보신 것이 있나요?':'이것을 물어보셨나요?'),ch,ask:1}}
 /* 여러 가지를 한꺼번에 물으면(물음표나 줄 바꿈으로 나뉨) 하나씩 답함. 하나라도 자신이 없으면 통째로 한 번에 찾음 */
-function answer(raw){const L=String(raw).split(/[?？\n]+/).map(x=>x.trim()).filter(x=>gl(x).length>3);let R=null;
- if(L.length>1&&L.length<4&&!asked){const k=last;R=[];for(const x of L){const r=talk(x);if(!/^(faq|live)$/.test(r.k)){R=null;break}R.push({...r,al:[]});last=r}last=k;if(R&&new Set(R.map(r=>r.q?r.q.id:r.o.k+(r.o.w||{}).n)).size<R.length)R=null}
- R=R||[talk(raw)];const z=R[R.length-1];if(z.k!=='talk'||z.ch)last=z;asked=z.ask&&z.ch.length?{t:z.t,ch:z.ch}:null;return R}
+function answer(raw){const L=String(raw).split(/[?？\n]+/).map(x=>x.trim()).filter(x=>gl(x).length>1).reduce((a,x)=>{if(a.length&&(gl(x).length<6||/^(그리고|그럼|그러면|언제|얼마|어디|어떻게|왜)/.test(x)))a[a.length-1]+=' '+x;else a.push(x);return a},[]);let R=null;
+ if(L.length>1&&L.length<4&&!asked){const k=last;R=[];for(const x of L){const r=talk(x);if(!/^(faq|live|ask|wide)$/.test(r.k)){R=null;break}R.push({...r,al:[]});last=r}last=k;if(R&&(!R.some(r=>r.q||r.o)||new Set(R.map(r=>r.q?r.q.id:r.o?r.o.k+(r.o.w||{}).n:r.t)).size<R.length))R=null}
+ R=R||[talk(L.length>1?L.join(' '):raw)];const z=R[R.length-1];if(z.k!=='talk'||z.ch)last=z;asked=z.ask&&z.ch.length?{t:z.t,ch:z.ch}:null;return R}
 const forget=()=>{last=asked=null};
 /* ── 6. 화면 ── #help 안에 그림. 위는 '물어보기'와 '자주 묻는 질문' 전환, 물어보기는 대화와 적는 칸, 자주 묻는 질문은 찾기·분야·질문 목록 */
 const $=B.$,H=$('help'),qs=(s,r=document)=>r.querySelector(s),ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -3030,7 +3036,7 @@ const lesson=i=>leave('set',()=>{opn('#tuLes')();const e=qs(`#tuLes [data-tl="${
 const LES=['쓴 돈 적기','결제 문자·알림으로 적기','적은 기록 고치기와 지우기','지난 기록 보고 찾기','매달 나가는 돈 넣기','신용카드 결제일 정하기','들어오는 돈 바꾸기','어디에 썼는지 보기','가끔 나가는 큰돈 보기','통장을 나누면 좋은 점 보기','기록을 파일로 저장하기'];
 /* ── 그리기 ── */
 const nmOf=q=>q.g?`'${q.t}'의 뜻`:title(q),row=(i,x='')=>{const s=i[0]==='@'&&!ID[i]?i.slice(1):0,q=s?0:ID[i];return s||q?`<button type="button" class="fqq" ${s?`data-fqt="${B.esc(s)}"`:`data-fqa="${i}"`}${x}><span>${B.esc(s||nmOf(q))}</span>${NX}</button>`:''},rows=(L,h,x,z='')=>{const o=L.map(i=>row(i,x)).join('');return o||z?`<div class="fqr">${h?`<p class="fqy">${h}</p>`:''}${o}${z}</div>`:''};
-const acts=r=>{const P=PL[r.go],a=[];if(r.les!==undefined&&r.les!==''&&LES[r.les])a.push(`<button type="button" class="go" data-fql="${r.les}">따라 해 보기</button>`);if(P&&!(r.go==='les'&&a.length))a.push(`<button type="button" class="ghost" data-fqg="${r.go}">${P[0]}</button>`);if(r.faq)a.push('<button type="button" class="ghost" data-fqv="faq">자주 묻는 질문 보기</button>');return a.length?`<div class="fqg">${a.join('')}</div>`:''};
+const acts=r=>{const P=PL[r.go],a=[];if(r.les!==undefined&&r.les!==''&&LES[r.les])a.push(`<button type="button" class="go" data-fql="${r.les}">따라 해 보기</button>`);if(P&&!(r.go==='les'&&a.length))a.push(`<button type="button" class="ghost" data-fqg="${r.go}">${P[0]}</button>`);if(r.cat)a.push(`<button type="button" class="ghost" data-fqh="${r.cat}">'${B.esc(C.find(c=>c.id===r.cat).n)}' 질문 모두 보기</button>`);if(r.faq)a.push('<button type="button" class="ghost" data-fqv="faq">자주 묻는 질문 보기</button>');return a.length?`<div class="fqg">${a.join('')}</div>`:''};
 /* 대화 한 마디. MS에 답을 들고 있다가 누른 단추가 어느 답의 것인지 앎 */
 const MS=[];
 function bub(r){const n=MS.push(r)-1,x=r.k==='faq'?`<p class="fqt">${B.esc(r.q.g?r.q.t:title(r.q))}</p>`:'';let f='';
@@ -3085,7 +3091,7 @@ function pop(){if(H.hidden)return false;if(!qs('#fqF').hidden&&(V.c||V.s)){V.c=V
 const copy=async t=>{try{await navigator.clipboard.writeText(t);B.toast('복사했습니다. 보낼 곳에 붙여넣어 주세요')}catch(_){B.toast('복사하지 못했습니다. 글을 길게 눌러 복사해 주세요')}$('toast').classList.add('fqup')};
 H.innerHTML=`<div class="fqw"><div class="fqh"><h2 id="fqT" tabindex="-1">궁금한 것 물어보기</h2><button type="button" class="del" data-fqx aria-label="닫기">×</button></div><div class="seg fqsg" role="group" aria-label="보는 방법"><button type="button" data-fqv="ask" aria-pressed="true">물어보기</button><button type="button" data-fqv="faq" aria-pressed="false">자주 묻는 질문</button></div><div class="fqv" id="fqC"><div id="fqL" role="log" aria-live="polite" aria-label="묻고 답한 내용"></div></div><div class="fqv" id="fqF" hidden><div class="fnd">${ic(IC.search)}<input id="fqFq" type="text" inputmode="search" enterkeyhint="search" maxlength="40" placeholder="낱말로 찾기 (예: 카드값)" autocomplete="off" aria-label="자주 묻는 질문에서 찾기"><button type="button" class="del" data-fqcl aria-label="찾는 말 지우기" hidden>×</button></div><div id="fqG"></div></div><form class="fqi" id="fqI" novalidate><div id="fqS" class="fqsu" role="group" aria-label="이런 질문이 있습니다" hidden></div><div class="fqib"><input id="fqQ" type="text" enterkeyhint="send" maxlength="200" placeholder="궁금한 것을 적어 주세요" autocomplete="off" aria-label="궁금한 것"><button type="submit" class="fqsd" aria-label="보내기" disabled>${UP}</button></div></form></div>`;
 H.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if('fqx'in d)return shut();if(d.fqv)return view(d.fqv);if(d.fqg){const m=b.closest('[data-fqm]'),r=m?MS[+m.dataset.fqm]:{};return goTo(d.fqg,r)}if(d.fql)return lesson(+d.fql);
+ if('fqx'in d)return shut();if(d.fqh){V.c=d.fqh;V.s='';qs('#fqFq').value='';V.o.clear();view('faq');qs('#fqF').scrollTop=0;return}if(d.fqv)return view(d.fqv);if(d.fqg){const m=b.closest('[data-fqm]'),r=m?MS[+m.dataset.fqm]:{};return goTo(d.fqg,r)}if(d.fql)return lesson(+d.fql);
  if(d.fqt)return ask(d.fqt);if('fqk'in d){qs('#fqQ').value='';sugOff();btn();qs('#fqQ').blur();return tap(b)}
  if(d.fqa){if(b.closest('#fqF'))return openQ(d.fqa);return tap(b)}
  if('fqn'in d){const r=MS[+b.closest('[data-fqm]').dataset.fqm];return say(b.textContent,()=>{const x=none(r.t);last=x;asked=null;return[x]})}
@@ -3102,4 +3108,4 @@ qs('#fqI').addEventListener('submit',e=>{e.preventDefault();const i=qs('#fqQ'),t
 qs('#fqFq').addEventListener('input',e=>{V.s=e.target.value;qs('[data-fqcl]').hidden=!V.s;clearTimeout(sgT);sgT=setTimeout(()=>{V.o.clear();faqDraw();qs('#fqF').scrollTop=0},140)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!H.hidden)pop()});
 const sty=document.createElement('style');sty.textContent=`.fq{position:absolute;inset:0;z-index:8;display:flex;background:var(--bg)}.fq[hidden]{display:none}.fqw{flex:1;display:flex;flex-direction:column;zoom:var(--z,1);padding:calc(6px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}.fqw [hidden]{display:none!important}.fqh{display:flex;align-items:center;gap:8px;min-height:44px}.fqh h2{flex:1;margin:0;font-size:19px;line-height:1.3;outline:0;word-break:keep-all}.fqh .del{flex:none;width:44px;height:44px;margin-right:-10px;font-size:26px;color:var(--ink)}.fqsg{flex:none;margin:2px 0 8px}.fqsg button{min-height:40px;padding:6px;word-break:keep-all;line-height:1.25}.kb .fqsg,.kb .fqh{display:none}.kb .fqv{padding-top:calc(12px + env(safe-area-inset-top,0px))}.fqv{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:4px 16px 20px;scroll-padding:8px}.fqm{margin:0 0 10px;padding:12px 14px;border-radius:5px 18px 18px 18px;background:var(--s1);box-shadow:var(--ring);font-size:15.5px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}.fqm.me{width:fit-content;max-width:88%;margin:18px 0 10px auto;padding:8px 14px;border-radius:18px 5px 18px 18px;background:var(--rose);box-shadow:none;color:var(--onrose);font-weight:700;line-height:1.45}:is(.fqm,.fqan)>p{margin:0 0 7px}:is(.fqm,.fqan)>:is(p,ul,ol):last-child{margin-bottom:0}.fqm small{font-size:13px;line-height:1.5;color:var(--mut);display:block}.fqm .fqt{margin-bottom:6px;font-size:16px;font-weight:700;line-height:1.4;color:var(--teal)}.fqm.lv>p:first-child b{font-size:17px}:is(.fqo,.fqu,.fqb){margin:0 0 7px;padding:0;list-style:none}.fqo li,.fqu li,.fqb li{position:relative;margin:0 0 6px;word-break:keep-all;overflow-wrap:anywhere}.fqu li{padding-left:14px}.fqu li::before{content:"";position:absolute;left:3px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--mut)}.fqo{counter-reset:none}.fqo li{display:flex;gap:9px;align-items:baseline}.fqo li::before{content:attr(value);flex:none;width:22px;height:22px;border-radius:50%;background:var(--s2);color:var(--ink);font-size:13px;font-weight:700;line-height:22px;text-align:center}.fqo li>span{flex:1}.fqs{margin:10px 0 5px!important;font-size:14px;font-weight:700;color:var(--mut)}.fqe{padding:9px 12px;border-radius:10px;background:var(--s2);font-size:14.5px;line-height:1.55;font-weight:600}.fqn{padding:9px 12px;border-radius:10px;background:var(--s2);font-size:14.5px;line-height:1.55}.fqn i{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--teal)}.fqd{font-size:13px;color:var(--gold)}.fql{margin:0 0 8px;padding:0;list-style:none}.fql li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}.fql li:last-child{border-bottom:0}.fql span:first-child{flex:1}.fql small{display:inline;font-size:12.5px}.fql .num{flex:none;font-weight:700;white-space:nowrap}.fqg{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.fqg :is(.go,.ghost){flex:1 1 auto;width:auto;margin:0;padding:6px 12px;line-height:1.3;word-break:keep-all}.fqg .ghost{color:var(--ink)}.fqr{margin:12px -14px -12px;overflow:hidden;border-radius:0 0 18px 18px}.fqan .fqr{margin:12px 0 0;border:1px solid var(--line);border-radius:12px}.fqan .fqr .fqy{padding-top:8px}.fqan .fqq{padding:9px 12px}.fqy{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--mut);word-break:keep-all}.fqr .fqy{margin:0;padding:0 14px 6px;font-weight:700}.fqq{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:9px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;line-height:1.4;text-align:left;word-break:keep-all;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none}.fqq span{flex:1}.fqq svg{flex:none;width:12px;height:12px;color:var(--mut)}.fqq.no{color:var(--mut);font-weight:500}.fqq:focus-visible{outline-offset:-2px}.fqdt{display:flex;gap:6px;width:fit-content;padding:16px}.fqdt i{width:8px;height:8px;border-radius:50%;background:var(--mut);animation:fqdt 1s infinite alternate}.fqdt i:nth-child(2){animation-delay:.25s}.fqdt i:nth-child(3){animation-delay:.5s}@keyframes fqdt{from{opacity:.25}to{opacity:1}}.fqi{flex:none;margin:0 -16px;padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}.kb .fqi{padding-bottom:8px}.fqsu{margin:-8px -16px 8px}.fqsu .fqq{min-height:42px;padding:8px 16px}.fqsu .fqq:first-child{border-top:0}.fqib{display:flex;align-items:center;gap:6px;height:48px;padding:0 4px 0 16px;border:1px solid var(--line);border-radius:24px;background:var(--s2)}.fqib:focus-within{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}.fqib input{flex:1;height:100%;margin:0;padding:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px}.fqsd{flex:none;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:var(--rose);color:var(--onrose)}.fqsd svg{width:21px;height:21px}.fqsd:disabled{background:none;color:var(--mut)}.fqc{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:9px;padding:1px}.fqc button{display:flex;align-items:center;gap:9px;min-height:62px;padding:8px 10px;border:0;border-radius:16px;background:var(--s1);box-shadow:var(--ring);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;line-height:1.3;text-align:left;word-break:keep-all}.fqc span{flex:1}.fqc small{display:block;margin-top:1px;font-size:12.5px;font-weight:500;color:var(--mut)}:is(.fqc,.fqch) i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--s2);color:var(--rose);font-style:normal}:is(.fqc,.fqch) svg{width:20px;height:20px}.fqbk{min-height:40px;margin:-4px 0 0;padding:0}.fqch{display:flex;align-items:center;gap:10px;margin:2px 0 6px;color:var(--ink);font-size:18px;line-height:1.3}.fqli{overflow:hidden;border-radius:18px;background:var(--s1);box-shadow:var(--ring);margin:1px}.fqx:first-child>.fqq{border-top:0}.fqx>.fqq{min-height:50px;font-size:15px}.fqx>.fqq small{display:block;font-size:12px;font-weight:600;color:var(--teal)}.fqx>.fqq svg{transition:rotate .2s}.fqx>.fqq[aria-expanded=true]{color:var(--rose)}.fqx>.fqq[aria-expanded=true] svg{rotate:90deg}.fqan{padding:0 14px 14px;font-size:15.5px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}.fqz{margin-top:22px;padding:14px 16px;border-radius:18px;background:var(--s1);box-shadow:var(--ring);font-size:14.5px;line-height:1.5}.fqz h3{margin:0 0 8px;color:var(--ink)}.toast.fqup{z-index:9}.fqfl{animation:fqfl .65s 4 alternate;border-radius:12px}@keyframes fqfl{from{box-shadow:0 0 0 0 transparent}to{box-shadow:0 0 0 3px var(--gold),0 0 16px 4px var(--gold)}}@media(prefers-reduced-motion:reduce){.fqdt i{animation:none}.fqfl{animation:none;box-shadow:0 0 0 3px var(--gold)}}`;document.head.append(sty);
-return{open,pop,_:{answer,find,lively,asks,rank,ready,body,note,title,hits,goTo,lesson,PL,LES,SAY,SNO,C,Q,ID,START,TALK,isUp:()=>RD,forget}}};
+return{open,pop,_:{answer,find,lively,asks,rank,ready,body,note,title,hits,goTo,lesson,PL,LES,SAY,SNO,C,Q,ID,START,TALK,isUp:()=>RD,forget,NEAR,WIDE}}};
