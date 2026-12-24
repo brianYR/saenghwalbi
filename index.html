@@ -469,7 +469,8 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .link.wd{min-height:40px;border-radius:12px;font-weight:600}:is(#popB,#crBox) .link.wd{min-height:40px;margin-top:8px}
 .tuo2 .link{padding:0 14px;border-radius:12px;text-decoration:none}.mvn .link{padding:0 10px;border-radius:8px;font-weight:600}
 .essb:not(.hb){border-color:var(--altl);background:var(--alt);color:var(--altk)}
-.essb.hb{border-color:var(--hbl);background:var(--hb);color:var(--hbk)}#guideBtn{padding:0;white-space:nowrap}#guideBtn::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 3px 6px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);vertical-align:middle}#guideBtn[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}#incGo{border-color:var(--altl);background:var(--alt);color:var(--altk)}.essb.hb[aria-expanded=true]{border-color:var(--rose);color:var(--rose)}
+.essb.hb{border-color:var(--hbl);background:var(--hb);color:var(--hbk)}#guideBtn{padding:0;white-space:nowrap}#guideBtn::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 3px 6px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);vertical-align:middle}#guideBtn[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}/* '설명' 크기(12.20-196, 사용자 지정: 조금만 작게). 누르는 자리는 44px 그대로 */.essb.hb:not(#incGo){height:22px!important;padding:0 6px;border-radius:7px;font-size:11.5px;line-height:1}.essb.hb:not(#incGo)::after{inset:-11px -8px}
+#incGo{border-color:var(--altl);background:var(--alt);color:var(--altk)}.essb.hb[aria-expanded=true]{border-color:var(--rose);color:var(--rose)}
 .essb.y,#annNeed .essb,.mvr .essb,.essb:not(.anr,.hb)[aria-pressed=true]{border-color:var(--rose);background:var(--rsf);color:var(--rose)}
 .essb.aki,.essb.anr[aria-pressed=true],.mvr .essb[aria-pressed=true]{border-color:var(--teal);background:var(--tlf);color:var(--teal)}
 .seg{gap:4px}.sw2:not(.hvs){gap:2px}.seg button,.sw2:not(.hvs) button{background:var(--alt);color:var(--altk)}.sw2:not(.hvs) button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.sw2:not(.hvs) [data-sm=fill][aria-pressed=true]{background:var(--teal);color:var(--bg)}
@@ -3718,7 +3719,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-195';
+const VER='12.20-196';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
