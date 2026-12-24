@@ -372,7 +372,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .mvc{display:flex;align-items:center;gap:5px;min-height:38px;padding:0 9px;border:1px solid var(--line);border-radius:10px;background:var(--s2);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;white-space:nowrap}.mvc svg{width:13px;height:13px;flex:none;color:var(--mut)}
 .mvr .essb{height:38px;min-width:58px;font-size:13px;border-color:var(--rose);color:var(--rose);font-weight:700}.mvr .essb[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}.mvr.dn>span,.mvr.dn .mvc{opacity:.5}
 #annNeed{display:flex;align-items:center;gap:10px}#annNeed[hidden]{display:none}#annNeed p{flex:1;line-height:1.5;word-break:keep-all}#annNeed b{white-space:nowrap}#annNeed .essb{height:38px;font-size:13px;padding:0 10px;border-color:var(--rose);color:var(--rose);font-weight:700}
-.mvn{margin:4px 0 0}.mvn .link{min-height:32px;font-size:13px;margin-left:4px}.fxg .mvo{color:var(--teal)}.onw{margin:12px 0 0}
+.mvn{display:flex;align-items:center;gap:6px;margin:8px 0 0}.mvn span{white-space:nowrap}.mvn.w span{white-space:normal}.fxg .mvo{color:var(--teal)}.onw{margin:12px 0 0}
 .mvk{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--mut);word-break:keep-all}.mvk b{color:var(--ink)}
 /* 한 달 마감(12.20-176): .clw 알림 창의 줄, .clv 남은 돈, .clg 빠뜨린 기록 안내, .clr 숫자 한 줄, .clq 고르는 줄, .cla 모으는 계좌 고르기. .cyb 글 속의 링크 */
 .clw>span{white-space:normal;word-break:keep-all}.clw small{display:block;margin-top:1px;font-size:12.5px;font-weight:500;color:var(--mut)}.duer.clw .essb{height:38px;padding:0 14px;font-size:14px}
@@ -467,7 +467,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 :root{--alt:#33294b;--altp:#2d243f;--tln:#a59eb1;--altl:#5f4f94;--altk:#efe8ff;--hb:#1d3350;--hbl:#3d6391;--hbk:#cfe3ff;--rsf:#4d2438;--tlf:#1c4440}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--alt:#f7f4ff;--altp:#fcfbff;--tln:#73727c;--altl:#dcd3f6;--altk:#46367f;--hb:#e8f2ff;--hbl:#c9dffa;--hbk:#1b4a8a;--rsf:#ffeef1;--tlf:#e3f6f2}}:root[data-mode=light]{--alt:#f7f4ff;--altp:#fcfbff;--tln:#73727c;--altl:#dcd3f6;--altk:#46367f;--hb:#e8f2ff;--hbl:#c9dffa;--hbk:#1b4a8a;--rsf:#ffeef1;--tlf:#e3f6f2}
 .ghost,.bfb .ghost,.link.wd,.tuo2 .link,.tuf button:not(:last-child),.tuf button.soft:last-child,.mvn .link{border:1px solid var(--altl);background:var(--alt);color:var(--ink)}
 .link.wd{min-height:40px;border-radius:12px;font-weight:600}:is(#popB,#crBox) .link.wd{min-height:40px;margin-top:8px}
-.tuo2 .link{padding:0 14px;border-radius:12px;text-decoration:none}.mvn .link{padding:0 10px;border-radius:8px;font-weight:600}
+.tuo2 .link{padding:0 14px;border-radius:12px;text-decoration:none}.mvn .link{position:relative;flex:none;min-width:0;min-height:22px;height:22px;padding:0 4px;border-radius:7px;font-size:10.5px;font-weight:600;line-height:1;white-space:nowrap}/* 안내와 한 줄, 버튼은 예전(77×32)의 70%(사용자 지정, 12.20-217). 누르는 자리는 44px */.mvn .link::after{content:"";position:absolute;inset:-11px -8px}
 .essb:not(.hb){border-color:var(--altl);background:var(--alt);color:var(--ink)}
 .essb.hb{border-color:var(--hbl);background:var(--hb);color:var(--hbk)}#guideBtn{padding:0;white-space:nowrap}#guideBtn::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 3px 6px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);vertical-align:middle}#guideBtn[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}/* '설명' 크기(12.20-196, 사용자 지정: 조금만 작게). 누르는 자리는 44px 그대로 */.essb.hb:not(#incGo){height:22px!important;padding:0 6px;border-radius:7px;font-size:11.5px;line-height:1}.essb.hb:not(#incGo)::after{inset:-11px -8px}
 #incGo{border-color:var(--altl);background:var(--alt);color:var(--ink)}.essb.hb[aria-expanded=true]{border-color:var(--rose);color:var(--rose)}
@@ -1765,7 +1765,7 @@ function fixedView(){effDays();fxForm();crView();
    `<div class="card fxc"><div class="fxg"><span class="h">날짜</span><span class="h">받는 계좌</span><span class="h">종류</span><span class="h">금액</span>`+
    V.map(e=>`<span class="fd">${e.w?wS(e):dd(e)+'일'}</span><span class="fn${roleX(envById(e.tid))?' hr':''}"><span class="fnt">${esc(e.to)}${e.c>1?` <small>${e.c}번</small>`:''}</span>${rl(e.tid)}</span><span class="fp${on(e)?' mvo':''}">${on(e)?'옮겼음':e.own?'내가 적은 것':'자동 계산'}</span><span class="fa num">${e.a.toLocaleString('ko-KR')}</span>`).join('')+
    `<span class="fd t">합계</span><span class="fn t"></span><span class="fp t"></span><span class="fa num t">${V.reduce((s,e)=>s+e.a,0).toLocaleString('ko-KR')}</span></div></div>`+
-   (P.length?`<p class="note" style="margin:6px 0 0">${P.map(e=>`${esc(eun(e.to))} 1일 오전에 바로 쓸 수 있게 ${dd(e)}일에 미리 옮깁니다.`).join(' ')}${W.length?` <b style="color:var(--gold)">다만 ${W.map(e=>esc(e.to)).join(', ')}로 옮기면 ${esc(salN())}이 다음 수입 전에 모자랄 수 있습니다.</b>`:''}</p>`:'')+`<p class="note mvn">${S.mvOff?'옮길 돈 알림을 꺼 두셨습니다.':'옮기는 날이 되면 지출 탭에서 알려 드립니다.'}<button type="button" class="link" id="mvTog">알림 ${S.mvOff?'켜기':'끄기'}</button></p>`:'';$('mvAuto').insertAdjacentHTML('beforeend',gapNote());fitFx('mvAuto')}
+   (P.length?`<p class="note" style="margin:6px 0 0">${P.map(e=>`${esc(eun(e.to))} 1일 오전에 바로 쓸 수 있게 ${dd(e)}일에 미리 옮깁니다.`).join(' ')}${W.length?` <b style="color:var(--gold)">다만 ${W.map(e=>esc(e.to)).join(', ')}로 옮기면 ${esc(salN())}이 다음 수입 전에 모자랄 수 있습니다.</b>`:''}</p>`:'')+`<p class="note mvn"><span>${S.mvOff?'옮길 돈 알림을 꺼 두셨습니다.':'옮기는 날이 되면 지출 탭에서 알려 드립니다.'}</span><button type="button" class="link" id="mvTog">알림 ${S.mvOff?'켜기':'끄기'}</button></p>`:'';$('mvAuto').insertAdjacentHTML('beforeend',gapNote());fitFx('mvAuto')}
  /* 이번 달 나간 돈과 나갈 돈(내 계좌로 옮기는 돈은 뺌). 통계 탭 지출 내역의 고정과 같은 숫자 */
  const nt=sm(NT),nd=NT.reduce((s,x)=>s+(x.w?x.ua:fxOn(x)?x.a:0),0),fm=nt>0?`<div class="fxm"><div><span>나간 돈<b class="num">${nd.toLocaleString('ko-KR')}</b></span><span>나갈 돈<b class="num">${(nt-nd).toLocaleString('ko-KR')}</b></span></div><div class="bar" role="img" aria-label="고정지출 ${won(nt)} 중 ${pct(nd/nt)} 나감"><i style="width:${nd/nt*100}%"></i></div></div>`:'';
  $('fixList').innerHTML=!F.length&&!OF.length?'<div class="list"><div class="li">등록된 고정지출이 없습니다</div></div>':`<div class="card fxc">${fm}<div class="fxg fx5"><span class="h">날짜</span><span class="h">항목</span><span class="h">지출 유형</span><span class="h">결제 방법</span><span class="h">금액</span>${F.map(x=>fr(x)).join('')}${OF.map(o=>fr(o.x,o.dt)).join('')}</div></div>`+
@@ -2176,7 +2176,10 @@ function fitFix(g){g.style.gridTemplateColumns='';g.style.setProperty('--fx','14
  const f=Math.floor(Math.max(top(8,20,f=>fits(f,.93)),top(8,16,f=>fits(f,min)))*20)/20,r=top(min,1,r=>fits(f,r)),w=wid(f,r);
  g.style.setProperty('--fx',f+'px');g.style.gridTemplateColumns=w.map((x,i)=>i===1?'minmax(0,1fr)':x.toFixed(2)+'px').join(' ');w[1]=W-w[0]-w[2]-w[3]-w[4];
  col.forEach((L,i)=>L.forEach(([t,m])=>{const q=(w[i]-pad[i])/(m*f*1.01);if(t&&q<1)t.forEach(t=>t.style.fontSize=(Math.floor(q*100)/100)+'em')}));g.classList.remove('ms')}
-function fitFx(id){const g=document.querySelector('#'+id+' .fxg');if(!g||!g.clientWidth)return;FXW[id]=g.clientWidth;if(id==='fixList'){fitFix(g);return}
+/* 옮기는 날 표 아래 안내와 '알림 끄기'는 늘 한 줄: 넘치면 안내 글자만 13px에서 7.2px까지 줄이고, 그래도 넘치면 안내만 두 줄(사용자 지정, 12.20-217) */
+function fitMvn(){const p=document.querySelector('#mvAuto .mvn');if(!p||!p.clientWidth)return;const t=p.firstElementChild,w=p.clientWidth-t.nextElementSibling.offsetWidth-7;
+ p.classList.remove('w');t.style.fontSize='';const f=Math.floor(130*w/t.scrollWidth)/10;if(f<13)t.style.fontSize=Math.max(7.2,f)+'px';p.classList.toggle('w',f<7.2)}
+function fitFx(id){const g=document.querySelector('#'+id+' .fxg');if(!g||!g.clientWidth)return;FXW[id]=g.clientWidth;if(id==='mvAuto')fitMvn();if(id==='fixList'){fitFix(g);return}
  const T=[...g.querySelectorAll('.fnt')],set=f=>g.style.setProperty('--fx',f+'px');
  g.classList.add('ms');T.forEach(t=>t.style.fontSize='');
  /* 이름마다 (칸 폭 ÷ 이름 폭) */
@@ -3803,7 +3806,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-216';
+const VER='12.20-217';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
