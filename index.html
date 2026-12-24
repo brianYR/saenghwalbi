@@ -526,6 +526,19 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
 .gow.on{border-radius:0 0 24px 24px}
 /* 누르는 동안 살짝 들어감 */
 @media(prefers-reduced-motion:no-preference){:is(.go,.ghost,.essb,.addc,.tbtn,.qbt,.psg,.tryb,.link.wd,.clq,.quick button,.seg button,.sw2 button,.mpk button,.tlt button,.tuf button,.tuq button,.ntb):not(:disabled){transition:transform .12s ease-out}:is(.go,.ghost,.essb,.addc,.tbtn,.qbt,.psg,.tryb,.link.wd,.clq,.quick button,.seg button,.sw2 button,.mpk button,.tlt button,.tuf button,.tuq button,.ntb):not(:disabled):active{transform:scale(.965)}}
+/* ── 사용 설명서의 유돈노미 소개 (12.20-199) ── 이름 네 글자는 글꼴이 아니라 직접 그린 그림(앱 아이콘의 둥글고 굵은 선과 물결을 따름). 화면에 들어올 때마다 5초쯤 출렁이고 멈춤(.on). --yb 바탕, --y1·--y2 앞뒤 물결 */
+:root{--ymx:46%;--yb:#46307a;--y1:#2fb9aa;--y2:#2b7f97;--yk:#1c1030;--yq:#fff}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--ymx:24%;--yb:#ffd84a;--y1:#5ce3d2;--y2:#a6ecc4;--yk:#2a1238;--yq:#2a1238}}:root[data-mode=light]{--ymx:24%;--yb:#ffd84a;--y1:#5ce3d2;--y2:#a6ecc4;--yk:#2a1238;--yq:#2a1238}
+.yd{margin:-16px -16px 14px;border-radius:24px 24px 0 0;overflow:hidden;background:var(--yb);text-align:center;word-break:keep-all}.yd p{margin:0}
+.ydq{padding:16px 12px 0;font-size:14px;font-weight:700;line-height:1.35;color:var(--yq)}
+.yd svg{display:block;width:100%;height:auto;margin-bottom:-1px}.yd svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}.yd .ys1{fill:var(--y1)}.yd .ys2{fill:var(--y2)}
+.yl{--c:#2563eb;stroke:var(--c);stroke-width:15}.yd .yl .yw{fill:#fff;stroke:#fff;stroke-width:29}.yl.yo{--c:#e6500a}
+.yd .yl .yn0{fill:none}.yl.yn{--c:#7446d8}.yl.ym{--c:#f0336b}.yf{stroke:var(--c);stroke-width:5}
+.yc circle{fill:#ffb300;stroke:#fff;stroke-width:4}.yc path{stroke:#7a3b00;stroke-width:2.4}
+.yds{padding:0 0 16px;background:var(--y1);color:var(--yk)}.ydm{display:grid;align-items:center;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 3.333%;font-size:13px;font-weight:600;line-height:1.3}.ydm b{display:block;font-size:16px;font-weight:800}
+.ydt{padding:12px 12px 0;font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.ydp{margin:0 0 6px;font-size:14px;line-height:1.6;color:var(--mut);word-break:keep-all}.ydp>b{display:block;margin-bottom:4px;font-size:15.5px;font-weight:700;color:var(--ink)}.ydp mark{white-space:nowrap;margin:0 -1px;padding:1px 4px;border-radius:6px;background:color-mix(in srgb,var(--c) var(--ymx),transparent);color:inherit}
+@media(prefers-reduced-motion:no-preference){.yd.on :is(.yl,.yc,.ys1,.ys2){animation:ydb 1.7s ease-in-out 3}.yd.on .yo{animation-delay:.14s}.yd.on .yn{animation-delay:.28s}.yd.on .ym{animation-delay:.42s}.yd.on .ys1{animation:yds 5.1s ease-in-out}.yd.on .ys2{animation:yds 5.1s ease-in-out reverse}.yd.on .yc{animation:ydc .7s cubic-bezier(.3,1.5,.6,1) both}}
+@keyframes ydb{0%,100%{transform:none}30%{transform:translateY(-9px) rotate(-3deg)}70%{transform:translateY(5px) rotate(2deg)}}.yl{transform-origin:50px 96px}@keyframes yds{0%{transform:none}100%{transform:translateX(-120px)}}@keyframes ydc{0%{transform:translateY(-60px) rotate(-200deg)}100%{transform:none}}
 </style>
 </head>
 <body>
@@ -792,8 +805,17 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
   </div>
   <h3>사용 설명서</h3>
   <div class="card">
-    <p class="brand"><b>유돈노미</b><span>유(流, 흐르는) · 돈 · 노(Know, 알다) · 미(Me, 나)</span><em>흐르는 돈으로 나를 알다</em></p>
-    <p class="sub" style="margin:0 0 4px">통장 쪼개기로 낼 돈과 모을 돈을 먼저 빼고, 쓸 돈만 보여 드리는 가계부입니다. 아래를 한 번 읽고 초기설정 탭에서 내 상황에 맞게 바꿔 주세요.</p>
+    <div class="yd" id="ydBox">
+      <p class="ydq">내 통장이 말했다. "유돈노미?"</p>
+      <svg viewBox="0 0 360 136" role="img" aria-label="유돈노미">
+        <path class="ys2" d="M-120 104q30-12 60 0t60 0q30-12 60 0t60 0q30-12 60 0t60 0q30-12 60 0t60 0q30-12 60 0t60 0q30-12 60 0t60 0V170H-120Z"/>
+        <g transform="translate(97 24)" aria-hidden="true"><g class="yc"><circle cx="0" cy="0" r="13"/><path d="M-6.500-4.500-3.200 5 0-3.500 3.200 5 6.500-4.500M-8 0H8"/></g></g>
+        <g transform="translate(17 42) scale(.74)"><g class="yl yu"><path class="yw" d="M50 7a19 19 0 1 0 .01 0ZM7 65C22 56 34 58 50 64S78 72 93 62M34 66V96M66 72V96"/><path d="M50 7a19 19 0 1 0 .01 0ZM7 65C22 56 34 58 50 64S78 72 93 62M34 66V96M66 72V96"/></g></g><g transform="translate(101 35) scale(.74)"><g class="yl yo"><path class="yw yn0" d="M75 10H29V37H76M50 40V59M10 61H90M28 78V96H77"/><path d="M75 10H29V37H76M50 40V59M10 61H90M28 78V96H77"/></g></g><g transform="translate(185 43) scale(.74)"><g class="yl yn"><path class="yw yn0" d="M27 14V47H76M50 62V82M10 86H90"/><path d="M27 14V47H76M50 62V82M10 86H90"/></g></g><g transform="translate(269 36) scale(.74)"><g class="yl ym"><path class="yw" d="M20 18H48Q56 18 56 26V68Q56 76 48 76H20Q12 76 12 68V26Q12 18 20 18ZM83 8V96"/><path d="M20 18H48Q56 18 56 26V68Q56 76 48 76H20Q12 76 12 68V26Q12 18 20 18ZM83 8V96"/><g class="yf"><path d="M27 39v5M41 39v5"/><path d="M26 54q8 8 16 0"/></g></g></g>
+        <path class="ys1" d="M-120 119q30-10 60 0t60 0q30-10 60 0t60 0q30-10 60 0t60 0q30-10 60 0t60 0q30-10 60 0t60 0q30-10 60 0t60 0V170H-120Z"/>
+      </svg>
+      <div class="yds"><p class="ydm"><span><b>流</b> 흐르는</span><span><b>돈</b></span><span><b>Know</b> 알다</span><span><b>Me</b> 나</span></p><p class="ydt">흐르는 돈으로 나를 알다</p></div>
+    </div>
+    <p class="ydp"><b>통장 쪼개기로 <mark class="cF">낼 돈</mark>과 <mark class="cA">모을 돈</mark>을 먼저 빼고, <mark class="cG">쓸 돈</mark>만 보여 드리는 가계부입니다.</b> 아래를 한 번 읽고 초기설정 탭에서 내 상황에 맞게 바꿔 주세요.</p>
     <button type="button" class="go" id="guideBtn" aria-expanded="false">통장 쪼개기와 계산 방식 보기</button>
     <button type="button" class="ghost" id="inBtn">처음 안내 다시 보기</button>
     <div id="guide" class="guide" hidden>
@@ -3736,6 +3758,8 @@ $('bkOut').addEventListener('click',async()=>{
 $('demoX').addEventListener('click',()=>{delete S.demo;persist();$('demoNote').hidden=true});
 $('demoGo').addEventListener('click',()=>{const n=spends.filter(x=>!/^s\d+$/.test(x.id)).length+(S.fills||[]).length,go=()=>{wipe('예시 지우고 직접 넣기',fresh);location.hash='#edit'};
  n?ask('예시를 지우고 시작할까요?',`<p>직접 적으신 기록 <b>${n}건</b>도 함께 지워집니다. 남겨 두시려면 '취소'를 누르고, 예시를 내 금액으로 고쳐 쓰시면 됩니다.</p>`,'지우고 시작하기',go):go()});
+/* 유돈노미 소개: 화면에 들어올 때마다 한 번 출렁임 */
+if(window.IntersectionObserver)new IntersectionObserver(L=>L.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{threshold:.35}).observe($('ydBox'));
 $('guideBtn').addEventListener('click',e=>{const g=$('guide');g.hidden=!g.hidden;e.target.setAttribute('aria-expanded',String(!g.hidden));e.target.textContent=g.hidden?'통장 쪼개기와 계산 방식 보기':'접기'});
 /* 앱 주소 보내기: 짧은 글 하나로만 보냄(주소를 따로 넘기면 받는 앱에 따라 글이나 주소 한쪽이 빠질 수 있음).
    설치 방법은 주소를 열면 휴대폰에 맞게 안내 창(introTxt)이 보여 주므로 글에는 적지 않음 */
@@ -3767,7 +3791,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-198';
+const VER='12.20-199';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
