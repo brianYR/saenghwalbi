@@ -3587,7 +3587,7 @@ cyNew('fx');
 /* 옮긴 돈 항목에서 고르는 계좌는 돈을 받는 계좌라 이름을 바꿔 보여 줌 */
 function envLab(){[['fxMv','fxEnvL','evEditBtn'],['fsMv','fsEnvL','fsEvBtn']].forEach(([m,l,b])=>{const t=$(m).value==='1'?'돈을 받는 계좌':'돈이 빠져나가는 계좌',B=$(b),o=B.getAttribute('aria-expanded')==='true';B.dataset.l=t+' 편집';if($(l).textContent!==t){$(l).textContent=t;B.textContent=B.dataset.l+(o?' 닫기':'')}})}
 $('fxMv').addEventListener('change',envLab);$('fsMv').addEventListener('change',envLab);
-/* 추가 칸은 제목을 눌러 펼침(목록이 비어 있으면 처음부터 펼침). 한 번 누르거나 등록한 뒤에는 앱을 닫을 때까지 그대로 */
+/* 추가 칸은 제목을 눌러 펼침(목록이 비어 있으면 처음부터 펼침). 한 번 누르거나 등록한 뒤에는 그대로(다시 켜도, sb-view) */
 let fxOpen=null;
 function fxForm(){const o=fxOpen===null?!S.fixed.length:fxOpen;$('fixForm').hidden=!o;$('fxHead').setAttribute('aria-expanded',o);cyDraw('fx')}
 $('fxHead').addEventListener('click',()=>{fxOpen=$('fixForm').hidden;fxForm()});
@@ -3733,7 +3733,16 @@ let STAY=0;
 /* 앱을 새로 켜면 늘 지출 탭부터: 아이폰이 마지막 주소(#탭)를 되살려 열어도 지출 탭으로 바꿈. '최신 버전 받기'로 다시 열 때만 시스템 탭에 머묾 */
 {let t='home';try{if(sessionStorage.getItem('sb-stay')){t='set';STAY=1;sessionStorage.removeItem('sb-stay')}}catch(_){}
  if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
-renderAll();route();
+/* ── 마지막에 보던 모습 (12.20-213) ── 접고 편 것과 고른 보기를 sb-view에 적어 두었다가 다시 켤 때 그대로 되살림. 기준: 앱을 켠 채 탭을 오갈 때 남아 있는 것은 다시 켜도 남음.
+   일부러 안 적는 것: 지출 탭의 화면(늘 적기)과 지출·채움, 적다 만 금액, 열린 창, 지난 달 보기·찾기·고른 날짜(탭을 옮기면 풀리는 것), 다시 접는 버튼이 없는 '나머지 보기'(lsAll).
+   고른 달(ey·em, am, chartSel, trSel, openM)은 이번 달과 이번 기간이 적을 때와 같을 때만 되살림(새 달에 지난달 칸을 고치는 일이 없게).
+   여기서는 변수만 넣고, 화면에만 있는 것(details, 설명란, 편집 칸)은 맨 아래(vwKeep 옆)에서 엶. 보기 상태를 담는 새 변수를 만들면 vwNow와 여기, plTake·plZero에도 넣을 것 */
+const VW=load('sb-view',null)||{},vwT=()=>ymI(Y,M)+'/'+CP().t;
+renderAll();
+if(VW.v)try{const v=VW.v;({mode,acV,annPreOn,annFixOn,balFixOn,balDayOn,curOpen,incEd,fxOpen}={mode,acV,annPreOn,annFixOn,balFixOn,balDayOn,curOpen,incEd,fxOpen,...v});sel=new Set((v.sel||[]).filter(c=>cats.includes(c)));if(v.inc)incNew={k:v.inc,n:'',d:'',a:''};
+ if(VW.t===vwT()){({ey,em,am,chartSel,trSel}={ey,em,am,chartSel,trSel,...v});openM.clear();(v.oM||[]).forEach(m=>openM.add(m))}
+ $('byDate').setAttribute('aria-pressed',String(mode==='date'));$('byType').setAttribute('aria-pressed',String(mode==='type'))}catch(_){}
+route();
 
 /* 화면 크기 */
 const zoomGet=()=>{let z=100;try{z=+localStorage.getItem('sb-zoom')||100}catch(_){}return z};
@@ -3789,7 +3798,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-212';
+const VER='12.20-213';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4381,6 +4390,21 @@ if(window.visualViewport){const vv=window.visualViewport,f=()=>{const a=document
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('coach').hidden)coQuit()});
 /* 안드로이드 뒤로 가기: 연습 중이면 그만할지 묻고, 따라 하기에서는 앞 화면으로(첫 화면이면 닫음). 계속 열려 있으면 true */
 function tuPop(){if(!$('coach').hidden){if(co.ask){co.ask=0;coText()}else coQuit();return true}if($('tut').hidden)return false;if(!tuBack())tuQuit();return!$('tut').hidden}
+/* 보던 모습 적기와 되살리기(VW 설명 참고). vwK: 접었다 펴는 칸(details)의 이름. 연간 탭의 달은 curOpen·openM이 맡으므로 뺌 */
+const vwDs=()=>[...document.querySelectorAll('main details:not([data-cur]):not([data-m])')],
+ vwK=d=>{const s=d.querySelector('summary'),h=s.querySelector('[data-hb]'),g=d.querySelector('[data-g]');return d.dataset.ok?'o:'+d.dataset.ok:d.id||(h?'h:'+h.dataset.hb:g?'g:'+g.dataset.g:s.textContent)},
+ VWB=['catEditBtn','spPyBtn','evEditBtn','pyEditBtn','ftEditBtn','pyEvBtn','gBtn','guideBtn'],
+ vwNow=()=>({t:vwT(),v:{mode,acV,annPreOn,annFixOn,balFixOn,balDayOn,curOpen,incEd,fxOpen,sel:[...sel],inc:incNew?incNew.k:0,ey,em,am,chartSel,trSel,oM:[...openM]},
+  d:vwDs().filter(d=>d.open).map(vwK),a:[...document.querySelectorAll('#acctBox .fdet:not([hidden])')].map(d=>d.dataset.acd),b:VWB.filter(i=>$(i).getAttribute('aria-expanded')==='true'),h:[...helpOn],l:lsG});
+let vwS='';
+function vwKeep(){if(TUT)return;const o=vwNow(),s=JSON.stringify(o);if(s!==vwS){vwS=s;save('sb-view',o)}}
+if(VW.v)try{const D=new Set(VW.d);vwDs().forEach(d=>{if(D.has(vwK(d)))d.open=true});
+ document.querySelectorAll('#acctBox .pmn[data-acr]').forEach(r=>{if((VW.a||[]).includes(r.dataset.acr))r.click()});
+ VWB.forEach(i=>{if((VW.b||[]).includes(i))$(i).click()});(VW.h||[]).forEach(k=>{if(HX[hxK(k)])hpSet(k,true)});
+ if(TABN[VW.l]){lsG=VW.l;lsDraw()}$('main').scrollTop=0}catch(_){}
+/* 아이폰은 앱을 밀어서 끄면 알려 주지 않을 수 있어, 누를 때마다 바로 적음(바뀐 것이 있을 때만) */
+{const f=()=>setTimeout(vwKeep);document.addEventListener('click',f,true);document.addEventListener('toggle',f,true);document.addEventListener('touchend',f,{capture:true,passive:true});
+ addEventListener('pagehide',vwKeep);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')vwKeep()})}
 if(introOn()&&!STAY)openIntro();
 /* 자동으로 넘기는 것은 한 번 열 때 한 번만(되풀이 방지). 카카오톡 안에서 이미 기록을 적은 분은 그 기록을 계속 볼 수 있게 넘기지 않음 */
 if(KKO&&introOn()&&!STAY&&spends.every(x=>/^s\d+$/.test(x.id))){let go=0;try{if(!sessionStorage.getItem('sb-out')){sessionStorage.setItem('sb-out','1');go=1}}catch(_){}if(go)addEventListener('load',()=>setTimeout(goOut,100))}
