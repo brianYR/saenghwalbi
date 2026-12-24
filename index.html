@@ -463,21 +463,21 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 @media(prefers-reduced-motion:reduce){:is(.tut,.tuc) *,:is(.tut,.tuc) ::before,:is(.tut,.tuc) ::after{animation:none!important;transition:none!important}.tufl{display:none}}
 /* 작은 휴대폰에서 글자를 크게 하면 연간 탭의 '이번 달' 줄 금액 둘이 겹치던 것 */
 #v-annual summary .io{min-width:min-content}#v-annual summary .sub{flex:none}
-/* ── 고르는 버튼의 빈 쪽 (12.20-191) ── 둘(또는 몇 개) 중 하나를 고르는 버튼에서 고른 쪽·권하는 쪽은 진한 색, 나머지는 모두 아주 연한 보라(--alt, 사용자 지정 12.20-198)로 채움. 이미 한 것·켠 것은 연한 초록, 바로 누를 것은 연한 빨강. '최신 버전 받기'만 다른 색 계열(연한 초록, 사용자 지정). 지출 유형·결제 방법 표도 같음. '설명' 버튼은 연한 파랑(--hb, 사용자 지정, 12.20-194) */
+/* ── 고르는 버튼의 빈 쪽 (12.20-191) ── 둘(또는 몇 개) 중 하나를 고르는 버튼에서 고른 쪽·권하는 쪽은 진한 색, 나머지는 모두 아주 연한 보라(--alt, 사용자 지정 12.20-198)로 채우고 글자는 검은색(--ink, 사용자 지정 12.20-200). 이미 한 것·켠 것은 연한 초록, 바로 누를 것은 연한 빨강. '최신 버전 받기'만 다른 색 계열(연한 초록, 사용자 지정). 지출 유형·결제 방법 표도 같음. '설명' 버튼은 연한 파랑(--hb, 사용자 지정, 12.20-194) */
 :root{--alt:#33294b;--altl:#5f4f94;--altk:#efe8ff;--hb:#1d3350;--hbl:#3d6391;--hbk:#cfe3ff;--rsf:#4d2438;--tlf:#1c4440}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--alt:#f7f4ff;--altl:#dcd3f6;--altk:#46367f;--hb:#e8f2ff;--hbl:#c9dffa;--hbk:#1b4a8a;--rsf:#ffeef1;--tlf:#e3f6f2}}:root[data-mode=light]{--alt:#f7f4ff;--altl:#dcd3f6;--altk:#46367f;--hb:#e8f2ff;--hbl:#c9dffa;--hbk:#1b4a8a;--rsf:#ffeef1;--tlf:#e3f6f2}
-.ghost,.bfb .ghost,.link.wd,.tuo2 .link,.tuf button:not(:last-child),.tuf button.soft:last-child,.mvn .link{border:1px solid var(--altl);background:var(--alt);color:var(--altk)}
+.ghost,.bfb .ghost,.link.wd,.tuo2 .link,.tuf button:not(:last-child),.tuf button.soft:last-child,.mvn .link{border:1px solid var(--altl);background:var(--alt);color:var(--ink)}
 .link.wd{min-height:40px;border-radius:12px;font-weight:600}:is(#popB,#crBox) .link.wd{min-height:40px;margin-top:8px}
 .tuo2 .link{padding:0 14px;border-radius:12px;text-decoration:none}.mvn .link{padding:0 10px;border-radius:8px;font-weight:600}
-.essb:not(.hb){border-color:var(--altl);background:var(--alt);color:var(--altk)}
+.essb:not(.hb){border-color:var(--altl);background:var(--alt);color:var(--ink)}
 .essb.hb{border-color:var(--hbl);background:var(--hb);color:var(--hbk)}#guideBtn{padding:0;white-space:nowrap}#guideBtn::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 3px 6px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);vertical-align:middle}#guideBtn[aria-expanded=true]::after{margin-bottom:-4px;transform:rotate(225deg)}/* '설명' 크기(12.20-196, 사용자 지정: 조금만 작게). 누르는 자리는 44px 그대로 */.essb.hb:not(#incGo){height:22px!important;padding:0 6px;border-radius:7px;font-size:11.5px;line-height:1}.essb.hb:not(#incGo)::after{inset:-11px -8px}
-#incGo{border-color:var(--altl);background:var(--alt);color:var(--altk)}.essb.hb[aria-expanded=true]{border-color:var(--rose);color:var(--rose)}
+#incGo{border-color:var(--altl);background:var(--alt);color:var(--ink)}.essb.hb[aria-expanded=true]{border-color:var(--rose);color:var(--rose)}
 .essb.y,#annNeed .essb,.mvr .essb,.essb:not(.anr,.hb)[aria-pressed=true]{border-color:var(--rose);background:var(--rsf);color:var(--rose)}
 .essb.aki,.essb.anr[aria-pressed=true],.mvr .essb[aria-pressed=true]{border-color:var(--teal);background:var(--tlf);color:var(--teal)}
-.seg{gap:4px}.sw2:not(.hvs){gap:2px}.seg button,.sw2:not(.hvs) button{background:var(--alt);color:var(--altk)}.sw2:not(.hvs) button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.sw2:not(.hvs) [data-sm=fill][aria-pressed=true]{background:var(--teal);color:var(--bg)}
-#updBtn{border-color:var(--teal);background:var(--tlf);color:var(--teal)}.seg .cty[aria-pressed=false]{color:color-mix(in srgb,var(--cty) 88%,#000)}
-.seg button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.seg .cdt[aria-pressed=true]{background:var(--cdt);color:var(--bg)}.seg .cty[aria-pressed=true]{background:var(--cty);color:var(--bg)}
-.mpk button,.tlt button,.chips:is(.sc,.csc) button,.clq,.tug button:not(.on){border-color:var(--altl);background:var(--alt);color:var(--altk)}.chips.split .cgx button{border-top-color:var(--altl);background:var(--alt);color:var(--altk)}:is(.chips.pgrid,.chips.split.ct .cgb){border-color:var(--altl)}.pgrid .pcol button+button{box-shadow:inset 0 1px var(--altl)}.chips.pgrid.pmv button+button{border-left-color:var(--altl)}
-.mpk button[aria-pressed=true],.tlt button[aria-pressed=true],.chips:is(.sc,.csc) button[aria-pressed=true]{border-color:var(--rose);background:var(--rose);color:var(--onrose)}.chips.split .cgx button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.tug button[aria-pressed=true]{border-color:var(--rose);background:var(--rsf);color:var(--ink)}.chips.split.flp .cgx button[aria-pressed=true]{background:var(--teal);color:var(--bg)}.mpk [aria-pressed=true] small{color:inherit}.clq[aria-pressed=true]{background:var(--rsf);color:var(--ink)}
+.seg{gap:4px}.sw2:not(.hvs){gap:2px}.seg button,.sw2:not(.hvs) button{background:var(--alt);color:var(--ink)}.sw2:not(.hvs) button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.sw2:not(.hvs) [data-sm=fill][aria-pressed=true]{background:var(--teal);color:var(--bg)}
+#updBtn{border-color:var(--teal);background:var(--tlf);color:var(--teal)}
+.seg :is(.cdt,.cty)[aria-pressed=false]{color:var(--ink)}.seg button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.seg .cdt[aria-pressed=true]{background:var(--cdt);color:var(--bg)}.seg .cty[aria-pressed=true]{background:var(--cty);color:var(--bg)}
+.mpk button,.tlt button,.chips:is(.sc,.csc) button,.clq,.tug button:not(.on){border-color:var(--altl);background:var(--alt);color:var(--ink)}.chips.split .cgx button{border-top-color:var(--altl);background:var(--alt);color:var(--ink)}:is(.chips.pgrid,.chips.split.ct .cgb){border-color:var(--altl)}.pgrid .pcol button+button{box-shadow:inset 0 1px var(--altl)}.chips.pgrid.pmv button+button{border-left-color:var(--altl)}
+.mpk button[aria-pressed=true],.tlt button[aria-pressed=true],.chips:is(.sc,.csc) button[aria-pressed=true]{border-color:var(--rose);background:var(--rose);color:var(--onrose)}.chips.split .cgx button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.tug button[aria-pressed=true]{border-color:var(--rose);background:var(--rsf);color:var(--ink)}.chips.split.flp .cgx button[aria-pressed=true]{background:var(--teal);color:var(--bg)}.mpk [aria-pressed=true] small{color:inherit}.clq[aria-pressed=true]{background:var(--rsf);color:var(--ink)}:is(.clq,.mpk button,.chips button)[aria-pressed=false]{--mut:var(--ink)}
 /* ── 밝고 부드러운 모양 (12.20-197) ── 나누는 일은 테두리 대신 여백·연한 바탕·옅은 그림자가 맡음.
    ① 상자는 순백 + 옅은 그림자(--ring), 모서리 24 ② 칸과 버튼은 테두리 없이 색으로만, 모서리 12~14 ③ 줄은 아주 연하게(--line), 합계 줄만 조금 진하게(--mid)
    ④ 진한 색은 한 화면에서 고른 것·눌러야 할 것에만 ⑤ 누르면 살짝 들어감. 색을 바꿀 때는 위의 색 변수만 고칠 것. --rosk 연한 빨강 바탕 위의 글자, --tek 연한 초록 바탕 위의 글자, --ckb 빈 네모 칸 */
@@ -508,7 +508,7 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 /* 고르는 버튼 묶음 */
 .seg{gap:6px;padding:0;background:none;box-shadow:none;border-radius:0}.seg button{border-radius:13px}.gseg button{border-radius:11px}
 .sw2:not(.hvs){padding:0;gap:4px;background:none}.sw2:not(.hvs) button{border-radius:11px}
-.hvs button{border-color:transparent;border-radius:13px;background:color-mix(in srgb,var(--c) 9%,var(--s1));color:color-mix(in srgb,var(--c) 86%,var(--ink))}.hvs [data-hv=k][aria-pressed=false]{background:var(--alt)}.hvs button[aria-pressed=true]{background:var(--c);color:var(--von)}
+.hvs button{border-color:transparent;border-radius:13px;background:color-mix(in srgb,var(--c) 9%,var(--s1));color:color-mix(in srgb,var(--c) 86%,var(--ink))}.hvs [data-hv=k][aria-pressed=false]{background:var(--alt);color:var(--ink)}.hvs [data-hv=k][aria-pressed=false]::before{background:var(--c)}.hvs button[aria-pressed=true]{background:var(--c);color:var(--von)}
 .qbt{background:#ffd24a;box-shadow:none}
 /* 지출 유형·결제 방법 표: 줄은 흰 실선, 가운데 굵은 선은 연보라 */
 .chips.split.ct .cgb,.chips.pgrid{border-radius:16px;border-color:var(--altl)}
@@ -3791,7 +3791,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-199';
+const VER='12.20-200';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
