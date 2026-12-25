@@ -313,7 +313,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 :is(#fixForm,#fsForm,.acb) .lbr{--lb:1}:is(#fixForm,#fsForm,.acb) .lbr>*{white-space:nowrap;flex:none;font-size:calc(14px*var(--lb))}:is(#fixForm,#fsForm,.acb) .lbr{min-height:36px}#fixForm>.edhost{grid-column:1/-1}
 /* ── 그림과 기록 편의 (12.20-167) ── --cut 줄일 수 있는(필수는 --vs), --d1~5 날마다 쓴 돈 달력(많을수록 진하게). 색은 색각 이상·명암 검사를 거친 값 */
 :root{--cut:#d07a20;--d1:#36457d;--d2:#39569b;--d3:#3a64b8;--d4:#3a6cca;--d5:#386fd0}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--cut:#d9771f;--d1:#e3ecfd;--d2:#c2d6fa;--d3:#9cbdf6;--d4:#74a1f1;--d5:#4f87ec}}:root[data-mode=light]{--cut:#d9771f;--d1:#e3ecfd;--d2:#c2d6fa;--d3:#9cbdf6;--d4:#74a1f1;--d5:#4f87ec}
-/* 맨 위 막대: 채워진 만큼이 쓴 돈, 세로선이 오늘. 쓸 돈을 넘으면(.ov) 막대 전체가 쓴 돈이 되고, 쓸 돈까지(--ux)는 보통 파랑, 넘은 부분만 진한 푸른색(--ovb, 12.20-291 사용자 지정. 그 전에는 전체가 남색). 검은바탕에서는 진한 색이 묻히지 않게 밝은 선을 두름 */
+/* 맨 위 막대: 채워진 만큼이 쓴 돈, 세로선이 오늘. 쓸 돈을 넘으면(.ov) 막대 전체가 쓴 돈이 되고, 쓸 돈까지(--ux)는 보통 파랑, 넘은 부분만 진한 푸른색(--ovb, 12.20-292 사용자 지정. 그 전에는 전체가 남색). 검은바탕에서는 진한 색이 묻히지 않게 밝은 선을 두름 */
 :root{--ovb:#1f4dff;--ovl:#dce8ff;--ovu:#9cc8ff}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--ovb:#0b3fc4;--ovl:transparent;--ovu:var(--use)}}:root[data-mode=light]{--ovb:#0b3fc4;--ovl:transparent;--ovu:var(--use)}
 .mtr{position:relative;margin-top:10px}.mtr .bar{height:8px;border-radius:4px;margin:0;background:var(--s2);background:color-mix(in srgb,var(--use) 26%,transparent)}.mtr .bar i{border-radius:4px;background:var(--use)}.mtr.ov .bar{background:#fff;box-shadow:0 0 0 1px var(--ovl)}.mtr.ov .bar i{background:linear-gradient(90deg,var(--ovu) calc(var(--ux) - 2px),#fff 0 var(--ux),var(--ovb) 0)}.mtr>b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
 .mtl{position:relative;display:flex;font-size:12px;line-height:16px;margin-top:4px;color:var(--mut)}.mtl em{position:absolute;transform:translateX(-50%);font-style:normal;font-weight:700;color:var(--ink);white-space:nowrap}.mtl.r span{margin-left:auto}
@@ -359,10 +359,10 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 /* 기록 찾기, 고른 지출 유형만 보는 중 안내, 달력 아래 합계 */
 .fnd{display:flex;align-items:center;gap:8px;height:42px;margin:0 0 12px;padding:0 3px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s2)}.fnd:focus-within{border-color:var(--btn);box-shadow:0 0 0 1px var(--btn)}.fnd svg{flex:none;width:18px;height:18px;color:var(--mut)}.fnd input{flex:1;height:100%;padding:0;border:0;border-radius:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:15px}.fnd .del{flex:none;width:38px;height:38px}
 #fdBox h3{margin:4px 0 10px;color:var(--ink);overflow-wrap:anywhere}#fdN{margin:-4px 2px 10px;line-height:1.5}#fdN a{padding:0}.sln{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px;font-size:14px;line-height:1.4;font-weight:600}.sln[hidden]{display:none}.sln .link{flex:none;min-height:32px;padding:0}
-/* 지출의 합계 칸(12.20-289, 사용자 지정): 초기설정의 '○월 수입 총합'처럼 이름과 금액을 색을 채운 칸 하나에 담음. 수입은 붉은색, 지출은 하늘색(--smb, 12.20-291 사용자 지정. 그 전에는 진한 파랑). 칸의 높이는 그 자리의 글자 크기에 맞춤(--sz 금액, --sp 위아래 여백). 적기의 맨 위 상자(.hsum), 달력(.dcf), 유형별(.ksum), 고정지출 목록(.fxs)과 그래프(.gsum) */
+/* 지출의 합계 칸(12.20-289, 사용자 지정): 초기설정의 '○월 수입 총합'처럼 이름과 금액을 색을 채운 칸 하나에 담음. 수입은 붉은색, 지출은 하늘색(--smb, 12.20-292 사용자 지정. 그 전에는 진한 파랑). 칸의 높이는 그 자리의 글자 크기에 맞춤(--sz 금액, --sp 위아래 여백). 적기의 맨 위 상자(.hsum), 달력(.dcf), 유형별(.ksum), 고정지출 목록(.fxs)과 그래프(.gsum) */
 :root{--smb:#86e0ff;--smo:#04222f}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--smb:#84d2ff;--smo:#06284a}}:root[data-mode=light]{--smb:#84d2ff;--smo:#06284a}
 .sumb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;padding:var(--sp,5px) 14px;border-radius:12px;background:var(--smb);color:var(--smo);font-size:14px;font-weight:700;line-height:1.35}.sumb.sumb>*{margin:0;color:inherit;font-weight:700;word-break:keep-all}.sumb.sumb>:first-child{min-width:0;font-size:14px}.sumb.sumb>:last-child{flex:none;margin-left:auto;font-size:var(--sz,17px);line-height:1.3;white-space:nowrap}.gsum{flex-wrap:nowrap}.gsum.sumb>*{flex:none;white-space:nowrap}.gsum.sumb>:first-child{font-size:1em}.gsum.sumb>:last-child{font-size:1.2143em}
-/* 통계 '요약'의 금액 테두리(12.20-291, 사용자 지정): 채우지 않고 얇은 선만. ○월 수입은 붉은 선, 지출 총합의 고정·수시·연간·총합은 푸른 선. 네 칸은 총합의 폭(--w, 총합의 글을 보이지 않게 깔아 둠)에 맞춰 왼쪽과 오른쪽 끝이 모두 가지런하고, 아래의 작은 줄도 같은 여백을 두어 숫자 끝이 맞음 */
+/* 통계 '요약'의 금액 테두리(12.20-292, 사용자 지정): 채우지 않고 얇은 선만. ○월 수입은 붉은 선, 지출 총합의 고정·수시·연간·총합은 푸른 선. 네 칸은 총합의 폭(--w, 총합의 글을 보이지 않게 깔아 둠)에 맞춰 왼쪽과 오른쪽 끝이 모두 가지런하고, 아래의 작은 줄도 같은 여백을 두어 숫자 끝이 맞음 */
 :is(#flowBox,#outBox){--bx:9px}#flowBox :is(.flt,.fld>summary)>.num,#outBox :is(.ir.gl,.ig,summary.ir)>.num{padding:1px calc(var(--bx) - 1.5px);border:1.5px solid var(--out);border-radius:9px;line-height:1.5;text-align:right}#flowBox :is(.flt,.fld>summary)>.num{border-color:var(--inc)}#outBox :is(.ir.gl,.ig,summary.ir)>.num::after{content:var(--w,"");display:block;height:0;overflow:hidden;visibility:hidden;font-size:15px;font-weight:700}#outBox .ir.ig{align-items:center;padding:6px 0 5px}#outBox .ir.is>.num{padding-right:var(--bx)}
 /* '지금 잔액'의 합계: 같은 모양의 노란 선(사용자 지정). 흰바탕에서 흐려 보이지 않게 조금 진한 노랑. 칸은 오른쪽 여백으로 내밀어 숫자 끝이 위아래 줄과 맞음 */
 :root{--ybx:#ffd83d}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--ybx:#f5bd00}}:root[data-mode=light]{--ybx:#f5bd00}
@@ -698,7 +698,7 @@ details .items .er.ebd{background:var(--ebb)}#edit .ebd .ebt small,.ebd .ebt sma
 summary>.num.minus{margin-right:-6px}
 .hvs :is([data-hv=c],[data-fv=d],[data-sv=m],[data-sv=a],[data-sv=h],[data-sv=e]){color:var(--vct)}.hvs :is([data-hv=c],[data-fv=d],[data-sv=m],[data-sv=a],[data-sv=h],[data-sv=e])[aria-pressed=true],.seg .cdt[aria-pressed=true]{color:var(--vcn)}
 .hvs button:first-child{color:var(--btt)}.hvs button:first-child[aria-pressed=true]{color:var(--onbtn)}.hvs :is([data-hv=k],[data-fv=g],[data-sv=t],[data-sv=b],[data-sv=y])[aria-pressed=true],.seg .cty[aria-pressed=true]{color:var(--vkn)}
-/* 지출 탭 맨 위: 귤색 이름표는 맨 앞에 작게, 금액 칸은 '원'까지 넉넉하게. 좁으면 이름표가 위로 올라감. 칸은 두 바탕 모두 흰 바탕에 검은 글씨와 검은 테두리(12.20-291, 사용자 지정. 그 전에는 남색). 검은바탕에서는 검은 선이 둘레의 어두운 색에 묻히므로 선 바깥에 흰 가장자리를 2px 남김(--lfe) */
+/* 지출 탭 맨 위: 귤색 이름표는 맨 앞에 작게, 금액 칸은 '원'까지 넉넉하게. 좁으면 이름표가 위로 올라감. 칸은 두 바탕 모두 흰 바탕에 검은 글씨와 검은 테두리(12.20-292, 사용자 지정. 그 전에는 남색). 검은바탕에서는 검은 선이 둘레의 어두운 색에 묻히므로 선 바깥에 흰 가장자리를 2px 남김(--lfe) */
 #spLeft.minus{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:23px;font-size:min(27px,9.2cqw);letter-spacing:.03em}.hbg{container-type:inline-size}#spLeft.minus::before{content:"모자람";flex:none;background:#ffa03a;color:#1b2550;font-size:11.5px;font-weight:700;line-height:1.35;padding:2px 6px;border-radius:6px;letter-spacing:0}
 :root{--lfe:2px}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--lfe:0px}}:root[data-mode=light]{--lfe:0px}.lfn{position:relative;white-space:nowrap;padding:.24em .55em;border-radius:.5em;background:#fff;color:#111}.lfn::after{content:"";position:absolute;inset:var(--lfe);border:1.5px solid #111;border-radius:calc(.5em - var(--lfe));pointer-events:none}
 /* 큰 금액: 좁은 화면에서 한 줄에 안 들어가면 '모자람'이 금액 위로 올라감 */#annualBox .big.minus{font-size:24px;width:fit-content;max-width:100%;flex-wrap:wrap;row-gap:.1em}
@@ -2896,7 +2896,7 @@ if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(fitChg)).o
 function fitBox(q){const L=[...document.querySelectorAll(q)];L.forEach(e=>e.style.fontSize='');const k=Math.min(1,...L.filter(e=>e.clientWidth).map(e=>e.clientWidth/e.scrollWidth));
  if(k<1)L.forEach(e=>e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*k*.97).toFixed(2)+'px')}
 if(window.ResizeObserver)[['#quick button',$('quick')],['.figs .v',document.querySelector('.figs')],['#flowBox .flg',$('flowBox')]].forEach(([q,o])=>new ResizeObserver(()=>requestAnimationFrame(()=>fitBox(q))).observe(o));
-/* 고정지출 그래프의 합계 칸: 이름부터 금액까지 늘 한 줄(12.20-291, 사용자 지정). 칸보다 길면 두 글자를 같은 비율로 줄임. 숨은 화면에서는 폭이 0이라, 보일 때 ResizeObserver가 다시 맞춤 */
+/* 고정지출 그래프의 합계 칸: 이름부터 금액까지 늘 한 줄(12.20-292, 사용자 지정). 칸보다 길면 두 글자를 같은 비율로 줄임. 숨은 화면에서는 폭이 0이라, 보일 때 ResizeObserver가 다시 맞춤 */
 function fitSum(){const a=$('fixTotL'),b=$('fixTotal'),e=a.parentNode,w=x=>x.getBoundingClientRect().width;e.style.fontSize='';const W=w(e),p=a.getBoundingClientRect().left-e.getBoundingClientRect().left,k=(W-2*p)/(w(a)+w(b)+p*.6);if(W&&k<1)e.style.fontSize=(14*k*.99).toFixed(2)+'px'}
 if(window.ResizeObserver)new ResizeObserver(()=>requestAnimationFrame(fitSum)).observe($('fixTotL').parentNode);
 /* 짧은 금액: 달력 칸에 들어가게 천·만으로. 6000 → 6천, 12400 → 1.2만 */
@@ -4618,7 +4618,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-291';
+const VER='12.20-292';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4790,7 +4790,7 @@ function tank({w=[0,0,1],l=0,u=0,one=0,fc=0,bo=1,leg}){const P=$('tuP'),C=P.quer
  if(!tuLeg)G.innerHTML=['vf','dusk','teal'].map(c=>`<span class="no" style="--c:var(--${c})"><em style="font-style:normal"></em><b></b><small></small></span>`).join('');
  [...G.children].forEach((s,i)=>{const[n,v,m]=leg[i]||[];s.classList.toggle('no',!n);if(!n)return;s.children[0].textContent=n;s.children[2].textContent=m||'';count(s.children[1],v,tuLeg&&tuLeg[i]?tuLeg[i][1]:v,ka)});tuLeg=leg}
 /* 숫자가 바뀐 만큼 오르내리며 맞춰짐 */
-/* 지출 탭 맨 위의 더 쓸 수 있는 돈. 0원 아래면 '원'까지 한 칸에 담음(12.20-291, 사용자 지정. 282~290에서는 숫자까지만) */
+/* 지출 탭 맨 위의 더 쓸 수 있는 돈. 0원 아래면 '원'까지 한 칸에 담음(12.20-292, 사용자 지정. 282~290에서는 숫자까지만) */
 function leftPut(v){const e=$('spLeft');e.classList.toggle('minus',v<0);if(v<0)e.innerHTML=`<span class="lfn">${won(v)}</span>`;else e.textContent=won(v)}
 function count(el,to,from=to,f=kr,ms=800){const id=el.c_=(el.c_||0)+1,t0=performance.now(),st=Math.abs(to-from)>=2e4?1e4:Math.abs(to-from)>=2e3?1e3:1;if(from===to||noMo()){el.textContent=f(to);return}
  const go=t=>{if(el.c_!==id||!el.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));el.textContent=f(k<1?Math.round((from+(to-from)*(1-(1-k)**3))/st)*st:to);if(k<1)requestAnimationFrame(go)};go(t0)}
