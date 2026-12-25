@@ -868,6 +868,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
       <li><b>방법 1을 넣는 순서</b>: 첫째 항목은 20일, 264,000원, 받는 계좌는 준비금 계좌이고 할인·덤은 비웁니다. 둘째 항목은 1일, 264,000원, 할인·덤 36,000원, 받는 계좌는 상품권 계좌, '보내는 계좌'는 준비금 계좌입니다.</li>
       <li><b>방법 2를 넣는 순서</b>: 1일, 264,000원, 할인·덤 36,000원, 받는 계좌가 상품권 계좌인 항목 하나만 넣습니다. '보내는 계좌'는 급여 계좌로 두거나, 수시지출계좌에서 결제하면 그 계좌로 고릅니다.</li>
       <li><b>방법 1이 맞는 분</b>: 살 돈을 미리 떼어 두어 그 전에 써 버리지 않게 하고 싶을 때입니다. <b>방법 2가 맞는 분</b>: 입금하는 일을 줄이고 싶을 때입니다. 대신 사는 날까지 결제할 계좌에 264,000원을 남겨 두어야 합니다.</li>
+      <li><b>준비금을 옮기는 날</b>: 사는 날의 전날까지 준비금 계좌에 들어 있어야 합니다. 수입이 들어온 뒤 큰돈이 나가기 전인 날이 가장 안전합니다. 고정지출 탭의 옮기는 날 표에서, 그날 수시지출계좌로 가는 '자동 계산' 금액이 그날의 여유입니다.</li>
       <li><b>가끔 살 때</b>: 고정지출 대신 지출 탭의 '채움'에 살 때마다 적습니다.</li>
       <li><b>상품권을 쓸 때</b>: 두 방법 모두 지출로 적고, 상품권 계좌에 연결한 결제 방법을 고릅니다.</li>
       <li><b>같은 점</b>: 매달 사면 '더 쓸 수 있는 돈'에서는 어느 방법이든 달마다 264,000원이 빠지고, '충전해 쓸 돈'에는 30만 원이 들어갑니다.</li>
@@ -2399,7 +2400,9 @@ const planP=(p=CP(),bal=0)=>memo('p'+bal+p.t,()=>{const R=bal?hAt(ymI(+p.e.slice
   const rest=keep.filter(x=>!J.includes(x)&&envOf(x)!==(AE||{}).id).map(x=>({k:'out',g:x.g,a:x.a}));
   J.forEach(x=>{const to=envName(envOf(x)),back=g=>(x.g-g+LN)%LN,pre=days.filter(g=>back(g)>0&&back(g)<31).sort((p,q)=>back(p)-back(q)).concat((x.g-1+LN)%LN),g=pre.find(okIn([...L,...rest],x.a));
    L.push({k:'out',tr:1,g:g===undefined?pre[0]:g,a:x.a,to,tid:envOf(x),n:x.n,own:1,fid:x.id,oid:x.oid,...bnO(x),d0:x.d,lack:g===undefined})})}
- S.envs.filter(e=>e!==sal&&e!==AE).forEach(e=>{const F=FX.filter(x=>envOf(x)===e.id&&x.a>0&&!frOf(x)),TR=F.filter(isTr);
+ /* 날짜를 직접 적은 옮기는 돈이 있는 계좌부터 넣고, 앱이 날을 정하는 계좌는 그 돈까지 빼고 남는 날로 정함(12.20-241. 계좌 순서대로 넣으면 뒤에 있는 계좌로 옮길 돈을 모르고 날을 정해 급여 계좌가 모자랐음) */
+ const FT=new Map(S.envs.filter(e=>e!==sal&&e!==AE).map(e=>[e,FX.filter(x=>envOf(x)===e.id&&x.a>0&&!frOf(x))])),ownT=e=>FT.get(e).some(isTr);
+ [...FT.keys()].sort((p,q)=>ownT(q)-ownT(p)).forEach(e=>{const F=FT.get(e),TR=F.filter(isTr);
   /* 직접 넣은 옮긴 돈 항목이 있으면 항목마다 그 날짜로, 없으면 그 계좌 고정지출 합계를 구간마다 한 번에 */
   if(TR.length){TR.forEach(x=>{if(!L.some(o=>o.oid===x.oid))L.push({k:'out',tr:1,g:x.g,dt:x.dt,a:x.a,to:e.n,tid:e.id,n:x.n,own:1,fid:x.id,oid:x.oid,...bnO(x),...(x.w?{w:x.w}:{})})});return}
   /* 바로 들어오는 수입으로 내고 남는 돈(c)은 다음 구간으로 이어짐. 고리라서 두 바퀴 돌려 맨 앞 구간에도 이어 줌 */
@@ -3906,7 +3909,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-240';
+const VER='12.20-241';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
