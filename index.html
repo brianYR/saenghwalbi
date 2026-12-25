@@ -4224,7 +4224,7 @@ const tabEnd=v=>{const go=()=>{if(location.hash==='#'+v)route();else navA(v)().c
 /* ── 누를 곳 알려 주기 ── 화면은 그대로 두고 누를 곳에 빨간 동그라미와 화살표, 보기만 하는 곳에 파란 동그라미를 그림(12.20-243. 전에는 그곳만 밝히고 손가락이 움직였음).
    단계: el 동그라미 칠 곳, q 할 일, t 설명, nx 보기만 하고 '다음', ok 그 안에서 누를 것(하나뿐이면 그것에만 동그라미), til 다 됐는지, nav 옮겨 갈 탭, tab 있어야 할 탭, pre 시작할 때 할 일, al 그 안이 아니어도 눌러도 되는 곳(여러 칸으로 된 한 줄), el2 함께 두를 곳, f 그 안에서 누를 자리(설명 버튼을 피할 때), max 두를 높이, c 순서 줄의 몇 번째 칸인지(fwR). q와 t는 그때 숫자에 맞춰 만드는 함수여도 됨. 마지막 단계의 단추는 저절로 '마치기' */
 document.addEventListener('click',()=>{if(TUT&&$('tut').hidden&&$('coach').hidden)pracOut()},true);
-const co={L:[],i:0,end:null,raf:0,ask:0,k:'',y:0,m:'',t:0,no:0,F:null,R:[]},CG=34,cv=v=>(typeof v==='function'?v():v)||'';
+const co={L:[],i:0,end:null,raf:0,ask:0,k:'',y:0,m:'',t:0,no:0,F:null,R:[],rs:0,ts:0},CG=34,cv=v=>(typeof v==='function'?v():v)||'';
 /* el이 화면에서 차지하는 자리(.app 왼쪽 위에서). 구형 사파리는 zoom이 걸린 칸(main·.sbox) 안의 좌표를 줄여서 알려 주므로 f로 맞춤(dragRun과 같은 방법) */
 function seat(el){const c=el.closest('main,.sbox'),r=el.getBoundingClientRect(),A=document.querySelector('.app').getBoundingClientRect(),z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z'))||1,b=c&&c.getBoundingClientRect(),f=b&&b.height?z*c.offsetHeight/b.height:1;return{x:r.left*f-A.left,y:r.top*f-A.top,w:r.width*f,h:r.height*f,W:A.width,H:A.height}}
 const coEl=()=>{const s=co.L[co.i],e=s&&s.el&&s.el();return e&&e.isConnected&&e.offsetWidth?e:null},
@@ -4232,7 +4232,7 @@ const coEl=()=>{const s=co.L[co.i],e=s&&s.el&&s.el();return e&&e.isConnected&&e.
 /* 안드로이드는 창 때문에 넣는 주소 칸이 들어간 다음에 탭을 옮겨야 끝났을 때 처음 탭으로 돌아옴 */
 /* m = 진행 표시 옆에 적을 말(내 금액으로 하는지, 예시 금액인지). F = 말풍선에 보여 줄 순서 줄(없으면 안 보임), b·fc = 단계마다 그 줄의 몇 번째인지(fwR) */
 function coGo(L,end,m='',F=null,b=0,fc=null){co.L=L;co.end=end;co.m=m;co.F=F;co.R=F?fwR(L,b,fc):[];co.i=-1;co.ask=0;mkOff();document.querySelector('.app').classList.add('con');sndView();$('coach').hidden=false;AND?setTimeout(coNext):coNext()}
-function coNext(){co.i++;if(co.i>=co.L.length){coOff();co.end(1);return}const s=co.L[co.i];co.no=0;co.t=performance.now();if(s.tab)tabTo(s.tab);if(s.pre)s.pre();coText();coSee();coTick()}
+function coNext(){co.i++;if(co.i>=co.L.length){coOff();co.end(1);return}const s=co.L[co.i];co.no=0;co.rs=0;co.t=performance.now();if(s.tab)tabTo(s.tab);if(s.pre)s.pre();coText();coSee();coTick()}
 /* 동그라미 칠 자리: 둘을 함께 두르면 합치고, 너무 길면 자름. coRm = 말풍선과 화살표가 들어갈 위아래 자리에서 모자라는 만큼(0이면 넉넉함) */
 const coBox=(s,e)=>{const p=seat2(e,s.el2&&s.el2());if(s.max&&p.h>s.max)p.h=s.max;return p},
  coEnd=()=>{const c=getComputedStyle($('coach'));return[parseFloat(c.paddingTop)||0,parseFloat(c.paddingBottom)||0]},
@@ -4247,7 +4247,7 @@ function coSee(){const s=co.L[co.i],e=coEl(),M=$('main');M.style.removeProperty(
  if(w){let a=to('start');
   /* 아래가 짧아 더 올릴 수 없으면(작은 화면) 이 단계 동안만 아래에 빈 자리를 두고 맨 위로 올림 */
   if(a&&c===M&&M.scrollTop+M.clientHeight>=M.scrollHeight-2){M.style.setProperty('--cosp',M.clientHeight+'px');const b=to('start');if(b<a)a=b;else M.style.removeProperty('--cosp')}
-  if(a&&to('end')>=a)to('start')}co.k=''}
+  if(a&&to('end')>=a)to('start')}co.k='';co.ts=performance.now()}
 function coText(again){const s=co.L[co.i],n=co.L.length,a=co.ask,q=cv(again&&s.q2||s.q),t=cv(again&&s.t2||s.t);$('coN').textContent=a?'':`연습 ${co.i+1} / ${n}${co.m?' · '+co.m:''}`;
  /* 순서 줄: 지금 단계의 칸에 테두리, 지나온 칸에 ✓. 지금 칸이 가운데 오게 옆으로 밀어 둠 */
  const C=$('coC');if(co.F&&!a){const[x,y]=co.R[co.i],sn=new Set();co.R.slice(0,co.i).forEach(([p,r])=>{for(let z=p;z<=r;z++)sn.add(z)});C.innerHTML=fwLi(co.F,{a:x,b:y,sn});C.hidden=false;const on=C.querySelector('.on');if(on)C.scrollLeft=on.offsetLeft-(C.clientWidth-on.offsetWidth)/2}else C.hidden=true;
@@ -4255,7 +4255,9 @@ function coText(again){const s=co.L[co.i],n=co.L.length,a=co.ask,q=cv(again&&s.q
  $('coF').hidden=!a&&!s.nx&&!co.no;$('tuB2').hidden=!a;$('tuB2').textContent='그만하기';$('tuG2').textContent=a?'계속하기':co.i===n-1?'마치기':s.nx||'다음';$('coX').hidden=!!a;if(!a){say(q+'. '+t);$('coQ').focus({preventScroll:true})}co.k=''}
 /* 동그라미 밖을 눌렀을 때: 흔들지 않고 말풍선에 한 줄로 알려 줌 */
 function coMiss(){if(co.ask)return;const s=co.L[co.i],M=$('coM');const g=$('tuG2').textContent;M.textContent=$('coF').hidden?'빨간 동그라미 안을 눌러 주세요.':`이 단계는 보기만 합니다. 아래의 '${g}'${josa(g,eul)} 눌러 주세요.`;M.hidden=false;co.k=''}
-function coTick(){cancelAnimationFrame(co.raf);const go=()=>{if($('coach').hidden)return;coPos();
+function coTick(){cancelAnimationFrame(co.raf);const go=()=>{if($('coach').hidden)return;
+ /* 자리를 잡은 뒤에 화면이 바뀌어(칸이 펼쳐지거나 글이 늘어) 말풍선이 그곳을 가리게 되면 다시 자리를 잡음. 단계마다 두 번까지 */
+ if(!co.ask&&co.rs<2&&performance.now()-co.ts>350){const s=co.L[co.i],e=coEl();if(e&&coRm(coBox(s,e),s)>0){co.rs++;coSee()}}coPos();
  /* 동그라미 칠 곳이 끝내 없으면 막히지 않게 '다음'을 보여 줌 */
  if(!co.no&&!co.ask&&!(co.L[co.i]||{}).nx&&!coEl()&&performance.now()-co.t>900){co.no=1;$('coF').hidden=false}co.raf=requestAnimationFrame(go)};go()}
 /* 누를 곳을 따라 동그라미, 화살표, 말풍선 자리를 맞춤. 누르면 화면이 다시 그려지므로 늘 새로 찾음. 동그라미 밖은 눌리지 않게 투명한 칸 넷(a~d)으로 막고, 보기만 하는 단계는 안쪽도 막음(v) */
@@ -4268,9 +4270,9 @@ function coPos(){const s=co.L[co.i],e=coEl(),[a,b,c,d,v]=$('coach').children,O=$
  if(!p||co.ask){st(a,0,0,W,T);[b,c,d,v].forEach(x=>st(x,0,0,0,0));st(O,W/2,T/2,0,0);O.className='tuo non';delete O.dataset.p;AR.style.display='none';B.style.cssText=`top:${Math.max(10,(T-bh)/2)}px`;return}
  O.className='tuo'+(s.nx?' lk':'');st(a,0,0,W,t);st(b,0,m,W,T-m);st(c,0,t,l,m-t);st(d,r,t,W-r,m-t);s.nx?st(v,l,t,r-l,m-t):st(v,0,0,0,0);st(O,l,t,r-l,m-t);O.style.borderRadius=R.rad+'px';
  /* 누를 자리의 한가운데(시험 도구가 읽음) */if(q)O.dataset.p=Math.round(q.x+q.w/2)+','+Math.round(q.y+q.h/2);else delete O.dataset.p;
- /* 말풍선: 동그라미 아래(자리가 없으면 위)에 화살표가 들어갈 만큼 띄움. 어디에도 안 들어가면 맨 아래나 맨 위에 붙이고, 동그라미와 겹치거나 바짝 붙을 때만 화살표를 뺌 */
- const lo=T-sb-m,hi=t-st0,fit=g=>lo>=bh+g+8?[m+g,1]:hi>=bh+g+8?[t-g-bh,-1]:null,F=fit(46)||fit(CG);let[top,dir]=F||[lo>=hi?T-sb-bh-8:st0+8,0];/* 붙여 놓았어도 사이가 26px 넘게 남으면 짧은 화살표를 그림(글자를 크게 했을 때) */if(!F){const g=lo>=hi?top-m:t-top-bh;if(g>=26)dir=lo>=hi?1:-1}B.style.cssText=`top:${top}px`;
- if(dir){const x=Math.max(26,Math.min(W-26,(l+r)/2));AR.setAttribute('class','tuar'+(s.nx?' lk':''));AR.firstChild.setAttribute('d',dir>0?arwD(x,top-4,x,m+5):arwD(x,top+bh+4,x,t-5));AR.style.display=''}else AR.style.display='none'}
+ /* 말풍선: 동그라미 아래(자리가 없으면 위)에 화살표가 들어갈 만큼 띄움. 어디에도 안 들어가면 맨 아래나 맨 위에 붙이고, 동그라미와 겹칠 때만 화살표를 뺌 */
+ const lo=T-sb-m,hi=t-st0,fit=g=>lo>=bh+g+8?[m+g,1]:hi>=bh+g+8?[t-g-bh,-1]:null,F=fit(46)||fit(CG);let[top,dir]=F||[lo>=hi?T-sb-bh-8:st0+8,0],inn=0;/* 붙여 놓았어도 사이가 26px 넘게 남으면 짧은 화살표를 그림(글자를 크게 했을 때). 그보다 좁아도 겹치지 않고 두른 곳이 크면 화살촉을 테두리 안으로 조금 넣어 그림(inn) */if(!F){const g=lo>=hi?top-m:t-top-bh;if(g>=26)dir=lo>=hi?1:-1;else if(g>=8&&m-t>=100){dir=lo>=hi?1:-1;inn=1}}B.style.cssText=`top:${top}px`;
+ if(dir){const x=Math.max(26,Math.min(W-26,(l+r)/2));AR.setAttribute('class','tuar'+(s.nx?' lk':''));AR.firstChild.setAttribute('d',dir>0?arwD(x,top-4,x,inn?m-14:m+5):arwD(x,top+bh+4,x,inn?t+14:t-5));AR.style.display=''}else AR.style.display='none'}
 function coOff(){cancelAnimationFrame(co.raf);hush();$('coach').hidden=true;document.querySelector('.app').classList.remove('con');$('main').style.removeProperty('--cosp')}
 function coQuit(){co.ask=1;coText()}
 $('coX').addEventListener('click',coQuit);$('tuB2').addEventListener('click',()=>{coOff();co.end(0)});$('tuG2').addEventListener('click',()=>{if(co.ask){co.ask=0;coText()}else coNext()});
@@ -4335,8 +4337,6 @@ const fwP=e=>{let s=e,q='',nd='';if(Array.isArray(e))[s,q,nd='']=e;if(s[0]==='@'
  /* 칸들을 그림. o: a~b 지금 칸, sn 한 칸들(Set), btn 누를 수 있게(띄워 둔 순서) */
  fwLi=(F,o={})=>F.map((e,i)=>{const on=o.a!=null&&i>=o.a&&i<=o.b,dn=!on&&!!o.sn&&o.sn.has(i),T=o.btn?`button type="button" data-fi="${i}"`:'span';
   return`<li class="${[e.op&&'op',dn&&'dn',on&&'on'].filter(Boolean).join(' ')}"${on?' aria-current="step"':''}><${T} class="fwc"><i>${dn?'✓':i+1}</i><span><b>${e.n}</b>${e.v?` <small${e.ex?'':' class="v"'}>${e.ex?'예: ':''}${e.v}</small>`:''}</span></${o.btn?'button':'span'}></li>`}).join(''),
- /* 글로만: 고정지출 탭 → 고정지출 추가할 때 → 항목 이름(예: 정수기) → … */
- fwT=k=>{const F=fwOf(k);return F?F.map(e=>e.n+(e.v?`(${e.ex?'예: ':''}${e.v})`:'')).join(' → '):''},
  /* 단계마다 순서 줄의 몇 번째 칸인지 [a,b]: C(줄 전체에서 몇 번째) → c(그 연습의 f에서 몇 번째, b를 더함) → fc에서 차례로 → 없으면 앞 단계와 같음 */
  fwR=(L,b,fc)=>{let p=[0,0],j=0;const R=c=>Array.isArray(c)?c:[c,c];return L.map(s=>{const c=s.C!=null?R(s.C):s.c!=null?R(s.c).map(i=>i+b):fc&&j<fc.length?R(fc[j++]).map(i=>i+b):null;if(c)p=c;return p})},
  /* 고정지출 추가 칸에서 여러 순서가 함께 쓰는 칸들 */
