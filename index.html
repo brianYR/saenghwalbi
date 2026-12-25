@@ -1181,7 +1181,7 @@ function normCl(){const dy=q=>/^\d{4}-\d\d-\d\d$/.test(q),nn=Number.isFinite,L=O
  if(L.length)S.close=Object.fromEntries(L);else delete S.close;(S.fills||[]).forEach(x=>{if(x.cl!==undefined&&!dy(x.cl))delete x.cl})}
 /* 할인·덤(bn)은 0보다 큰 정수만 남김 */
 const normBn=x=>{if(x&&x.bn!==undefined&&!(Number.isInteger(x.bn)&&x.bn>0&&x.bn<1e12))delete x.bn};
-/* 옮기는 날을 바꾼 기록(x.dh, 12.20-242): 날짜와 날이 바른 것만 날짜순으로 */
+/* 옮기는 날을 바꾼 기록(x.dh, 12.20-244): 날짜와 날이 바른 것만 날짜순으로 */
 function normDh(x){if(!x||x.dh===undefined)return;const H=(Array.isArray(x.dh)?x.dh:[]).filter(h=>h&&/^\d{4}-\d\d-\d\d$/.test(h.u)&&Number.isInteger(h.d)&&h.d>=1&&h.d<=31).map(h=>({u:h.u,d:h.d,...(Number.isInteger(h.e)&&h.e>=1&&h.e<=31&&h.e!==h.d?{e:h.e}:{})})).sort((p,q)=>(p.u>q.u)-(p.u<q.u)).filter((h,i,L)=>!i||h.u!==L[i-1].u);if(H.length)x.dh=H;else delete x.dh}
 function norm(){normPer();normCr();normCl();S.fixed.forEach(normDh);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(normDh));S.fixed.concat(S.fills||[],...Object.values(S.balH||{}).map(h=>h&&Array.isArray(h.f)?h.f:[])).forEach(normBn);S.income.concat(S.fixed).forEach(normEv);S.fixed.forEach(normW);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(x=>x&&x.w&&normW(x)));if(!S.annBase)S.annBase=Y+'-'+M;S.incM=S.incM||{};S.incX=Array.isArray(S.incX)?S.incX:[];S.annX=Array.isArray(S.annX)?S.annX:[];
  if(!S.envs){const p=S.plan||{};S.envs=[{id:'sal',n:'급여 계좌',k:'sal'},{id:'allow',n:'생활비 계좌',k:'allow',a:p.allow||0},{id:'save',n:'연간목돈계좌',k:'annual',a:p.save||0}]}
@@ -1290,13 +1290,13 @@ const frOk=e=>!!e&&!isSalE(e)&&e.k!=='annual',frOf=x=>x.fr&&isTr(x)&&x.fr!==envO
 const bnV=x=>{const e=x.bn>0&&!x.w&&isTr(x)&&envById(envOf(x));return e&&!isSalE(e)&&e.k!=='allow'&&e.k!=='annual'?x.bn:0},bnF=x=>frOf(x)?0:bnV(x),bnL=x=>x.bn>0&&flEnv(x.from)!==flEnv(x.to)?x.bn:0,
  sumBn=(L,f)=>L.reduce((s,x)=>s+f(x),0),bnSum=()=>sumBn(fxOcc(),bnF)+sumBn(fillsBy(),bnL),bnO=x=>bnV(x)?{bn:x.bn}:{};
 const fxOld=x=>{const c=S.fixed.find(o=>o.id===x.id)||{};return{...x,t:c.t||x.t||'기타',pm:c.pm===''?'':c.pm||x.pm||S.pays[0]||''}};
-/* ── 옮기는 날을 도중에 바꿈 (12.20-242) ── 옮기는 날 추천(mvFind)으로 날을 바꾸면 그날(u)보다 앞의 날짜는 바꾸기 전 목록대로 셈. 이미 옮긴 돈과 이미 보낸 수시지출 돈이 달라지지 않게.
-   x.dh = [{u 이날부터 바뀜, d 그 전에 적혀 있던 날}] (u 순서). 지난 달 목록(S.balH)에도 함께 적어 둠. 직접 고친 날(고정지출 고치기)은 예전처럼 그 달 전체가 바뀜.
+/* ── 옮기는 날을 도중에 바꿈 (12.20-244) ── 옮기는 날 추천(mvFind)으로 날을 바꾸면 그날(u)보다 앞의 날짜는 바꾸기 전 목록대로 셈. 이미 옮긴 돈과 이미 보낸 수시지출 돈이 달라지지 않게.
+   x.dh = [{u 이날부터 바뀜, d 그 전에 적혀 있던 날}] (u 순서). 지난 달 목록(S.balH)에도 함께 적어 둠. 내 계좌로 옮기는 돈일 때만 봄(다른 종류로 바꾸면 남아 있어도 안 씀). 직접 고친 날(고정지출 고치기)은 예전처럼 그 달 전체가 바뀜.
    세는 법: 바꾼 날들로 기간을 토막 내고, 토막마다 그때의 목록(세계)으로 planP·frL을 따로 센 뒤 그 토막의 날짜에 드는 것만 이어 붙임(cutsOf, planP, frL).
    WU = 지금 세는 세계가 끝나는 날. '' = 가르지 않음(바깥에서 부를 때), '\uffff' = 마지막 세계(지금 목록). dAt = 그 세계에서 항목의 날. fxOcc 자체는 가르지 않으므로 쓸 돈 계산은 지금 목록 그대로 */
 let WU='';
-const dAt=x=>{if(!WU||!x.dh)return x.d;const h=x.dh.find(h=>WU<=h.u);return h?h.d:x.d};
-const cutsOf=(p,bal)=>memo('cu'+bal+p.t,()=>{const U=new Set(),at=srcAt(p,bal);perEach(p,(t,j)=>{const h=at(t,j);(h?h.f:S.fixed).forEach(x=>(x.dh||[]).forEach(h=>{if(h.u>p.s)U.add(h.u)}))});return[...U].sort()});
+const dAt=x=>{if(!WU||!x.dh||!isTr(x))return x.d;const h=x.dh.find(h=>WU<=h.u);return h?h.d:x.d};
+const cutsOf=(p,bal)=>memo('cu'+bal+p.t,()=>{const U=new Set(),at=srcAt(p,bal);perEach(p,(t,j)=>{const h=at(t,j);(h?h.f:S.fixed).forEach(x=>(x.dh&&isTr(x)?x.dh:[]).forEach(h=>{if(h.u>p.s)U.add(h.u)}))});return[...U].sort()});
 /* f()가 돌려준 목록(날짜 dt)을 세계마다 세어 이어 붙임. 가를 날이 없으면 f() 그대로 */
 const cutMix=(p,bal,f)=>{if(WU)return f();const U=cutsOf(p,bal);if(!U.length)return f();const L=[];let lo='';try{[...U,'\uffff'].forEach(u=>{WU=u;L.push(...f().filter(e=>e.dt>=lo&&e.dt<u));lo=u})}finally{WU=''}return L};
 const fxOcc=(p=CP(),bal=0)=>memo('f'+bal+p.t+WU,()=>{const L=[],at=srcAt(p,bal);
@@ -1526,6 +1526,9 @@ function fitT(id){const st=FIT[id],g=document.querySelector('#'+id+' .pmg.fit');
  while(hi-lo>.1){const m=(lo+hi)/2;set(m);if(over())hi=m;else lo=m}
  st.f=Math.floor(lo*4)/4;set(st.f)}
 /* 다른 계좌로 바로 들어오는 수입이 많아 급여 계좌에서 나갈 돈이 모자랄 때의 안내 */
+/* 이번 기간에 옮기는 날을 도중에 바꾼 것(x.dh)이 있으면 옮기는 날 표 아래에 한 줄씩. 그달에는 옮기는 돈이 두 번이거나 없을 수 있어서 까닭을 적어 둠 */
+const dhNote=p=>{const L=S.fixed.filter(x=>x.dh&&isTr(x)&&!x.w).flatMap(x=>x.dh.map((h,i)=>({x,u:h.u,o:h.e||h.d,n:(x.dh[i+1]||x).d})).filter(o=>o.u>=p.s&&o.u<=p.e&&o.o!==o.n).map(o=>`${md2(o.u)}부터 ${esc(ro(envName(envOf(o.x))))} 옮기는 날을 ${o.o}일에서 ${o.n}일로 바꿨습니다.`));
+ return L.length?`<p class="note dhn" style="margin:6px 0 0">${L.join('<br>')} 그 앞의 날짜는 바꾸기 전대로 셉니다.</p>`:''};
 const gapNote=()=>{const g=planP().gap;if(!g)return'';const s=salN(),a=kindEnv('allow'),f=a&&dirSum(a.id)>=g?a.n:'다른 계좌';
  return`<p class="note" style="margin:6px 0 0;color:var(--gold)">${esc(ro(s))} 들어오는 수입만으로는 나갈 돈이 ${won(g)} 모자랍니다. ${esc(f)}에서 ${esc(ro(s))} 옮기고, 지출 탭의 채움에 적어 주세요.</p>`};
 /* 기록이 시작된 기간(수시지출·수입 입력·고정지출 기록 중 가장 이른 것)의 시작 달. 지난 통계와 달마다 비교는 여기까지만 봄 */
@@ -1846,7 +1849,7 @@ function fixedView(){effDays();fxForm();crView();
    `<div class="card fxc"><div class="fxg"><span class="h">날짜</span><span class="h">받는 계좌</span><span class="h">종류</span><span class="h">금액</span>`+
    V.map(e=>`<span class="fd">${e.w?wS(e):dd(e)+'일'}</span><span class="fn${roleX(envById(e.tid))?' hr':''}"><span class="fnt">${esc(e.to)}${e.c>1?` <small>${e.c}번</small>`:''}</span>${rl(e.tid)}${e.bn?`<span class="fnt"><small>할인·덤 ${e.bn.toLocaleString('ko-KR')} 더 들어옴</small></span>`:''}</span><span class="fp${on(e)?' mvo':''}">${on(e)?'옮겼음':e.own?'내가 적은 것':'자동 계산'}</span><span class="fa num">${e.a.toLocaleString('ko-KR')}</span>`).join('')+
    `<span class="fd t">합계</span><span class="fn t"></span><span class="fp t"></span><span class="fa num t">${V.reduce((s,e)=>s+e.a,0).toLocaleString('ko-KR')}</span></div></div>`+
-   (P.length?`<p class="note" style="margin:6px 0 0">${P.map(e=>`${esc(eun(e.to))} 1일 오전에 바로 쓸 수 있게 ${dd(e)}일에 미리 옮깁니다.`).join(' ')}${W.length?` <b style="color:var(--gold)">다만 ${W.map(e=>esc(e.to)).join(', ')}로 옮기면 ${esc(salN())}이 다음 수입 전에 모자랄 수 있습니다.</b>`:''}</p>`:'')+`<p class="note mvn"><span>${S.mvOff?'옮길 돈 알림을 꺼 두셨습니다.':'옮기는 날이 되면 지출 탭에서 알려 드립니다.'}</span><button type="button" class="link" id="mvTog">알림 ${S.mvOff?'켜기':'끄기'}</button></p>`:'';$('mvAuto').insertAdjacentHTML('beforeend',(L=>L.length?`<p class="note" style="margin:6px 0 0">${[...new Set(L.map(x=>`${x.w?wS(x):x.d+'일'} ${esc(envName(x.from))} → ${esc(envName(x.to))} ${won(x.a)}`))].join('<br>')}<br>${esc(salN())}에서 나가는 돈이 아니라 위의 표에는 넣지 않았습니다.</p>`:'')(frL(P0).filter(x=>x.g>=g0&&x.g<g0+31))+gapNote());fitFx('mvAuto')}
+   (P.length?`<p class="note" style="margin:6px 0 0">${P.map(e=>`${esc(eun(e.to))} 1일 오전에 바로 쓸 수 있게 ${dd(e)}일에 미리 옮깁니다.`).join(' ')}${W.length?` <b style="color:var(--gold)">다만 ${W.map(e=>esc(e.to)).join(', ')}로 옮기면 ${esc(salN())}이 다음 수입 전에 모자랄 수 있습니다.</b>`:''}</p>`:'')+`<p class="note mvn"><span>${S.mvOff?'옮길 돈 알림을 꺼 두셨습니다.':'옮기는 날이 되면 지출 탭에서 알려 드립니다.'}</span><button type="button" class="link" id="mvTog">알림 ${S.mvOff?'켜기':'끄기'}</button></p>`:'';$('mvAuto').insertAdjacentHTML('beforeend',(L=>L.length?`<p class="note" style="margin:6px 0 0">${[...new Set(L.map(x=>`${x.w?wS(x):x.d+'일'} ${esc(envName(x.from))} → ${esc(envName(x.to))} ${won(x.a)}`))].join('<br>')}<br>${esc(salN())}에서 나가는 돈이 아니라 위의 표에는 넣지 않았습니다.</p>`:'')(frL(P0).filter(x=>x.g>=g0&&x.g<g0+31))+gapNote()+dhNote(P0));fitFx('mvAuto')}
  /* 이번 달 나간 돈과 나갈 돈(내 계좌로 옮기는 돈은 뺌). 통계 탭 지출 내역의 고정과 같은 숫자 */
  const nt=sm(NT),nd=NT.reduce((s,x)=>s+(x.w?x.ua:fxOn(x)?x.a:0),0),mvs=mvTotal(),fm=nt>0?`<div class="fxm"><div class="fxs"><span>${sgN} 총 금액</span><b class="num">${nt.toLocaleString('ko-KR')}</b>${mvs?`<small>초록 글씨의 옮기는 돈 ${mvs.toLocaleString('ko-KR')}은 뺐습니다</small>`:''}</div><div class="fxn"><span>나간 돈<b class="num">${nd.toLocaleString('ko-KR')}</b></span><span>나갈 돈<b class="num">${(nt-nd).toLocaleString('ko-KR')}</b></span></div><div class="bar" role="img" aria-label="고정지출 ${won(nt)} 중 ${pct(nd/nt)} 나감"><i style="width:${nd/nt*100}%"></i></div></div>`:'';
  $('fixList').innerHTML=!F.length&&!OF.length?'<div class="list"><div class="li">등록된 고정지출이 없습니다</div></div>':`<div class="card fxc">${fm}<div class="fxg fx5"><span class="h">날짜</span><span class="h">항목</span><span class="h">지출 유형</span><span class="h">결제 방법</span><span class="h">금액</span>${F.map(x=>fr(x)).join('')}${OF.map(o=>fr(o.x,o.dt)).join('')}</div></div>`+
@@ -1905,7 +1908,7 @@ let annFixOn=false;
      급여 계좌에서 다른 계좌로 채운 돈(owe)은 그만큼 남는 돈이 준 것이라, 다음번에 수시지출계좌로 가는 돈에서 뺌(월이 바뀌어도 이어짐)
    - 고정지출 목록과 역할은 하나뿐이라 나중에 고치면 지난 월이 바뀌므로 S.balH에 월마다 적어 둠. 수입은 월별 값(S.incM)이 남아 그대로 씀
    - 연간목돈계좌도 같은 기준일 통장에 있던 돈·기준일을 쓰지만 날짜 없는 연간 항목이 있어 annNow가 계산하고 연간 탭에서 보여 줌 */
-const balPlan=()=>({s:(salEnv()||{}).id||'',a:(kindEnv('allow')||{}).id||'',...(S.income.some(incDir)?{i:Object.fromEntries(S.income.filter(incDir).map(x=>[x.id,x.env]))}:{}),f:S.fixed.map(x=>({id:x.id,n:x.n,d:x.d,a:x.a,env:envOf(x),mv:isTr(x)?1:isLvx(x)?2:0,t:x.t||'',pm:x.pm||'',...(x.ev>1?{ev:x.ev,ef:x.ef||0}:{}),...bnO(x),...(frOf(x)?{fr:x.fr}:{}),...(x.dh?{dh:x.dh}:{}),...(x.w?{w:x.w,ws:x.ws,we:x.we,wx:x.wx,wh:x.wh}:{})}))});
+const balPlan=()=>({s:(salEnv()||{}).id||'',a:(kindEnv('allow')||{}).id||'',...(S.income.some(incDir)?{i:Object.fromEntries(S.income.filter(incDir).map(x=>[x.id,x.env]))}:{}),f:S.fixed.map(x=>({id:x.id,n:x.n,d:x.d,a:x.a,env:envOf(x),mv:isTr(x)?1:isLvx(x)?2:0,t:x.t||'',pm:x.pm||'',...(x.ev>1?{ev:x.ev,ef:x.ef||0}:{}),...bnO(x),...(frOf(x)?{fr:x.fr}:{}),...(x.dh&&isTr(x)?{dh:x.dh}:{}),...(x.w?{w:x.w,ws:x.ws,we:x.we,wx:x.wx,wh:x.wh}:{})}))});
 function balSnap(){S.balH=S.balH||{};const k=mk(Y,M),v=balPlan();if(JSON.stringify(S.balH[k])!==JSON.stringify(v)){S.balH[k]=v;persist()}}
 const balHas=id=>!!S.bal&&S.bal.a[id]!==undefined;
 const hmKo=t=>{const[h,m]=t.split(':').map(Number);return(h<12?'오전 ':'오후 ')+(h%12||12)+':'+z2(m)};
@@ -2689,54 +2692,80 @@ function lkTry(f,x){const F=S.fills,B=S.bal,C=PC,A=lkAll(45),o=lkMv(f,x);S.fills
 const lkRk=e=>isSalE(e)?0:e.k==='allow'?1:e.k==='annual'?4:{'고정지출 계좌':2,'모으는 계좌':3}[roleAuto(e)]||5,
  lkTos=x=>S.envs.filter(e=>e.id!==x.id).map(e=>({id:e.id,n:e.n,r:lkRk(e),b:balHas(e.id)})).sort((p,q)=>p.r-q.r);
 function lkPick(L,x){const ok=o=>o.b&&!lkTry(o.id,x);return(L.find(o=>o.r<3&&ok(o))||L.find(o=>o.r<2&&!o.b)||L.find(o=>o.r>2&&o.r<5&&ok(o))||L[0]||{}).id||''}
-/* ── 옮기는 날 추천 (12.20-242, 사용자 요청 12-25) ── 계좌가 모자라는데 옮겨 올 돈이 넉넉한 계좌가 없으면, 매달 내 계좌로 옮기는 돈(고정지출의 '내 계좌로 옮기는 돈')의 날을 바꿔서 풀리는지 찾아 줌.
+/* ── 옮기는 날 추천 (12.20-244, 사용자 요청 12-25) ── 계좌가 모자라는데 옮겨 올 돈이 넉넉한 계좌가 없으면, 매달 내 계좌로 옮기는 돈(고정지출의 '내 계좌로 옮기는 돈')의 날을 바꿔서 풀리는지 찾아 줌.
    찾는 법(mvFind): 매달 한 번 옮기는 항목마다 1~31일로 바꿔 보고(mvTry) 앞으로 MVH일(월급이 두 번은 들어오는 동안)을 다시 셈. 남기는 것은
-    ① 모자라던 계좌가 그동안 한 번도 모자라지 않고 ② 다른 계좌가 새로 모자라거나 더 모자라지 않고 ③ 급여 계좌의 계획(planW의 bal·lack)이 더 나빠지지 않는 날.
+    ① 모자라던 계좌가 그동안 한 번도 모자라지 않고 ② 다른 계좌가 어느 날에도 새로 모자라거나 더 모자라지 않고 ③ 급여 계좌의 계획(planW의 bal·lack)이 더 나빠지지 않는 날.
     잔액을 넣지 않아 확인할 수 없는 계좌는 손해 볼 수 있는 쪽으로는 바꾸지 않음: 보내는 계좌를 모르면 당기지 않고, 받는 계좌를 모르는데 거기서 나갈 돈이 있으면 미루지 않음.
     1일에 쓰는 계좌(day1)로 옮기는 돈은 그 1일 전에 닿는 날만. 수시지출계좌·연간목돈계좌로 옮기는 돈, 매일·매주·몇 달마다 옮기는 돈은 바꾸지 않음(연간목돈계좌는 annSave가 적어 둔 날 그대로 셈).
-   가장 안전한 날 = 여유(m)가 가장 큰 날. 여유 = 보내는 계좌에 그동안 가장 적게 남을 때의 돈(mS). 받는 계좌는 바꾸기 전보다 덜 남게 될 때만 그 돈(mR)과 견주어 작은 쪽.
-    급여 계좌는 남는 돈을 수입일마다 수시지출계좌로 보내 늘 0원 가까이 되므로, 그 대신 그 수입으로 다음 수입 전까지 낼 돈을 다 내고 남는 돈(mvRoom = 고정지출 탭 옮기는 날 표의 그날 수시지출계좌 금액)을 mS로 봄.
-    순위에서는 월급날의 그 돈(gl)과 견주어 작은 쪽을 씀: 월급날 뒤가 가장 빠듯하므로(뒤의 수입일은 앞에서 남긴 돈도 쓸 수 있음) 거기서 큰 돈을 빼내는 쪽이 더 안전함.
-    여유가 같으면 mS가 큰 날, 돈이 들어오는 날, 그다음 지금 날짜에서 덜 움직이는 날.
+   가장 안전한 날 = 여유가 가장 큰 날. 급여 계좌에서 옮기는 돈은 이번 기간과 다음 기간을 새 날로 다시 세어(planN) 그 계획의 여유(mvVec)를 봄:
+    급여 계좌는 남는 돈을 수입일마다 수시지출계좌로 보내 실제 잔액은 늘 0원 가까이 되므로 잔액이 아니라 그 보내는 돈이 여유임(고정지출 탭 옮기는 날 표의 수시지출계좌 금액).
+    가장 큰 수입일에 보내는 돈 = 한 바퀴 중 가장 빠듯할 때에도 남는 돈이고, 그 뒤 수입일까지 쌓은 값은 그때부터의 여유. 가장 빠듯한 값부터 차례로 견주어(mvCmp) 큰 쪽이 더 안전함.
+    (처음에는 옮기는 그날 보내는 돈만 견주었으나, 앞 수입일에 이미 보낸 돈이 빠져 여유가 실제보다 작게 나오는 날이 있어 쌓은 값으로 바꿈.)
+    다른 계좌에서 옮기는 돈(x.fr)은 그 계좌에 두 달 동안 가장 적게 남을 때의 돈. 받는 계좌가 바꾸기 전보다 덜 남게 되고 그것이 더 적으면 그 돈을 맨 앞에 둠.
+    여유가 같으면 돈이 들어오는 날, 그다음 지금 날짜에서 덜 움직이는 날.
+    다음 번을 MVF일 넘게 미루게 되는 날(far)은 그러지 않는 방법이 하나도 없을 때만 보이고, 그때는 그동안 받는 계좌에 돈이 안 들어온다고 적음(받는 계좌에서 쓰는 수시지출은 미리 셀 수 없어서).
    바꾸면(dhSet) 오늘부터 새 날: 다음 번(N1)은 오늘이나 그 뒤에 처음 오는 그 날짜이고, 어제까지는 바꾸기 전 그대로(fxOcc 위의 설명). 그래서 어제까지의 잔액은 바뀌지 않음. dh의 e = 그때 화면에 보이던 날(1일로 적어 앱이 당겨 둔 날)
    창에서는(lkDraw) 옮겨 올 계좌가 마땅치 않을 때(잔액을 아는 급여·수시지출·고정지출 계좌 중 옮겨도 괜찮은 곳이 없음) 맨 위에 권하고, 채울 수 있어도 채운 뒤 또 모자라면(lkRe) 채우기 아래에 보임.
    mvOpts = 창에 보일 것. 결과가 같은 날들(같은 항목, 같은 여유, 같은 방향)은 맨 앞 하나만, 다섯 가지까지. mvOld = 바꾸기 전에 화면에 보이던 날
-   한 줄 = {x 항목, g 새 날, N0·N1 바꾸기 전과 뒤의 다음 옮기는 날짜, sd 보내는 계좌, to 받는 계좌, m, mS, mR(모르면 null), rm 급여 계좌의 mvRoom인지, inc 돈이 들어오는 날인지, sh 날짜가 움직인 날수, all 어느 계좌도 안 모자람} */
-const MVH=62;
+   한 줄 = {x 항목, g 새 날, N0·N1 바꾸기 전과 뒤의 다음 옮기는 날짜, sd 보내는 계좌, to 받는 계좌, v 여유 값들, kd 맨 앞 값의 뜻, m 화면에 적는 여유(모르면 null), late 수시지출계좌로 늦게 가게 되는 돈(mvLate), td 오늘 옮길 돈이 달라지는지, far 다음 번을 MVF일 넘게 미루는지, inc 돈이 들어오는 날인지, sh 날짜가 움직인 날수, all 어느 계좌도 안 모자람} */
+const MVH=62,MVF=15;
 function dhSet(x,g,od){const T=NOW(),H=(x.dh||[]).filter(h=>h.u<T),t=(x.dh||[]).find(h=>h.u===T)||{u:T,d:x.d,...(od&&od!==x.d?{e:od}:{})};if(t.d!==g)H.push(t);if(H.length)x.dh=H.slice(-6);else delete x.dh;x.d=g}
 /* 항목 x를 오늘이나 그 뒤에 처음 옮기는 날짜(석 기간 안에 없으면 '') */
 const mvNext=x=>{const T=NOW();for(let p=CP(),i=0;i<3;i++,p=perAt(p.t+p.n)){const d=(frOf(x)?frL(p).filter(o=>o.fx===x.id):planP(p).ev.filter(e=>e.fid===x.id)).map(o=>o.dt).filter(d=>d>=T).sort()[0];if(d)return d}return''};
-/* 지금 목록대로만 센(가르지 않은) 기간 p의 급여 계좌 계획, 그 계획이 모자라는 정도, 날짜 dt에 옮길 때의 여유 */
+/* 지금 목록대로만 센(가르지 않은) 기간 p의 급여 계좌 계획과 그 계획이 모자라는 정도 */
 const planN=p=>{const b=WU;WU='\uffff';try{return planW(p,0)}finally{WU=b}},mvBad=P=>({m:Math.min(0,...P.ev.filter(e=>!e.env).map(e=>e.bal)),l:P.ev.filter(e=>e.lack).length}),
- mvRoom=(P,dt)=>{const I=P.ev.filter(e=>e.k==='in'&&!e.env).map(e=>e.dt).sort(),i=I.filter(d=>d<=dt).pop()||I[I.length-1];return i?sumOf(P.ev.filter(e=>e.aut&&e.dt===i)):0},
- /* lkAll 한 줄에서 그동안 가장 적게 남을 때의 돈 */lkMin=r=>{let v=r.now,m=v,i=0;const L=r.L;while(i<L.length){const d=L[i].d;while(i<L.length&&L[i].d===d)v+=L[i++].a;if(v<m)m=v}return m};
-function mvTry(x,g,A0,X,N0,B0){const d=x.d,h=x.dh,C=PC,sal=salEnv(),AE=kindEnv('allow'),sd=frOf(x)||sal.id,to=envOf(x);dhSet(x,g);PC={};
+ /* 급여 계좌의 여유: 수입일마다 수시지출계좌로 보내는 돈(옮기는 날 표의 '자동 계산')을 가장 큰 수입일부터 차례로 쌓은 값들. 쌓은 값 = 그때 낼 돈과 옮길 돈을 다 빼고도 남는 돈이고, 첫 값(가장 큰 수입일의 것)이 한 바퀴 중 가장 빠듯할 때의 여유. 수시지출계좌가 없으면 계획 잔액이 가장 적을 때 */
+ mvVec=(p,P,AE)=>{if(!AE)return[Math.min(...P.ev.filter(e=>!e.env).map(e=>e.bal))];const LN=31*p.n,K=g=>(g-P.st+LN)%LN;let s=0;return[...new Set(P.ev.filter(e=>e.k==='in'&&!e.env).map(e=>e.g))].sort((a,b)=>K(a)-K(b)).map(g=>s+=sumOf(P.ev.filter(e=>e.aut&&e.g===g)))},
+ /* 여유가 큰 쪽이 앞: 가장 빠듯한 값부터 차례로 견줌 */
+ mvCmp=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){const p=a[i]===undefined?Infinity:a[i],q=b[i]===undefined?Infinity:b[i];if(p!==q)return q>p?1:-1}return 0},
+ /* lkAll 한 줄에서 그동안 가장 적게 남을 때의 돈, 오늘부터 MVH일 뒤까지 하루 끝의 잔액들 */lkMin=r=>{let v=r.now,m=v,i=0;const L=r.L;while(i<L.length){const d=L[i].d;while(i<L.length&&L[i].d===d)v+=L[i++].a;if(v<m)m=v}return m},
+ lkSer=r=>{const T=NOW(),V=new Array(MVH+1).fill(0);r.L.forEach(o=>{const i=dayN(T,o.d);if(i>=0&&i<=MVH)V[i]+=o.a});let v=r.now;return V.map(a=>v+=a)},
+ /* 오늘부터 MVH일 동안 날짜마다 계획대로 수시지출계좌로 가는 돈('자동 계산'). 급여 계좌가 모자라던 것을 날짜로 풀면 이 돈의 일부가 늦게 가는 것으로 메워짐 */
+ mvAut=()=>{const T=NOW(),Z=addD(T,MVH),M=new Map();for(let p=CP(),i=0;i<6&&p.s<=Z;i++,p=perAt(p.t+p.n))planP(p).ev.forEach(e=>{if(e.aut&&e.dt>=T&&e.dt<=Z)M.set(e.dt,(M.get(e.dt)||0)+e.a)});return M},
+ /* 바꾸기 전(U0)보다 수시지출계좌로 늦게 가게 되는 돈: {a 가장 많이 밀렸을 때의 금액, d 처음 덜 가는 날, r 그 돈이 다 간 날(그동안 다 안 가면 '')}. 늦어지는 것이 없으면 null.
+    한 달에 가는 돈의 합은 날짜를 어떻게 잡아도 같고(들어온 돈 − 나갈 돈), 가는 때만 달라짐. 그동안의 합은 MVH일이 어디서 끊기느냐에 따라 달라 보여서 적지 않음 */
+ mvLate=(U0,U1)=>{let s=0,lo=0,d='',r='';[...new Set([...U0.keys(),...U1.keys()])].sort().forEach(k=>{s+=(U1.get(k)||0)-(U0.get(k)||0);if(s<0&&!d)d=k;if(s<lo){lo=s;r=''}else if(lo<0&&s>=0&&!r)r=k});return lo<0?{a:-lo,d,r}:null},
+ /* 오늘 옮길 돈: 열쇠(mvDue와 같음) → 금액 */
+ mvDay=()=>{const T=NOW(),M=new Map(),ad=(k,a)=>M.set(k,(M.get(k)||0)+a),c=CP();[perAt(c.t-c.n),c,perAt(c.t+c.n)].forEach(p=>{planP(p).ev.forEach(e=>{if(e.tr&&e.k==='out'&&e.dt===T)ad(e.tid+'@'+T,e.a)});frL(p).forEach(x=>{if(x.dt===T)ad(x.to+'<'+x.from+'@'+T,x.a)})});return M};
+/* 항목 x의 옮기는 날을 g로 바꿔 보고, 모자람이 다 풀리면 그 결과를 돌려줌(아니면 null). 바꿔 본 것은 되돌림.
+   v = 여유를 빠듯한 것부터 적은 값들(mvCmp로 견줌), kd = 맨 앞 값의 뜻('s' 급여 계좌의 여유, 'b' 보내는 계좌에 가장 적게 남을 때, 'r' 받는 계좌에 가장 적게 남을 때, '' 모름) */
+function mvTry(x,g,A0,X,N0,B0,Q,NG,U0,D0){const d=x.d,h=x.dh,C=PC,T=NOW(),sal=salEnv(),AE=kindEnv('allow'),fr=frOf(x),sd=fr||sal.id,to=envOf(x);dhSet(x,g);PC={};
  try{const N1=mvNext(x);if(!N1||N1===N0)return null;
   if(day1(to)&&(g===1||N1>=dtI(ymI(+N0.slice(0,4),+N0.slice(5,7))+1,1)))return null;
   if(N1<N0?sd!==sal.id&&!balHas(sd):!balHas(to)&&(day1(to)||S.fixed.some(o=>o!==x&&(frOf(o)===to||envOf(o)===to&&!isTr(o)))))return null;
-  const A=lkAll(MVH),row=id=>A.find(o=>o.id===id);if((row(X.id)||{}).d0||A.some(y=>{const b=A0.find(p=>p.id===y.id);return y.d0&&(!b||!b.d0||y.d0<b.d0||y.need>b.need)}))return null;
-  const p=perOf(...N1.split('-').map(Number)),P=planN(p),bd=mvBad(P),b0=B0(p);if(bd.m<b0.m||bd.l>b0.l)return null;
-  const mn=(id,L=A)=>{const r=balHas(id)&&L.find(o=>o.id===id);return r?lkMin(r):null},rm=sd===sal.id&&!!AE,q=gAt(p,P.st),gl=rm?mvRoom(P,dtI(q.t,q.d)):null,
-   mS=rm?mvRoom(P,N1):sd===sal.id&&!balHas(sd)?Math.min(...P.ev.filter(e=>!e.env).map(e=>e.bal)):mn(sd),mR=mn(to),M=[mS,gl,mR!==null&&mR<mn(to,A0)?mR:null].filter(v=>v!==null);
-  return{x,g,N0,N1,sd,to,mS,mR,rm,m:M.length?Math.min(...M):mR||0,inc:sd===sal.id?P.ev.some(e=>e.k==='in'&&!e.env&&e.dt===N1):!!row(sd)&&row(sd).L.some(o=>o.d===N1&&o.a>0),sh:Math.abs(dayN(N0,N1)),all:A.every(y=>!y.d0)}}
+  /* 다른 계좌는 어느 날에도 바꾸기 전보다 더 모자라면 안 됨(lkAll의 d0·need는 처음 모자라는 때만 보므로 날마다 견줌. 모자라는 날이 길어지는 것도 안 됨) */
+  const A=lkAll(MVH),row=id=>A.find(o=>o.id===id);if((row(X.id)||{}).d0||A.some(y=>{if(!y.d0)return false;const b=NG.get(y.id);return lkSer(y).some((v,i)=>v<0&&!(b&&v>=b[i]))}))return null;
+  const PL=Q.map(planN),BD=PL.map(mvBad);if(BD.some((b,i)=>b.m<B0[i].m||b.l>B0[i].l))return null;
+  /* 오늘 옮길 돈이 달라지는데 그것을 이미 옮겼다고 표시해 두었으면 권하지 않음 */
+  const D1=mvDay(),td=[...new Set([...D0.keys(),...D1.keys()])].filter(k=>(D0.get(k)||0)!==(D1.get(k)||0));if(td.some(k=>(S.mvd||{})[k]))return null;
+  const mn=(id,L=A)=>{const r=balHas(id)&&L.find(o=>o.id===id);return r?lkMin(r):null},neg=Math.min(...BD.map(b=>b.m)),sS=sd===sal.id,bS=mn(sd),mR=mn(to),r0=mn(to,A0);
+  let v=sS?neg<0?[neg]:Q.flatMap((p,i)=>mvVec(p,PL[i],AE)).sort((a,b)=>a-b):bS===null?[]:[bS],kd=sS?neg<0?bS===null?'':'b':'s':bS===null?'':'b';
+  if(mR!==null&&r0!==null&&mR<r0&&(!v.length||mR<v[0])){v=[mR,...v];kd='r'}
+  return{x,g,N0,N1,sd,to,v,kd,m:kd==='s'?v[0]:kd==='r'?mR:kd==='b'?bS:null,late:AE?mvLate(U0,mvAut()):null,td:td.length>0,far:dayN(N0,N1)>MVF,inc:sS?PL.some(P=>P.ev.some(e=>e.k==='in'&&!e.env&&e.dt===N1)):!!row(sd)&&row(sd).L.some(o=>o.d===N1&&o.a>0),sh:Math.abs(dayN(N0,N1)),all:A.every(y=>!y.d0)}}
  finally{x.d=d;if(h)x.dh=h;else delete x.dh;PC=C}}
-/* 계좌 id가 모자랄 때 옮기는 날을 바꿔 풀 수 있는 방법들, 안전한 것부터. 그 계좌와 이어진 항목에서 먼저 찾고, 없으면 나머지에서 */
+/* 계좌 id가 모자랄 때 옮기는 날을 바꿔 풀 수 있는 방법들, 안전한 것부터. 그 계좌와 이어진 항목에서 먼저 찾고, 없으면 나머지에서.
+   안전한 정도는 이번 기간과 다음 기간을 바꾼 날로 다시 세어 견줌: 여유가 큰 것 → 수입이 들어오는 날 → 지금 날짜와 가까운 날 → 이른 날 */
 const mvFind=id=>memo('mvf'+id,()=>{const sal=salEnv(),AE=kindEnv('allow'),A0=lkAll(MVH),X=A0.find(o=>o.id===id);if(!sal||!X||!X.d0)return[];
  const sd=x=>frOf(x)||sal.id,near=x=>sd(x)===id||envOf(x)===id||!!AE&&id===AE.id&&sd(x)===sal.id,IT=S.fixed.filter(x=>{const e=envById(envOf(x));return isTr(x)&&x.a>0&&!x.w&&!(x.ev>1)&&e&&e!==sal&&e!==AE&&e.k!=='annual'}),
-  BM=new Map(),B0=p=>BM.get(p.t)||mvBad(planN(p));for(let p=CP(),i=0;i<3;i++,p=perAt(p.t+p.n))BM.set(p.t,mvBad(planN(p)));
- const run=L=>L.flatMap(x=>{const N0=mvNext(x),R=[];if(N0)for(let g=1;g<=31;g++)if(g!==x.d){const r=mvTry(x,g,A0,X,N0,B0);if(r)R.push(r)}return R});
+  Q=[CP(),perAt(CP().t+CP().n)],B0=Q.map(p=>mvBad(planN(p))),NG=new Map(A0.map(y=>[y.id,lkSer(y)])),U0=AE?mvAut():null,D0=mvDay();
+ const run=L=>L.flatMap(x=>{const N0=mvNext(x),R=[];if(N0)for(let g=1;g<=31;g++)if(g!==x.d){const r=mvTry(x,g,A0,X,N0,B0,Q,NG,U0,D0);if(r)R.push(r)}return R});
  let R=run(IT.filter(near));if(!R.length)R=run(IT.filter(x=>!near(x)));
- return R.sort((p,q)=>q.m-p.m||(q.mS||0)-(p.mS||0)||q.inc-p.inc||p.sh-q.sh||(p.N1>q.N1)-(p.N1<q.N1)||(p.x.id>q.x.id)-(p.x.id<q.x.id))});
-const mvOpts=id=>memo('mvo'+id,()=>{const K=new Set();return mvFind(id).filter(r=>{const k=[r.x.id,r.m,r.mS,r.N1>r.N0].join('/');return!K.has(k)&&K.add(k)}).slice(0,5)}),
+ /* 다음 번을 보름 넘게 미루는 것(far)은 그달에 받는 계좌로 돈이 안 들어가는 셈이라, 그러지 않고도 풀리면 뺌 */
+ if(R.some(r=>!r.far))R=R.filter(r=>!r.far);
+ return R.sort((p,q)=>mvCmp(p.v,q.v)||q.inc-p.inc||p.sh-q.sh||(p.N1>q.N1)-(p.N1<q.N1)||(p.x.id>q.x.id)-(p.x.id<q.x.id))});
+const mvOpts=id=>memo('mvo'+id,()=>{const K=new Set();return mvFind(id).filter(r=>{const k=[r.x.id,r.v.join(','),r.N1>r.N0].join('/');return!K.has(k)&&K.add(k)}).slice(0,5)}),
  mvOld=c=>{const d=+c.N0.slice(8);return d===Math.min(c.x.d,dimI(ymI(+c.N0.slice(0,4),+c.N0.slice(5,7))))?c.x.d:d};
 /* 권하는 상자. pri = 맨 위에 권함(진한 버튼), re = 채워도 또 모자라는 날 */
-function lkDc(x,R,pri,re){const c=R[lk.di],T=NOW(),sn=envName(c.sd),tn=envName(c.to),dn=(d,b)=>d===T?b?'<b>오늘</b>':'오늘':b?`<b>${md2(d)}</b>에`:md2(d),rm=r=>r.mS!==null?r.mS:r.mR,multi=new Set(R.map(r=>r.x.id)).size>1,
-  why=c.rm?c.mS>0?`그날 옮기고 다음 수입 전까지 낼 돈을 다 내도 ${esc(sn)}에 <b>${won(c.mS)}</b>이 남습니다.`:`그날 옮기면 다음 수입 전까지 ${esc(sn)}에 남는 돈이 없습니다. 딱 맞는 날입니다.`:c.mS!==null?`옮긴 뒤 ${esc(sn)}에 가장 적게 남을 때가 <b>${won(c.mS)}</b>입니다.`:c.mR!==null?`${esc(tn)}에 가장 적게 남을 때가 <b>${won(c.mR)}</b>입니다.`:'';
+function lkDc(x,R,pri,re){const c=R[lk.di],T=NOW(),sn=envName(c.sd),tn=envName(c.to),dn=(d,b)=>d===T?b?'<b>오늘</b>':'오늘':b?`<b>${md2(d)}</b>에`:md2(d),multi=new Set(R.map(r=>r.x.id)).size>1,
+  why=c.kd==='s'?c.m>0?`바꾼 뒤에는 가장 빠듯할 때에도 ${esc(sn)}에 <b>${won(c.m)}</b>의 여유가 있습니다.`:`바꾼 뒤에는 ${esc(sn)}에 여유 없이 딱 맞습니다.`:c.kd==='r'?`바꾼 뒤 두 달 동안 ${esc(tn)}에 가장 적게 남을 때가 <b>${won(c.m)}</b>입니다.`:c.kd==='b'?`바꾼 뒤 두 달 동안 ${esc(sn)}에 가장 적게 남을 때가 <b>${won(c.m)}</b>입니다.`:'',
+  tag=r=>r.kd==='s'?`여유 ${won(r.m)}`:r.kd?`가장 적을 때 ${won(r.m)}`:'',an=c.late&&esc(ro(kindEnv('allow').n)),
+  late=!c.late?'':`<li>${an} 가는 돈은 한 달 합계가 그대로이고, 그중 <b>${won(c.late.a)}</b>이 ${md2(c.late.d)}보다 늦게${c.late.r?`(${md2(c.late.r)}까지)`:''} 갑니다.</li>`,
+  far=c.far?`<li>이번에는 옮기는 날이 ${dayN(c.N0,c.N1)}일 늦어져, 그동안 ${esc(tn)}에 이 돈이 들어오지 않습니다.</li>`:'';
  return`<div class="lkd${pri?'':' sub'}"><p class="lkdt">${pri?'옮기는 날을 바꾸면 모자라지 않습니다':`채워도 ${md2(re)}에 또 모자랍니다`}</p><p class="lkdw">${pri?'다른 계좌에서 돈을 끌어오지 않고 날짜만 바꾸는 방법입니다.':'옮기는 날을 바꾸면 채우지 않아도 되고, 그 뒤로도 모자라지 않습니다.'}</p>`+
   `<p class="lkdr"><span>${esc(ro(tn))} 옮기는 날<small>${esc(sn)}에서 ${won(c.x.a)}</small></span><b class="num">${mvOld(c)}일 → ${c.g}일</b></p>`+
-  `<ul class="lkdl"><li>다음 번은 ${dn(c.N0)}이 아니라 ${dn(c.N1,1)} 옮기고, 그 뒤로는 매달 ${c.g}일${c.g>28?'(짧은 달은 말일)':''}에 옮깁니다.</li>${why?`<li>${why}</li>`:''}<li>${c.all?'앞으로 두 달 동안 모자라는 계좌가 없습니다.':`${esc(eun(x.n))} 앞으로 두 달 동안 모자라지 않습니다.`}</li></ul>`+
+  `<ul class="lkdl"><li>다음 번은 ${dn(c.N0)}이 아니라 ${dn(c.N1,1)} 옮기고, 그 뒤로는 매달 ${c.g}일${c.g>28?'(짧은 달은 말일)':''}에 옮깁니다.</li><li>${c.all?'앞으로 두 달 동안 모자라는 계좌가 없습니다.':`${esc(eun(x.n))} 앞으로 두 달 동안 모자라지 않습니다.`}</li>${why?`<li>${why}</li>`:''}${far}${late}${c.td?`<li>오늘 옮길 돈이 달라집니다. 이미 옮기셨다면 바꾸지 마세요.</li>`:''}</ul>`+
   `<button type="button" class="${pri?'go':'ghost'}" id="lkDg">${c.g}일로 바꾸기</button>`+
-  (R.length>1?`<button type="button" class="link cyb lkdm" id="lkDm" aria-expanded="${!!lk.dm}">다른 날 보기</button>`+(lk.dm?`<div class="lkdo" role="group" aria-label="바꿀 수 있는 날">${R.map((r,i)=>`<button type="button" class="clq" data-di="${i}" aria-pressed="${i===lk.di}"><i></i><span><b>${r.g}일${i?'':'<em>가장 안전</em>'}</b><small>${multi?esc(ro(envName(r.to)))+' 옮기는 날 · ':''}${md1(r.N1)}부터${rm(r)===null?'':` · <span>여유 ${won(rm(r))}</span>`}</small></span></button>`).join('')}</div>`:''):'')+`</div>`}
+  (R.length>1?`<button type="button" class="link cyb lkdm" id="lkDm" aria-expanded="${!!lk.dm}">다른 날 보기</button>`+(lk.dm?`<div class="lkdo" role="group" aria-label="바꿀 수 있는 날">${R.map((r,i)=>`<button type="button" class="clq" data-di="${i}" aria-pressed="${i===lk.di}"><i></i><span><b>${r.g}일${i?'':'<em>가장 안전</em>'}</b><small>${multi?esc(ro(envName(r.to)))+' 옮기는 날 · ':''}${md1(r.N1)}부터${tag(r)?` · <span>${tag(r)}</span>`:''}</small></span></button>`).join('')}</div>`:''):'')+`</div>`}
 /* f에서 채운 뒤에도 앞으로 MVH일 안에 x가 또 모자라는 날(없으면 '') */
 function lkRe(f,x){const F=S.fills,B=S.bal,C=PC,o=lkMv(f,x);S.fills=(F||[]).concat(o.m);S.bal=o.B;PC={};try{return(lkAll(MVH).find(y=>y.id===x.id)||{}).d0||''}finally{S.fills=F;S.bal=B;PC=C}}
 /* lk = {id 모자라는 계좌, f 옮겨 올 계좌, all 드나들 돈을 모두 보임, fx 실제 잔액을 넣는 칸을 엶} */
