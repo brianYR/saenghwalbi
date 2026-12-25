@@ -23,13 +23,13 @@
 <meta name="apple-mobile-web-app-title" content="유돈노미">
 <style>
 /* 색: 흰바탕은 상자까지 순백 + 얇은 테두리(--ring), 보조 글자(--mut)도 진하게. 아래 두 줄(시스템 흰바탕·직접 고른 흰바탕)은 늘 같은 값 */
-:root{color-scheme:dark;--bg:#1b1526;--s1:#2a213a;--s2:#392e4d;--line:#48395a;--ink:#fbf9ff;--mut:#e3d8ec;--btn:#a040ea;--dusk:#8f7aa8;--teal:#7fd1c7;--pale:#ffc2cf;--vs:#ffd24a;--lilac:#e2d6ee;--nav:#211a2e;--h1:#452664;--h2:#23304a;--onbtn:#fff;--gold:#f6c177;--shade:#000a;--blu:#7db4ff;--ph:#b3a2c0;--ring:0 0 #0000;--p5:#f4a6c0;--p6:#b3e5de;--p7:#a593b8}
+:root{color-scheme:dark;--bg:#1b1526;--s1:#2a213a;--s2:#392e4d;--line:#48395a;--ink:#fbf9ff;--mut:#e3d8ec;--btn:#a040ea;--dusk:#8f7aa8;--teal:#7fd1c7;--pale:#ffc2cf;--vs:#ffd24a;--lilac:#e2d6ee;--nav:#211a2e;--h1:#853a6e;--h2:#4b3a72;--onbtn:#fff;--gold:#f6c177;--shade:#000a;--blu:#7db4ff;--ph:#b3a2c0;--ring:0 0 #0000;--p5:#f4a6c0;--p6:#b3e5de;--p7:#a593b8}
 @media(prefers-color-scheme:light){:root:not([data-mode=dark]){color-scheme:light;--bg:#ffffff;--s1:#ffffff;--s2:#f5f6fb;--line:#e9ebf3;--ink:#17161f;--mut:#4c4a5e;--btn:#9a35dc;--dusk:#6d4fc4;--teal:#007a6a;--pale:#ff7d9c;--vs:#f5b700;--lilac:#cdbff2;--nav:#ffffff;--h1:#ebd7f8;--h2:#eef6ff;--onbtn:#fff;--gold:#8f5300;--shade:#1c275a26;--blu:#1f5fe0;--ph:#6c6a7c;--ring:0 0 0 1px #1c275a0d,0 1px 2px #1c275a0a,0 8px 24px #1c275a12;--p5:#f27fa8;--p6:#5ecbbb;--p7:#a08be0}}
 :root[data-mode=light]{color-scheme:light;--bg:#ffffff;--s1:#ffffff;--s2:#f5f6fb;--line:#e9ebf3;--ink:#17161f;--mut:#4c4a5e;--btn:#9a35dc;--dusk:#6d4fc4;--teal:#007a6a;--pale:#ff7d9c;--vs:#f5b700;--lilac:#cdbff2;--nav:#ffffff;--h1:#ebd7f8;--h2:#eef6ff;--onbtn:#fff;--gold:#8f5300;--shade:#1c275a26;--blu:#1f5fe0;--ph:#6c6a7c;--ring:0 0 0 1px #1c275a0d,0 1px 2px #1c275a0a,0 8px 24px #1c275a12;--p5:#f27fa8;--p6:#5ecbbb;--p7:#a08be0}
 /* 색의 뜻 (12.20-281, 사용자 지정). 색을 고칠 때는 뜻이 맞는 변수를 쓸 것
    --btn 버튼과 고른 것(보라, 그 위 글자 --onbtn, 글자로 쓸 때 --btt, 연한 바탕 --btf와 그 위 글자 --btk) · --inc 들어온 돈(붉은색, 연한 바탕 --itf, 그 위 글자 --itk, 그래프 --gi) · --out 나간 돈(푸른색, --otf, --otk, --go)
    --neg 모자라는 돈의 글자, --nvb·--nvl 그 남색 바탕과 테두리 · --vf 고정지출, --vs 수시지출(노랑) · --ess 필수 지출 · --use 쓴 돈 막대 · --p8 계좌 구분색 · --vct 가운데 버튼의 안 고른 글자, --vcn·--vkn 가운데·셋째 버튼의 고른 글자 */
-:root{--btt:#d3a6f7;--inc:#ff8fa3;--itf:#4d2438;--itk:#ffb3c1;--out:#7db4ff;--otf:#2b4c86;--otk:#c4dcff;--neg:#bcc7ff;--nvb:#435bc8;--nvl:#93a5f5;--gi:#ff8fa3;--go:#6aa6ff;--vf:#5f9dff;--ess:#5f9dff;--use:#7db4ff;--p8:#ffc38a;--vct:#ffb35c;--vcn:#2b1400;--vkn:#04240f}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--btt:#9a35dc;--inc:#e11d48;--itf:#ffeef1;--itk:#be1540;--out:#1f5fe0;--otf:#e6efff;--otk:#174bb5;--neg:#1f2a56;--nvb:#1f2a56;--nvl:#1f2a56;--gi:#f2476c;--go:#2f6ff0;--vf:#2459cf;--ess:#2f6ff0;--use:#7aa7f7;--p8:#f0a04b;--vct:#a04f00;--vcn:#2b1400;--vkn:#04240f}}:root[data-mode=light]{--btt:#9a35dc;--inc:#e11d48;--itf:#ffeef1;--itk:#be1540;--out:#1f5fe0;--otf:#e6efff;--otk:#174bb5;--neg:#1f2a56;--nvb:#1f2a56;--nvl:#1f2a56;--gi:#f2476c;--go:#2f6ff0;--vf:#2459cf;--ess:#2f6ff0;--use:#7aa7f7;--p8:#f0a04b;--vct:#a04f00;--vcn:#2b1400;--vkn:#04240f}
+:root{--btt:#d3a6f7;--inc:#ff6883;--itf:#74213a;--itk:#ffd0d9;--out:#7db4ff;--otf:#2b4c86;--otk:#c4dcff;--neg:#bcc7ff;--nvb:#435bc8;--nvl:#93a5f5;--gi:#ff4d6d;--go:#6aa6ff;--vf:#5f9dff;--ess:#5f9dff;--use:#7db4ff;--p8:#ffc38a;--vct:#ffb35c;--vcn:#2b1400;--vkn:#04240f}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--btt:#9a35dc;--inc:#e11d48;--itf:#ffeef1;--itk:#be1540;--out:#1f5fe0;--otf:#e6efff;--otk:#174bb5;--neg:#1f2a56;--nvb:#1f2a56;--nvl:#1f2a56;--gi:#f2476c;--go:#2f6ff0;--vf:#2459cf;--ess:#2f6ff0;--use:#7aa7f7;--p8:#f0a04b;--vct:#a04f00;--vcn:#2b1400;--vkn:#04240f}}:root[data-mode=light]{--btt:#9a35dc;--inc:#e11d48;--itf:#ffeef1;--itk:#be1540;--out:#1f5fe0;--otf:#e6efff;--otk:#174bb5;--neg:#1f2a56;--nvb:#1f2a56;--nvl:#1f2a56;--gi:#f2476c;--go:#2f6ff0;--vf:#2459cf;--ess:#2f6ff0;--use:#7aa7f7;--p8:#f0a04b;--vct:#a04f00;--vcn:#2b1400;--vkn:#04240f}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 button,a,summary,label,select,input{touch-action:manipulation}
 .sbox:focus{outline:none}
@@ -542,7 +542,7 @@ p.fwn,.hp p.fwn{margin:12px 0 7px;font-size:12.5px;line-height:1.35;font-weight:
 .seg{gap:4px}.sw2:not(.hvs){gap:2px}.seg button,.sw2:not(.hvs) button{background:var(--alt);color:var(--ink)}.sw2:not(.hvs) button[aria-pressed=true]{background:var(--btn);color:var(--onbtn)}
 /* 연간 항목의 수입·지출 버튼(12.20-280, 색은 281, 사용자 지정): 수입은 붉은색, 지출은 푸른색. 고르기 전에는 옅게, 고른 쪽만 진하게 */
 .sw2:not(.hvs) :is([data-nk],[data-xk])[data-v="1"][aria-pressed=false]{background:var(--itf);color:var(--itk)}.sw2:not(.hvs) :is([data-nk],[data-xk])[data-v="0"][aria-pressed=false],.essb.ako:not(.hb){background:var(--otf);color:var(--otk);border-color:transparent}
-.kpk .sw2{display:grid!important;flex:0 1 212px;margin-left:auto;padding:2px!important;border:0!important}.kpk .sw2 button{padding:0 6px;white-space:nowrap}.sw2:not(.hvs) :is([data-nk],[data-xk])[data-v="1"][aria-pressed=true]{background:var(--inc);color:var(--bg)}.sw2:not(.hvs) :is([data-nk],[data-xk])[data-v="0"][aria-pressed=true]{background:var(--spb);color:var(--spo)}
+.kpk .sw2{display:grid!important;flex:0 1 212px;margin-left:auto;padding:2px!important;border:0!important}.kpk .sw2 button{padding:0 6px;white-space:nowrap}.sw2:not(.hvs) :is([data-nk],[data-xk])[data-v="1"][aria-pressed=true]{background:var(--inb);color:var(--ino)}.sw2:not(.hvs) :is([data-nk],[data-xk])[data-v="0"][aria-pressed=true]{background:var(--spb);color:var(--spo)}
 #updBtn{border-color:var(--teal);background:var(--tlf);color:var(--teal)}
 .seg :is(.cdt,.cty)[aria-pressed=false]{color:var(--ink)}.seg button[aria-pressed=true]{background:var(--btn);color:var(--onbtn)}.seg .cdt[aria-pressed=true]{background:var(--cdt);color:var(--bg)}.seg .cty[aria-pressed=true]{background:var(--cty);color:var(--bg)}
 .mpk button,.tlt button,.chips:is(.sc,.csc) button,.clq,.tug button:not(.on){border-color:var(--altl);background:var(--alt);color:var(--ink)}.chips.split .cgx button{border-top-color:var(--altl);background:var(--alt);color:var(--ink)}:is(.chips.pgrid,.chips.split.ct .cgb){border-color:var(--altl)}.pgrid .pcol button+button{box-shadow:inset 0 1px var(--altl)}.chips.pgrid.pmv button+button{border-left-color:var(--altl)}
@@ -550,7 +550,7 @@ p.fwn,.hp p.fwn{margin:12px 0 7px;font-size:12.5px;line-height:1.35;font-weight:
 /* ── 밝고 부드러운 모양 (12.20-197) ── 나누는 일은 테두리 대신 여백·연한 바탕·옅은 그림자가 맡음.
    ① 상자는 순백 + 옅은 그림자(--ring), 모서리 24 ② 칸과 버튼은 테두리 없이 색으로만, 모서리 12~14 ③ 줄은 아주 연하게(--line), 합계 줄만 조금 진하게(--mid)
    ④ 진한 색은 한 화면에서 고른 것·눌러야 할 것에만 ⑤ 누르면 살짝 들어감. 색을 바꿀 때는 위의 색 변수만 고칠 것. --btk 연한 보라 바탕 위의 글자, --tek 연한 초록 바탕 위의 글자, --ckb 빈 네모 칸 */
-:root{--mid:#6b5a86;--btk:#d0a0f5;--tek:#9fe3da;--ckb:#7d6c93;--h3:#362751;--gt:#7fd1c7}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--mid:#cbc4e6;--btk:#832dbb;--tek:#00665a;--ckb:#b4b7c9;--h3:#f5ebfc;--gt:#12a08c}}:root[data-mode=light]{--mid:#cbc4e6;--btk:#832dbb;--tek:#00665a;--ckb:#b4b7c9;--h3:#f5ebfc;--gt:#12a08c}
+:root{--mid:#6b5a86;--btk:#d0a0f5;--tek:#9fe3da;--ckb:#7d6c93;--h3:#6b3465;--gt:#7fd1c7}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--mid:#cbc4e6;--btk:#832dbb;--tek:#00665a;--ckb:#b4b7c9;--h3:#f5ebfc;--gt:#12a08c}}:root[data-mode=light]{--mid:#cbc4e6;--btk:#832dbb;--tek:#00665a;--ckb:#b4b7c9;--h3:#f5ebfc;--gt:#12a08c}
 .card,.list{border-radius:24px}details{border-radius:20px;margin-bottom:12px}.gm,:is(.olt,#olt) details,.terms{margin-bottom:0}
 .hero,.rst,.tusm,.tun{background:linear-gradient(135deg,var(--h1),var(--h3) 52%,var(--h2));box-shadow:none}.hero{--line:color-mix(in srgb,var(--ink) 9%,transparent)}/* 연보라 상자 위의 글자는 한 단계 진하게 */.hero{--teal:var(--tek);--blu:var(--otk);--btt:var(--btk);--org:var(--orgk)}#annualBox .big{margin:3px 0 6px}.hero .big{font-weight:700;letter-spacing:-.02em}
 h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;color:var(--ink);margin-top:28px}.hbh{margin-top:28px}
@@ -580,7 +580,7 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 .seg{gap:6px;padding:0;background:none;box-shadow:none;border-radius:0}.seg button{border-radius:13px}.gseg button{border-radius:11px}#acSeg button[aria-pressed=false]{background:color-mix(in srgb,var(--dusk) 4%,var(--s1))}
 .sw2:not(.hvs){padding:0;gap:4px;background:none}.sw2:not(.hvs) button{border-radius:11px}
 .hvs button{border-color:transparent;border-radius:13px;background:color-mix(in srgb,var(--c) 9%,var(--s1));color:color-mix(in srgb,var(--c) 86%,var(--ink))}.hvs :is([data-hv=k],[data-fv=g],[data-sv=t],[data-sv=b],[data-sv=y])[aria-pressed=false]{background:var(--alt);color:var(--ink)}.hvs :is([data-hv=k],[data-fv=g],[data-sv=t],[data-sv=b],[data-sv=y])[aria-pressed=false]::before{background:var(--c)}.hvs button[aria-pressed=true]{background:var(--c);color:var(--von)}
-.qbt{background:#ffd24a;box-shadow:none}
+.qbt{background:#ffe838;box-shadow:none}/* 궁금하면: 더 밝은 노랑(12.20-282, 사용자 지정) */
 /* 고르기 칸(12.20-267, 사용자 확정. 12.20-272부터 앱의 모든 고르기 칸): 칸을 누르면 목록(#pkL)이 움직임 없이 바로 나옴. 휴대폰의 기본 목록(select)은 펴지는 움직임을 끌 수 없어서 앱이 직접 그림.
    sm = 줄 안에 들어가는 작은 칸, am = 그보다 조금 큰 칸, iev = 월 수입의 들어오는 계좌(바탕 없이 글자만) */
 .pkw select{display:none!important}.pkw[hidden],.pkl[hidden]{display:none}.pkb{display:flex;align-items:center;gap:0 8px;width:100%;min-height:42px;padding:6px 38px 6px 14px;border:0;border-radius:14px;color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;background:var(--s2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='%23858394' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/14px}.pkb:disabled{opacity:.5}
@@ -612,7 +612,7 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 .card.demo{border:0;background:color-mix(in srgb,#ffc93c 13%,var(--s1))}.gf{border:0;background:var(--s2);border-radius:18px}.gb{border-color:transparent;background:color-mix(in srgb,var(--c) 14%,var(--s1))}.hero .hp .tryb{background:var(--s2)}
 .dcal>button{border-radius:12px}.anr2{border:0;background:var(--s2);border-radius:13px}
 .link,.hq,.fslinks .link{color:var(--altk)}.link[aria-expanded]{text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
-/* 주황 글 버튼(사용자 지정, 12.20-228. 227의 노랑은 잘 안 보여 바꿈): 수입 항목 추가·항목 편집, 지출 유형 편집, 결제 방법 편집, 이미 들어 있는 ○월 항목, 실제 잔액과 맞추기. 흰바탕은 읽히도록 조금 진한 주황 */
+/* 귤색 = 눌러서 아래로 펼치는 것(12.20-282, 사용자 지정. 228의 주황 글 버튼을 모든 꺾쇠로 넓힘): 계산 과정, 실제 잔액과 맞추기, 유형·결제 방법 편집, 설명서의 자세한 설명처럼 글을 눌러 펼치는 것은 글과 꺾쇠가 모두 귤색. 금액이 든 줄(유형별, 월별, 계좌 목록 등)은 꺾쇠와 밑줄만 귤색이고 이름과 금액은 제 색 그대로. 흰바탕은 읽히도록 조금 진함 */
 :root{--org:#ffa24d;--orgk:#ffa24d}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--org:#c74a00;--orgk:#9e3a00}}:root[data-mode=light]{--org:#c74a00;--orgk:#9e3a00}
 /* 지출을 적을 때는 파랑, 채움을 적을 때는 초록(12.20-282, 사용자 지정. 270의 자주색을 대신함): 적기 칸과 기록 수정 창 안에서만 버튼 색 --btn이 바뀜. 채움일 때는 칸에 .fl이 붙음. --spb 지출 버튼, --flb 채움 버튼, --flk 채움 글자(별도 채움 내역의 계좌 이름도), --flf 연한 바탕.
    유형별 화면과 문자·알림 붙여넣기 창도 지출이라 파랑. 고정지출 목록의 옮기는 돈은 청록에 가까운 --teal */
@@ -620,7 +620,7 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 #spForm,#edForm,#hvK{--btn:var(--spb);--onbtn:var(--spo);--btt:var(--out);--btf:var(--otf);--btk:var(--otk)}#popB:has(#psTx,#psGo){--btn:var(--spb);--onbtn:var(--spo);--btt:var(--out);--btf:var(--otf);--btk:var(--otk)}
 :is(#spForm,#edForm).fl{--btn:var(--flb);--onbtn:var(--flo);--btt:var(--flk);--btf:var(--flf);--btk:var(--flk)}
 .sw2 [data-sm=spend][aria-pressed=false]{background:var(--otf);color:var(--otk)}.sw2 [data-sm=fill][aria-pressed=false]{background:var(--flf);color:var(--flk)}
-.link:is(#incAddBtn,#incEdBtn,#catEditBtn,#ftEditBtn,#edCatBtn,#fsFtBtn,#spPyBtn,#pyEditBtn,#edPyBtn,#fsPyBtn,#spEvBtn,#edEvBtn,#annPreBtn,#annFixBtn,#lkX,[data-bfo]){color:var(--org)}
+.link[aria-expanded],.gm>summary,.terms>summary{color:var(--org)}summary::before{background:var(--org)}summary .m{text-decoration-color:color-mix(in srgb,var(--org) 45%,transparent)}
 /* 아래 탭 메뉴: 줄 대신 옅은 그림자, 보고 있는 탭은 그림에 연한 바탕 */
 nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -6px 20px #1c275a0a}nav a{gap:1px;padding:6px 0 8px;font-weight:600}nav a svg{box-sizing:content-box;padding:3px 13px;border-radius:14px;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{font-weight:700}nav a[aria-current] svg{background:var(--btf)}
 .sbox{border-radius:28px 28px 0 0}:is(#intro,#ask) .sbox{border-radius:26px}.sheet{background:#17142b80}.toast{border-radius:16px;box-shadow:0 8px 24px var(--shade)}
@@ -657,20 +657,33 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
 .lkdo small span{white-space:nowrap}
 .lkor{margin:16px 2px 0;font-size:13px;font-weight:700;color:var(--mut)}
 .lkor+.lkc{margin-top:4px}
+/* 연간 항목의 '수입'·'지출' 버튼(12.20-282, 사용자 지정 "더 밝고 구분이 잘되게"): 이미 적은 항목은 붉은색·파란색으로 가득 채움. 새 항목의 고르기 전 두 칸은 연한 바탕에 같은 색 테두리라, 고른 쪽만 가득 찬 색으로 보임 */
+:root{--inb:#ff4d6d;--ino:#2b030c;--inz:#e0254d}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--inb:#d81b45;--ino:#fff;--inz:#d81b45}}:root[data-mode=light]{--inb:#d81b45;--ino:#fff;--inz:#d81b45}
+.essb.aki:not(.hb){background:var(--inb);color:var(--ino);font-weight:700}.essb.ako:not(.hb){background:var(--spb);color:var(--spo);font-weight:700}.kpk .sw2 button{font-weight:700}
+.kpk .sw2 [aria-pressed=false]{box-shadow:inset 0 0 0 1.5px var(--inb)}.kpk .sw2 [data-v="0"][aria-pressed=false]{box-shadow:inset 0 0 0 1.5px var(--spb)}
+/* 지출 탭의 알림 버튼('옮길 돈 외 4건'): 분홍(12.20-282, 사용자 지정). 수입의 붉은색과 헷갈리지 않게 자줏빛이 도는 분홍. 이 버튼에만 쓸 것 */
+:root{--ntb:#ff8cc8;--ntk:#3d0626}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--ntb:#ff9ccf;--ntk:#5c0637}}:root[data-mode=light]{--ntb:#ff9ccf;--ntk:#5c0637}
+.ntb{background:var(--ntb)}.ntb,.ntb b,.ntb em{color:var(--ntk)}.ntb em{font-weight:700}
+/* 맨 위 상자('더 쓸 수 있는 돈', '연간목돈계좌 잔액'), 시스템 탭의 '처음 사용 시 반드시 초기화 클릭!', 처음 안내의 요약 칸: 검은바탕에서 더 밝은 분홍(--h1·--h3·--h2, 12.20-282, 사용자 지정). 그 위의 글자는 --z* 로 한 단계 밝게. 흰바탕은 그대로 */
+:root{--zmt:#f1e7f5;--zog:#ffc684;--zbt:#ecd2ff;--zin:#ffc6d1;--ztl:var(--tek)}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--zmt:var(--mut);--zog:var(--orgk);--zbt:var(--btk);--zin:var(--inc);--ztl:var(--teal)}}:root[data-mode=light]{--zmt:var(--mut);--zog:var(--orgk);--zbt:var(--btk);--zin:var(--inc);--ztl:var(--teal)}
+.hero,.rst,.tusm,.tun{--mut:var(--zmt);--org:var(--zog);--btt:var(--zbt);--inc:var(--zin)}:is(.rst,.tusm,.tun){--teal:var(--ztl)}
 /* 연간 탭의 '다 냈음': 검은바탕에서는 버튼의 보라로 가득 채우고, 누른 뒤의 '이번에는 안 냄'·'덜 냄' 글자와 '취소'는 밝은 보라 글자와 테두리(12.20-282, 사용자 지정). 흰바탕은 그대로 */
 :root{--dnb:var(--btn);--dnk:var(--onbtn);--dnx:var(--btk);--dnl:var(--btk)}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--dnb:var(--alt);--dnk:var(--ink);--dnx:var(--mut);--dnl:transparent}}:root[data-mode=light]{--dnb:var(--alt);--dnk:var(--ink);--dnx:var(--mut);--dnl:transparent}
 .adr [data-adn]{background:var(--dnb);color:var(--dnk);font-weight:700}.adr [data-adx]{border-color:var(--dnl)}.adr:has([data-adx]) .sub{color:var(--dnx)}
 /* 설명서 그림의 파란 칸: 검은바탕에서만 더 밝게(12.20-282) */
 :root{--bp:34%;--bq:42%}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--bp:14%;--bq:24%}}:root[data-mode=light]{--bp:14%;--bq:24%}.gb.cF{background:color-mix(in srgb,var(--c) var(--bp),var(--s1))}.gs i.cF{background:color-mix(in srgb,var(--c) var(--bq),transparent)}
 /* 초기설정의 '○월 수입 총합': 수입의 붉은색으로 가득 채움(12.20-282, 사용자 지정. 그 전에는 옅은 보라) */
-#incHero{background:#d81b45;color:#fff}#incHero :is(.sub,.big){color:#fff}
+#incHero{background:var(--inz);color:#fff}#incHero :is(.sub,.big){color:#fff}
 /* 모자라는 돈(0원 아래): 남색 바탕, 앞에 작은 '모자람'. 이름표는 281의 70% 크기(작은 줄은 읽히도록 8.5px까지), 금액은 자간을 넓힘(12.20-282, 사용자 지정) */
-:is(summary>.num.minus,#chartDet .cbal b.minus,#annOk b.minus,#aEnd.minus,#annualBox .big.minus,#spLeft.minus){display:inline-flex;align-items:center;gap:.5em;white-space:nowrap;color:#fff;font-weight:700;letter-spacing:.045em;background:var(--nvb);border-radius:.6em;padding:.2em .6em .2em .4em;box-shadow:inset 0 0 0 1px var(--nvl)}
-:is(summary>.num.minus,#chartDet .cbal b.minus,#annOk b.minus,#aEnd.minus,#annualBox .big.minus,#spLeft.minus)::before{content:"모자람";background:#ffa03a;color:#1b2550;font-size:max(.53em,8.5px);font-weight:700;line-height:1.35;padding:.12em .42em;border-radius:.42em;letter-spacing:0}
+:is(summary>.num.minus,#chartDet .cbal b.minus,#annOk b.minus,#aEnd.minus,#annualBox .big.minus){display:inline-flex;align-items:center;gap:.5em;white-space:nowrap;color:#fff;font-weight:700;letter-spacing:.045em;background:var(--nvb);border-radius:.6em;padding:.2em .6em .2em .4em;box-shadow:inset 0 0 0 1px var(--nvl)}
+:is(summary>.num.minus,#chartDet .cbal b.minus,#annOk b.minus,#aEnd.minus,#annualBox .big.minus)::before{content:"모자람";background:#ffa03a;color:#1b2550;font-size:max(.53em,8.5px);font-weight:700;line-height:1.35;padding:.12em .42em;border-radius:.42em;letter-spacing:0}
 summary>.num.minus{margin-right:-6px}
 .hvs :is([data-hv=c],[data-fv=d],[data-sv=m],[data-sv=a],[data-sv=h],[data-sv=e]){color:var(--vct)}.hvs :is([data-hv=c],[data-fv=d],[data-sv=m],[data-sv=a],[data-sv=h],[data-sv=e])[aria-pressed=true],.seg .cdt[aria-pressed=true]{color:var(--vcn)}
 .hvs button:first-child{color:var(--btt)}.hvs button:first-child[aria-pressed=true]{color:var(--onbtn)}.hvs :is([data-hv=k],[data-fv=g],[data-sv=t],[data-sv=b],[data-sv=y])[aria-pressed=true],.seg .cty[aria-pressed=true]{color:var(--vkn)}
-/* 큰 금액: 좁은 화면에서 한 줄에 안 들어가면 '모자람'이 금액 위로 올라감 */#annualBox .big.minus,#spLeft.minus{font-size:24px;width:fit-content;max-width:100%;flex-wrap:wrap;row-gap:.1em}
+/* 지출 탭 맨 위: 귤색 이름표는 맨 앞에 작게, 남색 칸은 숫자까지만 넉넉하게. 좁으면 이름표가 위로 올라감 */
+#spLeft.minus{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:23px;font-size:min(27px,9.2cqw);letter-spacing:.03em}.hbg{container-type:inline-size}#spLeft.minus::before{content:"모자람";flex:none;background:#ffa03a;color:#1b2550;font-size:11.5px;font-weight:700;line-height:1.35;padding:2px 6px;border-radius:6px;letter-spacing:0}
+.lfw{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.lfn{padding:.24em .55em;border-radius:.5em;background:var(--nvb);box-shadow:inset 0 0 0 1px var(--nvl);color:#fff}
+/* 큰 금액: 좁은 화면에서 한 줄에 안 들어가면 '모자람'이 금액 위로 올라감 */#annualBox .big.minus{font-size:24px;width:fit-content;max-width:100%;flex-wrap:wrap;row-gap:.1em}
 </style>
 </head>
 <body>
@@ -973,7 +986,7 @@ summary>.num.minus{margin-right:-6px}
     <button type="button" class="go" id="guideBtn" aria-expanded="false">통장 쪼개기와 계산 방식 보기</button>
     <button type="button" class="ghost" id="inBtn">처음 안내 다시 보기</button>
     <div id="guide" class="guide" hidden>
-      <div class="gdl"><p><b>이 설명서를 보는 법</b></p><ul><li>항목마다 있는 '순서, 따라 하기, 자세한 설명'을 펼치면, 누르는 차례를 번호와 화살표로 이은 <b>순서 줄</b>이 나옵니다.</li><li><b>'따라 하기'</b>는 빨간 동그라미와 화살표가 가리키는 곳을 눌러 보는 연습입니다. 내 기록은 바뀌지 않습니다.</li><li><b>'직접 하기'</b>는 그 순서를 화면 맨 위에 띄워 두고 실제로 적는 버튼입니다. 번호를 누르면 어디인지 동그라미와 화살표로 알려 드립니다.</li><li><b>맨 위로 올라가기</b>: 보고 있는 탭의 이름을 화면 아래에서 한 번 더 누릅니다. 아이폰 홈 화면에 설치한 앱에서는 맨 위 시계가 있는 자리를 톡 눌러도 됩니다.</li><li><b>모르는 것이 있을 때</b>: 오른쪽 위의 노란 '궁금하면'을 누릅니다. 화면을 내리거나 창을 열어도 늘 보이고, 보시던 곳에 맞는 질문이 먼저 나옵니다. 적던 금액은 지워지지 않습니다.</li><li><b>색의 뜻</b>: 어느 탭에서나 수입은 붉은색, 지출은 푸른색입니다. 0원 아래로 모자라는 돈은 남색 바탕으로 바뀌고 앞에 '모자람'이 붙습니다. 버튼은 보라색이고, 지출 탭에서 지출을 적을 때는 파란색, 채움을 적을 때는 초록색입니다. 탭 맨 위의 화면 버튼은 왼쪽부터 보라, 주황, 초록입니다.</li></ul></div>
+      <div class="gdl"><p><b>이 설명서를 보는 법</b></p><ul><li>항목마다 있는 '순서, 따라 하기, 자세한 설명'을 펼치면, 누르는 차례를 번호와 화살표로 이은 <b>순서 줄</b>이 나옵니다.</li><li><b>'따라 하기'</b>는 빨간 동그라미와 화살표가 가리키는 곳을 눌러 보는 연습입니다. 내 기록은 바뀌지 않습니다.</li><li><b>'직접 하기'</b>는 그 순서를 화면 맨 위에 띄워 두고 실제로 적는 버튼입니다. 번호를 누르면 어디인지 동그라미와 화살표로 알려 드립니다.</li><li><b>맨 위로 올라가기</b>: 보고 있는 탭의 이름을 화면 아래에서 한 번 더 누릅니다. 아이폰 홈 화면에 설치한 앱에서는 맨 위 시계가 있는 자리를 톡 눌러도 됩니다.</li><li><b>모르는 것이 있을 때</b>: 오른쪽 위의 노란 '궁금하면'을 누릅니다. 화면을 내리거나 창을 열어도 늘 보이고, 보시던 곳에 맞는 질문이 먼저 나옵니다. 적던 금액은 지워지지 않습니다.</li><li><b>색의 뜻</b>: 어느 탭에서나 수입은 붉은색, 지출은 푸른색입니다. 0원 아래로 모자라는 돈은 남색 바탕으로 바뀌고 앞에 '모자람'이 붙습니다. 버튼은 보라색이고, 지출 탭에서 지출을 적을 때는 파란색, 채움을 적을 때는 초록색입니다. 탭 맨 위의 화면 버튼은 왼쪽부터 보라, 주황, 초록입니다. <b>귤색 글씨와 꺾쇠</b>는 누르면 아래로 펼쳐지고, 지출 탭의 <b>분홍 버튼</b>은 챙기실 일을 알려 드립니다.</li></ul></div>
       <h4 id="gWhy">통장을 왜 나누나요?</h4>
       <div class="gf" role="group" aria-label="수입 300만 원이 통장 하나에 있으면 모두 쓸 돈으로 보이고, 나눠 두면 낼 돈 90, 모을 돈 40, 쓸 돈 170으로 보이는 그림"><p class="gt c">통장이 하나라면 (수입 300만 원)</p><div class="gs"><i class="cG" style="flex:1 1 0"><b>모두 써도 되는 돈처럼 보입니다</b></i></div><p class="gt c">나눠 두면 (단위: 만 원)</p><div class="gs"><i class="cF" style="flex:90 1 0">낼 돈<b>90</b></i><i class="cA" style="flex:40 1 0">모을 돈<b>40</b></i><i class="cG" style="flex:170 1 0">쓸 돈<b>170</b></i></div></div>
       <ul class="gwl"><li><b>곧 나갈 돈을 모르고 쓰지 않습니다.</b> 쓸 돈만 따로 보이기 때문입니다.</li>
@@ -3497,7 +3510,7 @@ function spendView(){
  $('demoNote').hidden=!S.demo;tuLab();
  const av=availNow(),left=av.la;
  const tn=tNow(),v=VP();$('spLbl').textContent=(perOn()?`${tn}(${pNm()})`:tn)+' 더 쓸 수 있는 돈';
- $('spLeft').textContent=won(left);$('spLeft').classList.toggle('minus',left<0);
+ leftPut(left);
  {const ln=(l,v,c='')=>`<div class="eln${c}"><span>${l}</span><span class="num">${won(v)}</span></div>`;const fn=AN();
  const sb=(l,v)=>`<div class="eln esub"><span>└ ${l}</span><span class="num">${won(v)}</span></div>`,/* 이번 기간에 드나든 돈도 남은 돈도 없는 계좌는 적지 않음 */C=av.CH.filter(c=>c.net||c.s||c.cc);
  $('spBudget').innerHTML=ln('수입',av.inc)+(av.cy?`<div class="eln"><span>${av.cy<0?'−':'+'} <button type="button" class="link cyb" id="clA" data-clo>${pvN()}에 ${av.cy<0?'넘겨 쓴':'남은'} 돈</button></span><span class="num">${won(Math.abs(av.cy))}</span></div>`:'')+(av.bn?ln('+ 할인·덤',av.bn):'')+ln(`− 고정지출 (${tn} 전체)`,av.fx)+
@@ -4752,6 +4765,8 @@ function tank({w=[0,0,1],l=0,u=0,one=0,fc=0,bo=1,leg}){const P=$('tuP'),C=P.quer
  if(!tuLeg)G.innerHTML=['vf','dusk','teal'].map(c=>`<span class="no" style="--c:var(--${c})"><em style="font-style:normal"></em><b></b><small></small></span>`).join('');
  [...G.children].forEach((s,i)=>{const[n,v,m]=leg[i]||[];s.classList.toggle('no',!n);if(!n)return;s.children[0].textContent=n;s.children[2].textContent=m||'';count(s.children[1],v,tuLeg&&tuLeg[i]?tuLeg[i][1]:v,ka)});tuLeg=leg}
 /* 숫자가 바뀐 만큼 오르내리며 맞춰짐 */
+/* 지출 탭 맨 위의 더 쓸 수 있는 돈. 0원 아래면 남색은 숫자까지만 칠하고 '원'은 밖에 둠(12.20-282, 사용자 지정) */
+function leftPut(v){const e=$('spLeft');e.classList.toggle('minus',v<0);if(v<0)e.innerHTML=`<span class="lfw"><span class="lfn">${won(v).slice(0,-1)}</span>원</span>`;else e.textContent=won(v)}
 function count(el,to,from=to,f=kr,ms=800){const id=el.c_=(el.c_||0)+1,t0=performance.now(),st=Math.abs(to-from)>=2e4?1e4:Math.abs(to-from)>=2e3?1e3:1;if(from===to||noMo()){el.textContent=f(to);return}
  const go=t=>{if(el.c_!==id||!el.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));el.textContent=f(k<1?Math.round((from+(to-from)*(1-(1-k)**3))/st)*st:to);if(k<1)requestAnimationFrame(go)};go(t0)}
 /* 지금까지의 답으로 그린 물통 */
@@ -4919,7 +4934,7 @@ function typeIn(id,v){const el=typeof id==='string'?$(id):id;if(!el)return;const
  let n=0;const h=setInterval(()=>{if(!TUT||!el.isConnected){clearInterval(h);return}put(++n);if(n>=t.length){clearInterval(h);el.dispatchEvent(new Event('change',{bubbles:true}))}},90)}
 const qs=q=>document.querySelector(q),liOf=()=>{const x=spends[spends.length-1];return x&&qs(`#popB [data-sp="${CSS.escape(x.id)}"]`)};
 /* 쓴 돈 적기. a0 = 적기 전 더 쓸 수 있는 돈(숫자가 내려가는 것을 보여 줌) */
-let coA=0,coD=0;const heroDown=()=>{const to=availNow().la;count($('spLeft'),to,coA,won,1100);coD=to-coA;coA=to};
+let coA=0,coD=0;const heroDown=()=>{const to=availNow().la;if(to<0)leftPut(to);else count($('spLeft'),to,coA,won,1100);coD=to-coA;coA=to};
 const stAdd=[{tab:'home',el:()=>qs('#quick [data-q="10000"]'),q:'만 원을 썼다고 해 보겠습니다',t:"<b>'+1만'</b>을 눌러 보세요.",pre(){coA=availNow().la}},
  {tab:'home',el:()=>$('goL').hidden?$('spAmt'):$('goL'),nx:'다음',q:'쓰고 나면 얼마가 남는지 먼저 보여 줍니다',t:'쓰기 전에 한 번 보시면 됩니다.'},
  {tab:'home',el:()=>$('chips'),ok:'[data-ci]',q:'무엇에 썼나요?',t:'아무거나 하나를 눌러 보세요.'},
