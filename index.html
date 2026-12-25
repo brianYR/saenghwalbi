@@ -4692,7 +4692,7 @@ Object.assign(HX,{
   t:()=>{const T=NOW(),x={id:nid('u'),...ymd(addD(T,1)),c:'의료',a:160000,t:'병원비',pm:S.pays[1],p:true,o:0},ok=()=>{PC={};return lkL().some(o=>o.id==='allow')};S.bal={d:T,t:'',a:{sal:1500000,allow:90000}};spends.push(x);if(!ok()){delete x.p;Object.assign(x,ymd(T));S.bal.d=addD(T,-1);if(!ok())S.bal.a.allow=-70000}PC={};renderAll();
    return[look(undefined,'#popB .cll','모자랄 계좌와 까닭을 보여 줍니다','지출 탭의 알림을 누르면 이 창이 나옵니다. 지금 잔액에서 앞으로 나갈 돈을 빼서 셉니다.',{pre:()=>lkOpen('allow','ntBtn')}),look(undefined,'#popB .lkc','돈을 옮겨 올 계좌를 고릅니다','옮겨도 그 계좌가 모자라지 않는지 함께 봐 드립니다.',{el2:()=>qs('#popB .lkc+.lkn')}),
     look(undefined,'#popB .lks','옮길 금액입니다','은행 앱을 열어 이 금액을 옮기면 됩니다. 앱이 대신 옮기지는 않습니다.'),tap(undefined,'#lkGo',`옮긴 뒤에 ${qE('옮겼음',eul)} 누릅니다`,'채움으로 적히고 알림이 사라집니다. 눌러 보세요.',{til:()=>$('pop').hidden}),look('home','#tdLine','채움으로 적혔습니다','이제 이 계좌는 모자라지 않습니다.')]}},
- lkd:{f:[['알림|모자랄 때 나옴','#ntBtn'],['모자랄 계좌와 까닭','#popB .cll'],['옮기는 날 추천|채워 올 돈이 없을 때 나옴','#popB .lkd'],['바꾼 뒤에 어떻게 되는지','#popB .lkdl'],['?다른 날 보기|다른 날로 바꿀 때','#lkDm,#popB .lkdo'],['!○일로 바꾸기|권한 날짜','#lkDg'],'@fixed',['옮기는 날 표 확인','#mvAuto .card']],fc:[[0,1],2,3,4,4],
+ lkd:{f:[['알림|모자랄 때 나옴','#ntBtn'],['모자랄 계좌와 까닭','#popB .cll'],['옮기는 날 추천|채워 올 돈이 없을 때 나옴','#popB .lkd'],['바꾼 뒤에 어떻게 되는지','#popB .lkdl'],['?다른 날 보기|다른 날로 바꿀 때','#lkDm,#popB .lkdo','#popB .lkd','바꿀 수 있는 날이 하나뿐이면 나오지 않는 칸입니다'],['!○일로 바꾸기|권한 날짜','#lkDg'],'@fixed',['옮기는 날 표 확인','#mvAuto .card,#mvAuto .dhn']],fc:[[0,1],2,3,4,4],
   h:'옮기는 날 추천',g:'home',v:'w',n:'옮기는 날 추천 받기',s:'채울 돈이 없을 때',i:'swap',
   d:`<p>계좌가 모자라는데 채워 올 돈도 없을 때, 그 계좌로 돈을 옮기는 날을 바꾸는 방법을 권해 드리는 칸입니다.</p><ul><li>고정지출에 '내 계좌로 옮기는 돈'으로 넣은 항목의 날짜를 1일부터 31일까지 하나씩 바꿔 보고, 앞으로 두 달 동안 어느 계좌도 모자라지 않는 날만 보여 드립니다.</li><li><b>가장 안전</b>: 그중 가장 빠듯할 때에도 돈이 가장 많이 남는 날입니다. '다른 날 보기'에서 다른 날도 고를 수 있습니다.</li><li><b>여유</b>: 가장 큰 수입이 들어온 날, 앞으로 낼 돈과 옮길 돈을 다 떼어 두고도 급여 계좌에 남는 돈입니다. 클수록 고정지출이 늘거나 수입이 줄어도 버팁니다.</li><li>바꾸면 오늘부터 새 날짜로 세고, 이미 옮긴 돈은 그대로 둡니다. 은행에 걸어 둔 자동이체는 은행 앱에서 같은 날로 바꿔 주세요.</li></ul>`,
   /* 예시 만들기: 며칠 뒤(A) 부수입이 들어오고 그다음 날(B) 지역화폐 계좌에서 나갈 돈이 잔액보다 큼. 지역화폐 계좌로는 그 뒤의 월급날(C)에야 옮기게 돼 있고,
@@ -4994,8 +4994,8 @@ const fwNm=e=>e.n+(e.v?` (${e.ex?'예: ':''}${e.v})`:'');
 function gdMark(i,quiet){const F=gdF();if(!F||!F[i])return;const e=F[i];/* 앞서 띄운 안내 글은 지움(되돌리기 버튼이 있는 것은 둠) */if(!quiet&&!toast.b)toastOff();if(!e.q){if(!quiet)toast(`${i+1}번은 앱 밖에서 하는 일이라 화면에 자리가 없습니다`);return}
  let j=i,L=fwShow(e);if(!L.length&&quiet)return;
  if(!L.length&&fwEls(e).some(isV)){toast(`${i+1}번은 열려 있는 창 뒤에 있습니다. 창을 닫으면 보입니다`);return}
- /* 안 보이면 먼저 해야 하는 칸(nd)을 따라 올라가며 보이는 칸을 찾음. 지금 기록으로는 화면에 나오지 않는 칸(no에 까닭을 적어 둔 칸)에 닿으면 까닭을 알림 */
- for(let x=e,n=0;!L.length&&x&&n<5;n++){if(x.no){toast(`${i+1}번은 ${x.no}`);return}const k=x.nd?F.findIndex(y=>y.q===x.nd):-1;if(k<0)break;j=k;x=F[k];L=fwShow(x)}
+ /* 안 보이면 먼저 해야 하는 칸(nd)을 따라 올라가며 보이는 칸을 찾음. 기록에 따라 화면에 나오지 않는 칸(no에 까닭을 적어 둔 칸)인데 먼저 해야 하는 칸은 보이면(또는 그런 칸이 따로 없으면) 까닭을 알림 */
+ for(let x=e,n=0;!L.length&&x&&n<5;n++){const k=x.nd?F.findIndex(y=>y.q===x.nd):-1,M=k>=0?fwShow(F[k]):[];if(x.no&&(k<0||M.length)){toast(`${i+1}번은 ${x.no}`);return}if(k<0)break;j=k;x=F[k];L=M}
  if(!L.length)for(j=i-1;j>=0;j--){if(!F[j].q)continue;L=fwShow(F[j]);if(L.length)break}
  if(!L.length){toast('지금 화면에서는 그 자리를 찾지 못했습니다');return}
  /* 먼저 해야 하는 칸을 가리킬 때와 이미 펼쳐져 있을 때는 꼬리표 밑에 한 줄로 알림(화면 아래 알림 줄은 누를 곳을 가릴 수 있어서 안 씀) */
