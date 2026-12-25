@@ -588,6 +588,7 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 .pkw.sm .pkb{position:relative;min-height:30px;padding:3px 27px 3px 10px;border-radius:10px;font-size:13px;font-weight:500;background-position:right 9px center;background-size:12px}.pkw.sm .pkb::after{content:"";position:absolute;inset:-5px 0}
 .am{flex:none;max-width:100%;margin-right:auto}:is(.cla,.perg,.pss)>.am{margin-right:0}.pkw.am .pkb{min-height:34px;font-size:14px}:is(#edit,#popB) .eg .esub>.am .pkb{min-height:32px}:is(.cla,.pss) .pkw.am .pkb{min-height:40px}
 .pkw.iev .pkb{width:auto;max-width:100%;padding:0 18px 0 0;border-radius:0;background-color:transparent;background-position:right 3px center;background-size:11px;color:var(--teal);font-size:12.5px;font-weight:inherit}.iev .pkb small{display:none}
+/* 월 수입의 계좌 고르는 꺾쇠: 주황(12.20-287, 사용자 지정). 다른 고르기 칸은 회색 그대로 */.pkw.iev .pkb{background-image:none}.pkw.iev .pkb::before{content:"";position:absolute;right:2px;top:50%;width:13px;height:13px;margin-top:-6.5px;background:var(--org);-webkit-mask:var(--chv) center/contain no-repeat;mask:var(--chv) center/contain no-repeat}
 /* 목록은 요즘 아이폰(iOS 26부터)의 기본 목록 모양(사용자 확정, 12.20-272). 치수는 실제 화면 녹화에서 잰 것: 폭 250, 모서리 32, 줄 간격 42, 글자 17px(왼쪽 43), ✓ 왼쪽 21, 칸 사이 줄 없음. 줄 높이 --rh와 글자 크기 --fs는 pkPos가 항목 수에 맞춰 정함.
    ★ transition·animation과 뒤가 비치는 효과(backdrop-filter)를 넣지 말 것: 처음 나타날 때 번쩍여 보임 */
 :root{--mb:#38363e;--mi:#fff;--ms:#b9b8c0;--mp:#ffffff1a;--me:#0008;--mh:#ffffff38}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--mb:#fcfcfd;--mi:#000;--ms:#6b6b72;--mp:#0000000f;--me:#0000001f;--mh:#fff}}:root[data-mode=light]{--mb:#fcfcfd;--mi:#000;--ms:#6b6b72;--mp:#0000000f;--me:#0000001f;--mh:#fff}
@@ -4599,7 +4600,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-286';
+const VER='12.20-287';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
