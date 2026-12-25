@@ -710,7 +710,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
   <div class="list" id="spList"></div>
   <button type="button" class="ghost" id="dayAdd" style="margin-top:12px" hidden></button>
   <button type="button" class="ghost" id="spMore" hidden></button>
-  <div id="flBox" hidden><h3 id="flLabel">채움 내역</h3><div class="hp" data-hp="flist" hidden></div><div class="list" id="flList"></div></div>
+  <div id="flBox" hidden><h3 id="flLabel">별도 채움 내역</h3><div class="hp" data-hp="flist" hidden></div><div class="list" id="flList"></div></div>
   </div>
   </div>
   <div id="hvK" hidden>
@@ -1022,7 +1022,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
       <h4>11. 지출 탭의 세 화면<small>지출 탭 맨 위의 적기 · 달력 · 유형별</small></h4>
       <div class="gf" role="group" aria-label="적기는 지출을 적는 곳, 달력은 지난 기록을 보고 찾는 곳, 유형별은 어디에 얼마 썼는지 보는 곳임을 나타낸 그림"><div class="g3v"><span class="gb" style="--c:var(--vw)">적기<small>쓴 돈 적기</small></span><span class="gb" style="--c:var(--vc)">달력<small>지난 기록 보고 찾기</small></span><span class="gb" style="--c:var(--vk)">유형별<small>어디에 얼마 썼는지</small></span></div></div>
       <details class="gm"><summary>순서, 따라 하기, 자세한 설명</summary><div data-g="hv find"></div><ul><li><b>적기</b>: 앱을 켜면 늘 이 화면입니다. 적고 나면 방금 적은 것이 위쪽에 금색으로 나오고, 누르면 고치거나 지울 수 있습니다. 오늘 적은 지출이 없으면 '오늘 기록한 지출 없음'과 마지막으로 적은 날이 나옵니다.</li>
-      <li><b>달력</b>: 날마다 쓴 돈이 나옵니다. 예정은 파란 글씨입니다. 날을 누르면 그날 기록만 보이고, 그날 기록을 더 적을 수도 있습니다. 채움 내역은 맨 아래에 있습니다.</li>
+      <li><b>달력</b>: 날마다 쓴 돈이 나옵니다. 예정은 파란 글씨입니다. 날을 누르면 그날 기록만 보이고, 그날 기록을 더 적을 수도 있습니다. 별도 채움 내역은 맨 아래에 있습니다.</li>
       <li><b>기록 찾기</b>: 달력 맨 위의 칸에 가게, 메모, 금액을 넣으면 지난 달 기록까지 모두 찾아 몇 건에 얼마인지 보여 드립니다. '11월 커피'처럼 띄어 쓰면 둘 다 맞는 기록만 나오고, 'ㅋㅍ'처럼 첫소리만 넣어도 됩니다.</li>
       <li><b>유형별</b>: 지출 유형마다 쓴 돈이 나옵니다. 유형을 고르고 '기록 보기'를 누르면 달력에도 그 유형만 나옵니다.</li>
       <li><b>다시 켰을 때</b>: 첫 화면은 늘 적기이고, 접거나 펴 둔 칸과 골라 둔 보기는 마지막에 보신 그대로 나옵니다. 적다 만 금액과 찾던 말은 남지 않습니다.</li></ul></details>
@@ -3387,7 +3387,7 @@ function fillView(){if(!flOk(flSt))flSt=flDef();
  if(f)flDraw(flSt,'flPick','flNote');
  /* 달력에서 날을 골랐으면 그날 채움만. 지출 유형을 골라 보는 동안에는 유형이 없는 채움을 뺌 */
  const L=fillsIn(VP()).filter(x=>!dsel||dk(x)===dsel).sort((a,b)=>dk(b)-dk(a)||(b.id>a.id?1:-1));$('flBox').hidden=!L.length||sel.size>0;
- $('flLabel').innerHTML=`채움 내역 <small class="hsub">(소비 아님 · 합계 ${won(L.reduce((s,x)=>s+x.a,0))})</small>${HB('flist')}`;
+ $('flLabel').innerHTML=`별도 채움 내역 <small class="hsub">(소비 아님 · 합계 ${won(L.reduce((s,x)=>s+x.a,0))})</small>${HB('flist')}`;
  $('flList').innerHTML=L.map(x=>flRow(x)).join('')}
 /* 채움 한 줄. nd면 날짜 칸을 뺌(그날 것만 보이는 창) */
 const flRow=(x,nd)=>`<button type="button" class="li${nwR&&nwR.id===x.id?' nw':''}" data-r="${esc(x.id)}" data-fl="${esc(x.id)}">${nd===1?'':`<div class="d">${x.m}월<b>${x.d}</b></div>`}<div class="t"><b>${esc(envName(flEnv(x.from)))} → ${esc(envName(flEnv(x.to)))}</b>${bnL(x)?`<small>할인·덤 ${won(x.bn)}을 더해 ${won(x.a+x.bn)} 들어옴</small>`:''}${x.t?`<small>${esc(x.t)}</small>`:''}</div><div class="a num">${won(x.a)}</div></button>`;
@@ -4373,7 +4373,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-268';
+const VER='12.20-269';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4830,7 +4830,7 @@ Object.assign(HX,{
     look('edit',()=>{const i=qs('#edit [data-k="bal.chg"]');return i&&i.closest('.epair')},`${qE(e.n,e=>e+'에')} 지금 남아 있는 돈을 적습니다`,'지역화폐 앱이나 페이 앱에서 보고 적으면 됩니다. 지금은 제가 적어 보겠습니다.',{pre(){qa('#edit>details.eg',1).open=true;typeIn(qs('#edit [data-k="bal.chg"]'),bal())}}),
     navS('home'),look('home',()=>ln('전부터 남아 있던 충전 돈'),'전부터 남아 있던 돈이 나왔습니다','지금 남은 돈에서 이번 달에 충전하고 쓴 돈을 거꾸로 세어 찾습니다. 다음 달에도 남은 만큼 저절로 이어집니다.'),
     look('home',()=>ln('충전해 쓸 돈 중 남은 돈'),'앞으로 이 계좌에서 쓸 수 있는 돈입니다',"<b>'더 쓸 수 있는 돈'</b>은 그대로입니다. 충전한 돈은 쓸 수 있는 곳이 정해져 있어 섞지 않습니다.",{el2:()=>qs('#spBudget .chg')})]}},
- flist:{h:'채움 내역',w:'fill',d:`<p>내 계좌끼리 옮긴 돈을 모아 둔 목록입니다. 쓴 돈이 아니라서 지출 합계에는 넣지 않습니다.</p><ul><li><b>자주색 글씨</b>: 한 번씩 따로 옮긴 돈입니다. 매달 옮기는 돈은 고정지출 탭의 목록에 초록 글씨로 나옵니다.</li><li>줄을 누르면 고치거나 지울 수 있습니다.</li><li>새로 적을 때는 '적기' 화면에서 금액 칸 위의 '채움'을 누릅니다.</li></ul>`},
+ flist:{h:'별도 채움 내역',w:'fill',d:`<p>내 계좌끼리 옮긴 돈을 모아 둔 목록입니다. 쓴 돈이 아니라서 지출 합계에는 넣지 않습니다.</p><ul><li><b>자주색 글씨</b>: 한 번씩 따로 옮긴 돈입니다. 매달 옮기는 돈은 고정지출 탭의 목록에 초록 글씨로 나옵니다.</li><li>줄을 누르면 고치거나 지울 수 있습니다.</li><li>새로 적을 때는 '적기' 화면에서 금액 칸 위의 '채움'을 누릅니다.</li></ul>`},
  cat:{f:[['지출 유형 편집','#catEditBtn'],['?이름과 필수 고치기|바꿀 때만','#catRows'],['새 이름 적기|~커피','#catNew'],['!추가','#catAdd'],['고르는 칸에서 확인','#chips']],fc:[0,1,[2,3],4],
   h:'지출 유형',g:'home',v:'w',n:'지출 유형 더하기',s:'식비, 교통처럼 묶는 이름',i:'shop',m:1,
   d:`<p>무엇에 썼는지 고릅니다. 고른 대로 유형별 합계와 통계가 나옵니다.</p><ul><li>왼쪽은 꼭 써야 하는 돈(필수), 오른쪽은 줄일 수 있는 돈입니다.</li><li>유형을 고르면 지난번에 그 유형에 쓴 결제 방법도 함께 골라집니다.</li><li>'지출 유형 편집'에서 더하고, 이름과 자리를 바꿉니다. 지운 유형의 기록은 '기타'로 옮겨집니다.</li></ul>`,
