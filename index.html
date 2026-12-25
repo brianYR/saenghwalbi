@@ -1560,7 +1560,7 @@ function fitT(id){const st=FIT[id],g=document.querySelector('#'+id+' .pmg.fit');
 /* 다른 계좌로 바로 들어오는 수입이 많아 급여 계좌에서 나갈 돈이 모자랄 때의 안내 */
 /* 이번 기간에 옮기는 날을 도중에 바꾼 것(x.dh)이 있으면 옮기는 날 표 아래에 한 줄씩. 그달에는 옮기는 돈이 두 번이거나 없을 수 있어서 까닭을 적어 둠 */
 const dhNote=p=>{const L=S.fixed.filter(x=>x.dh&&isTr(x)&&!x.w).flatMap(x=>x.dh.map((h,i)=>({x,u:h.u,o:h.e||h.d,n:(x.dh[i+1]||x).d})).filter(o=>o.u>=p.s&&o.u<=p.e&&o.o!==o.n).map(o=>`${md2(o.u)}부터 ${esc(ro(envName(envOf(o.x))))} 옮기는 날을 ${o.o}일에서 ${o.n}일로 바꿨습니다.`));
- return L.length?`<p class="note dhn" style="margin:6px 0 0">${L.join('<br>')} 그 앞의 날짜는 바꾸기 전대로 셉니다.</p>`:''};
+ return L.length?`<p class="note dhn" style="margin:6px 0 0">${L.join('<br>')} 그 앞의 날짜는 바꾸기 전대로 셉니다.${S.mvOff?' 은행에 걸어 둔 자동이체도 같은 날인지 확인해 주세요.':''}</p>`:''};
 const gapNote=()=>{const g=planP().gap;if(!g)return'';const s=salN(),a=kindEnv('allow'),f=a&&dirSum(a.id)>=g?a.n:'다른 계좌';
  return`<p class="note" style="margin:6px 0 0;color:var(--gold)">${esc(ro(s))} 들어오는 수입만으로는 나갈 돈이 ${won(g)} 모자랍니다. ${esc(f)}에서 ${esc(ro(s))} 옮기고, 지출 탭의 채움에 적어 주세요.</p>`};
 /* 기록이 시작된 기간(수시지출·수입 입력·고정지출 기록 중 가장 이른 것)의 시작 달. 지난 통계와 달마다 비교는 여기까지만 봄 */
@@ -2815,7 +2815,8 @@ const mvFind=id=>memo('mvf'+id,()=>{const sal=salEnv(),AE=kindEnv('allow'),A0=lk
  return R.sort((p,q)=>mvCmp(p.v,q.v)||p.am-q.am||q.inc-p.inc||p.sh-q.sh||(p.N1>q.N1)-(p.N1<q.N1)||(p.x.id>q.x.id)-(p.x.id<q.x.id))});
 const mvOpts=id=>memo('mvo'+id,()=>{const K=new Set();return mvFind(id).filter(r=>{const k=[r.x.id,r.v.join(','),r.N1>r.N0].join('/');return!K.has(k)&&K.add(k)}).slice(0,5)}),
  mvOld=c=>{const d=+c.N0.slice(8);return d===Math.min(c.x.d,dimI(ymI(+c.N0.slice(0,4),+c.N0.slice(5,7))))?c.x.d:d};
-/* 권하는 상자. pri = 맨 위에 권함(진한 버튼), re = 채워도 또 모자라는 날 */
+/* 권하는 상자. pri = 맨 위에 권함(진한 버튼), re = 채워도 또 모자라는 날.
+   마지막 줄(12.20-253): 앱은 은행의 자동이체를 바꾸지 못하므로, 그대로 두면 앱에서는 풀린 모자람이 실제로는 남음. 자동이체로 옮긴다고 알림을 끈 분(S.mvOff)에게는 바꾼 뒤의 글과 옮기는 날 표 아래(dhNote)에도 적음 */
 function lkDc(x,R,pri,re){const c=R[lk.di],T=NOW(),sn=envName(c.sd),tn=envName(c.to),dn=(d,b)=>d===T?b?'<b>오늘</b>':'오늘':b?`<b>${md2(d)}</b>에`:md2(d),multi=new Set(R.map(r=>r.x.id)).size>1,
   why=c.kd==='s'?c.m>0?`바꾼 뒤에는 가장 빠듯할 때에도 ${esc(sn)}에 <b>${won(c.m)}</b>의 여유가 있습니다.`:`바꾼 뒤에는 ${esc(sn)}에 여유 없이 딱 맞습니다.`:c.kd==='r'?`바꾼 뒤 두 달 동안 ${esc(tn)}에 가장 적게 남을 때가 <b>${won(c.m)}</b>입니다.`:c.kd==='b'?`바꾼 뒤 두 달 동안 ${esc(sn)}에 가장 적게 남을 때가 <b>${won(c.m)}</b>입니다.`:'',
   tag=r=>r.kd==='s'?`여유 ${won(r.m)}`:r.kd?`가장 적을 때 ${won(r.m)}`:'',an=c.late&&esc(ro(kindEnv('allow').n)),
@@ -2823,7 +2824,7 @@ function lkDc(x,R,pri,re){const c=R[lk.di],T=NOW(),sn=envName(c.sd),tn=envName(c
   far=c.far?`<li>이번에는 옮기는 날이 ${dayN(c.N0,c.N1)}일 늦어져, 그동안 ${esc(tn)}에 이 돈이 들어오지 않습니다.</li>`:'';
  return`<div class="lkd${pri?'':' sub'}"><p class="lkdt">${pri?'옮기는 날을 바꾸면 모자라지 않습니다':`채워도 ${md2(re)}에 또 모자랍니다`}</p><p class="lkdw">${pri?'다른 계좌에서 돈을 끌어오지 않고 날짜만 바꾸는 방법입니다.':'옮기는 날을 바꾸면 채우지 않아도 되고, 그 뒤로도 모자라지 않습니다.'}</p>`+
   `<p class="lkdr"><span>${esc(ro(tn))} 옮기는 날<small>${esc(sn)}에서 ${won(c.x.a)}</small></span><b class="num">${mvOld(c)}일 → ${c.g}일</b></p>`+
-  `<ul class="lkdl"><li>다음 번은 ${dn(c.N0)}이 아니라 ${dn(c.N1,1)} 옮기고, 그 뒤로는 매달 ${c.g}일${c.g>28?'(짧은 달은 말일)':''}에 옮깁니다.</li><li>${c.all?'앞으로 두 달 동안 모자라는 계좌가 없습니다.':`${esc(eun(x.n))} 앞으로 두 달 동안 모자라지 않습니다.`}</li>${why?`<li>${why}</li>`:''}${c.am?`<li>옮기는 날에 ${esc(tn)}에서도 돈이 나갑니다. 그날 아침에 먼저 옮겨 주세요.</li>`:''}${far}${late}${c.td?`<li>오늘 옮길 돈이 달라집니다. 이미 옮기셨다면 바꾸지 마세요.</li>`:''}</ul>`+
+  `<ul class="lkdl"><li>다음 번은 ${dn(c.N0)}이 아니라 ${dn(c.N1,1)} 옮기고, 그 뒤로는 매달 ${c.g}일${c.g>28?'(짧은 달은 말일)':''}에 옮깁니다.</li><li>${c.all?'앞으로 두 달 동안 모자라는 계좌가 없습니다.':`${esc(eun(x.n))} 앞으로 두 달 동안 모자라지 않습니다.`}</li>${why?`<li>${why}</li>`:''}${c.am?`<li>옮기는 날에 ${esc(tn)}에서도 돈이 나갑니다. 그날 아침에 먼저 옮겨 주세요.</li>`:''}${far}${late}${c.td?`<li>오늘 옮길 돈이 달라집니다. 이미 옮기셨다면 바꾸지 마세요.</li>`:''}<li>은행에 걸어 둔 자동이체가 있으면 은행 앱에서도 ${c.g}일로 바꿔 주세요.</li></ul>`+
   `<button type="button" class="${pri?'go':'ghost'}" id="lkDg">${c.g}일로 바꾸기</button>`+
   (R.length>1?`<button type="button" class="link cyb lkdm" id="lkDm" aria-expanded="${!!lk.dm}">다른 날 보기</button>`+(lk.dm?`<div class="lkdo" role="group" aria-label="바꿀 수 있는 날">${R.map((r,i)=>`<button type="button" class="clq" data-di="${i}" aria-pressed="${i===lk.di}"><i></i><span><b>${r.g}일${i?'':'<em>가장 안전</em>'}</b><small>${multi?esc(ro(envName(r.to)))+' 옮기는 날 · ':''}${md1(r.N1)}부터${tag(r)?` · <span>${tag(r)}</span>`:''}</small></span></button>`).join('')}</div>`:''):'')+`</div>`}
 /* f에서 채운 뒤에도 앞으로 MVH일 안에 x가 또 모자라는 날(없으면 '') */
@@ -2859,7 +2860,7 @@ $('popB').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lkV'
 $('popB').addEventListener('click',e=>{const di=popK==='lk'&&lk&&e.target.closest('[data-di]');if(di){lk.di=+di.dataset.di;lkDraw();const b=document.querySelector('#popB [data-di][aria-pressed=true]');if(b)b.focus({preventScroll:true});return}
  const id=e.target.id,x=/^lk[MXSZ]$|^lkGo$|^lkD[gm]$/.test(id)&&lkNow();if(!x)return;const T=NOW(),u=snap();
  if(id==='lkDm'){lk.dm=!lk.dm;lkDraw();return}
- if(id==='lkDg'){const c=mvOpts(x.id)[lk.di||0];if(!c)return;dhSet(c.x,c.g,mvOld(c));persist();closePop();renderAll();toast(`${ro(envName(c.to))} 옮기는 날을 ${c.g}일로 바꿨습니다`,undoTo(u));return}
+ if(id==='lkDg'){const c=mvOpts(x.id)[lk.di||0];if(!c)return;dhSet(c.x,c.g,mvOld(c));persist();closePop();renderAll();toast(`${ro(envName(c.to))} 옮기는 날을 ${c.g}일로 바꿨습니다${S.mvOff?'. 은행 자동이체도 바꿔 주세요':''}`,undoTo(u));return}
  if(id==='lkM'){lk.all=1;lkDraw();$('popBox').focus({preventScroll:true});return}
  if(id==='lkX'){lk.fx=!lk.fx;lkDraw();if(lk.fx)$('lkV').focus();return}
  if(id==='lkS'){const v=$('lkV').value;if(!/\d/.test(v)){toast('실제 잔액을 넣어 주세요');$('lkV').focus();return}
@@ -4143,7 +4144,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-252';
+const VER='12.20-253';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
