@@ -614,12 +614,12 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 .link,.hq,.fslinks .link{color:var(--altk)}.link[aria-expanded]{text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
 /* 귤색 = 눌러서 아래로 펼치는 것(12.20-282, 사용자 지정. 228의 주황 글 버튼을 모든 꺾쇠로 넓힘): 계산 과정, 실제 잔액과 맞추기, 유형·결제 방법 편집, 설명서의 자세한 설명처럼 글을 눌러 펼치는 것은 글과 꺾쇠가 모두 귤색. 금액이 든 줄(유형별, 월별, 계좌 목록 등)은 꺾쇠와 밑줄만 귤색이고 이름과 금액은 제 색 그대로. 흰바탕은 읽히도록 조금 진함 */
 :root{--org:#ffa24d;--orgk:#ffa24d}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--org:#c74a00;--orgk:#9e3a00}}:root[data-mode=light]{--org:#c74a00;--orgk:#9e3a00}
-/* 지출을 적을 때는 파랑, 채움을 적을 때는 초록(12.20-282, 사용자 지정. 270의 자주색을 대신함): 적기 칸과 기록 수정 창 안에서만 버튼 색 --btn이 바뀜. 채움일 때는 칸에 .fl이 붙음. --spb 지출 버튼, --flb 채움 버튼, --flk 채움 글자(별도 채움 내역의 계좌 이름도), --flf 연한 바탕.
+/* 지출을 적을 때는 파랑, 채움을 적을 때는 초록(12.20-282, 사용자 지정. 270의 자주색을 대신함): 적기 칸과 기록 수정 창 안에서만 버튼 색 --btn이 바뀜. 채움일 때는 칸에 .fl이 붙음. --spb 지출 버튼(검은바탕은 285에서 더 밝은 푸른색, 사용자 지정), --flb 채움 버튼, --flk 채움 글자(별도 채움 내역의 계좌 이름도), --flf 연한 바탕.
    유형별 화면과 문자·알림 붙여넣기 창도 지출이라 파랑. 고정지출 목록의 옮기는 돈은 청록에 가까운 --teal */
-:root{--spb:#5a9cff;--spo:#04122b;--flb:#3fc471;--flo:#04240f;--flk:#7be0a0;--flf:#1d4a30}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--spb:#1f5fe0;--spo:#fff;--flb:#15803d;--flo:#fff;--flk:#137a39;--flf:#e2f7e9}}:root[data-mode=light]{--spb:#1f5fe0;--spo:#fff;--flb:#15803d;--flo:#fff;--flk:#137a39;--flf:#e2f7e9}
+:root{--spb:#7cc0ff;--spo:#04122b;--spl:#35609f;--spk:#e2efff;--flb:#3fc471;--flo:#04240f;--flk:#7be0a0;--flf:#1d4a30}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--spb:#1f5fe0;--spo:#fff;--spl:var(--otf);--spk:var(--otk);--flb:#15803d;--flo:#fff;--flk:#137a39;--flf:#e2f7e9}}:root[data-mode=light]{--spb:#1f5fe0;--spo:#fff;--spl:var(--otf);--spk:var(--otk);--flb:#15803d;--flo:#fff;--flk:#137a39;--flf:#e2f7e9}
 #spForm,#edForm,#hvK{--btn:var(--spb);--onbtn:var(--spo);--btt:var(--out);--btf:var(--otf);--btk:var(--otk)}#popB:has(#psTx,#psGo){--btn:var(--spb);--onbtn:var(--spo);--btt:var(--out);--btf:var(--otf);--btk:var(--otk)}
 :is(#spForm,#edForm).fl{--btn:var(--flb);--onbtn:var(--flo);--btt:var(--flk);--btf:var(--flf);--btk:var(--flk)}
-.sw2 [data-sm=spend][aria-pressed=false]{background:var(--otf);color:var(--otk)}.sw2 [data-sm=fill][aria-pressed=false]{background:var(--flf);color:var(--flk)}
+.sw2 [data-sm=spend][aria-pressed=false]{background:var(--spl);color:var(--spk)}.sw2 [data-sm=fill][aria-pressed=false]{background:var(--flf);color:var(--flk)}
 .link[aria-expanded],.gm>summary,.terms>summary{color:var(--org)}summary::before{background:var(--org)}summary .m{text-decoration-color:color-mix(in srgb,var(--org) 45%,transparent)}
 /* 아래 탭 메뉴: 줄 대신 옅은 그림자, 보고 있는 탭은 그림에 연한 바탕 */
 nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -6px 20px #1c275a0a}nav a{gap:1px;padding:6px 0 8px;font-weight:600}nav a svg{box-sizing:content-box;padding:3px 13px;border-radius:14px;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{font-weight:700}nav a[aria-current] svg{background:var(--btf)}
@@ -4599,7 +4599,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-284';
+const VER='12.20-285';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
