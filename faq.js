@@ -8,7 +8,7 @@
      ? 이름표|질문
      ~ 같은 뜻의 말투|말투|말투          (많을수록 잘 알아들음. 틀리게 답한 말을 여기에 더하면 됨)
      답 본문                           ('1) ' 순서, '- ' 점, '= ' 셈, **굵게**, '@i '는 아이폰만, '@a '는 안드로이드만, {#id}는 그 단추에 적힌 글)
-     > go=가는 곳 les=배우기 번호 re=이어서 볼 질문 n=내 기록 한 줄
+     > go=가는 곳 les=배우기 번호 re=이어서 볼 질문 n=내 기록 한 줄 fw=순서만 보일 것(index.html의 FW에 적은 이름, 쉼표로 여럿)
      # 낱말 | 뜻 | 다른 말 | go | 이어서 볼 질문   (낱말 풀이)
    차례: 1 말 사전(LXT) 2 질문과 답(TXT) 3 답 찾기 4 내 기록의 숫자 5 대화 6 화면 */
 window.fqMake=B=>{'use strict';
@@ -889,16 +889,48 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ? s-learn|사용법을 연습해 볼 수 있나요?
 ~ 튜토리얼 어디 있어|배우기|연습하고 싶어|따라하기 어디서 해|하나씩 배우고 싶어|사용 방법 익히기|사용법 연습|해 보면서 배우기|배우기 메뉴|연습 모드|직접 눌러 보며 배우기|연습할 수 있는 기능|연습해 볼 수 있어|눌러 보면서 배우고 싶어요|시범 보여 주세요|해 보면서 익히고 싶어|체험해 볼 수 있나요|따라 하기가 뭐예요|따라 하기 누르면 뭐가 돼요|따라 하기는 어디 있어요|연습해볼 수 있는 기능 있어?|따라 하기가 무슨 뜻이에요|따라 하기 뜻
 네. 실제 화면에서 눌러 보며 배우실 수 있습니다. 여는 곳은 세 군데입니다.
-- 화면의 항목 이름 옆 **'설명'** 을 누르면 그 안에 '따라 하기'가 있습니다.
-- 여기에서 물어보신 답에도 '따라 하기'가 나옵니다.
+- 화면의 항목 이름 옆 **'설명'** 을 누르면 그 안에 순서 줄과 '따라 하기'가 있습니다.
+- 여기에서 물어보신 답에도 순서 줄과 '따라 하기'가 나옵니다.
 - 시스템 탭의 '하나씩 골라 배우기'에는 탭마다 모아 두었습니다.
-밝게 보이는 곳만 누르시면 됩니다. 연습이라 **내 기록은 바뀌지 않습니다.**
-> go=les re=s-help,s-safe,s-resume
+**빨간 동그라미와 화살표**가 가리키는 곳만 누르시면 됩니다. 화면은 전체가 그대로 보이고, 지금 몇 번째인지는 말풍선 안의 순서 줄에 나옵니다. 연습이라 **내 기록은 바뀌지 않습니다.**
+실제로 적으실 때는 '직접 하기'를 눌러 그 순서를 화면 위에 띄워 두고 하실 수 있습니다.
+> go=les re=s-flow,s-pin,s-safe
 ? s-help|화면마다 있는 '설명' 버튼은 무엇인가요?
 ~ 설명 버튼 뭐야|제목 옆에 설명이라고 있는데|설명 누르면 어떻게 돼|항목마다 설명 보는 법|이 화면이 뭐 하는 곳인지 모르겠어|설명을 닫으려면|설명이 자꾸 펼쳐져 있어|설명이라고 적힌 작은 버튼 누르면 뭐가 나와요|설명 버튼은 뭐예요|제목 옆에 설명이라는 글씨|항목마다 붙은 설명 누르면 어떻게 돼요|설명 버튼이 무슨 뜻이에요
 그 항목이 **무엇을 하는 곳인지** 쉬운 말로 알려 드리는 버튼입니다. 한 번 더 누르면 접힙니다.
-설명 아래의 '따라 하기'를 누르면 실제 화면에서 누를 곳만 밝게 보여 드리며 함께 해 봅니다. 그래도 궁금한 것이 있으시면 그 아래의 '더 물어보기'를 누르세요.
-> re=s-learn,s-safe,s-guide
+설명 아래에는 무엇을 어떤 차례로 누르는지 적은 **순서 줄**과 버튼 두 개가 있습니다.
+- '따라 하기': 실제 화면에서 누를 곳을 빨간 동그라미와 화살표로 가리키며 함께 해 봅니다. 연습이라 저장되지 않습니다.
+- '직접 하기': 그 순서를 화면 위에 띄워 두고 실제로 적습니다.
+그래도 궁금한 것이 있으시면 그 아래의 '더 물어보기'를 누르세요.
+> re=s-flow,s-pin,s-learn
+? s-flow|무엇을 어떤 차례로 누르는지 한눈에 볼 수 있나요?
+~ 순서 줄이 뭐예요|순서 줄이 뭔가요|순서 줄이 뭐야|순서 줄이란|순서 줄 뜻|순서도처럼 보여 주면 좋겠어요|순서도로 보여 주세요|순서 줄은 무엇인가요|순서 줄은 어디에 있어요|순서도 있나요|순서도로 보고 싶어요|누르는 순서를 알려 주세요|어떤 순서로 눌러야 해요|뭐부터 눌러야 해|차례대로 알려줘|단계별로 알려 주세요|진행 단계 설명이 부족해요|작업 진행 단계를 보고 싶어요|순서를 글로 보고 싶어요|넣는 순서를 한눈에 보기|입력 순서 보기|화살표로 이어진 칸은 뭐예요|번호가 붙은 칸들은 뭐야|순서 줄의 점선 칸은 뭐예요|점선으로 된 칸은 꼭 해야 하나요|칸 안의 작은 글씨는 뭐예요|예라고 적힌 건 그대로 적어야 하나요|설명에 나오는 순서 줄|누르는 차례를 한눈에|점선으로 된 칸은 뭐야|화살표로 이어진 번호 칸이 뭐죠
+'설명'을 누르면 그 아래에 **순서 줄**이 나옵니다. 누르는 곳을 차례대로 번호를 붙여 화살표로 이은 줄입니다.
+예) 1 고정지출 탭 → 2 고정지출 추가할 때 → 3 항목 이름 → 4 매달 며칠 → 5 금액 → 6 고정지출 항목으로 등록
+- 칸 안의 작은 글씨는 거기서 고르거나 적을 것입니다. '예:'가 붙은 것은 보기이니 내 것으로 바꿔 적으시면 됩니다.
+- 점선으로 된 칸은 필요할 때만 하시면 됩니다.
+- 사용 설명서의 '순서, 따라 하기, 자세한 설명'과 여기 답 아래에도 같은 줄이 나옵니다.
+순서 줄 아래의 '따라 하기'는 연습이고, '직접 하기'는 이 줄을 화면 위에 띄워 두고 실제로 적는 버튼입니다.
+> go=les les=fxa re=s-pin,s-mark,s-learn
+? s-pin|실제로 적을 때도 순서를 보면서 할 수 있나요?
+~ 직접 하기가 뭐예요|직접 하기 버튼은 무엇인가요|직접 하기 누르면 어떻게 돼요|순서 띄워 두고 직접 하기|순서를 띄워 두고 싶어요|순서를 보면서 입력하고 싶어요|실제로 입력할 때는 설명이 사라져요|입력하려고 하면 설명이 없어져요|적는 화면에서도 설명을 보고 싶어요|실제 누르는 화면에서도 순서 보기|설명을 보면서 적을 수 있나요|설명 보면서 따라 넣기|화면 위에 순서 줄이 떠 있어요|위에 뜬 순서 줄은 뭐예요|위에 뜬 순서 없애려면|띄워 둔 순서 닫기|띄워 둔 순서 닫는 법|위에 뜬 순서를 접으려면|순서 줄이 화면을 가려요|순서 줄의 번호를 누르면 어떻게 돼요|순서 줄에 체크 표시가 생겨요|글자를 적을 때 순서가 한 줄로 줄어요|실제로 적으면서 순서 보기|진짜로 넣을 때도 안내해 주나요|연습 말고 진짜로 하면서 배우기|따라 하기와 직접 하기의 차이|순서 줄 번호를 누르면 뭐가 돼요
+네. 순서 줄 아래의 **'직접 하기'** 를 누르시면 그 순서가 화면 맨 위에 떠 있어서, 보면서 실제로 적으실 수 있습니다. 연습이 아니라서 적은 것은 **내 기록에 그대로 저장됩니다.**
+1) '설명'이나 사용 설명서, 여기 답 아래에 있는 '직접 하기'를 누릅니다.
+2) 위에 뜬 순서를 보면서 평소처럼 누르고 적습니다. 하신 칸에는 ✓가 붙고, 다음에 하실 칸에는 빨간 테두리가 생깁니다.
+3) 어디인지 모르겠으면 그 칸의 번호를 누릅니다. 화면에서 그 자리를 동그라미와 화살표로 알려 드립니다.
+- '설명'을 누르면 자세한 설명 글도 그 자리에 펼쳐집니다.
+- '접기'를 누르면 한 줄로 줄어듭니다. 글자를 적는 동안에는 저절로 한 줄이 됩니다.
+- 다 하셨으면 '닫기'를 누르세요. 닫지 않으면 그날은 앱을 다시 켜도 그대로 떠 있습니다.
+> go=les les=fxa re=s-flow,s-mark,s-safe
+? s-mark|빨간 동그라미와 파란 동그라미는 무엇이 다른가요?
+~ 빨간 동그라미는 뭐예요|파란 동그라미는 뭐예요|동그라미와 화살표는 무엇인가요|빨간 동그라미와 파란 동그라미의 차이|빨간 화살표가 가리키는 곳|동그라미 친 곳만 눌러져요|연습할 때 다른 곳이 안 눌려요|따라 하기에서 다른 데를 누르면 안 돼요|동그라미 밖은 왜 안 눌려요|누르기라고 적힌 표시는 뭐예요|보기라고 적힌 표시는 뭐예요|손가락 그림이 없어졌어요|손가락 그림이 안 나와요|누르는 손 모양이 안 나와요|깜빡이던 테두리가 없어졌어요|누르는 애니메이션이 없어졌어요|따라 하기 할 때 화면이 어두워지지 않아요|여기입니다 라고 뜨는 동그라미|동그라미가 안 없어져요|동그라미 표시를 지우려면
+지금 볼 곳을 알려 드리는 표시입니다. 화면을 가리지 않아서 전체가 그대로 보입니다.
+- **빨간 동그라미와 화살표**('누르기'): 누르실 차례인 곳입니다. 동그라미 안을 누르면 다음으로 넘어갑니다.
+- **파란 동그라미**('보기'): 보기만 하는 곳입니다. 읽으신 뒤 말풍선의 '다음'을 누릅니다.
+'따라 하기'를 하는 동안에는 동그라미 밖을 눌러도 눌리지 않습니다. 다른 것이 잘못 눌리는 일을 막으려는 것입니다.
+'직접 하기'로 띄워 둔 순서에서 번호를 누르거나, 여기 답 아래의 버튼으로 그 자리에 갔을 때도 같은 동그라미가 나옵니다. 이때는 자리만 알려 드리고 아무것도 막지 않으며, 다른 곳을 누르거나 잠시 지나면 사라집니다.
+전에 있던 누르는 손 그림과 깜빡이는 테두리는 눈이 흩어져서 뺐습니다.
+> go=les re=s-learn,s-pin,s-flow
 ? s-q|노란 '궁금하면' 버튼은 무엇인가요?
 ~ 궁금하면 버튼은 뭐예요|궁금하면 누르면 뭐가 나와|궁금하면이라고 써 있는 거|노란 버튼은 뭐야|오른쪽 위 노란색 버튼|노란색 단추 누르면 어떻게 돼요|제목 옆의 물음표 버튼은 무엇인가요|물음표가 없어졌어요|물음표 버튼이 어디로 갔어요|물음표 버튼은 뭐예요|물음표 누르면 뭐가 나와|? 표시는 뭐야|동그란 물음표|물음표가 생겼어요|물음표 뭐 하는 거|이 창은 어디서 여나요|물어보기 창 여는 법|챗봇은 어디 있어|자주 묻는 질문은 어디서 봐
 궁금한 것을 적어서 물어보는 창을 여는 버튼입니다. 여섯 탭 모두 오른쪽 위에 있습니다.
@@ -913,7 +945,8 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ? s-safe|연습하다가 내 기록이 바뀌지는 않나요?
 ~ 연습하면 기록이 저장돼|따라하기 하면 내 데이터 지워져|연습한 게 진짜로 적혀|배우기 하다가 망가지면|연습하면 내 기록 바뀌어|배우기 하면 기록 지워져|연습한 내용이 남아|연습 삼아 눌러 봐도 내 기록 그대로야|연습할 때 내 거 건드려|배우기 해도 진짜 기록은 괜찮아|연습해도 안전해|따라 하기 하면 진짜로 기록돼 버리나요|배우기에서 누른 게 실제로 저장되나요|연습한 게 내 기록에 남아요|배우기 하면 내가 적은 거 지워지는거 아냐?|연습 삼아 눌러봐도 내꺼 안건드림?|연습 모드 하면 내 데이터 망가져?
 바뀌지 않습니다. 연습하는 동안 누르거나 적은 것은 저장하지 않습니다. 끝나거나 그만두시면 **보시던 화면과 적던 내용으로 그대로** 돌아옵니다.
-> re=s-learn,s-help
+'따라 하기' 옆의 '직접 하기'는 연습이 아닙니다. 순서를 화면 위에 띄워 두고 실제로 적는 것이라 내 기록에 저장됩니다.
+> re=s-learn,s-pin,s-help
 ? s-sound|설명을 소리로 들을 수 있나요?
 ~ 음성으로 들려줘|읽어주는 기능|소리가 안 나와|글씨가 안 보여서 듣고 싶어|눈이 안 좋아|읽어 주기|음성 안내|말로 설명해 줘|소리 켜기|소리 끄기|글을 잘 못 읽어요 들려주세요|목소리로 들을 수 있나요|귀로 듣고 싶어요|읽어 줄 수 있어|읽어주는 기능 있나요|글을 잘 못 읽어서 그러는데 말로 해줄 수 있나요|눈이안좋아서그러는데소리로읽어주는거있나요
 '따라 하며 시작하기'와 '따라 하기'를 하실 때 위쪽의 '소리'를 누르시면 글을 읽어 드립니다. 소리가 나지 않으면 휴대폰의 음량과 무음 상태를 확인해 주세요.
@@ -922,8 +955,9 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ? s-guide|사용 설명서는 어디에 있나요?
 ~ 매뉴얼|설명서 보기|도움말 어디 있어|안내서|계산 방식 설명 보고 싶어|처음 안내 다시 보기|사용설명서 보기|설명서 어디 있어|도움말 보기|자세한 설명은 어디서 봐|안내 책자 있나요|두꺼운 설명서 있어|전체 설명을 읽고 싶어요|처음에 나온 안내 다시 보고 싶어요|사용 방법을 글로 정리해 놓은 게 있나요|글로 된 설명을 보고 싶어요|설명서 어디서 봐|두꺼운 설명서 같은거 있나|사용 방법을 글로 정리해 놓은 것이 있습니까
 시스템 탭의 '사용 설명서'에 있습니다. '통장 쪼개기와 계산 방식 보기'를 누르면 그림과 함께 나옵니다.
+항목마다 있는 '순서, 따라 하기, 자세한 설명'을 펼치면 누르는 차례를 적은 순서 줄과 연습이 나옵니다.
 화면 곳곳의 제목 옆 '설명' 버튼을 누르면 그 자리에서 짧은 설명이 나옵니다.
-> go=man re=s-learn,a-calc
+> go=man re=s-learn,s-flow,a-calc
 ? s-habit|가계부를 꾸준히 쓰는 방법이 있나요?
 ~ 자꾸 까먹어|귀찮아서 못 쓰겠어|작심삼일이야|습관 들이는 법|매일 쓰기 힘들어|꾸준히 못 쓰겠어|가계부 오래 쓰는 법|가계부 꾸준히 쓰는 팁|맨날 포기해|며칠 쓰다 말아|귀찮은데 계속 쓰는 법|3일 쓰고 안 쓰게 돼요|매번 쓰다가 말아요|안 까먹고 쓰는 방법|자꾸 안 쓰게 돼요|작심삼일이라 걱정이에요|오래 쓸 자신이 없어요|쓰다 말까 봐 걱정돼요|의지가 약해서 매번 포기해요|가계부를 자꾸 안 쓰게 돼요|매번 까먹고 안 적어요|맨날 가계부 쓰다 포기하는데 팁 좀|가계부 쓰다가 맨날 까먹음
 - **쓰자마자 적기**: 금액 넣고 '기록하기'면 끝납니다. 메모는 안 적어도 됩니다.
@@ -1102,7 +1136,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 미리 쓰셨으면 달력에서 그 기록을 누르고, 날짜를 고친 뒤 '지출 예정'을 끄고 저장하시면 됩니다. 쓰지 않기로 하셨으면 '이 기록 삭제'를 누르세요.
 > go=c les=nt re=w-future,w-edit
 ? w-edit|적은 기록을 고치려면 어떻게 하나요?
-~ 지출 수정|금액을 잘못 적었어|잘못 입력했어|기록 수정하는 법|날짜를 잘못 적었어|유형을 잘못 골랐어|지출 내용 변경|틀리게 적었어|기록 고치기|지출 고치는 법|금액 고치기|적은 거 수정|잘못 쓴 거 고치기|날짜 고치기|유형 고치기|메모 고치기|45000원인데 4500원으로 적었어요|식비로 넣었는데 교통비로 바꿔야 해요|이미 저장한 금액을 정정하고 싶어요|날짜를 틀리게 넣었어요|숫자 잘못 눌렀어요 고치려면|유형을 바꾸고 싶어요|적은 거 다시 고치기|카드로 냈는데 현금으로 적었어요|만원인데 천원으로 썼어요|돈을 잘못 썼어요 고칠래요|금액을 틀리게 적었어요|0을 하나 빼먹었어요|0을 하나 더 붙였어요|유형을 잘못 골랐어요|날짜가 틀렸어요 고치고 싶어요|어제 쓴 걸 오늘로 잘못 적었어요|날짜를 틀리게 적었어요|금액을 잘못 쳤어요|엉뚱한 유형으로 적었어|기록을 바꾸고 싶어요|기록을 잘못 넣었어요|지출 기록을 잘못 넣었어요|지출을 잘못 넣었어요|금액 잘못 적었는데 수정 어떻게|아까 45000원인데 4500원으로 적었어요 고칠수있나요|날짜를 어제로 바꿔야되는데|식비로 넣었는데 교통비로 바꿔야됨|이미 저장한 내역의 금액을 정정하려고 합니다|돈을잘못썼어요만원인데천원으로썼네요|금앵 수정 어떡해 해요|아까 넣은 마트 금액 수정할게요|기록 수정은 어디서 해요|지출 어떻게 고쳐
+~ 지출 수정|금액을 잘못 적었어|잘못 입력했어|기록 수정하는 법|날짜를 잘못 적었어|유형을 잘못 골랐어|지출 내용 변경|틀리게 적었어|기록 고치기|지출 고치는 법|금액 고치기|적은 거 수정|잘못 쓴 거 고치기|날짜 고치기|유형 고치기|메모 고치기|45000원인데 4500원으로 적었어요|식비로 넣었는데 교통비로 바꿔야 해요|이미 저장한 금액을 정정하고 싶어요|날짜를 틀리게 넣었어요|숫자 잘못 눌렀어요 고치려면|유형을 바꾸고 싶어요|적은 거 다시 고치기|카드로 냈는데 현금으로 적었어요|만원인데 천원으로 썼어요|돈을 잘못 썼어요 고칠래요|금액을 틀리게 적었어요|0을 하나 빼먹었어요|0을 하나 더 붙였어요|유형을 잘못 골랐어요|날짜가 틀렸어요 고치고 싶어요|어제 쓴 걸 오늘로 잘못 적었어요|날짜를 틀리게 적었어요|금액을 잘못 쳤어요|엉뚱한 유형으로 적었어|기록을 바꾸고 싶어요|기록을 잘못 넣었어요|지출 기록을 잘못 넣었어요|지출을 잘못 넣었어요|금액 잘못 적었는데 수정 어떻게|아까 45000원인데 4500원으로 적었어요 고칠수있나요|날짜를 어제로 바꿔야되는데|식비로 넣었는데 교통비로 바꿔야됨|이미 저장한 내역의 금액을 정정하려고 합니다|돈을잘못썼어요만원인데천원으로썼네요|금앵 수정 어떡해 해요|아까 넣은 마트 금액 수정할게요|기록 수정은 어디서 해요|지출 어떻게 고쳐|기록 어떻게 바꿔요
 **그 기록을 누르시면** 고치는 창이 나옵니다. 금액, 날짜, 지출 유형, 결제 방법, 메모를 모두 바꿀 수 있습니다. 고친 뒤 '저장'을 누르세요.
 기록은 지출 탭의 '달력' 화면 목록에 있습니다. 방금 적은 것은 맨 위 상자 아래의 금색 줄을 누르시면 됩니다.
 > go=c les=ed re=w-del,w-just
@@ -1180,7 +1214,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 실제로도 그 계좌에서 돈이 나가야 잔액이 맞습니다.
 > go=pays les=ap re=w-ap,y-pay,t-payacct
 ? w-acct|이 지출만 다른 계좌에서 냈습니다. 어떻게 적나요?
-~ 이 지출만 다른 계좌에서|이번만 다른 통장에서 냈어|지출의 계좌 고르기|지출 적을 때 계좌 고르기|결제 방법은 같은데 계좌가 달라|이 지출만 계좌 바꾸기|한 번만 다른 계좌에서 빠지게|지출마다 계좌 고르기|지출할 때 어느 계좌인지 고르기|결제 방법 고르면 계좌도 고를 수 있어|이체인데 다른 통장에서 보냈어|같은 카드인데 다른 통장에서 나갔어|지출 계좌 선택|쓴 돈 계좌 바꾸기|이번 것만 급여 계좌에서 냈어|이 기록만 나가는 계좌 바꾸기|지출 적는데 계좌 고르는 칸|결제 방법 밑에 돈이 빠져나가는 계좌|적을 때 돈이 빠져나가는 계좌가 나와요|지출의 돈이 빠져나가는 계좌는 뭐예요|결제 방법 계좌 말고 다른 계좌로 적기|지출 한 건만 다른 통장으로|이번 결제만 다른 계좌|체크카드인데 이번엔 급여 통장에서 빠졌어요|카드인데 이번엔 다른 통장에서 빠졌어
+~ 이 지출만 다른 계좌에서|이번만 다른 통장에서 냈어|지출의 계좌 고르기|지출 적을 때 계좌 고르기|결제 방법은 같은데 계좌가 달라|이 지출만 계좌 바꾸기|한 번만 다른 계좌에서 빠지게|지출마다 계좌 고르기|지출할 때 어느 계좌인지 고르기|결제 방법 고르면 계좌도 고를 수 있어|이체인데 다른 통장에서 보냈어|같은 카드인데 다른 통장에서 나갔어|지출 계좌 선택|쓴 돈 계좌 바꾸기|이번 것만 급여 계좌에서 냈어|이 기록만 나가는 계좌 바꾸기|지출 적는데 계좌 고르는 칸|결제 방법 밑에 돈이 빠져나가는 계좌|적을 때 돈이 빠져나가는 계좌가 나와요|지출의 돈이 빠져나가는 계좌는 뭐예요|결제 방법 계좌 말고 다른 계좌로 적기|지출 한 건만 다른 통장으로|이번 결제만 다른 계좌|체크카드인데 이번엔 급여 통장에서 빠졌어요|카드인데 이번엔 다른 통장에서 빠졌어|결제 방법 고르고 나서 계좌도 고르는 칸이 있나요
 지출 탭 '적기'에서 결제 방법을 고르면 바로 밑 **'돈이 빠져나가는 계좌'** 에 그 방법에 이어 둔 계좌가 칠해져 나옵니다. 표에서 다른 계좌를 누르면 **이 지출 하나만** 그 계좌에서 나간 것으로 적습니다.
 - 결제 방법에 이어 둔 계좌는 바뀌지 않습니다. 다음에 적을 때는 다시 그 계좌가 나옵니다.
 - 이미 적은 기록은 눌러서 여는 창에서 같은 칸으로 바꿉니다.
@@ -1236,7 +1270,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 - 자동차보험처럼 1년에 한 번 내면: 연간 항목에 넣어 미리 모읍니다.
 > go=fxadd les=fxa re=f-ev,y-add
 ? h-sub|넷플릭스 같은 구독료는 어디에 적나요?
-~ 구독료|유튜브 프리미엄|정기결제|OTT|멤버십 회비|쿠팡 와우|월정액|넷플릭스 어디에 적어|구독료 넣는 곳|매달 결제되는 구독|헬스장 회원권|정기결제 등록|멜론이랑 넷플릭스 매달 빠져요|유튜브 매달 결제되는 거|헬스장 매달 내는 돈|아이클라우드 요금 나가는 거|디즈니플러스 1년 치 결제했어요|연간 구독권을 샀어요|넷플 매달 나가는 거|정기 구독하는 거 넣기|유튜브 프리미엄 구독료 어디 넣어요|멜론이랑 넷플릭스 매달 빠지는데요|디즈니플러스 연간 결제했어요
+~ 구독료|유튜브 프리미엄|정기결제|OTT|멤버십 회비|쿠팡 와우|월정액|넷플릭스 어디에 적어|구독료 넣는 곳|매달 결제되는 구독|헬스장 회원권|정기결제 등록|멜론이랑 넷플릭스 매달 빠져요|유튜브 매달 결제되는 거|헬스장 매달 내는 돈|아이클라우드 요금 나가는 거|디즈니플러스 1년 치 결제했어요|연간 구독권을 샀어요|넷플 매달 나가는 거|정기 구독하는 거 넣기|유튜브 프리미엄 구독료 어디 넣어요|멜론이랑 넷플릭스 매달 빠지는데요|디즈니플러스 연간 결제했어요|유튜브랑 넷플 같은 거 하나하나 다 넣어야됨?
 고정지출에 '매달'로 넣고, 결제 방법을 그 카드로 고르시면 됩니다. 그러면 결제 문자를 붙여넣어도 두 번 적히지 않습니다.
 1년 치를 한 번에 내는 구독은 연간 항목에 넣으세요.
 > go=fxadd les=fxa re=f-add,c-when
@@ -1319,7 +1353,8 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 - 물건을 살 때는 두 방법 모두 지출로 적고, 상품권 계좌에 연결한 결제 방법을 고릅니다.
 - 준비금 계좌로 30만 원을 옮기시면 매달 36,000원이 그 계좌에 남습니다. 남기지 않으시려면 264,000원만 옮기세요.
 - 넣으신 뒤 '지금 잔액'이 은행 앱과 다르면 '실제 잔액과 맞추기'로 한 번 맞춰 주세요.
-> go=fxadd les=fr re=h-twodiff,h-monthbn,b-fix
+아래에 누르는 차례를 순서 줄로 적었습니다. '순서 띄워 두고 직접 하기'를 누르시면 그 순서를 화면 위에 띄워 둔 채 넣으실 수 있습니다.
+> go=fxadd les=fr fw=v1a,v1b,v2 re=h-twodiff,h-monthbn,s-pin
 ? h-twodiff|상품권 사는 방법 1과 방법 2는 무엇이 다른가요?
 ~ 방법 1과 방법 2의 차이|준비금 계좌가 뭐예요|준비금 계좌란|저는 방법 몇 번으로 해야 하나요 상품권|방법1 방법2 뭐가 달라|방법 1이랑 방법 2 구분이 안 돼요|방법2도 입금해야 하면 방법1과 같은 거 아닌가요|보내는 계좌에 돈을 입금해야 하면 방법 1과 같은가요|나는 방법 1인가요 방법 2인가요|준비금 계좌로 사는 것과 급여 계좌에서 바로 사는 것의 차이|어떤 경우에 준비금 계좌를 쓰나요|급여 계좌에서 바로 상품권을 사면|생활비 계좌에서 바로 상품권을 사요
 **결제할 계좌에 살 돈을 따로 입금하는지**만 보시면 됩니다. 입금하면 방법 1, 이미 돈이 있는 계좌에서 바로 결제하면 방법 2입니다.
@@ -1456,7 +1491,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 금액이 크면 그 달만의 별도 수입으로 넣고 '들어오는 계좌'를 그 통장으로 고르세요.
 > go=incadd re=b-fix,n-extra
 ? h-mature|적금이 만기가 되어 받은 돈은 어떻게 적나요?
-~ 적금 만기|적금 탔어|예금 찾은 돈|적금 해지|모은 돈 찾았어|적금 만기 됐어|만기된 적금|적금 끝나서 받은 돈|예금 만기|적금 찾은 돈 적기|3년짜리 적금이 끝났어요|적금 깨서 돈이 들어왔어요|만기된 돈 어떻게 적어요|청약 해지해서 돈 들어왔어요|청년도약계좌 만기돼서 돈이 들어와요|만기 적금 받은 돈을 어디에 적죠|적금 만기돼서 천만원 받았는데 어떻게 적지|3년짜리 적금이 드디어 끝났어|청년도약계좌 만기돼서 5천만원 들어와요|오래 부은 적금을 이번에 탔습니다
+~ 적금 만기|적금 탔어|예금 찾은 돈|적금 해지|모은 돈 찾았어|적금 만기 됐어|만기된 적금|적금 끝나서 받은 돈|예금 만기|적금 찾은 돈 적기|3년짜리 적금이 끝났어요|적금 깨서 돈이 들어왔어요|만기된 돈 어떻게 적어요|청약 해지해서 돈 들어왔어요|청년도약계좌 만기돼서 돈이 들어와요|만기 적금 받은 돈을 어디에 적죠|적금 만기돼서 천만원 받았는데 어떻게 적지|3년짜리 적금이 드디어 끝났어|청년도약계좌 만기돼서 5천만원 들어와요|오래 부은 적금을 이번에 탔습니다|적금 다 부어서 돈 받았어요
 이미 내 돈이므로 수입으로 넣지 않습니다. 적금 계좌에서 다른 계좌로 옮기셨으면 지출 탭에서 **채움**으로 적으세요.
 생활비 계좌로 옮기면 그만큼 이번 달 쓸 돈이 늘어납니다. 쓰지 않고 다시 모으실 돈이면 새 적금이나 연간목돈계좌로 옮기시면 됩니다. 이자만 따로 별도 수입으로 넣으셔도 됩니다.
 > go=w les=fill re=e-out,e-fill
@@ -1681,7 +1716,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 기록은 지워지지 않고 **'기타'로 옮겨집니다.** '지출 유형 편집'에서 그 유형 오른쪽의 ×를 누르시면 됩니다. 유형은 적어도 하나는 있어야 합니다.
 > go=cats re=t-ren,t-add
 ? t-sort|지출 유형이나 결제 방법의 순서를 바꿀 수 있나요?
-~ 유형 순서 변경|자주 쓰는 유형 위로|버튼 순서 바꾸기|결제 방법 순서|위치 바꾸기|유형 순서|유형 위치 바꾸기|유형 위로 올리기|결제 방법 순서 바꾸기|자주 쓰는 거 앞으로|식비가 맨 앞에 오게 하고 싶어요|자주 쓰는 걸 위에 두고 싶어요|유형 자리를 바꾸고 싶어요|버튼 자리 옮기기|유형 순서 바꾸고 싶어요|식비가 맨 앞에 오게 하고싶다
+~ 유형 순서 변경|자주 쓰는 유형 위로|버튼 순서 바꾸기|결제 방법 순서|위치 바꾸기|유형 순서|유형 위치 바꾸기|유형 위로 올리기|결제 방법 순서 바꾸기|자주 쓰는 거 앞으로|식비가 맨 앞에 오게 하고 싶어요|자주 쓰는 걸 위에 두고 싶어요|유형 자리를 바꾸고 싶어요|버튼 자리 옮기기|유형 순서 바꾸고 싶어요|식비가 맨 앞에 오게 하고싶다|식비를 맨 위로 올리고 싶어요
 네. 편집을 누르고 오른쪽의 ≡ 를 **끌어서** 옮기시면 됩니다.
 > go=cats re=t-add,t-side
 ? t-ess|'필수'와 '줄일 수 있는'은 무엇인가요?
@@ -1846,7 +1881,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > n=week go=hero re=a-day,f-daily
 == income|수입|in|월급, 수당, 보너스, 한 번만 들어온 돈
 ? n-add|월급은 어디에 넣나요?
-~ 수입 입력하는 곳|월급 넣기|수입 어디서 적어|급여 입력|들어오는 돈 넣는 법|월 수입 설정|수입 등록|월급 입력|급여 넣는 곳|수입 넣는 법|월급 적는 곳|버는 돈 넣기|수입은 어디에 적어|제 월급을 어디다 써넣어요|월급여 입력란이 어디예요|버는 돈은 어디에 넣죠|월급 받은 거 적는 곳|매달 들어오는 돈 넣기|연금 나오는 건 어디에 넣어요|국민연금 받는 거 넣기|매달 받는 연금 적는 곳|아르바이트비는 어디에 넣어요|월급 추가|월급 추가하는 법|월급을 넣고 싶어요|월급 입력하는 곳|급여 어디에 넣어요|월급여 입력란이 어디에 있는지요|월급 어떻게 넣어|월급은 어떻게 넣어요|수입은 어떻게 넣어요|연금 들어오는 날이 이십오일인데 어디다 넣지요
+~ 수입 입력하는 곳|월급 넣기|수입 어디서 적어|급여 입력|들어오는 돈 넣는 법|월 수입 설정|수입 등록|월급 입력|급여 넣는 곳|수입 넣는 법|월급 적는 곳|버는 돈 넣기|수입은 어디에 적어|제 월급을 어디다 써넣어요|월급여 입력란이 어디예요|버는 돈은 어디에 넣죠|월급 받은 거 적는 곳|매달 들어오는 돈 넣기|연금 나오는 건 어디에 넣어요|국민연금 받는 거 넣기|매달 받는 연금 적는 곳|아르바이트비는 어디에 넣어요|월급 추가|월급 추가하는 법|월급을 넣고 싶어요|월급 입력하는 곳|급여 어디에 넣어요|월급여 입력란이 어디에 있는지요|월급 어떻게 넣어|월급은 어떻게 넣어요|수입은 어떻게 넣어요|연금 들어오는 날이 이십오일인데 어디다 넣지요|수입 어떻게 넣어
 초기설정 탭 맨 위의 **'월 수입'** 에 넣으시면 됩니다. 들어오는 날과 금액을 칸에 적으면 바로 저장됩니다. 한 번 넣으면 다음 달에도 이어집니다.
 > go=inc les=incs re=n-item,n-net,n-month
 ? n-item|수당이나 부업처럼 들어오는 돈이 더 있습니다
@@ -1867,7 +1902,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 그 달 수입을 아직 넣지 않아서 **앞 달 금액을 이어 쓰고 있다**는 뜻입니다. 금액이 같으면 그대로 두셔도 되고, 다르면 초기설정 탭에서 고치시면 됩니다.
 > go=inc les=incs re=n-month,q-gray
 ? n-edit|수입의 이름이나 날짜를 바꾸려면 어떻게 하나요?
-~ 월급날 바꾸기|월급 들어오는 날 수정|수입 이름 변경|월급을 용돈으로 바꾸기|수입 순서 바꾸기|월급날 변경|월급날 고치기|수입 날짜 바꾸기|수입 이름 고치기|들어오는 날 바꾸기|월급날이 10일로 바뀌었어요|회사 옮겨서 월급날이 달라졌어요|수당 이름을 바꾸고 싶어요|들어오는 날짜를 잘못 넣었어요|월급 들어오는 날이 바뀌었어요|급여일이 바뀌었는데 고치려면|월급날 날짜 바꾸기|수입 고치는 건|수입 어떻게 바꿔요|수입 어떻게 바꿔|수입을 고치고 싶어요|월급날 바꾸는 법|월급을 잘못 넣었어요|수입 수정은 어디서 해요
+~ 월급날 바꾸기|월급 들어오는 날 수정|수입 이름 변경|월급을 용돈으로 바꾸기|수입 순서 바꾸기|월급날 변경|월급날 고치기|수입 날짜 바꾸기|수입 이름 고치기|들어오는 날 바꾸기|월급날이 10일로 바뀌었어요|회사 옮겨서 월급날이 달라졌어요|수당 이름을 바꾸고 싶어요|들어오는 날짜를 잘못 넣었어요|월급 들어오는 날이 바뀌었어요|급여일이 바뀌었는데 고치려면|월급날 날짜 바꾸기|수입 고치는 건|수입 어떻게 바꿔요|수입 어떻게 바꿔|수입을 고치고 싶어요|월급날 바꾸는 법|월급을 잘못 넣었어요|수입 수정은 어디서 해요|월급 수정은 어디서 해요
 날짜는 초기설정 탭의 '월 수입'에서 '일' 앞의 숫자를 고치시면 됩니다. 이름과 순서는 **'항목 편집'** 을 누르고 바꾸세요.
 월급날에 맞춰 한 달을 세고 싶으시면 '생활비·고정지출 기간'도 함께 바꿔 주세요.
 > go=inc les=incs re=d-set,n-del
@@ -2171,7 +2206,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 고르실 수 있는 역할은 이 네 가지입니다. 네 번째의 이름만 계좌마다 다르게 보입니다.
 > n=role go=env les=env re=e-rolelist,e-change,e-which
 ? e-rolelist|역할을 고르는 목록이 계좌마다 다르게 나옵니다
-~ 역할 목록이 계좌마다 달라요|역할 선택 목록이 다르게 떠요|역할 목록이 왜 달라|어떤 계좌는 충전해 쓰는 계좌가 나오고 어떤 계좌는 고정지출 계좌가 나와요|역할 목록이 전부 안 나와요|역할 목록에 모으는 계좌가 없어요|역할 목록에 충전해 쓰는 계좌가 없어요|역할 목록에 고정지출 계좌가 없어요|역할에서 충전해 쓰는 계좌를 고를 수 없어요|역할을 모으는 계좌로 바꾸고 싶은데 목록에 없어요|고정지출 계좌로 고르고 싶은데 안 보여요|역할이 네 개밖에 안 나와요|역할 목록은 전부 나와야 하지 않나요|왜 고정지출 계좌로 떠요|왜 충전해 쓰는 계좌로 나와요|왜 모으는 계좌로 나와요|충전해 쓰는 계좌가 저절로 된 이유|역할이 자동으로 정해지는 기준|계좌 이름이 저절로 붙는 기준|저절로 붙은 이름이 뭐예요|고정지출 계좌인데 충전해 쓰는 계좌로 바꾸려면|충전해 쓰는 계좌로 만들려면 뭘 해야 해|역할이 마음대로 바뀌었어요|역할 선택지가 계좌마다 다름|역할 고르는 칸이 서로 달라요|준비금 계좌가 고정지출 계좌로 나와요|역할 네 번째 이름이 달라요
+~ 역할 목록이 계좌마다 달라요|역할 선택 목록이 다르게 떠요|역할 목록이 왜 달라|어떤 계좌는 충전해 쓰는 계좌가 나오고 어떤 계좌는 고정지출 계좌가 나와요|역할 목록이 전부 안 나와요|역할 목록에 모으는 계좌가 없어요|역할 목록에 충전해 쓰는 계좌가 없어요|역할 목록에 고정지출 계좌가 없어요|역할에서 충전해 쓰는 계좌를 고를 수 없어요|역할을 모으는 계좌로 바꾸고 싶은데 목록에 없어요|고정지출 계좌로 고르고 싶은데 안 보여요|역할이 네 개밖에 안 나와요|역할 목록은 전부 나와야 하지 않나요|왜 고정지출 계좌로 떠요|왜 충전해 쓰는 계좌로 나와요|왜 모으는 계좌로 나와요|충전해 쓰는 계좌가 저절로 된 이유|역할이 자동으로 정해지는 기준|계좌 이름이 저절로 붙는 기준|저절로 붙은 이름이 뭐예요|고정지출 계좌인데 충전해 쓰는 계좌로 바꾸려면|충전해 쓰는 계좌로 만들려면 뭘 해야 해|역할이 마음대로 바뀌었어요|역할 선택지가 계좌마다 다름|역할 고르는 칸이 서로 달라요|준비금 계좌가 고정지출 계좌로 나와요|역할 네 번째 이름이 달라요|충전해 쓰는 계좌는 어떻게 정해져요
 고르실 수 있는 역할은 **네 가지뿐**이고, 네 번째의 이름만 계좌마다 다르게 보여서 그렇습니다. 계산이 잘못된 것이 아닙니다.
 - 직접 고르는 역할 셋: **급여 계좌, 수시지출계좌, 연간목돈계좌**
 - 나머지 하나: 이름을 고르지 않고, 그 계좌에 넣어 둔 내용을 보고 앱이 붙입니다.
@@ -2427,7 +2462,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 초기설정 탭의 '연간 항목'에서도 똑같이 하실 수 있습니다.
 > go=annmon les=ann2 re=y-extra,y-edit,y-holiday
 ? y-extra|연간 항목의 '별도'는 무엇인가요?
-~ 별도지출 별도수입|올해만 나가는 큰돈|이번 한 번만 나가는 목돈|해마다 되풀이 별도 차이|연간 별도|별도가 뭐야|별도지출이 뭐야|별도수입이 뭐야|번외가 뭐야|연간 항목 별도 뜻|올해만 있는 돈|올해만 이사비로 200만원 나가요|별도로 체크하면 어떻게 돼요|내년에는 안 나갈 돈이에요|별도는 뭐가 달라요|이번에만 치과 치료로 300만원 들어가요|올해 한 번만 나가는 큰돈|내년 봄에 이사하는데 이사 비용 한 번만 넣으려면|한 번만 나갈 큰돈을 연간에 넣기|별도지출은 뭐 하는 거예요|별도지출 뜻|별도가 무슨 말이에요|별도가 뭐예요|번외지출이 뭔데|별도 뜻|올해만 이사비로 200 나가는데|이번에만 치과 임플란트 300만원 들어가요|별도 지출이 뭔가요
+~ 별도지출 별도수입|올해만 나가는 큰돈|이번 한 번만 나가는 목돈|해마다 되풀이 별도 차이|연간 별도|별도가 뭐야|별도지출이 뭐야|별도수입이 뭐야|번외가 뭐야|연간 항목 별도 뜻|올해만 있는 돈|올해만 이사비로 200만원 나가요|별도로 체크하면 어떻게 돼요|내년에는 안 나갈 돈이에요|별도는 뭐가 달라요|이번에만 치과 치료로 300만원 들어가요|올해 한 번만 나가는 큰돈|내년 봄에 이사하는데 이사 비용 한 번만 넣으려면|한 번만 나갈 큰돈을 연간에 넣기|별도지출은 뭐 하는 거예요|별도지출 뜻|별도가 무슨 말이에요|별도가 뭐예요|번외지출이 뭔데|별도 뜻|올해만 이사비로 200 나가는데|이번에만 치과 임플란트 300만원 들어가요|별도 지출이 뭔가요|별도지출의 뜻|별도지출 뜻 알려줘|별도지출이 무슨 뜻이야
 **그해 그 달에만** 들어가는 항목입니다. 해마다 되풀이되지 않습니다. 이사 비용이나 한 번 받은 상금처럼 올해만 있는 돈을 넣으시면 됩니다.
 지출 탭에서 연간목돈계좌로 결제한 기록은 저절로 별도지출이 되므로 여기에 또 적지 않으셔도 됩니다.
 > go=annmon les=ann2 re=y-add,y-pay
@@ -2573,7 +2608,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 지워지지 않습니다. 새 달은 0원부터 다시 세므로 비어 보일 뿐입니다. 지출 탭의 '달력'에서 **‹** 를 누르시면 지난 달 기록이 그대로 있습니다.
 > go=c re=l-past,l-keep
 ? d-close|'한 달 마감'은 무엇인가요?
-~ 마감이 뭐야|지난달 남은 돈 알림|마감하기 버튼|달 마감 방법|남은 돈 666,000원 알림|한 달 마감이 뭐야|마감하기가 뭐야|지난달 마감|마감은 어떻게 해|마감 꼭 해야 해|지난달 87만원 남았다고 어떻게 할 거냐는데|남은 돈을 어떻게 할지 물어봐요|마감하라고 창이 떠요|마감 안 하면 어떻게 돼요|달 바뀌고 켰더니 남은 돈 어떻게 할지 골라 달래요|마감 창에서 뭘 골라요|마감 안 하고 넘어가면 문제 되나|마감을 안 하면 어떻게 돼요|마감 꼭 해야 되나요|마감 안 눌렀는데 괜찮아요|마감 그냥 넘겨도 돼|마감 언제 해|한 달 마감 안 하면|한달 마감이 뭐예요|한 달 마감이라는 게 떴는데 뭐 하는 거야
+~ 마감이 뭐야|지난달 남은 돈 알림|마감하기 버튼|달 마감 방법|남은 돈 666,000원 알림|한 달 마감이 뭐야|마감하기가 뭐야|지난달 마감|마감은 어떻게 해|마감 꼭 해야 해|지난달 87만원 남았다고 어떻게 할 거냐는데|남은 돈을 어떻게 할지 물어봐요|마감하라고 창이 떠요|마감 안 하면 어떻게 돼요|달 바뀌고 켰더니 남은 돈 어떻게 할지 골라 달래요|마감 창에서 뭘 골라요|마감 안 하고 넘어가면 문제 되나|마감을 안 하면 어떻게 돼요|마감 꼭 해야 되나요|마감 안 눌렀는데 괜찮아요|마감 그냥 넘겨도 돼|마감 언제 해|한 달 마감 안 하면|한달 마감이 뭐예요|한 달 마감이라는 게 떴는데 뭐 하는 거야|마감이 뭔지 모르겠어요
 지난달에 **남은 돈이나 넘겨 쓴 돈을 어떻게 할지** 정하는 것입니다. 달이 바뀌고 첫 2주 동안 지출 탭 알림에 나옵니다. 하나를 고르고 '마감하기'를 누르시면 끝납니다.
 하지 않으셔도 됩니다. 그러면 아무것도 바뀌지 않습니다.
 > n=close les=cl re=d-left,d-over,d-noclose
@@ -2712,11 +2747,11 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 아니요. 가입도 로그인도 없습니다. 여시면 바로 쓰실 수 있습니다. 그래서 잃어버릴 비밀번호도 없습니다.
 > re=v-where,k-phone
 ? v-number|은행 비밀번호나 카드번호를 넣어야 하나요?
-~ 계좌번호 입력해야 해|카드번호 등록|비밀번호 넣어도 돼|공인인증서|주민번호|카드번호 입력해야 해|계좌번호 필요해|은행 비밀번호 알려줘야 해|통장 번호 넣어야 해|계좌번호도 적어야 하나요|카드번호 넣으라는 건 아니죠|비밀번호 같은 거 넣어야 해요|카드번호 넣어야돼요?|은행 비번 입력하라고 하면 사기인가요|통장 번호나 카드 번호를 입력하는 곳은 없습니까
+~ 계좌번호 입력해야 해|카드번호 등록|비밀번호 넣어도 돼|공인인증서|주민번호|카드번호 입력해야 해|계좌번호 필요해|은행 비밀번호 알려줘야 해|통장 번호 넣어야 해|계좌번호도 적어야 하나요|카드번호 넣으라는 건 아니죠|비밀번호 같은 거 넣어야 해요|카드번호 넣어야돼요?|은행 비번 입력하라고 하면 사기인가요|통장 번호나 카드 번호를 입력하는 곳은 없습니까|이거 깔면 내 통장 비밀번호를 넣어야 되는 건가요
 **절대 넣지 마세요.** 이 앱에는 그런 것을 넣는 칸이 없습니다. 계좌와 카드는 알아보기 쉬운 이름만 적으시면 됩니다. 이 앱이라며 비밀번호나 카드번호를 묻는 곳이 있으면 가짜입니다.
 > re=e-bank,v-where
 ? v-lock|앱에 비밀번호를 걸 수 있나요?
-~ 잠금 설정|앱 잠그기|얼굴 인식으로 열기|지문 잠금|다른 사람이 못 열게|패턴 잠금|앱 잠그는 법|비밀번호 걸기|지문으로 열기|다른 사람이 못 보게 잠그기|앱 비밀번호|앱 열 때 비밀번호 걸고 싶어요|남이 열어 볼까 봐 잠그고 싶어요|얼굴로 열리게 하고 싶어요|비밀번호 잠금 설정|지문으로 잠글 수 있어?|앱 열때 비번 걸고싶어요|앱 잠금 설정|비밀번호 어디서 정해요
+~ 잠금 설정|앱 잠그기|얼굴 인식으로 열기|지문 잠금|다른 사람이 못 열게|패턴 잠금|앱 잠그는 법|비밀번호 걸기|지문으로 열기|다른 사람이 못 보게 잠그기|앱 비밀번호|앱 열 때 비밀번호 걸고 싶어요|남이 열어 볼까 봐 잠그고 싶어요|얼굴로 열리게 하고 싶어요|비밀번호 잠금 설정|지문으로 잠글 수 있어?|앱 열때 비번 걸고싶어요|앱 잠금 설정|비밀번호 어디서 정해요|비밀번호 어떻게 정해
 앱에 따로 거는 잠금 기능은 없습니다. 휴대폰의 **화면 잠금**을 켜 두시면 다른 사람이 열어 볼 수 없습니다.
 > re=v-where,a-hide
 ? v-lost|휴대폰을 잃어버리면 기록은 어떻게 되나요?
@@ -3017,6 +3052,9 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 # 받음 | 이번 달에 들어올 연간 수입을 실제로 받으셨을 때 누르는 버튼입니다. | 수령 | annbal | y-got
 # 통장이 하나라면 | 돈을 나누지 않고 한 통장에 두었을 때와 나누었을 때를 내 금액으로 견주어 보는 그림입니다. | 통장 비교 | one | a-one
 # 계산 과정 | 더 쓸 수 있는 돈이 나온 순서를 한 줄씩 보여 드리는 곳입니다. | 계산식 | calc | a-show
+# 따라 하기 | 실제 화면에서 누를 곳을 빨간 동그라미와 화살표로 가리키며 함께 해 보는 연습입니다. 연습이라 내 기록은 바뀌지 않습니다. | 따라하기 | les | s-learn
+# 순서 줄 | 무엇을 어떤 차례로 누르는지 번호와 화살표로 이은 줄입니다. '설명' 아래와 사용 설명서, 묻고 답하기의 답 아래에 나옵니다. | 순서도,누르는 순서,누르는 차례 | les | s-flow
+# 직접 하기 | 순서 줄을 화면 맨 위에 띄워 두고 실제로 적는 버튼입니다. '따라 하기'와 달리 내 기록에 저장됩니다. | 띄워 둔 순서,순서 띄워 두기 | les | s-pin
 # 다가오는 지출 | 이번 주와 그다음 2주 안에 나갈 고정지출, 연간 계획, 지출 예정을 날짜순으로 보여 드리는 표입니다. | 예정된 자동이체 | up | f-up
 # 소계와 총합 | 소계는 한 묶음을 더한 금액이고, 총합은 모든 묶음을 더한 금액입니다. | 소계,총합,합계 | sout | q-out
 # 예시 | 처음 여는 분께 쓰는 모습을 보여 드리려고 넣어 둔 금액과 기록입니다. | 샘플,예시 금액 | hero | s-demo
@@ -3034,7 +3072,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ? @can|이 금액을 써도 되나요?
 ~ 5만원 써도 돼|30만원짜리 신발 사도 될까|이거 사도 돼|치킨 시켜먹어도 되나|100만원 쓰면 어떻게 돼|십만원 써도 괜찮아|20만원 질러도 돼|옷 15만원어치 사도 되나요|여행에 50만원 써도 될까요|7만원 쓰면 얼마 남아|3만원 쓰면 얼마 남지|외식하는데 8만원 써도 되냐|이번달에 40만원 더 써도 괜찮을까|가방 사도 되나|비싼 거 사도 돼|지금 이거 살 수 있을까|내 형편에 이거 사도 돼|지금 사도 되나|회식비 10만원 내도 돼|운동화 사도 되려나|결제해도 돼 9만원|질러도 되나|살까 말까 12만원|사도 되는지 봐줘 6만원|이거 사면 얼마 남아|10만원 더 쓰면 모자라|2만원짜리 먹어도 돼|배달 시켜도 되나 돈 있나|15만원 긁어도 됨|만원만 더 써도 될까|삼십만원 정도 더 써도 안 모자라?
 ? @spent|얼마를 썼나요?
-~ 오늘 얼마 썼어|어제 얼마 썼지|이번 주에 얼마나 썼어|이번달 총 지출|이번 달 얼마 썼어|지난달에 얼마 썼어|11월에 쓴 돈|이번달 식비 얼마야|식비 얼마 썼어|지난달 교통비는 얼마|외식 카페에 얼마 썼어|스타벅스에서 얼마 썼어|카드로 얼마 썼어|현금으로 쓴 돈 얼마야|올해 얼마 썼어|그제 쓴 돈|12월 5일에 얼마 썼어|점심값으로 얼마 썼는지|이번달 지금까지 얼마 썼어|이번 달 지출 총합|지난주에 얼마 썼어|주말에 얼마 썼지|오늘 쓴 돈|어제 뭐에 돈 썼어|오늘 뭐 샀지|커피값 얼마 나갔어|편의점에서 얼마나 썼는지|택시비 총 얼마야|병원비 얼마 들었어|이번 달 외식비|저번달 식비|쿠팡에 쓴 돈 얼마|배달에 얼마나 썼니|이번달 쓴 돈 다 합치면|최근 일주일 동안 얼마 썼어|한달동안 얼마 썼어|내가 이번 달에 쓴 금액|지금까지 총 얼마 썼는지|작년에 얼마 썼어|경조사비 얼마 나갔지|기름값 얼마 썼나|이마트에서 총 얼마 썼어요|생활비 카드로 쓴 돈 얼마|이번달 술값 얼마야|월요일에 얼마 썼더라|엄마한테 얼마 보냈지|마트에서 쓴 돈 합계 알려줘|이번달 옷 사는 데 얼마 썼어|3일 전에 얼마 썼지|어제 쓴 돈
+~ 오늘 얼마 썼어|어제 얼마 썼지|이번 주에 얼마나 썼어|이번달 총 지출|이번 달 얼마 썼어|지난달에 얼마 썼어|11월에 쓴 돈|이번달 식비 얼마야|식비 얼마 썼어|지난달 교통비는 얼마|외식 카페에 얼마 썼어|스타벅스에서 얼마 썼어|카드로 얼마 썼어|현금으로 쓴 돈 얼마야|올해 얼마 썼어|그제 쓴 돈|12월 5일에 얼마 썼어|점심값으로 얼마 썼는지|이번달 지금까지 얼마 썼어|이번 달 지출 총합|지난주에 얼마 썼어|주말에 얼마 썼지|오늘 쓴 돈|어제 뭐에 돈 썼어|오늘 뭐 샀지|커피값 얼마 나갔어|편의점에서 얼마나 썼는지|택시비 총 얼마야|병원비 얼마 들었어|이번 달 외식비|저번달 식비|쿠팡에 쓴 돈 얼마|배달에 얼마나 썼니|이번달 쓴 돈 다 합치면|최근 일주일 동안 얼마 썼어|한달동안 얼마 썼어|내가 이번 달에 쓴 금액|지금까지 총 얼마 썼는지|작년에 얼마 썼어|경조사비 얼마 나갔지|기름값 얼마 썼나|이마트에서 총 얼마 썼어요|생활비 카드로 쓴 돈 얼마|이번달 술값 얼마야|월요일에 얼마 썼더라|엄마한테 얼마 보냈지|마트에서 쓴 돈 합계 알려줘|이번달 옷 사는 데 얼마 썼어|3일 전에 얼마 썼지|어제 쓴 돈|마트에서 이번 달 얼마 긁었어
 ? @top|어디에 가장 많이 썼나요?
 ~ 이번달 어디에 제일 많이 썼어|가장 많이 쓴 유형|돈이 어디로 다 갔지|제일 많이 쓴 데가 어디야|어디다 돈을 제일 많이 썼지|이번 달에 뭐에 제일 많이 썼어|가장 많이 나간 곳|지난달 가장 많이 쓴 유형|돈 어디에 다 썼지|내가 뭐에 돈을 많이 쓰지|제일 많이 나간 항목|어디에 돈이 많이 들어갔어|주로 어디에 돈 써|많이 쓴 순서대로 알려줘|지출 순위|유형별 순위 알려줘|이번달 최다 지출 유형
 ? @big|가장 크게 쓴 한 건은 무엇인가요?
@@ -3479,7 +3517,7 @@ function body(q){let h='',on='',dv='';const me=B.IOS?'i':B.AND?'a':'',set=k=>{if
  set('');return h}
 /* 답 아래에 붙는 '내 기록' 한 줄. 세다가 잘못되면 안 붙임 */
 const note=q=>{if(!q.n||!SNO[q.n])return'';try{const t=SNO[q.n]();return t?`<p class="fqn"><i>내 기록</i>${t}</p>`:''}catch(_){return''}};
-const title=q=>ids(q.t),faq=(q,x={})=>({k:'faq',q,h:body(q)+note(q),go:q.go,les:q.les,re:q.re,...x});
+const title=q=>ids(q.t),faq=(q,x={})=>({k:'faq',q,h:body(q)+note(q),go:q.go,les:q.les,fw:q.fw,re:q.re,...x});
 /* 내 기록의 숫자로 답하기. 예시 금액이면 그렇다고 알림 */
 const live=(o,x={})=>{const r=SAY[o.k](o);return{k:'live',o,...r,h:r.h+(B.S.demo&&/\d원/.test(r.h)?'<p class="fqd">지금 들어 있는 예시 금액으로 센 답입니다.</p>':''),...x}};
 const show=q=>q.id[0]==='@'?live(slots(q.id.slice(1),q.t)):faq(q);
@@ -3559,7 +3597,7 @@ const forget=()=>{last=asked=null};
 const $=B.$,H=$('help'),qs=(s,r=document)=>r.querySelector(s),ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const T=B.TIC,IC={...T,flag:'<path d="M6 21V4M6 4.5h11.5l-2.3 3.8 2.3 3.8H6"/>',sign:'<path d="M12 21V3M12 4.8h6.3l2.2 2.3-2.2 2.3H12M12 11H5.7l-2.2 2.3 2.2 2.3H12"/>',msg:'<path d="M4 4.5h16V16h-8.5L7 20v-4H4zM8 8.5h8M8 12h5"/>',search:'<circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.9 4.9"/>',tag:'<path d="M3.5 12V4H11.5l9 9-7.5 7.5zM7.7 8.2h.01"/>',won:T.coin,in:T.bill,scale:T.bank,swap:'<path d="M4 8.5h15M15.5 5 19 8.5 15.5 12M20 15.5H5M8.5 12 5 15.5 8.5 19"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',phone2:'<path d="M3.5 18.5 8.8 6l5.3 12.5M5.4 14.2h6.8M15 18.5l2.9-7 2.9 7M16 16.2h3.8"/>',tool:'<path d="M12 4 21 19.5H3zM12 10v4.5M12 17h.01"/>',bulb:'<path d="M9 17.5h6M10 20.8h4M12 3.3a6 6 0 0 0-3.7 10.7c.8.7 1.2 1.5 1.2 2.4h5c0-.9.4-1.7 1.2-2.4A6 6 0 0 0 12 3.3z"/>'};
 const UP=ic('<path d="M12 19V5.5M6 11.5l6-6 6 6"/>'),NX=B.CHR;
-/* 답 아래 버튼으로 가는 곳: 이름 → [버튼 글, 탭, 밝혀 줄 자리, 먼저 할 일] */
+/* 답 아래 버튼으로 가는 곳: 이름 → [버튼 글, 탭, 동그라미와 화살표로 알려 줄 자리, 먼저 할 일] */
 const hit=s=>{const e=qs(s);if(e)e.click()},hm=k=>()=>{if(B.hv!==k)B.homeGo(k)},opn=s=>()=>{const e=qs(s),d=e&&e.closest('details');if(d)d.open=true},sp=()=>{hm('w')();const b=qs('#spSw [data-sm=spend]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()},unf=(b,s)=>()=>{sp();const e=qs(s);if(!e||e.hidden||!e.offsetParent)hit(b)};
 const PL={hero:['더 쓸 수 있는 돈 보기','home','#hvW .hero',hm('w')],calc:['계산 과정 보기','home','#spBudget',()=>{hm('w')();if($('bgBtn').getAttribute('aria-expanded')!=='true')hit('#bgBtn')}],one:['통장이 하나일 때와 견줘 보기','home','#oneBtn',hm('w')],nt:['알림 보기','home','#ntBtn',hm('w')],
  w:['쓴 돈 적으러 가기','home','#spForm',sp],amt:['금액 넣으러 가기','home','#spForm .amw',sp],date:['날짜 고르러 가기','home','#spDate',hm('w')],memo:['메모 칸으로 가기','home','#spMemo',sp],ps:['붙여넣기 버튼으로 가기','home','#psBtn',hm('w')],fill:['채움 적으러 가기','home','#spSw',()=>{hm('w')();hit('#spSw [data-sm=fill]')}],cats:['지출 유형 편집하러 가기','home','#catEditBtn',unf('#catEditBtn','#catEdit')],pays:['결제 방법 고치러 가기','home','#spPyBtn',sp],
@@ -3573,18 +3611,22 @@ PL.stat[1]='month';
 /* 도움말을(그 아래에 열려 있던 창도) 닫고 그 자리로 감. 안드로이드는 창 때문에 넣은 주소 칸이 빠진 다음에 옮김(index.html의 popGo와 같은 까닭) */
 function leave(v,f){const go=()=>{if(v&&location.hash!=='#'+v)location.hash='#'+v;setTimeout(f,50)},w=B.AND&&(history.state||{}).sh&&B.hv==='w';B.clr();shut();if(w)addEventListener('popstate',()=>setTimeout(go),{once:true});else go()}
 function goTo(k,x={}){const P=PL[k];if(!P)return;leave(P[1],()=>{if(P[3])P[3](x);if(P[2])setTimeout(()=>flash(P[2]),60)})}
-/* 가려던 자리를 가운데로 옮기고 테두리를 두 번 밝힘. 지금 보이지 않는 자리면 그 탭의 맨 위 */
-let flE=null,flT=0;const flOff=()=>{clearTimeout(flT);if(flE)flE.classList.remove('fqfl');flE=null};
-function flash(s){flOff();let e=qs(s);if(!e||!e.getClientRects().length)e=qs('main>section:not([hidden]) .hero')||qs('main>section:not([hidden]) h2');if(!e)return;const d=e.closest('details');if(d)d.open=true;e.scrollIntoView({block:e.offsetHeight>innerHeight*.5?'start':'center'});flE=e;e.classList.add('fqfl');flT=setTimeout(flOff,2600)}
-/* ── 따라 하기 ── 단추는 앱의 것(B.tryB)과 같은 모양. 도움말을 먼저 닫아야 해서 누른 것은 여기서 받음(data-try 대신 data-fql).
-   닫기와 시작을 한 번에 해야 안드로이드의 뒤로 가기 칸이 그대로임. 끝나거나 그만두면 보던 답으로 돌아옴 */
-const tryF=k=>{const x=k&&B.HX[k];return x&&(x.t||x.w)?B.tryB(k,B.lsN(k)).replace('data-try=','data-fql='):''};
-function lesson(k){const v=qs('#fqF').hidden?'ask':'faq',y=qs(v==='faq'?'#fqF':'#fqC').scrollTop,bk=()=>{open({v});H.querySelectorAll('[data-fql]').forEach(b=>{b.outerHTML=tryF(b.dataset.fql)});qs(v==='faq'?'#fqF':'#fqC').scrollTop=y};shut();if(!B.lesson(k,bk))bk()}
+/* 가려던 자리를 보이게 옮기고 동그라미와 화살표로 알림(앱의 자리 표시 B.mkOn: 깜빡이지 않고, 다른 곳을 누르거나 15초가 지나면 사라짐).
+   화면의 절반보다 큰 자리는 통째로 두르지 않고 그 첫머리(맨 앞의 보이는 칸)를 가리킴. 지금 보이지 않는 자리면 표시 없이 그 탭의 맨 위 */
+const head=e=>{for(let i=0;i<3&&e.offsetHeight>innerHeight*.5;i++){const c=[...e.children].find(c=>c.getClientRects().length>0&&c.offsetHeight>8);if(!c)break;e=c}return e};
+function flash(s){B.mkOff();let e=qs(s);const v=!!e&&e.getClientRects().length>0;if(!v)e=qs('main>section:not([hidden]) .hero')||qs('main>section:not([hidden]) h2');if(!e)return;const d=e.closest('details');if(d)d.open=true;e.scrollIntoView({block:e.offsetHeight>innerHeight*.5?'start':'center'});if(v)B.mkOn([head(e)],'여기입니다')}
+/* ── 순서 줄과 따라 하기 ── 앱의 묶음(B.lsB: 이름, 순서 줄, '따라 하기', '직접 하기')을 그대로 씀. 도움말을 먼저 닫아야 해서 누른 것은 여기서 받음(data-try 대신 data-fql, data-pin 대신 data-fqpin).
+   k = 연습의 키(HX)나 순서만 있는 것의 키(FW). nm = 이름 붙은 '따라 하기' 버튼 하나만(순서 줄을 이미 보여 준 답에 덧붙일 때).
+   닫기와 시작을 한 번에 해야 안드로이드의 뒤로 가기 칸이 그대로임. 연습이 끝나거나 그만두면 보던 답으로 돌아옴. '직접 하기'는 도움말을 닫고 순서를 화면 위에 띄워 둠(돌아오지 않음) */
+const tryF=(k,nm)=>{const x=k&&B.HX[k],ty=!!x&&!!(x.t||x.w),h=!k?'':nm?ty?B.tryB(k,B.lsN(k)):'':ty||!x&&B.fwOf(k)?B.lsB(k):'';
+ return h?`<div class="${nm?'fqtn':'lsc'}" data-fqls="${k}"${nm?' data-fqnm':''}>${h.replace(/data-try=/g,'data-fql=').replace(/data-pin=/g,'data-fqpin=')}</div>`:''};
+function lesson(k){const v=qs('#fqF').hidden?'ask':'faq',y=qs(v==='faq'?'#fqF':'#fqC').scrollTop,bk=()=>{open({v});H.querySelectorAll('[data-fqls]').forEach(b=>{b.outerHTML=tryF(b.dataset.fqls,'fqnm'in b.dataset)});qs(v==='faq'?'#fqF':'#fqC').scrollTop=y};shut();if(!B.lesson(k,bk))bk()}
+function pin(k){leave('',()=>B.gdPin(k))}
 /* ── 그리기 ── */
 const nmOf=q=>q.g?`'${q.t}'의 뜻`:title(q),row=(i,x='')=>{const s=i[0]==='@'&&!ID[i]?i.slice(1):0,q=s?0:ID[i];return s||q?`<button type="button" class="fqq" ${s?`data-fqt="${B.esc(s)}"`:`data-fqa="${i}"`}${x}><span>${B.esc(s||nmOf(q))}</span>${NX}</button>`:''},rows=(L,h,x,z='')=>{const o=L.map(i=>row(i,x)).join('');return o||z?`<div class="fqr">${h?`<p class="fqy">${h}</p>`:''}${o}${z}</div>`:''};
 /* 알림이 없거나 견줄 것이 없어 자리가 숨어 있으면 그리로 가는 버튼도 내지 않음 */
 const gone=k=>/^(nt|one)$/.test(k)&&(e=>!e||e.hidden)(qs(PL[k][2]));
-const acts=r=>{const P=PL[r.go],t=tryF(r.les),a=[];if(P&&!(r.go==='les'&&t)&&!gone(r.go))a.push(`<button type="button" class="ghost" data-fqg="${r.go}">${P[0]}</button>`);if(r.cat)a.push(`<button type="button" class="ghost" data-fqh="${r.cat}">'${B.esc(C.find(c=>c.id===r.cat).n)}' 질문 모두 보기</button>`);if(r.faq)a.push('<button type="button" class="ghost" data-fqv="faq">자주 묻는 질문 보기</button>');return t+(a.length?`<div class="fqg">${a.join('')}</div>`:'')};
+const acts=r=>{const P=PL[r.go],w=r.fw?r.fw.split(',').map(k=>tryF(k)).join(''):'',t=w+tryF(r.les,!!w),a=[];if(P&&!(r.go==='les'&&t)&&!gone(r.go))a.push(`<button type="button" class="ghost" data-fqg="${r.go}">${P[0]}</button>`);if(r.cat)a.push(`<button type="button" class="ghost" data-fqh="${r.cat}">'${B.esc(C.find(c=>c.id===r.cat).n)}' 질문 모두 보기</button>`);if(r.faq)a.push('<button type="button" class="ghost" data-fqv="faq">자주 묻는 질문 보기</button>');return t+(a.length?`<div class="fqg">${a.join('')}</div>`:'')};
 /* 대화 한 마디. MS에 답을 들고 있다가 누른 단추가 어느 답의 것인지 앎 */
 const MS=[];
 function bub(r){const n=MS.push(r)-1,x=r.k==='faq'?`<p class="fqt">${B.esc(r.q.g?r.q.t:title(r.q))}</p>`:'';let f='';
@@ -3645,7 +3687,7 @@ function pop(){if(H.hidden)return false;if(!qs('#fqF').hidden&&(V.c||V.s)){V.c=V
 const copy=async t=>{try{await navigator.clipboard.writeText(t);B.toast('복사했습니다. 보낼 곳에 붙여넣어 주세요')}catch(_){B.toast('복사하지 못했습니다. 글을 길게 눌러 복사해 주세요')}};
 H.innerHTML=`<div class="fqw"><div class="fqh"><h2 id="fqT" tabindex="-1">궁금한 것 물어보기</h2><button type="button" class="del" data-fqx aria-label="닫기">×</button></div><div class="seg fqsg" role="group" aria-label="보는 방법"><button type="button" data-fqv="ask" aria-pressed="true">물어보기</button><button type="button" data-fqv="faq" aria-pressed="false">자주 묻는 질문</button></div><div class="fqv" id="fqC"><div id="fqL" role="log" aria-live="polite" aria-label="묻고 답한 내용"></div></div><div class="fqv" id="fqF" hidden><div class="fnd">${ic(IC.search)}<input id="fqFq" type="text" inputmode="search" enterkeyhint="search" maxlength="40" placeholder="낱말로 찾기 (예: 카드값)" autocomplete="off" aria-label="자주 묻는 질문에서 찾기"><button type="button" class="del" data-fqcl aria-label="찾는 말 지우기" hidden>×</button></div><div id="fqG"></div></div><form class="fqi" id="fqI" novalidate><div id="fqS" class="fqsu" role="group" aria-label="이런 질문이 있습니다" hidden></div><div class="fqib"><input id="fqQ" type="text" enterkeyhint="send" maxlength="200" placeholder="궁금한 것을 적어 주세요" autocomplete="off" aria-label="궁금한 것"><button type="submit" class="fqsd" aria-label="보내기" disabled>${UP}</button></div></form></div>`;
 H.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if('fqx'in d)return shut();if(d.fqh){V.c=d.fqh;V.s='';qs('#fqFq').value='';V.o.clear();view('faq');qs('#fqF').scrollTop=0;return}if(d.fqv)return view(d.fqv);if(d.fqg){const m=b.closest('[data-fqm]'),r=m?MS[+m.dataset.fqm]:{};return goTo(d.fqg,r)}if(d.fql)return lesson(d.fql);
+ if('fqx'in d)return shut();if(d.fqh){V.c=d.fqh;V.s='';qs('#fqFq').value='';V.o.clear();view('faq');qs('#fqF').scrollTop=0;return}if(d.fqv)return view(d.fqv);if(d.fqg){const m=b.closest('[data-fqm]'),r=m?MS[+m.dataset.fqm]:{};return goTo(d.fqg,r)}if(d.fql)return lesson(d.fql);if(d.fqpin)return pin(d.fqpin);
  if(d.fqt)return ask(d.fqt);if('fqk'in d){qs('#fqQ').value='';sugOff();btn();qs('#fqQ').blur();return tap(b)}
  if(d.fqa){if(b.closest('#fqF'))return openQ(d.fqa);return tap(b)}
  if('fqn'in d){const r=MS[+b.closest('[data-fqm]').dataset.fqm];return say(b.textContent,()=>{const x=none(r.t);last=x;asked=null;return[x]})}
@@ -3661,5 +3703,5 @@ qs('#fqQ').addEventListener('focus',()=>{if(!RD&&!tm)tm=setTimeout(run,0)});
 qs('#fqI').addEventListener('submit',e=>{e.preventDefault();const i=qs('#fqQ'),t=i.value.trim();if(!t||busy)return;i.value='';btn();sugOff();i.blur();ask(t)});
 qs('#fqFq').addEventListener('input',e=>{V.s=e.target.value;qs('[data-fqcl]').hidden=!V.s;clearTimeout(sgT);sgT=setTimeout(()=>{V.o.clear();faqDraw();qs('#fqF').scrollTop=0},140)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!H.hidden)pop()});
-const sty=document.createElement('style');sty.textContent=`.fq{position:absolute;inset:0;z-index:8;display:flex;background:var(--bg)}.fq[hidden]{display:none}.fqw{flex:1;display:flex;flex-direction:column;zoom:var(--z,1);padding:calc(6px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}.fqw [hidden]{display:none!important}.fqh{display:flex;align-items:center;gap:8px;min-height:44px}.fqh h2{flex:1;margin:0;font-size:19px;line-height:1.3;outline:0;word-break:keep-all}.fqh .del{flex:none;width:44px;height:44px;margin-right:-10px;font-size:26px;color:var(--ink)}.fqsg{flex:none;margin:2px 0 8px}.fqsg button{min-height:40px;padding:6px;word-break:keep-all;line-height:1.25}.kb .fqsg,.kb .fqh{display:none}.kb .fqv{padding-top:calc(12px + env(safe-area-inset-top,0px))}.fqv{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:4px 16px 20px;scroll-padding:8px}.fqm{margin:0 0 10px;padding:12px 14px;border-radius:5px 18px 18px 18px;background:var(--s1);box-shadow:var(--ring);font-size:15.5px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}.fqm.me{width:fit-content;max-width:88%;margin:18px 0 10px auto;padding:8px 14px;border-radius:18px 5px 18px 18px;background:var(--rose);box-shadow:none;color:var(--onrose);font-weight:700;line-height:1.45}:is(.fqm,.fqan)>p{margin:0 0 7px}:is(.fqm,.fqan)>:is(p,ul,ol):last-child{margin-bottom:0}.fqm small{font-size:13px;line-height:1.5;color:var(--mut);display:block}.fqm .fqt{margin-bottom:6px;font-size:16px;font-weight:700;line-height:1.4;color:var(--teal)}.fqm.lv>p:first-child b{font-size:17px}:is(.fqo,.fqu,.fqb){margin:0 0 7px;padding:0;list-style:none}.fqo li,.fqu li,.fqb li{position:relative;margin:0 0 6px;word-break:keep-all;overflow-wrap:anywhere}.fqu li{padding-left:14px}.fqu li::before{content:"";position:absolute;left:3px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--mut)}.fqo{counter-reset:none}.fqo li{display:flex;gap:9px;align-items:baseline}.fqo li::before{content:attr(value);flex:none;width:22px;height:22px;border-radius:50%;background:var(--s2);color:var(--ink);font-size:13px;font-weight:700;line-height:22px;text-align:center}.fqo li>span{flex:1}.fqs{margin:10px 0 5px!important;font-size:14px;font-weight:700;color:var(--mut)}.fqe{padding:9px 12px;border-radius:10px;background:var(--s2);font-size:14.5px;line-height:1.55;font-weight:600}.fqn{padding:9px 12px;border-radius:10px;background:var(--s2);font-size:14.5px;line-height:1.55}.fqn i{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--teal)}.fqd{font-size:13px;color:var(--gold)}.fql{margin:0 0 8px;padding:0;list-style:none}.fql li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}.fql li:last-child{border-bottom:0}.fql span:first-child{flex:1}.fql small{display:inline;font-size:12.5px}.fql .num{flex:none;font-weight:700;white-space:nowrap}.fqg{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.fqg :is(.go,.ghost){flex:1 1 auto;width:auto;margin:0;padding:6px 12px;line-height:1.3;word-break:keep-all}.fqg .ghost{color:var(--ink)}.fqr{margin:12px -14px -12px;overflow:hidden;border-radius:0 0 18px 18px}.fqan .fqr{margin:12px 0 0;border:1px solid var(--line);border-radius:12px}.fqan .fqr .fqy{padding-top:8px}.fqan .fqq{padding:9px 12px}.fqy{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--mut);word-break:keep-all}.fqr .fqy{margin:0;padding:0 14px 6px;font-weight:700}.fqq{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:9px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;line-height:1.4;text-align:left;word-break:keep-all;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none}.fqq span{flex:1}.fqq svg{flex:none;width:12px;height:12px;color:var(--mut)}.fqq.no{color:var(--mut);font-weight:500}.fqq:focus-visible{outline-offset:-2px}.fqdt{display:flex;gap:6px;width:fit-content;padding:16px}.fqdt i{width:8px;height:8px;border-radius:50%;background:var(--mut);animation:fqdt 1s infinite alternate}.fqdt i:nth-child(2){animation-delay:.25s}.fqdt i:nth-child(3){animation-delay:.5s}@keyframes fqdt{from{opacity:.25}to{opacity:1}}.fqi{flex:none;margin:0 -16px;padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}.kb .fqi{padding-bottom:8px}.fqsu{margin:-8px -16px 8px}.fqsu .fqq{min-height:42px;padding:8px 16px}.fqsu .fqq:first-child{border-top:0}.fqib{display:flex;align-items:center;gap:6px;height:48px;padding:0 4px 0 16px;border:1px solid var(--line);border-radius:24px;background:var(--s2)}.fqib:focus-within{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}.fqib input{flex:1;height:100%;margin:0;padding:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px}.fqsd{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--rose);color:var(--onrose)}.fqsd svg{width:21px;height:21px}.fqsd:disabled{background:none;color:var(--mut)}.fqc{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:9px;padding:1px}.fqc button{display:flex;align-items:center;gap:9px;min-height:62px;padding:8px 10px;border:0;border-radius:16px;background:var(--s1);box-shadow:var(--ring);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;line-height:1.3;text-align:left;word-break:keep-all}.fqc span{flex:1}.fqc small{display:block;margin-top:1px;font-size:12.5px;font-weight:500;color:var(--mut)}:is(.fqc,.fqch) i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--s2);color:var(--rose);font-style:normal}:is(.fqc,.fqch) svg{width:20px;height:20px}.fqbk{min-height:40px;margin:-4px 0 0;padding:0}.fqch{display:flex;align-items:center;gap:10px;margin:2px 0 6px;color:var(--ink);font-size:18px;line-height:1.3}.fqli{overflow:hidden;border-radius:18px;background:var(--s1);box-shadow:var(--ring);margin:1px}.fqx:first-child>.fqq{border-top:0}.fqx>.fqq{min-height:50px;font-size:15px}.fqx>.fqq small{display:block;font-size:12px;font-weight:600;color:var(--teal)}.fqx>.fqq svg{transition:rotate .2s}.fqx>.fqq[aria-expanded=true]{color:var(--rose)}.fqx>.fqq[aria-expanded=true] svg{rotate:90deg}.fqan{padding:0 14px 14px;font-size:15.5px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}.fqz{margin-top:22px;padding:14px 16px;border-radius:18px;background:var(--s1);box-shadow:var(--ring);font-size:14.5px;line-height:1.5}.fqz h3{margin:0 0 8px;color:var(--ink)}.toast.fqup{z-index:9}.fqfl{animation:fqfl .65s 4 alternate;border-radius:12px}@keyframes fqfl{from{box-shadow:0 0 0 0 transparent}to{box-shadow:0 0 0 3px var(--gold),0 0 16px 4px var(--gold)}}@media(prefers-reduced-motion:reduce){.fqdt i{animation:none}.fqfl{animation:none;box-shadow:0 0 0 3px var(--gold)}}#fqF .fnd .del{width:40px;height:40px}`;document.head.append(sty);
-return{open,pop,_:{answer,find,lively,asks,rank,ready,body,note,title,hits,goTo,lesson,PL,KX,SAY,SNO,C,Q,ID,START,TALK,isUp:()=>RD,forget,NEAR,WIDE,SK}}};
+const sty=document.createElement('style');sty.textContent=`.fq{position:absolute;inset:0;z-index:8;display:flex;background:var(--bg)}.fq[hidden]{display:none}.fqw{flex:1;display:flex;flex-direction:column;zoom:var(--z,1);padding:calc(6px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}.fqw [hidden]{display:none!important}.fqh{display:flex;align-items:center;gap:8px;min-height:44px}.fqh h2{flex:1;margin:0;font-size:19px;line-height:1.3;outline:0;word-break:keep-all}.fqh .del{flex:none;width:44px;height:44px;margin-right:-10px;font-size:26px;color:var(--ink)}.fqsg{flex:none;margin:2px 0 8px}.fqsg button{min-height:40px;padding:6px;word-break:keep-all;line-height:1.25}.kb .fqsg,.kb .fqh{display:none}.kb .fqv{padding-top:calc(12px + env(safe-area-inset-top,0px))}.fqv{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:4px 16px 20px;scroll-padding:8px}.fqm{margin:0 0 10px;padding:12px 14px;border-radius:5px 18px 18px 18px;background:var(--s1);box-shadow:var(--ring);font-size:15.5px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}.fqm.me{width:fit-content;max-width:88%;margin:18px 0 10px auto;padding:8px 14px;border-radius:18px 5px 18px 18px;background:var(--rose);box-shadow:none;color:var(--onrose);font-weight:700;line-height:1.45}:is(.fqm,.fqan)>p{margin:0 0 7px}:is(.fqm,.fqan)>:is(p,ul,ol):last-child{margin-bottom:0}.fqm small{font-size:13px;line-height:1.5;color:var(--mut);display:block}.fqm .fqt{margin-bottom:6px;font-size:16px;font-weight:700;line-height:1.4;color:var(--teal)}.fqm.lv>p:first-child b{font-size:17px}:is(.fqo,.fqu,.fqb){margin:0 0 7px;padding:0;list-style:none}.fqo li,.fqu li,.fqb li{position:relative;margin:0 0 6px;word-break:keep-all;overflow-wrap:anywhere}.fqu li{padding-left:14px}.fqu li::before{content:"";position:absolute;left:3px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--mut)}.fqo{counter-reset:none}.fqo li{display:flex;gap:9px;align-items:baseline}.fqo li::before{content:attr(value);flex:none;width:22px;height:22px;border-radius:50%;background:var(--s2);color:var(--ink);font-size:13px;font-weight:700;line-height:22px;text-align:center}.fqo li>span{flex:1}.fqs{margin:10px 0 5px!important;font-size:14px;font-weight:700;color:var(--mut)}.fqe{padding:9px 12px;border-radius:10px;background:var(--s2);font-size:14.5px;line-height:1.55;font-weight:600}.fqn{padding:9px 12px;border-radius:10px;background:var(--s2);font-size:14.5px;line-height:1.55}.fqn i{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--teal)}.fqd{font-size:13px;color:var(--gold)}.fql{margin:0 0 8px;padding:0;list-style:none}.fql li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}.fql li:last-child{border-bottom:0}.fql span:first-child{flex:1}.fql small{display:inline;font-size:12.5px}.fql .num{flex:none;font-weight:700;white-space:nowrap}.fqg{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}.fqg :is(.go,.ghost){flex:1 1 auto;width:auto;margin:0;padding:6px 12px;line-height:1.3;word-break:keep-all}.fqg .ghost{color:var(--ink)}.fqr{margin:12px -14px -12px;overflow:hidden;border-radius:0 0 18px 18px}.fqan .fqr{margin:12px 0 0;border:1px solid var(--line);border-radius:12px}.fqan .fqr .fqy{padding-top:8px}.fqan .fqq{padding:9px 12px}.fqy{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--mut);word-break:keep-all}.fqr .fqy{margin:0;padding:0 14px 6px;font-weight:700}.fqq{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:9px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;line-height:1.4;text-align:left;word-break:keep-all;overflow-wrap:anywhere;user-select:none;-webkit-user-select:none}.fqq span{flex:1}.fqq svg{flex:none;width:12px;height:12px;color:var(--mut)}.fqq.no{color:var(--mut);font-weight:500}.fqq:focus-visible{outline-offset:-2px}.fqdt{display:flex;gap:6px;width:fit-content;padding:16px}.fqdt i{width:8px;height:8px;border-radius:50%;background:var(--mut);animation:fqdt 1s infinite alternate}.fqdt i:nth-child(2){animation-delay:.25s}.fqdt i:nth-child(3){animation-delay:.5s}@keyframes fqdt{from{opacity:.25}to{opacity:1}}.fqi{flex:none;margin:0 -16px;padding:8px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}.kb .fqi{padding-bottom:8px}.fqsu{margin:-8px -16px 8px}.fqsu .fqq{min-height:42px;padding:8px 16px}.fqsu .fqq:first-child{border-top:0}.fqib{display:flex;align-items:center;gap:6px;height:48px;padding:0 4px 0 16px;border:1px solid var(--line);border-radius:24px;background:var(--s2)}.fqib:focus-within{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}.fqib input{flex:1;height:100%;margin:0;padding:0;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px}.fqsd{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--rose);color:var(--onrose)}.fqsd svg{width:21px;height:21px}.fqsd:disabled{background:none;color:var(--mut)}.fqc{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:9px;padding:1px}.fqc button{display:flex;align-items:center;gap:9px;min-height:62px;padding:8px 10px;border:0;border-radius:16px;background:var(--s1);box-shadow:var(--ring);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;line-height:1.3;text-align:left;word-break:keep-all}.fqc span{flex:1}.fqc small{display:block;margin-top:1px;font-size:12.5px;font-weight:500;color:var(--mut)}:is(.fqc,.fqch) i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--s2);color:var(--rose);font-style:normal}:is(.fqc,.fqch) svg{width:20px;height:20px}.fqbk{min-height:40px;margin:-4px 0 0;padding:0}.fqch{display:flex;align-items:center;gap:10px;margin:2px 0 6px;color:var(--ink);font-size:18px;line-height:1.3}.fqli{overflow:hidden;border-radius:18px;background:var(--s1);box-shadow:var(--ring);margin:1px}.fqx:first-child>.fqq{border-top:0}.fqx>.fqq{min-height:50px;font-size:15px}.fqx>.fqq small{display:block;font-size:12px;font-weight:600;color:var(--teal)}.fqx>.fqq svg{transition:rotate .2s}.fqx>.fqq[aria-expanded=true]{color:var(--rose)}.fqx>.fqq[aria-expanded=true] svg{rotate:90deg}.fqan{padding:0 14px 14px;font-size:15.5px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}.fqz{margin-top:22px;padding:14px 16px;border-radius:18px;background:var(--s1);box-shadow:var(--ring);font-size:14.5px;line-height:1.5}.fqz h3{margin:0 0 8px;color:var(--ink)}.toast.fqup{z-index:9}:is(.fqm,.fqan) :is(.lsc,.fqtn){margin-top:11px}:is(.fqm,.fqan) .lsc+:is(.lsc,.fqtn){margin-top:8px}:is(.fqm,.fqan) .lsc{user-select:none;-webkit-user-select:none}:is(.fqm,.fqan) .lsc p.fwn{margin:0 0 7px}:is(.fqm,.fqan) ol.fw{margin:0;padding:0}:is(.fqm,.fqan) .fw li{margin:0}.fqm .fwc small{display:inline-block;font-size:1em;line-height:inherit}@media(prefers-reduced-motion:reduce){.fqdt i{animation:none}}#fqF .fnd .del{width:40px;height:40px}`;document.head.append(sty);
+return{open,pop,_:{answer,find,lively,asks,rank,ready,body,note,title,hits,goTo,lesson,pin,tryF,PL,KX,SAY,SNO,C,Q,ID,START,TALK,isUp:()=>RD,forget,NEAR,WIDE,SK}}};
