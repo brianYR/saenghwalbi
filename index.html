@@ -290,7 +290,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 /* 고정지출 목록: 줄을 길게 눌러 끌기. 잡은 줄은 다섯 칸이 한 덩어리로 보이게 */
 #fixList .fx5{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#v-fixed .fx5>.drag{background:none;opacity:1;position:relative;z-index:3;border-top-color:transparent;will-change:transform}#v-fixed .fx5>.drag.fd{z-index:2}/* 바탕과 그림자는 첫 칸이 줄 전체 폭(--rw)으로 한 번만 그려 칸 사이에 금이 보이지 않게 */.fx5>.drag.fd::before{content:'';position:absolute;z-index:-1;left:0;top:0;bottom:0;width:var(--rw);background:var(--s2);border-radius:12px;box-shadow:0 8px 24px var(--shade)}
 /* 고정지출 목록: 한 줄에 최대한 크게 */
-#fixList .fxc{padding:12px 6px;margin:0 -10px}#v-fixed .fxg.fx5>.fn.ftr{font-weight:600}#v-fixed .fxg.fx5>.ft,#v-fixed .fxg.fx5>.fp{font-size:calc(var(--fx)*.9);letter-spacing:-.03em;padding-right:6px}#v-fixed .fxg.fx5>.fn{letter-spacing:-.03em}#v-fixed .fxg.fx5>.fn:is(:has(.fnt+.fnt),:has(.fsrc)){flex-direction:column;align-items:flex-start;justify-content:center}.fx5 .fnt{max-width:100%}.fxg.ms .fnt{max-width:none}#v-fixed .fxg.fx5>.fd{font-size:calc(var(--fx)*.92);letter-spacing:-.03em;padding-left:2px;padding-right:5px}#v-fixed .fxg.fx5>.fa{padding-right:2px;letter-spacing:-.02em}#v-fixed .fxg.fx5>.h{font-size:12px;letter-spacing:-.03em}
+#fixList .fxc{padding:12px 6px;margin:0 -10px}#v-fixed .fxg.fx5>.fn.ftr{font-weight:600}#v-fixed .fxg.fx5>.ft,#v-fixed .fxg.fx5>.fp{font-size:calc(var(--fx)*.9);letter-spacing:-.03em;padding-right:6px}#v-fixed .fxg.fx5>.fn{letter-spacing:-.03em}#v-fixed .fxg.fx5>.fn:is(:has(.fnt+.fnt),:has(.fsrc)){flex-direction:column;align-items:flex-start;justify-content:center}#v-fixed .fxg.fx5>.fp:has(.fac){flex-direction:column;align-items:flex-end;justify-content:center}.fx5 .fac{font-size:.86em;line-height:1.25;opacity:.85}.fx5 .fnt{max-width:100%}.fxg.ms .fnt{max-width:none}#v-fixed .fxg.fx5>.fd{font-size:calc(var(--fx)*.92);letter-spacing:-.03em;padding-left:2px;padding-right:5px}#v-fixed .fxg.fx5>.fa{padding-right:2px;letter-spacing:-.02em}#v-fixed .fxg.fx5>.h{font-size:12px;letter-spacing:-.03em}
 /* 고정지출 고르기 표: 지출 탭의 지출 유형(가운데 굵은 선·글자 가운데)·결제 방법 표와 같은 모양 */
 .chips.pgrid.pty button{text-align:center;padding-left:6px}.chips.pgrid.pty .pcol+.pcol{border-left:3px solid var(--mid)}
 .chips.pgrid.pmv{grid-template-columns:repeat(3,1fr)}.chips.pgrid.pmv button{text-align:center;padding:6px 2px!important;margin:0;border-bottom:0}.chips.pgrid.pmv button+button{border-left:1px solid var(--line)}.pmv small{display:block;font-size:12px;letter-spacing:-.05em;font-weight:500}
@@ -855,7 +855,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
       <li>옮기는 날이 되면 지출 탭 맨 위에 '옮길 돈' 알림이 나옵니다. '옮겼음'은 알림을 지우는 표시라 금액 계산은 바뀌지 않습니다. 자동이체라 필요 없으면 고정지출 탭의 옮기는 날 표 아래에서 '알림 끄기'를 누릅니다.</li>
       <li><b>매달 할인받아 사는 상품권</b>: '내 계좌로 옮기는 돈'으로 넣고, 금액에는 낸 돈을, '할인·덤'에는 더 들어온 돈을 적습니다.</li>
       <li><b>급여 계좌가 아닌 계좌에서 나가는 돈</b>: 준비금 계좌에 모았다가 매달 상품권을 사는 것처럼 다른 계좌에서 옮기면, '돈의 종류' 밑의 '보내는 계좌'에서 그 계좌를 고릅니다.</li>
-      <li><b>고정지출 목록</b>: 맨 위의 총 금액은 내 계좌로 옮기는 돈을 뺀 고정지출의 합계입니다. 아직 나가지 않은 돈은 파란 줄로 나옵니다. 같은 날짜의 항목끼리는 길게 누른 뒤 끌면 순서가 바뀝니다.</li></ul></details>
+      <li><b>고정지출 목록</b>: 맨 위의 총 금액은 내 계좌로 옮기는 돈을 뺀 고정지출의 합계입니다. 아직 나가지 않은 돈은 파란 줄로 나옵니다. 결제 방법 밑의 작은 글씨는 그 돈이 나가는 계좌입니다. 같은 날짜의 항목끼리는 길게 누른 뒤 끌면 순서가 바뀝니다.</li></ul></details>
       <h4>3. 채움<small>지출 탭 → 얼마 쓰셨어요? 옆의 채움</small></h4>
       <div class="gf" role="group" aria-label="보낸 계좌에서 5만 원이 빠지고 받은 계좌에 5만 원이 더해지는 그림"><div class="gr eq"><span class="gb cS">보낸 계좌<small>− 5만 원</small></span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cC">받은 계좌<small>+ 5만 원</small></span></div><p class="gt c">내 돈 합계는 그대로라 쓴 돈으로 세지 않습니다</p></div>
       <details class="gm"><summary>자세한 설명과 따라 하기</summary><div data-g="fill bn"></div><ul><li>월 중간에 내 계좌에서 내 다른 계좌로 한 번 옮긴 돈입니다. 쓴 돈으로 세지 않고, 보낸 계좌에서 빼서 받은 계좌에 더합니다.</li>
@@ -1265,6 +1265,8 @@ const inOcc=(p=CP(),bal=0)=>memo('i'+bal+p.t,()=>{const L=[],X=[],at=srcAt(p,bal
 /* 보내는 계좌 (12.20-237, 사용자 요청 12-25): 고정지출의 '내 계좌로 옮기는 돈'은 급여 계좌에서 나가는 것이 기본. x.fr에 다른 계좌를 적으면 그 계좌에서 나감(준비금 계좌에서 상품권을 매달 사는 것처럼).
    frOf는 쓸 수 있는 x.fr만 돌려줌(지워졌거나 급여·연간목돈계좌이거나 받는 계좌와 같으면 '' = 급여 계좌에서). 계산에서는 그날 저절로 적힌 채움으로 봄(frL을 fillsBy와 balRun에 넣음).
    isMv = 급여 계좌에서 옮기는 돈만, frIn = 다른 계좌에서 계좌 id로 이번 기간에 들어오는 돈, isRes = 다른 계좌로 보내려고 모아 두는 계좌(그 계좌의 결제 방법으로 쓴 적이 없음). 결제 방법이 이어져 있어도 충전해 쓰는 계좌로 보지 않음 */
+/* 고정지출 한 항목의 돈이 나가는 계좌 이름: 계산(frL·isMv)이 빼는 계좌와 같게 */
+const facN=x=>isTr(x)?frOf(x)?envName(x.fr):salN():envName(envOf(x));
 const frOk=e=>!!e&&!isSalE(e)&&e.k!=='annual',frOf=x=>x.fr&&isTr(x)&&x.fr!==envOf(x)&&frOk(envById(x.fr))&&frOk(envById(envOf(x)))?x.fr:'',isMv=x=>isTr(x)&&!frOf(x),
  frL=(p=CP(),bal=0)=>memo('fr'+bal+p.t,()=>fxOcc(p,bal).filter(x=>x.a&&frOf(x)).map(x=>({id:'f:'+x.id,fx:x.id,y:+x.dt.slice(0,4),m:+x.dt.slice(5,7),d:+x.dt.slice(8),dt:x.dt,g:x.g,w:x.w,a:x.a,...(bnV(x)?{bn:x.bn}:{}),from:x.fr,to:envOf(x),t:x.n}))),
  frIn=id=>frL().filter(x=>x.to===id).reduce((s,x)=>s+x.a+bnL(x),0),isRes=id=>S.fixed.some(x=>frOf(x)===id)&&!spends.some(x=>x.pm&&pmEnv(x.pm)===id);
@@ -1808,7 +1810,8 @@ function fixedView(){effDays();fxForm();crView();
  /* 매일·매주 항목은 날짜 칸에 요일, 이름 옆에 몇 번(일부만 나갔으면 '23/31번'), 금액은 이번 구간 합계 */
  /* 내 계좌로 옮기는 돈(초록)은 이름의 '이체 30만원'을 아랫줄로 내려 두 줄로(사용자 지정, 12.20-215). 나머지는 모두 한 줄 */
  const nm2=x=>{const m=isTr(x)&&/^(.*\S\s|.*계좌로?)\s*((?:자동\s?)?(?:이체|송금|충전|입금|저축|적립|채우|채움|모으|모아|옮기|옮김|보내)(?:\s.*|[^\s계통].*)?)$/.exec(x.n.trim());return m?[m[1].trim(),m[2]]:[x.n]};
- const fr=(x,dt)=>{const c=dt?' off':(x.w?x.u===x.k:fxOn(x))?' dn':' pl',a=`data-fe="${x.id}" data-fk="${dt?'o'+dt:'k'+fxK(x)}"`,s=x.w?dt?wS(x):(x.u&&x.u<x.k?x.u+'/':'')+x.k+'번':x.ev>1?evN(x.ev):'';return`<span class="fd${c}" ${a}>${dt?dt<'a'?md1(dt):dt:x.w?wS(x):xd(x)+'일'}</span><span class="fn${c}${isTr(x)?' ftr':''}" ${a}>${nm2(x).map((n,i,L)=>`<span class="fnt">${esc(n)}${s&&i===L.length-1?` <small>${s}</small>`:''}</span>`).join('')}${frOf(x)?`<span class="fsrc">${esc(envName(x.fr))}에서</span>`:''}${bnV(x)?`<span class="fnt"><small>할인·덤 ${x.bn.toLocaleString('ko-KR')}</small></span>`:''}</span><span class="ft${c}" ${a}><span class="fnt">${esc(x.t||'')}</span></span><span class="fp${c}" ${a}><span class="fnt">${esc(x.pm||(x.pm===''&&!isTr(x)?'고르지 않음':'이체'))}</span></span><span class="fa num${c}" ${a}><span class="fnt">${x.a.toLocaleString('ko-KR')}</span></span>`};
+ /* 결제 방법 밑에는 그 돈이 나가는 계좌를 작은 글씨로(사용자 지정, 12.20-246): 쓰는 돈은 돈이 빠져나가는 계좌, 옮기는 돈은 보내는 계좌(고르지 않았으면 급여 계좌) */
+ const fr=(x,dt)=>{const c=dt?' off':(x.w?x.u===x.k:fxOn(x))?' dn':' pl',a=`data-fe="${x.id}" data-fk="${dt?'o'+dt:'k'+fxK(x)}"`,s=x.w?dt?wS(x):(x.u&&x.u<x.k?x.u+'/':'')+x.k+'번':x.ev>1?evN(x.ev):'';return`<span class="fd${c}" ${a}>${dt?dt<'a'?md1(dt):dt:x.w?wS(x):xd(x)+'일'}</span><span class="fn${c}${isTr(x)?' ftr':''}" ${a}>${nm2(x).map((n,i,L)=>`<span class="fnt">${esc(n)}${s&&i===L.length-1?` <small>${s}</small>`:''}</span>`).join('')}${bnV(x)?`<span class="fnt"><small>할인·덤 ${x.bn.toLocaleString('ko-KR')}</small></span>`:''}</span><span class="ft${c}" ${a}><span class="fnt">${esc(x.t||'')}</span></span><span class="fp${c}" ${a}><span class="fnt">${esc(x.pm||(x.pm===''&&!isTr(x)?'고르지 않음':'이체'))}</span>${(n=>n?`<span class="fnt fac">${esc(n)}에서 나감</span>`:'')(facN(x))}</span><span class="fa num${c}" ${a}><span class="fnt">${x.a.toLocaleString('ko-KR')}</span></span>`};
  /* 옮기는 날 (자동): 급여계좌에서 각 계좌로 언제 얼마 옮기는지. 직접 넣은 옮긴 돈 항목이 있는 계좌는 그 항목대로(1일에 쓰는 계좌는 전날까지로 당김) */
  /* 매일·매주 옮기는 돈은 항목마다 한 줄(c 번)로 묶어 맨 앞에 */
  {const P0=CP(),g0=(segNow()-P0.t)*31,V0=planP(P0).ev.filter(e=>e.k==='out'&&e.tr&&e.g>=g0&&e.g<g0+31).sort((p,q)=>p.g-q.g),V=[...V0.filter(e=>e.w).reduce((G,e)=>{const o=G.get(e.fid);if(o){o.a+=e.a;o.c++}else G.set(e.fid,{...e,c:1});return G},new Map()).values(),...V0.filter(e=>!e.w)],on=e=>!e.w&&mvOn({k:e.tid+'@'+e.dt}),dd=e=>+e.dt.slice(8),AE=kindEnv('allow'),P=V.filter(e=>e.d0&&e.at!==e.d0),W=P.filter(e=>e.lack);
@@ -1820,7 +1823,7 @@ function fixedView(){effDays();fxForm();crView();
  /* 이번 달 나간 돈과 나갈 돈(내 계좌로 옮기는 돈은 뺌). 통계 탭 지출 내역의 고정과 같은 숫자 */
  const nt=sm(NT),nd=NT.reduce((s,x)=>s+(x.w?x.ua:fxOn(x)?x.a:0),0),mvs=mvTotal(),fm=nt>0?`<div class="fxm"><div class="fxs"><span>${sgN} 총 금액</span><b class="num">${nt.toLocaleString('ko-KR')}</b>${mvs?`<small>초록 글씨의 옮기는 돈 ${mvs.toLocaleString('ko-KR')}은 뺐습니다</small>`:''}</div><div class="fxn"><span>나간 돈<b class="num">${nd.toLocaleString('ko-KR')}</b></span><span>나갈 돈<b class="num">${(nt-nd).toLocaleString('ko-KR')}</b></span></div><div class="bar" role="img" aria-label="고정지출 ${won(nt)} 중 ${pct(nd/nt)} 나감"><i style="width:${nd/nt*100}%"></i></div></div>`:'';
  $('fixList').innerHTML=!F.length&&!OF.length?'<div class="list"><div class="li">등록된 고정지출이 없습니다</div></div>':`<div class="card fxc">${fm}<div class="fxg fx5"><span class="h">날짜</span><span class="h">항목</span><span class="h">지출 유형</span><span class="h">결제 방법</span><span class="h">금액</span>${F.map(x=>fr(x)).join('')}${OF.map(o=>fr(o.x,o.dt)).join('')}</div></div>`+
-  `<p class="note" style="margin:6px 0 0">줄을 누르면 고칠 수 있습니다.${[F.map(fxK),OF.map(o=>o.dt)].some(L=>new Set(L).size<L.length)?' 같은 날짜끼리는 길게 누른 뒤 끌면 순서가 바뀝니다.':''} 파란 줄은 아직 나가지 않은 돈, 초록 글씨는 내 계좌로 옮기는 돈입니다.${F.some(x=>x.w)?` 매일·매주 항목은 ${sgN}에 나가는 돈을 한 줄로 더했습니다.${(o=>o?` '${o.u}/${o.k}번'은 ${o.k}번 중 ${o.u}번 나갔다는 뜻입니다.`:'')(F.find(x=>x.w&&x.u&&x.u<x.k))}`:''}${OF.length?` 맨 아래 흐린 줄은 ${sgN}에 없는 항목이고, 날짜는 다음에 나가는 날입니다.`:''}</p>`;fitFx('fixList')
+  `<p class="note" style="margin:6px 0 0">줄을 누르면 고칠 수 있습니다.${[F.map(fxK),OF.map(o=>o.dt)].some(L=>new Set(L).size<L.length)?' 같은 날짜끼리는 길게 누른 뒤 끌면 순서가 바뀝니다.':''} 파란 줄은 아직 나가지 않은 돈, 초록 글씨는 내 계좌로 옮기는 돈입니다. 결제 방법 밑의 작은 글씨는 그 돈이 나가는 계좌입니다.${F.some(x=>x.w)?` 매일·매주 항목은 ${sgN}에 나가는 돈을 한 줄로 더했습니다.${(o=>o?` '${o.u}/${o.k}번'은 ${o.k}번 중 ${o.u}번 나갔다는 뜻입니다.`:'')(F.find(x=>x.w&&x.u&&x.u<x.k))}`:''}${OF.length?` 맨 아래 흐린 줄은 ${sgN}에 없는 항목이고, 날짜는 다음에 나가는 날입니다.`:''}</p>`;fitFx('fixList')
 }
 
 /* 연간 계획은 해마다 같은 달력(1~12월 항목)을 되풀이: 다음 달부터 12개월을 굴려서 봄.
@@ -2235,7 +2238,7 @@ function fitFix(g){g.style.gridTemplateColumns='';g.style.setProperty('--fx','14
  /* 긴 글자도 거의 같은 크기(.93배까지)로 두고 20px까지 키움. 이름이 아주 길어 그러면 작아지는 목록은 긴 글자만 더 줄여 16px까지 */
  const f=Math.floor(Math.max(top(8,20,f=>fits(f,.93)),top(8,16,f=>fits(f,min)))*20)/20,r=top(min,1,r=>fits(f,r)),w=wid(f,r);
  g.style.setProperty('--fx',f+'px');g.style.gridTemplateColumns=w.map((x,i)=>i===1?'minmax(0,1fr)':x.toFixed(2)+'px').join(' ');w[1]=W-w[0]-w[2]-w[3]-w[4];
- col.forEach((L,i)=>L.forEach(([t,m])=>{const q=(w[i]-pad[i])/(m*f*1.01);if(t&&q<1)t.forEach(t=>t.style.fontSize=(Math.floor(q*100)/100)+'em')}));g.classList.remove('ms')}
+ col.forEach((L,i)=>L.forEach(([t,m])=>{const q=(w[i]-pad[i])/(m*f*1.01);if(t&&q<1)t.forEach(t=>t.style.fontSize=(Math.floor(q*100)/100*(t.classList.contains('fac')?.86:1)).toFixed(3)+'em')}));g.classList.remove('ms')}
 /* 옮기는 날 표 아래 안내와 '알림 끄기'는 늘 한 줄: 넘치면 안내 글자만 13px에서 7.2px까지 줄이고, 그래도 넘치면 안내만 두 줄(사용자 지정, 12.20-217) */
 function fitMvn(){const p=document.querySelector('#mvAuto .mvn');if(!p||!p.clientWidth)return;const t=p.firstElementChild,w=p.clientWidth-t.nextElementSibling.offsetWidth-7;
  p.classList.remove('w');t.style.fontSize='';const f=Math.floor(130*w/t.scrollWidth)/10;if(f<13)t.style.fontSize=Math.max(7.2,f)+'px';p.classList.toggle('w',f<7.2)}
@@ -3918,7 +3921,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-245';
+const VER='12.20-246';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4374,7 +4377,7 @@ Object.assign(HX,{
  mvd:{h:'옮기는 날',g:'fixed',n:'옮기는 날 보기',s:'어느 계좌로 언제 얼마',i:'swap',m:()=>!!qs('#mvAuto .card')&&!S.mvOff,
   t:()=>[look('fixed','#mvAuto .card','이 날짜에 이 금액을 옮기면 됩니다','나갈 돈에 맞춰 앱이 계산했습니다.',{max:270}),tap('fixed','#mvTog',`자동이체로 옮기고 있으면 ${qE('알림 끄기',eul)} 누릅니다`,'눌러 보세요.',{til:()=>!!S.mvOff}),look('fixed','#mvAuto .mvn','옮길 돈 알림이 꺼졌습니다',"다시 켜려면 <b>'알림 켜기'</b>를 누르면 됩니다.")]},
  fxl:{h:'고정지출 목록',g:'fixed',n:'고정지출 고치기',s:'금액이나 날짜가 바뀌었을 때',i:'pen',
-  d:`<p>넣어 둔 고정지출을 날짜 순서로 보여 드립니다. 줄을 누르면 고칠 수 있습니다.</p><ul><li><b>순서 바꾸기</b>: 같은 날짜의 항목끼리는 길게 누른 뒤 위아래로 끌면 순서가 바뀝니다.</li><li><b>총 금액</b>: 목록의 고정지출을 모두 더한 돈입니다. 나간 돈과 나갈 돈을 더한 값과 같고, 내 계좌로 옮기는 돈은 뺍니다.</li><li><b>파란 줄</b>: 아직 나가지 않은 돈입니다.</li><li><b>초록 글씨</b>: 내 계좌로 옮기는 돈이라 쓴 돈으로 세지 않습니다.</li><li>고친 금액은 이번 달부터 바뀌고, 지난 달은 그대로입니다.</li></ul>`,y:['fxo'],
+  d:`<p>넣어 둔 고정지출을 날짜 순서로 보여 드립니다. 줄을 누르면 고칠 수 있습니다.</p><ul><li><b>순서 바꾸기</b>: 같은 날짜의 항목끼리는 길게 누른 뒤 위아래로 끌면 순서가 바뀝니다.</li><li><b>총 금액</b>: 목록의 고정지출을 모두 더한 돈입니다. 나간 돈과 나갈 돈을 더한 값과 같고, 내 계좌로 옮기는 돈은 뺍니다.</li><li><b>파란 줄</b>: 아직 나가지 않은 돈입니다.</li><li><b>초록 글씨</b>: 내 계좌로 옮기는 돈이라 쓴 돈으로 세지 않습니다.</li><li><b>결제 방법 밑의 작은 글씨</b>: 그 돈이 나가는 계좌입니다. 쓰는 돈은 '돈이 빠져나가는 계좌', 옮기는 돈은 '보내는 계좌'이고, 보내는 계좌를 고르지 않았으면 급여 계좌입니다.</li><li>고친 금액은 이번 달부터 바뀌고, 지난 달은 그대로입니다.</li></ul>`,y:['fxo'],
   t:()=>{const x=fixed().find(x=>!x.w&&!isTr(x))||S.fixed[0],q=`#fixList [data-fe="${CSS.escape(x.id)}"]`;return[tap('fixed',q,'고칠 줄을 눌러 보세요','파란 줄은 아직 나가지 않은 돈입니다.',{el2:()=>qa(q,-1),al:q,til:()=>!$('fxSheet').hidden}),look(undefined,()=>$('fsAmt').closest('.unit'),'금액을 새로 적으면 됩니다','지금은 제가 적어 보겠습니다. 이름, 날짜, 계좌도 여기서 고칩니다.',{pre:()=>typeIn('fsAmt',String(x.a+3000))}),
    tap(undefined,'#fsForm [type=submit]',"<b>'저장'</b>을 눌러 보세요",'이번 달부터 바뀌고, 지난 달은 그대로입니다.',{til:()=>$('fxSheet').hidden}),look('fixed',q,'목록의 금액이 바뀌었습니다','쓸 돈도 저절로 다시 계산합니다. 같은 날짜 항목은 길게 누른 뒤 끌면 순서를 바꿀 수 있습니다.',{el2:()=>qa(q,-1)})]}},
  fxo:{h:'고정지출 순서',g:'fixed',n:'고정지출 순서 바꾸기',s:'같은 날짜끼리 길게 눌러 끌기',i:'list',m:()=>!!fxTw().length,
@@ -4408,7 +4411,7 @@ Object.assign(HX,{
    tap('fixed','#fxFr+.chips','돈이 나가는 계좌를 누릅니다',`<b>'${esc(s.n)}'</b>를 눌러 보세요. 처음에는 급여 계좌가 골라져 있습니다.`,{ok:`[data-i="${S.envs.filter(e=>isSalE(e)||frOk(e)&&e.id!=='chg').indexOf(s)}"]`,til:()=>$('fxFr').value===s.id}),
    look('fixed','#fxFrBtn','고를 계좌가 없으면 여기서 만듭니다','계좌를 더하거나 이름을 고칠 수 있습니다. 지금은 보기만 합니다.'),
    tap('fixed','#fxGo',"<b>'고정지출 항목으로 등록'</b>을 눌러 보세요",'매달 그날 저절로 옮긴 것으로 셉니다.',{til:()=>(S.fixed[S.fixed.length-1]||{}).fr===s.id}),
-   look('fixed',()=>fxLast()[0],'보내는 계좌가 이름 밑에 나옵니다','급여 계좌에서는 빼지 않고, 고른 계좌에서만 뺍니다.',{el2:()=>fxLast().pop()})]}},
+   look('fixed',()=>fxLast()[0],'보내는 계좌가 결제 방법 밑에 나옵니다','급여 계좌에서는 빼지 않고, 고른 계좌에서만 뺍니다.',{el2:()=>fxLast().pop()})]}},
  ft:{h:'고정지출의 지출 유형',g:'fixed',n:'고정지출의 지출 유형 고르기',s:'주거, 통신, 보험처럼 묶기',i:'list',m:()=>S.ftypes.length>1,
   d:`<p>주거, 통신, 보험처럼 비슷한 돈끼리 묶는 이름입니다.</p><ul><li>통계 탭의 지출 내역과 이 탭 맨 아래 '유형별' 그래프에서 묶어 보여 드립니다.</li><li>지출 탭의 지출 유형과는 따로 만들어 둔 목록입니다.</li><li>'지출 유형 편집'에서 더하고 고칩니다.</li></ul>`,
   t:()=>[...fxO(),tap('fixed','#fxType+.chips','지출 유형을 하나 눌러 보세요','비슷한 돈끼리 같은 이름을 고르면 됩니다.',{ok:'[data-i]'}),look('fixed','#ftEditBtn','맞는 이름이 없으면 여기서 만듭니다','고친 이름은 이미 넣어 둔 항목에도 함께 바뀝니다.')]},
