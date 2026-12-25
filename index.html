@@ -359,14 +359,13 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 /* 기록 찾기, 고른 지출 유형만 보는 중 안내, 달력 아래 합계 */
 .fnd{display:flex;align-items:center;gap:8px;height:42px;margin:0 0 12px;padding:0 3px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s2)}.fnd:focus-within{border-color:var(--btn);box-shadow:0 0 0 1px var(--btn)}.fnd svg{flex:none;width:18px;height:18px;color:var(--mut)}.fnd input{flex:1;height:100%;padding:0;border:0;border-radius:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:15px}.fnd .del{flex:none;width:38px;height:38px}
 #fdBox h3{margin:4px 0 10px;color:var(--ink);overflow-wrap:anywhere}#fdN{margin:-4px 2px 10px;line-height:1.5}#fdN a{padding:0}.sln{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px;font-size:14px;line-height:1.4;font-weight:600}.sln[hidden]{display:none}.sln .link{flex:none;min-height:32px;padding:0}
-/* 지출의 합계 칸(12.20-289, 사용자 지정): 초기설정의 '○월 수입 총합'처럼 이름과 금액을 색을 채운 칸 하나에 담음. 수입은 붉은색, 지출은 하늘색(--smb, 12.20-292 사용자 지정. 그 전에는 진한 파랑). 칸의 높이는 그 자리의 글자 크기에 맞춤(--sz 금액, --sp 위아래 여백). 적기의 맨 위 상자(.hsum), 달력(.dcf), 유형별(.ksum), 고정지출 목록(.fxs)과 그래프(.gsum) */
-:root{--smb:#86e0ff;--smo:#04222f}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--smb:#84d2ff;--smo:#06284a}}:root[data-mode=light]{--smb:#84d2ff;--smo:#06284a}
-.sumb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;padding:var(--sp,5px) 14px;border-radius:12px;background:var(--smb);color:var(--smo);font-size:14px;font-weight:700;line-height:1.35}.sumb.sumb>*{margin:0;color:inherit;font-weight:700;word-break:keep-all}.sumb.sumb>:first-child{min-width:0;font-size:14px}.sumb.sumb>:last-child{flex:none;margin-left:auto;font-size:var(--sz,17px);line-height:1.3;white-space:nowrap}.gsum{flex-wrap:nowrap}.gsum.sumb>*{flex:none;white-space:nowrap}.gsum.sumb>:first-child{font-size:1em}.gsum.sumb>:last-child{font-size:1.2143em}
+/* 지출의 합계 칸(12.20-289, 사용자 지정): 초기설정의 '○월 수입 총합'처럼 이름과 금액을 테두리를 두른 칸 하나에 담음. 12.20-293부터 채우지 않고 선만(사용자 지정): 수입은 붉은 선(--inb), 지출은 진한 하늘색 선(--smb). 채우는 합계는 통계의 '지금 잔액'(.tbx, 노란색)뿐. 칸의 높이는 그 자리의 글자 크기에 맞춤(--sz 금액, --sp 위아래 여백). 적기의 맨 위 상자(.hsum), 달력(.dcf), 유형별(.ksum), 고정지출 목록(.fxs)과 그래프(.gsum) */
+:root{--smb:#3cc4ff}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--smb:#0b96e0}}:root[data-mode=light]{--smb:#0b96e0}
+.sumb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;padding:var(--sp,5px) 14px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--smb);color:var(--ink);font-size:14px;font-weight:700;line-height:1.35}.sumb.sumb>*{margin:0;color:inherit;font-weight:700;word-break:keep-all}.sumb.sumb>:first-child{min-width:0;font-size:14px}.sumb.sumb>:last-child{flex:none;margin-left:auto;font-size:var(--sz,17px);line-height:1.3;white-space:nowrap}.gsum{flex-wrap:nowrap}.gsum.sumb>*{flex:none;white-space:nowrap}.gsum.sumb>:first-child{font-size:1em}.gsum.sumb>:last-child{font-size:1.2143em}
 /* 통계 '요약'의 금액 테두리(12.20-292, 사용자 지정): 채우지 않고 얇은 선만. ○월 수입은 붉은 선, 지출 총합의 고정·수시·연간·총합은 푸른 선. 네 칸은 총합의 폭(--w, 총합의 글을 보이지 않게 깔아 둠)에 맞춰 왼쪽과 오른쪽 끝이 모두 가지런하고, 아래의 작은 줄도 같은 여백을 두어 숫자 끝이 맞음 */
 :is(#flowBox,#outBox){--bx:9px}#flowBox :is(.flt,.fld>summary)>.num,#outBox :is(.ir.gl,.ig,summary.ir)>.num{padding:1px calc(var(--bx) - 1.5px);border:1.5px solid var(--out);border-radius:9px;line-height:1.5;text-align:right}#flowBox :is(.flt,.fld>summary)>.num{border-color:var(--inc)}#outBox :is(.ir.gl,.ig,summary.ir)>.num::after{content:var(--w,"");display:block;height:0;overflow:hidden;visibility:hidden;font-size:15px;font-weight:700}#outBox .ir.ig{align-items:center;padding:6px 0 5px}#outBox .ir.is>.num{padding-right:var(--bx)}
-/* '지금 잔액'의 합계: 같은 모양의 노란 선(사용자 지정). 흰바탕에서 흐려 보이지 않게 조금 진한 노랑. 칸은 오른쪽 여백으로 내밀어 숫자 끝이 위아래 줄과 맞음 */
-:root{--ybx:#ffd83d}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--ybx:#f5bd00}}:root[data-mode=light]{--ybx:#f5bd00}
-.tbx{padding:1px 6.5px;margin:-2px -8px -2px 0;border:1.5px solid var(--ybx);border-radius:9px;line-height:1.5;font-weight:700}
+/* '지금 잔액'의 합계: 노란색으로 채움(12.20-293, 사용자 지정). 두 바탕 모두 같은 노랑에 진한 글씨, 0원 아래면 남색 글씨. 칸은 오른쪽 여백으로 내밀어 숫자 끝이 위아래 줄과 맞음 */
+.tbx{padding:2px 8px;margin:-2px -8px -2px 0;border-radius:9px;background:#ffdf3a;color:#201a00;line-height:1.5;font-weight:700}.minus>.tbx{color:#1f2a56}
 .dcf{margin:10px 0 0}.hsum{--sz:16px;--sp:3px;margin:6px 0 -4px}.note.dcfn{margin:6px 4px 0}.ksum{--sz:23px;--sp:4px}.kln{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:4px 0 0}.kln .note{flex:1 1 12em;margin:0}.kln>span{display:flex;gap:14px;margin-left:auto}.kln .link{flex:none}.kln svg{width:11px;height:11px;margin-left:3px;vertical-align:-1px}
 /* 날짜별로 묶은 목록: 날 제목 줄에 요일과 그날 쓴 돈(달력과 같은 금액) */
 .dh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px -8px 0;padding:5px 8px;border-radius:9px;background:var(--s2);font-size:13px;line-height:1.4;font-weight:700}.dh small{margin-left:5px;font-size:12px;font-weight:500;color:var(--mut)}:is(#spList,#fdList) .li:has(+.dh){border-bottom:0}#spList .li{gap:12px}#popB .li{font-size:14px;padding:9px 0}#popB .li:last-child{border-bottom:0}#popB .li .t small{font-size:12px}#popB .pill{font-size:12px;padding:1px 7px}
@@ -668,7 +667,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
 .lkor{margin:16px 2px 0;font-size:13px;font-weight:700;color:var(--mut)}
 .lkor+.lkc{margin-top:4px}
 /* 연간 항목의 '수입'·'지출' 버튼(12.20-282, 사용자 지정 "더 밝고 구분이 잘되게"): 이미 적은 항목은 붉은색·파란색으로 가득 채움. 새 항목의 고르기 전 두 칸은 연한 바탕에 같은 색 테두리라, 고른 쪽만 가득 찬 색으로 보임 */
-:root{--inb:#ff4d6d;--ino:#2b030c;--inz:#e0254d}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--inb:#d81b45;--ino:#fff;--inz:#d81b45}}:root[data-mode=light]{--inb:#d81b45;--ino:#fff;--inz:#d81b45}
+:root{--inb:#ff4d6d;--ino:#2b030c}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--inb:#d81b45;--ino:#fff}}:root[data-mode=light]{--inb:#d81b45;--ino:#fff}
 /* 이미 적은 항목의 '수입'·'별도수입'은 붉은색을 조금 차분하게(--ina, 12.20-289, 사용자 지정) */:root{--ina:#e65d74}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--ina:#c5304f}}:root[data-mode=light]{--ina:#c5304f}
 .essb.aki:not(.hb){background:var(--ina);color:var(--ino);font-weight:700}.essb.ako:not(.hb){background:var(--spb);color:var(--spo);font-weight:700}.kpk .sw2 button{font-weight:700}
 .kpk .sw2 [aria-pressed=false]{box-shadow:inset 0 0 0 1.5px var(--inb)}.kpk .sw2 [data-v="0"][aria-pressed=false]{box-shadow:inset 0 0 0 1.5px var(--spb)}
@@ -690,8 +689,8 @@ details .items .er.ebd{background:var(--ebb)}#edit .ebd .ebt small,.ebd .ebt sma
 .alnk [data-agm]{position:relative;min-height:30px;margin:7px 0;padding:0 14px;border-radius:10px;background:var(--agb);color:#fff;font-weight:700;text-decoration:none}.alnk [data-agm]::after{content:"";position:absolute;inset:-7px 0}
 /* 설명서 그림의 파란 칸: 검은바탕에서만 더 밝게(12.20-282) */
 :root{--bp:34%;--bq:42%}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--bp:14%;--bq:24%}}:root[data-mode=light]{--bp:14%;--bq:24%}.gb.cF{background:color-mix(in srgb,var(--c) var(--bp),var(--s1))}.gs i.cF{background:color-mix(in srgb,var(--c) var(--bq),transparent)}
-/* 초기설정의 '○월 수입 총합': 수입의 붉은색으로 가득 채움(12.20-282, 사용자 지정. 그 전에는 옅은 보라). 288에서 위아래 여백을 10→6px로 조금 얇게(사용자 지정) */
-#incHero{background:var(--inz);color:#fff}#incHero :is(.sub,.big){color:#fff}
+/* 초기설정의 '○월 수입 총합': 12.20-293부터 채우지 않고 붉은 테두리만(사용자 지정. 282~292는 붉은색으로 채움). 288에서 위아래 여백을 10→6px로 조금 얇게(사용자 지정) */
+#incHero{background:none;box-shadow:inset 0 0 0 2px var(--inb);color:var(--ink)}
 /* 모자라는 돈(0원 아래): 남색 바탕, 앞에 작은 '모자람'. 이름표는 281의 70% 크기(작은 줄은 읽히도록 8.5px까지), 금액은 자간을 넓힘(12.20-282, 사용자 지정) */
 :is(summary>.num.minus,#chartDet .cbal b.minus,#annOk b.minus,#aEnd.minus,#annualBox .big.minus){display:inline-flex;align-items:center;gap:.5em;white-space:nowrap;color:#fff;font-weight:700;letter-spacing:.045em;background:var(--nvb);border-radius:.6em;padding:.2em .6em .2em .4em;box-shadow:inset 0 0 0 1px var(--nvl)}
 :is(summary>.num.minus,#chartDet .cbal b.minus,#annOk b.minus,#aEnd.minus,#annualBox .big.minus)::before{content:"모자람";background:#ffa03a;color:#1b2550;font-size:max(.53em,8.5px);font-weight:700;line-height:1.35;padding:.12em .42em;border-radius:.42em;letter-spacing:0}
@@ -1125,7 +1124,7 @@ summary>.num.minus{margin-right:-6px}
       <h4>11. 지출 탭의 세 화면<small>지출 탭 맨 위의 적기 · 달력 · 유형별</small></h4>
       <div class="gf" role="group" aria-label="적기는 지출을 적는 곳, 달력은 지난 기록을 보고 찾는 곳, 유형별은 어디에 얼마 썼는지 보는 곳임을 나타낸 그림"><div class="g3v"><span class="gb" style="--c:var(--vw)">적기<small>쓴 돈 적기</small></span><span class="gb" style="--c:var(--vc)">달력<small>지난 기록 보고 찾기</small></span><span class="gb" style="--c:var(--vk)">유형별<small>어디에 얼마 썼는지</small></span></div></div>
       <details class="gm"><summary>순서, 따라 하기, 자세한 설명</summary><div data-g="hv kind find"></div><ul><li><b>적기</b>: 앱을 켜면 늘 이 화면입니다. 적고 나면 방금 적은 것이 위쪽에 금색으로 나오고, 누르면 고치거나 지울 수 있습니다. 오늘 적은 지출이 없으면 '오늘 기록한 지출 없음'과 마지막으로 적은 날이 나옵니다.</li>
-      <li><b>달력</b>: 날마다 쓴 돈이 나옵니다. 달력 아래의 하늘색 칸은 그 달의 수시지출 합계이고, '적기' 화면의 맨 위 상자 아래에도 이번 달 합계가 나옵니다. 예정은 파란 글씨입니다. 날을 누르면 그날 기록만 보이고, 그날 기록을 더 적을 수도 있습니다. 별도 채움 내역은 맨 아래에 있습니다.</li>
+      <li><b>달력</b>: 날마다 쓴 돈이 나옵니다. 달력 아래의 하늘색 테두리 칸은 그 달의 수시지출 합계이고, '적기' 화면의 맨 위 상자 아래에도 이번 달 합계가 나옵니다. 예정은 파란 글씨입니다. 날을 누르면 그날 기록만 보이고, 그날 기록을 더 적을 수도 있습니다. 별도 채움 내역은 맨 아래에 있습니다.</li>
       <li><b>기록 찾기</b>: 달력 맨 위의 칸에 가게, 메모, 금액을 넣으면 지난 달 기록까지 모두 찾아 몇 건에 얼마인지 보여 드립니다. '11월 커피'처럼 띄어 쓰면 둘 다 맞는 기록만 나오고, 'ㅋㅍ'처럼 첫소리만 넣어도 됩니다.</li>
       <li><b>유형별</b>: 지출 유형마다 쓴 돈이 나옵니다. 이름을 누르면 그 유형에 쓴 기록이 펼쳐지고, 앞의 네모를 누르면 고른 유형만 더합니다. 고른 뒤 '기록 보기'를 누르면 달력에도 그 유형만 나옵니다.</li>
       <li><b>다시 켰을 때</b>: 첫 화면은 늘 적기이고, 접거나 펴 둔 칸과 골라 둔 보기는 마지막에 보신 그대로 나옵니다. 적다 만 금액과 찾던 말은 남지 않습니다.</li></ul></details>
@@ -4618,7 +4617,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-292';
+const VER='12.20-293';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -5040,7 +5039,7 @@ Object.assign(HX,{
    look('home','#tdLine','적은 것이 여기에 나옵니다','누르면 고칠 수 있습니다. 같은 것을 또 붙여넣어도 두 번 적히지 않습니다.')]},
  hero:{f:[['더 쓸 수 있는 돈',HRO],['막대|쓴 만큼 차오름','#spMt'],['계산 과정','#bgBtn'],['한 줄씩 보기','#spBudget']],fc:[0,2,3],
   h:'더 쓸 수 있는 돈',g:'home',v:'w',n:'더 쓸 수 있는 돈 보기',s:'이 숫자 하나만 보시면 됩니다',i:'coin',m:1,
-  d:()=>{const C=availNow().CH.map(c=>c.n);return`<p><b>${md2(CP().e)}까지 더 써도 되는 돈</b>입니다. 돈을 쓰기 전에 이 숫자 하나만 보시면 됩니다.</p><ul><li>수입에서 고정지출과 모으는 돈을 먼저 빼고, 지금까지 쓴 돈을 뺀 금액입니다. '계산 과정'을 누르면 한 줄씩 나옵니다.</li><li><b>하루 약</b>: 남은 날로 똑같이 나눈 금액입니다.</li><li><b>막대</b>: 쓴 만큼 차오르고 세로선이 오늘입니다. 막대가 세로선을 넘으면 날짜보다 빨리 쓰고 있는 것입니다. 쓸 돈을 넘으면 넘은 만큼이 막대 끝에 진한 푸른색으로 나옵니다.</li><li><b>모자람</b>: 쓸 돈보다 더 쓰시면 금액이 검은 테두리를 두른 흰 칸으로 바뀌고 앞에 '모자람'이 붙습니다.</li><li><b>수시지출 합계</b>: 맨 아래의 하늘색 칸은 이번 달에 적은 수시지출을 모두 더한 금액입니다. '달력' 화면의 합계와 같습니다. 고정지출과 연간목돈계좌로 쓴 돈은 들어 있지 않습니다.</li>${C.length?`<li><b>충전해 쓸 돈</b>(${esc(C.join(', '))})은 따로 셉니다. '계산 과정' 맨 아래에 나옵니다. 지난달에 남은 충전 돈은 그 계좌의 '지금 잔액'에 맞춰 저절로 이어집니다. 그 계좌에 '기준일 통장에 있던 돈'을 넣어 두셔야 합니다.</li>`:''}</ul>`},y:()=>availNow().CH.length?['cc']:[],
+  d:()=>{const C=availNow().CH.map(c=>c.n);return`<p><b>${md2(CP().e)}까지 더 써도 되는 돈</b>입니다. 돈을 쓰기 전에 이 숫자 하나만 보시면 됩니다.</p><ul><li>수입에서 고정지출과 모으는 돈을 먼저 빼고, 지금까지 쓴 돈을 뺀 금액입니다. '계산 과정'을 누르면 한 줄씩 나옵니다.</li><li><b>하루 약</b>: 남은 날로 똑같이 나눈 금액입니다.</li><li><b>막대</b>: 쓴 만큼 차오르고 세로선이 오늘입니다. 막대가 세로선을 넘으면 날짜보다 빨리 쓰고 있는 것입니다. 쓸 돈을 넘으면 넘은 만큼이 막대 끝에 진한 푸른색으로 나옵니다.</li><li><b>모자람</b>: 쓸 돈보다 더 쓰시면 금액이 검은 테두리를 두른 흰 칸으로 바뀌고 앞에 '모자람'이 붙습니다.</li><li><b>수시지출 합계</b>: 맨 아래의 하늘색 테두리 칸은 이번 달에 적은 수시지출을 모두 더한 금액입니다. '달력' 화면의 합계와 같습니다. 고정지출과 연간목돈계좌로 쓴 돈은 들어 있지 않습니다.</li>${C.length?`<li><b>충전해 쓸 돈</b>(${esc(C.join(', '))})은 따로 셉니다. '계산 과정' 맨 아래에 나옵니다. 지난달에 남은 충전 돈은 그 계좌의 '지금 잔액'에 맞춰 저절로 이어집니다. 그 계좌에 '기준일 통장에 있던 돈'을 넣어 두셔야 합니다.</li>`:''}</ul>`},y:()=>availNow().CH.length?['cc']:[],
   t:()=>[look('home','#v-home .hrow','이 숫자가 앞으로 써도 되는 돈입니다','돈을 쓰기 전에 여기만 보시면 됩니다.',{el2:()=>qs('#v-home .hbg')}),...($('spMt').hidden?[]:[look('home','#spMt','쓴 만큼 막대가 차오릅니다','세로선이 오늘입니다. 막대가 세로선을 넘으면 날짜보다 빨리 쓰고 있는 것입니다.',{c:1})]),
    tap('home','#bgBtn',`${qE('계산 과정',eul)} 눌러 보세요`,'이 숫자가 어떻게 나왔는지 보여 줍니다.',{pre(){bgOn=0;spendView()},til:()=>!$('spBudget').hidden}),
    look('home','#spBudget','수입에서 한 줄씩 빼 나갑니다',"초록 줄 '= 더 쓸 수 있는 돈'이 맨 위의 숫자와 같습니다.")]},
@@ -5111,7 +5110,7 @@ Object.assign(HX,{
    look('home','#tdLine','쓴 돈으로 바뀌었습니다','아직 쓰지 않았으면 그대로 두시면 됩니다.',{pre:closePop})]},
  cal:{f:[['날짜 누르기','#dcal'],['그날 기록','#listLabel,#spList'],['전체 보기','#dayAll'],['‹ ›|다른 달 보기','#hvNav']],fc:[0,1,2,3],
   h:'달력',g:'home',v:'c',n:'달력에서 날짜별로 보기',s:'날마다 쓴 돈',i:'cal',m:()=>!!qs('#dcal [data-dy][class^=k]'),
-  d:`<p>날마다 얼마를 썼는지 보는 달력입니다.</p><ul><li>파란색이 진할수록 많이 쓴 날입니다.</li><li>날짜를 누르면 그날 기록만 나오고, 그날 기록을 더 적을 수도 있습니다. 한 번 더 누르면 모두 나옵니다.</li><li>달력 아래의 하늘색 칸은 그 달에 쓴 수시지출의 합계입니다.</li><li>'예정'은 앞으로 쓸 돈만, '연간'은 연간목돈계좌로 낸 돈만 있는 날입니다.</li><li>양옆의 ‹ ›로 지난달을 봅니다.</li></ul>`,
+  d:`<p>날마다 얼마를 썼는지 보는 달력입니다.</p><ul><li>파란색이 진할수록 많이 쓴 날입니다.</li><li>날짜를 누르면 그날 기록만 나오고, 그날 기록을 더 적을 수도 있습니다. 한 번 더 누르면 모두 나옵니다.</li><li>달력 아래의 하늘색 테두리 칸은 그 달에 쓴 수시지출의 합계입니다.</li><li>'예정'은 앞으로 쓸 돈만, '연간'은 연간목돈계좌로 낸 돈만 있는 날입니다.</li><li>양옆의 ‹ ›로 지난달을 봅니다.</li></ul>`,
   t:()=>{const k=(qa('#dcal [data-dy][class^=k]',-1)||{dataset:{}}).dataset.dy;return[tap('home',`#dcal [data-dy="${k}"]`,'이 날짜를 눌러 보세요','파란색이 진할수록 많이 쓴 날입니다.',{til:()=>dsel>0}),look('home','#listLabel','그날 적은 기록만 나옵니다','기록을 누르면 고칠 수 있습니다.',{el2:()=>$('spList'),max:230}),
    tap('home','#dayAll',`${qE('전체 보기',eul)} 누르면 다시 모두 나옵니다`,'눌러 보세요.',{til:()=>!dsel}),look('home','#hvNav','다른 달은 양옆의 ‹ ›로 봅니다','지난달에 얼마 썼는지도 날마다 나옵니다.')]}},
  find:{f:[['찾기 칸|~가게, 메모, 금액','#hvC .fnd'],['찾은 기록','#fdBox'],['×|처음으로 돌아감','#fdX']],fc:[0,1,2],
