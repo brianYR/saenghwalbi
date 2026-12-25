@@ -1187,7 +1187,7 @@ function normCl(){const dy=q=>/^\d{4}-\d\d-\d\d$/.test(q),nn=Number.isFinite,L=O
  if(L.length)S.close=Object.fromEntries(L);else delete S.close;(S.fills||[]).forEach(x=>{if(x.cl!==undefined&&!dy(x.cl))delete x.cl})}
 /* 할인·덤(bn)은 0보다 큰 정수만 남김 */
 const normBn=x=>{if(x&&x.bn!==undefined&&!(Number.isInteger(x.bn)&&x.bn>0&&x.bn<1e12))delete x.bn};
-/* 옮기는 날을 바꾼 기록(x.dh, 12.20-249): 날짜와 날이 바른 것만 날짜순으로 */
+/* 옮기는 날을 바꾼 기록(x.dh, 12.20-250): 날짜와 날이 바른 것만 날짜순으로 */
 function normDh(x){if(!x||x.dh===undefined)return;const H=(Array.isArray(x.dh)?x.dh:[]).filter(h=>h&&/^\d{4}-\d\d-\d\d$/.test(h.u)&&Number.isInteger(h.d)&&h.d>=1&&h.d<=31).map(h=>({u:h.u,d:h.d,...(Number.isInteger(h.e)&&h.e>=1&&h.e<=31&&h.e!==h.d?{e:h.e}:{})})).sort((p,q)=>(p.u>q.u)-(p.u<q.u)).filter((h,i,L)=>!i||h.u!==L[i-1].u);if(H.length)x.dh=H;else delete x.dh}
 function norm(){normPer();normCr();normCl();S.fixed.forEach(normDh);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(normDh));S.fixed.concat(S.fills||[],...Object.values(S.balH||{}).map(h=>h&&Array.isArray(h.f)?h.f:[])).forEach(normBn);S.income.concat(S.fixed).forEach(normEv);S.fixed.forEach(normW);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(x=>x&&x.w&&normW(x)));if(!S.annBase)S.annBase=Y+'-'+M;S.incM=S.incM||{};S.incX=Array.isArray(S.incX)?S.incX:[];S.annX=Array.isArray(S.annX)?S.annX:[];
  if(!S.envs){const p=S.plan||{};S.envs=[{id:'sal',n:'급여 계좌',k:'sal'},{id:'allow',n:'생활비 계좌',k:'allow',a:p.allow||0},{id:'save',n:'연간목돈계좌',k:'annual',a:p.save||0}]}
@@ -1298,7 +1298,7 @@ const frOk=e=>!!e&&!isSalE(e)&&e.k!=='annual',frOf=x=>x.fr&&isTr(x)&&x.fr!==envO
 const bnV=x=>{const e=x.bn>0&&!x.w&&isTr(x)&&envById(envOf(x));return e&&!isSalE(e)&&e.k!=='allow'&&e.k!=='annual'?x.bn:0},bnF=x=>frOf(x)?0:bnV(x),bnL=x=>x.bn>0&&flEnv(x.from)!==flEnv(x.to)?x.bn:0,
  sumBn=(L,f)=>L.reduce((s,x)=>s+f(x),0),bnSum=()=>sumBn(fxOcc(),bnF)+sumBn(fillsBy(),bnL),bnO=x=>bnV(x)?{bn:x.bn}:{};
 const fxOld=x=>{const c=S.fixed.find(o=>o.id===x.id)||{};return{...x,t:c.t||x.t||'기타',pm:c.pm===''?'':c.pm||x.pm||S.pays[0]||''}};
-/* ── 옮기는 날을 도중에 바꿈 (12.20-249) ── 옮기는 날 추천(mvFind)으로 날을 바꾸면 그날(u)보다 앞의 날짜는 바꾸기 전 목록대로 셈. 이미 옮긴 돈과 이미 보낸 수시지출 돈이 달라지지 않게.
+/* ── 옮기는 날을 도중에 바꿈 (12.20-250) ── 옮기는 날 추천(mvFind)으로 날을 바꾸면 그날(u)보다 앞의 날짜는 바꾸기 전 목록대로 셈. 이미 옮긴 돈과 이미 보낸 수시지출 돈이 달라지지 않게.
    x.dh = [{u 이날부터 바뀜, d 그 전에 적혀 있던 날}] (u 순서). 지난 달 목록(S.balH)에도 함께 적어 둠. 내 계좌로 옮기는 돈일 때만 봄(다른 종류로 바꾸면 남아 있어도 안 씀). 직접 고친 날(고정지출 고치기)은 예전처럼 그 달 전체가 바뀜.
    세는 법: 바꾼 날들로 기간을 토막 내고, 토막마다 그때의 목록(세계)으로 planP·frL을 따로 센 뒤 그 토막의 날짜에 드는 것만 이어 붙임(cutsOf, planP, frL).
    WU = 지금 세는 세계가 끝나는 날. '' = 가르지 않음(바깥에서 부를 때), '\uffff' = 마지막 세계(지금 목록). dAt = 그 세계에서 항목의 날. fxOcc 자체는 가르지 않으므로 쓸 돈 계산은 지금 목록 그대로 */
@@ -2708,7 +2708,7 @@ function lkTry(f,x){const F=S.fills,B=S.bal,C=PC,A=lkAll(45),o=lkMv(f,x);S.fills
 const lkRk=e=>isSalE(e)?0:e.k==='allow'?1:e.k==='annual'?4:{'고정지출 계좌':2,'모으는 계좌':3}[roleAuto(e)]||5,
  lkTos=x=>S.envs.filter(e=>e.id!==x.id).map(e=>({id:e.id,n:e.n,r:lkRk(e),b:balHas(e.id)})).sort((p,q)=>p.r-q.r);
 function lkPick(L,x){const ok=o=>o.b&&!lkTry(o.id,x);return(L.find(o=>o.r<3&&ok(o))||L.find(o=>o.r<2&&!o.b)||L.find(o=>o.r>2&&o.r<5&&ok(o))||L[0]||{}).id||''}
-/* ── 옮기는 날 추천 (12.20-249, 사용자 요청 12-25) ── 계좌가 모자라는데 옮겨 올 돈이 넉넉한 계좌가 없으면, 매달 내 계좌로 옮기는 돈(고정지출의 '내 계좌로 옮기는 돈')의 날을 바꿔서 풀리는지 찾아 줌.
+/* ── 옮기는 날 추천 (12.20-250, 사용자 요청 12-25) ── 계좌가 모자라는데 옮겨 올 돈이 넉넉한 계좌가 없으면, 매달 내 계좌로 옮기는 돈(고정지출의 '내 계좌로 옮기는 돈')의 날을 바꿔서 풀리는지 찾아 줌.
    찾는 법(mvFind): 매달 한 번 옮기는 항목마다 1~31일로 바꿔 보고(mvTry) 앞으로 MVH일(월급이 두 번은 들어오는 동안)을 다시 셈. 남기는 것은
     ① 모자라던 계좌가 그동안 한 번도 모자라지 않고 ② 다른 계좌가 어느 날에도 새로 모자라거나 더 모자라지 않고 ③ 급여 계좌의 계획(planW의 bal·lack)이 더 나빠지지 않는 날.
     잔액을 넣지 않아 확인할 수 없는 계좌는 손해 볼 수 있는 쪽으로는 바꾸지 않음: 보내는 계좌를 모르면 당기지 않고, 받는 계좌를 모르는데 거기서 나갈 돈이 있으면 미루지 않음.
@@ -4087,7 +4087,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-249';
+const VER='12.20-250';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
