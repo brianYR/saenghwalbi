@@ -1,4 +1,4 @@
-const CACHE='saenghwalbi-v241';
+const CACHE='saenghwalbi-v243';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
 const FAQ='./faq.js';
 // 묻고 답하는 파일(faq.js)은 크고 없어도 앱이 열리므로, 내려받지 못해도 설치를 막지 않고 처음 물어볼 때 다시 받습니다.

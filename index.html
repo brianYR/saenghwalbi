@@ -158,7 +158,7 @@ details .items .esub{justify-content:flex-end;gap:8px}
 #edit .perg{display:grid;grid-template-columns:minmax(0,4fr) auto minmax(0,5fr);gap:4px 8px;align-items:center;padding:4px 0 10px}.perg label{font-size:13px;color:var(--mut);padding-left:2px}.perg .amon{width:100%;height:40px;margin:0;padding:0 2px 0 8px}.perbox .ghost{margin:4px 0 0}#edit .perbox .er{padding:9px 0}.perbox .er>:is(span,label){flex:none}.perbox .er{flex-wrap:wrap}.perbox .er .amon{margin:0 0 0 auto;height:40px;min-width:46%;max-width:100%;padding:0 2px 0 8px}#edit .perbox summary .num{text-align:right;line-height:1.35}.perbox .er b{text-align:right}.perbox .er i{font-style:normal;white-space:nowrap}.perbox summary .m{word-break:keep-all}#spLbl{word-break:keep-all;text-wrap:balance}#spBudget .eln>span:first-child{word-break:keep-all}
 .inl.off{color:var(--mut);justify-content:space-between}.inl.off .sub{font-size:13px}#edit .evr{justify-content:flex-start}#edit .evr .amon{flex:0 1 auto;margin:0;height:34px;max-width:100%}.incf .seg button{word-break:keep-all}
 .evr:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px}.evr>:is(label,span){flex:none}.evr>select{flex:1 1 auto;width:auto;min-width:0;max-width:100%}.f .evr{margin-top:10px}.f .evr select,.sbox .evr select{margin-top:0}.sbox .evr .sub{margin-top:0}p.evr:not([hidden]){display:block}
-.eamt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;text-align:right}.eamt small{font-size:12px;color:var(--mut);white-space:nowrap}
+.erw{margin:-2px 0 6px;font-size:12px;line-height:1.4;color:var(--mut);letter-spacing:-.02em}.note.erq{margin:0 0 8px}.eamt{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;text-align:right}.eamt small{font-size:12px;color:var(--mut);white-space:nowrap}
 /* 이름 | 버튼 | 금액 목록: 표로 짜서 금액 자릿수가 달라도 버튼이 세로로 한 줄에 맞음 */
 :is(#balDayBox,#annualBox) .anb{display:table;width:100%;padding:0;border:0}:is(#balDayBox,#annualBox) .anb>.eln{display:table-row}
 :is(#balDayBox,#annualBox) .anb>.eln>span{display:table-cell;vertical-align:middle;padding:2px 0}.anb>.eln>span:first-child{width:100%;padding-left:8px!important}
@@ -717,7 +717,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
     <div class="w edhost" id="fxFtHost"></div>
     <select class="w" id="fxType" data-chips aria-label="지출 유형"></select>
     <div class="w lbe"><span class="hbx"><span class="sub">돈의 종류</span><button type="button" class="essb hb" data-hb="mv" aria-expanded="false">설명</button></span></div><div class="hp w" data-hp="mv" hidden></div><select class="w" id="fxMv" data-chips aria-label="돈의 종류"><option value="0">쓴 돈 (지출)</option><option value="1">내 계좌로 옮기는 돈 (충전·이체)</option><option value="2">남에게 보내는 돈 (가족 생활비 등)</option></select>
-    <div class="w bnb" id="fxFrB" hidden><div class="lbe"><span class="hbx"><span class="sub">보내는 계좌</span><button type="button" class="essb hb" data-hb="fr" aria-expanded="false">설명</button></span></div><div class="hp" data-hp="fr" hidden></div><select class="memo" id="fxFr" data-chips aria-label="보내는 계좌"></select><p class="note" id="fxFrN" aria-live="polite" hidden></p></div>
+    <div class="w bnb" id="fxFrB" hidden><div class="lbe lbr"><span class="hbx"><span class="sub">보내는 계좌</span><button type="button" class="essb hb" data-hb="fr" aria-expanded="false">설명</button></span><button type="button" class="link" id="fxFrBtn" aria-expanded="false">보내는 계좌 편집</button></div><div class="hp" data-hp="fr" hidden></div><div class="edhost" id="fxFrHost"></div><select class="memo" id="fxFr" data-chips aria-label="보내는 계좌"></select><p class="note" id="fxFrN" aria-live="polite" hidden></p></div>
     <div class="w bnb" id="fxBnB" hidden><div class="lbe"><span class="hbx"><label class="sub" for="fxBn">할인·덤 (선택)</label><button type="button" class="essb hb" data-hb="bnx" aria-expanded="false">설명</button></span></div><div class="hp" data-hp="bnx" hidden></div><div class="unit"><input class="memo num money" id="fxBn" type="text" inputmode="numeric" autocomplete="off" placeholder="더 들어온 돈"><span>원</span></div><p class="note" id="fxBnN" aria-live="polite"></p></div>
     <button class="go w" type="submit" id="fxGo">고정지출 항목으로 등록</button>
     <div class="w" id="evEdit" hidden>
@@ -875,7 +875,8 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
       <li><b>다른 계좌로 들어오는 수입</b>: 초기설정 탭에서 수입 이름 아래의 계좌를 바꾸면 됩니다. 바로 들어온 만큼 급여 계좌에서 덜 옮기고, 그 계좌의 고정지출을 내고 남는 돈은 그 계좌에서 쓸 돈이 됩니다.</li>
       <li><b>수시지출계좌</b>: 다른 계좌 몫을 빼고 남는 돈이 모두 가는 계좌 하나. 생활비 카드를 쓰는 계좌입니다.</li>
       <li><b>연간목돈계좌</b>: 명절·세금·생일처럼 해마다 나가는 돈을 모으는 계좌 하나. 연간 탭에서 봅니다.</li>
-      <li><b>나머지 계좌</b>: 급여 계좌에서 정해 둔 돈을 옮겨 받아 카드·페이로 쓰면 <b>충전해 쓰는 계좌</b>(지역화폐·페이 등), 옮겨 받아 모으기만 하면 <b>모으는 계좌</b>(비상금·저축 등), 자동이체만 나가면 <b>고정지출 계좌</b>로 저절로 나뉩니다.</li>
+      <li><b>나머지 계좌</b>: 이름을 고르지 않고, 계좌에 넣어 둔 내용을 보고 앱이 붙입니다. 급여 계좌에서 옮겨 받는 돈과 연결한 결제 방법이 있으면 <b>충전해 쓰는 계좌</b>(지역화폐·페이 등), 옮겨 받아 모으기만 하면 <b>모으는 계좌</b>(비상금·저축 등), 옮겨 받는 돈 없이 자동이체만 나가면 <b>고정지출 계좌</b>입니다.</li>
+      <li><b>역할 목록이 계좌마다 달라 보일 때</b>: 고를 수 있는 역할은 급여 계좌, 수시지출계좌, 연간목돈계좌, 나머지 계좌 네 가지뿐이고, 네 번째 자리의 이름만 계좌마다 다르게 보입니다. 지역화폐 계좌의 목록에는 '충전해 쓰는 계좌'가, 자동이체 계좌의 목록에는 '고정지출 계좌'가 나오는 식이며 계산이 잘못된 것이 아닙니다.</li>
       <li><b>새 계좌</b>: 계좌 목록 맨 아래에 이름을 적고 '계좌 추가'를 누릅니다. 매월 옮기는 날과 금액을 함께 넣으면 그날 옮기는 고정지출도 만들어집니다. 날짜에는 급여일이 미리 적혀 있습니다.</li>
       <li><b>이름과 역할</b>: 이름은 마음대로 지으셔도 됩니다. 역할은 다른 탭에서도 계좌 이름 밑에 작은 글씨로 나옵니다.</li></ul></details>
       <h4>2. 고정지출의 돈의 종류<small>고정지출 탭에서 항목마다</small></h4>
@@ -1057,7 +1058,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
     <div class="edhost" id="fsFtHost"></div>
     <select class="memo" id="fsType" data-chips aria-label="지출 유형"></select>
     <div class="lbe"><span class="hbx"><span class="sub">돈의 종류</span><button type="button" class="essb hb" data-hb="mv.s" aria-expanded="false">설명</button></span></div><div class="hp" data-hp="mv.s" hidden></div><select class="memo" id="fsMv" data-chips aria-label="돈의 종류"><option value="0">쓴 돈 (지출)</option><option value="1">내 계좌로 옮기는 돈 (충전·이체)</option><option value="2">남에게 보내는 돈 (가족 생활비 등)</option></select>
-    <div class="bnb" id="fsFrB" hidden><div class="lbe"><span class="hbx"><span class="sub">보내는 계좌</span><button type="button" class="essb hb" data-hb="fr.s" aria-expanded="false">설명</button></span></div><div class="hp" data-hp="fr.s" hidden></div><select class="memo" id="fsFr" data-chips aria-label="보내는 계좌"></select><p class="note" id="fsFrN" aria-live="polite" hidden></p></div>
+    <div class="bnb" id="fsFrB" hidden><div class="lbe lbr"><span class="hbx"><span class="sub">보내는 계좌</span><button type="button" class="essb hb" data-hb="fr.s" aria-expanded="false">설명</button></span><button type="button" class="link" id="fsFrBtn" aria-expanded="false">보내는 계좌 편집</button></div><div class="hp" data-hp="fr.s" hidden></div><div class="edhost" id="fsFrHost"></div><select class="memo" id="fsFr" data-chips aria-label="보내는 계좌"></select><p class="note" id="fsFrN" aria-live="polite" hidden></p></div>
     <div class="bnb" id="fsBnB" hidden><div class="lbe"><span class="hbx"><label class="sub" for="fsBn">할인·덤 (선택)</label><button type="button" class="essb hb" data-hb="bnx.s" aria-expanded="false">설명</button></span></div><div class="hp" data-hp="bnx.s" hidden></div><div class="unit"><input class="memo num money" id="fsBn" type="text" inputmode="numeric" autocomplete="off" placeholder="더 들어온 돈"><span>원</span></div><p class="note" id="fsBnN" aria-live="polite"></p></div>
     <button class="go" type="submit">저장</button>
     <button type="button" class="ghost" id="fsStop" hidden>오늘부터 그만 넣기</button>
@@ -1372,6 +1373,8 @@ const isLvx=x=>x.mv===2,lvSal=x=>isLvx(x)&&isSalE(envById(envOf(x)));
 const payTo=id=>S.pays.some(p=>pmEnv(p)===id);
 const roleAuto=e=>{const F=S.fixed.filter(x=>envOf(x)===e.id);return!F.some(isTr)?'고정지출 계좌':payTo(e.id)&&!isRes(e.id)||dirSum(e.id)?'충전해 쓰는 계좌':F.every(isTr)?'모으는 계좌':'고정지출 계좌'};
 /* 계좌의 역할을 화면에 적는 말(12.20-183): 이름은 마음대로 지어도 무슨 일을 하는 계좌인지 보이게, 이름 밑에 작게(rl). 이름이 역할과 같으면(예: '급여계좌') 적지 않음 */
+/* 일반 계좌의 이름이 왜 그렇게 붙었는지(12.20-243): roleAuto와 같은 순서로 따짐. 직접 고른 역할(급여·수시지출·연간목돈)이면 빈 글자 */
+const roleWhy=e=>{if(['sal','allow','annual','rest'].includes(e.k))return'';const F=S.fixed.filter(x=>envOf(x)===e.id);return!F.some(isTr)?'옮겨 받는 돈이 없어서':payTo(e.id)&&!isRes(e.id)?'옮겨 받는 돈과 연결한 결제 방법이 있어서':dirSum(e.id)?'옮겨 받는 돈과 바로 받는 수입이 있어서':F.every(isTr)?isRes(e.id)?'옮겨 받아 다른 계좌로 보내기만 해서':'옮겨 받기만 하고 연결한 결제 방법이 없어서':'옮겨 받는 돈과 고정지출이 함께 있고 연결한 결제 방법이 없어서'};
 const roleN=e=>({sal:'급여 계좌',allow:'수시지출계좌',annual:'연간목돈계좌',rest:'남는 돈 계좌'})[e.k]||roleAuto(e);
 const roleX=e=>{if(!e)return'';const n=roleN(e),q=s=>s.replace(/\s/g,'');return q(n)===q(e.n)?'':n};
 const rl=id=>{const n=roleX(envById(id));return n?`<small class="rl">${n}</small>`:''};
@@ -2223,14 +2226,15 @@ function editView(){incHero();
    <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-ixf="d" value="${esc(incNew.d)}" placeholder="일" aria-label="새 수입 들어오는 날"><span class="won">일</span><input class="ein num money" type="text" inputmode="numeric" autocomplete="off" data-ixf="a" value="${esc(incNew.a)}" placeholder="금액" aria-label="새 수입 금액"><span class="won">원</span><button type="button" class="addc" id="incAdd">추가</button></div>
    <p class="note" style="margin:4px 0 6px">${incNew.k==='m'?`${+incNew.ev>1?`${efNm(+incNew.ev,+incNew.ef)}마다`:`${em}월부터 매월`} 수입에 들어갑니다. 월마다 금액은 따로 고칠 수 있습니다.${+incNew.ev>1?' 연간 탭에 이미 적은 수입이면 여기에는 적지 마세요.':''}`:`${ey}년 ${em}월 수입에만 더하고 다음 월로 이어지지 않습니다.`}</p></div>`:'')+`
   <div class="row tag" style="margin-top:8px"><span>${ey}년 입력한 월 합계</span><span class="num" id="incYs">${won(incYear(ey))}</span></div>${cur&&!cur.own?`<p class="note" style="margin:2px 0 0">${M}월은 아직 입력 전이라 ${cur.from?cur.from.split('-')[1]+'월':'기본'} 금액으로 더했습니다.</p>`:''}</div>`;
- h+=perHtml()+`<details class="eg"><summary><span class="m" style="width:auto">계좌 목록<br><small>역할 표시 &amp; 기준일 통장에 있던 돈</small></span>${HB('env')}<span class="io"></span><span class="num sub">${envs().length}개</span>${(l=>l?`<span class="rls">${l}</span>`:'')(roleLine())}</summary><div class="items">`+HP('env',`<p>계좌마다 하는 일과 통장에 있던 돈을 넣는 곳입니다.</p><ul><li><b>역할</b>: 월급이 들어오는 계좌, 쓰는 계좌, 모으는 계좌처럼 하는 일을 고릅니다. 고른 대로 돈이 나뉩니다. 이름은 마음대로 바꾸셔도 되고, 역할은 다른 탭에서도 계좌 이름 밑에 작은 글씨로 나옵니다. 뜻은 맨 아래 '용어 설명'에 있습니다.</li><li><b>기준일 통장에 있던 돈</b>: 은행 앱에서 잔액을 보고 한 번만 적습니다. 그 뒤로 드나든 돈은 저절로 더하고 뺍니다. 시각을 비우면 그날 하루 전체가 들어 있는 것으로 봅니다. 지역화폐나 페이 계좌에도 넣어 두시면 다 쓰지 못한 돈이 다음 월로 이어집니다. 남은 돈이 없으면 0을 넣습니다.</li><li><b>지금 잔액</b>: 통계 탭 '계좌별 돈 흐름'에서 '지금 잔액'을 누르면 나옵니다. ${esc(eun(AN()))} 연간 탭 맨 위에도 나옵니다. 2주 안에 모자랄 계좌가 있으면 지출 탭의 알림으로 미리 알려 드립니다.</li><li><b>오른쪽 금액</b>: 그 계좌 몫을 저절로 계산한 금액입니다. 어떻게 계산했는지는 금액 밑의 작은 글씨에 나옵니다. '옮겨 받는 돈'은 급여 계좌에서 옮기는 금액, '바로 받는 수입'은 그 계좌로 바로 들어오는 수입, '고정지출 합계'는 그 계좌에서 나갈 돈입니다.</li><li><b>새 계좌</b>: 맨 아래에서 이름을 적고 '계좌 추가'를 누릅니다.</li></ul>`)+
+ h+=perHtml()+`<details class="eg"><summary><span class="m" style="width:auto">계좌 목록<br><small>역할 표시 &amp; 기준일 통장에 있던 돈</small></span>${HB('env')}<span class="io"></span><span class="num sub">${envs().length}개</span>${(l=>l?`<span class="rls">${l}</span>`:'')(roleLine())}</summary><div class="items">`+HP('env',`<p>계좌마다 하는 일과 통장에 있던 돈을 넣는 곳입니다.</p><ul><li><b>역할</b>: 월급이 들어오는 계좌, 쓰는 계좌, 모으는 계좌처럼 하는 일을 고릅니다. 고른 대로 돈이 나뉩니다. 이름은 마음대로 바꾸셔도 되고, 역할은 다른 탭에서도 계좌 이름 밑에 작은 글씨로 나옵니다. 뜻은 맨 아래 '용어 설명'에 있습니다.</li><li><b>고를 수 있는 역할은 네 가지</b>: 급여 계좌, 수시지출계좌, 연간목돈계좌는 직접 고릅니다. 네 번째는 이름을 고르지 않고 계좌에 넣어 둔 내용을 보고 앱이 붙입니다. 급여 계좌에서 옮겨 받는 돈과 연결한 결제 방법이 있으면 '충전해 쓰는 계좌', 옮겨 받기만 하면 '모으는 계좌', 옮겨 받는 돈이 없으면 '고정지출 계좌'입니다. 그래서 계좌마다 목록의 네 번째 이름이 다르게 보이고, 까닭은 목록 밑 작은 글씨에 나옵니다. 계산이 잘못된 것이 아닙니다.</li><li><b>기준일 통장에 있던 돈</b>: 은행 앱에서 잔액을 보고 한 번만 적습니다. 그 뒤로 드나든 돈은 저절로 더하고 뺍니다. 시각을 비우면 그날 하루 전체가 들어 있는 것으로 봅니다. 지역화폐나 페이 계좌에도 넣어 두시면 다 쓰지 못한 돈이 다음 월로 이어집니다. 남은 돈이 없으면 0을 넣습니다.</li><li><b>지금 잔액</b>: 통계 탭 '계좌별 돈 흐름'에서 '지금 잔액'을 누르면 나옵니다. ${esc(eun(AN()))} 연간 탭 맨 위에도 나옵니다. 2주 안에 모자랄 계좌가 있으면 지출 탭의 알림으로 미리 알려 드립니다.</li><li><b>오른쪽 금액</b>: 그 계좌 몫을 저절로 계산한 금액입니다. 어떻게 계산했는지는 금액 밑의 작은 글씨에 나옵니다. '옮겨 받는 돈'은 급여 계좌에서 옮기는 금액, '바로 받는 수입'은 그 계좌로 바로 들어오는 수입, '고정지출 합계'는 그 계좌에서 나갈 돈입니다.</li><li><b>새 계좌</b>: 맨 아래에서 이름을 적고 '계좌 추가'를 누릅니다.</li></ul>`)+
   `<div class="er ebd"><div class="ebt"><b>기준일 · 시각</b><small>모든 계좌에 함께 적용</small></div><input class="memo" id="balD" type="date" value="${S.bal?S.bal.d:todayStr()}" max="${todayStr()}" aria-label="기준일"><input class="memo" id="balT" type="time" value="${S.bal?S.bal.t||'':nowHM()}" aria-label="기준 시각"></div>
   <p class="note" style="margin:0 0 6px">이 날짜와 시각의 실제 잔액을 계좌마다 넣어 주세요. 기준일을 바꾸시면 금액도 그때 잔액으로 고쳐 주세요.${salEnv()?'':' <b style="color:var(--gold)">역할이 \'급여 계좌\'인 계좌가 있어야 잔액을 계산합니다.</b>'}</p><div id="balDayBox">${balDayHtml()}</div>`+
+  `<p class="note erq">역할은 <b>급여 계좌 · 수시지출계좌 · 연간목돈계좌</b> 가운데 고릅니다. 목록의 네 번째 이름은 고르는 것이 아니라, 계좌에 넣어 둔 내용에 따라 <b>충전해 쓰는 계좌 · 모으는 계좌 · 고정지출 계좌</b> 가운데 하나로 저절로 붙습니다. 그래서 계좌마다 목록이 달라 보입니다.</p>`+
   `<div class="esort">`+envs().map(e=>{const own=S.envs.find(x=>x.id===e.id),del=true;
    const how=e.k==='rest'||e.k==='allow'?'수입 − 다른 계좌':dirSum(e.id)?dirHow(e):isSalE(e)?'이 계좌 고정지출':e.k==='annual'?'모으는 돈':S.fixed.some(x=>envOf(x)===e.id&&isTr(x))?'옮겨 받는 돈':'고정지출 합계';
    const amt=`<span class="eamt"><span class="num ecalc ${e.a<0?'minus':''}">${won(e.a+(e.k==='set'?frIn(e.id):0))}</span><small>${how}</small></span>`;
    return`<div class="epair" data-r="${e.id}"><div class="er"><b class="edot" style="background:${e.c}"></b><input class="memo cin" data-en="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="계좌 이름" style="margin:0;flex:1"><span class="hdl" aria-hidden="true">≡</span></div>
-   <div class="er esub">${roleSel(e)}${amt}${del?delB('envs.'+e.id,e.n):''}</div>
+   <div class="er esub">${roleSel(e)}${amt}${del?delB('envs.'+e.id,e.n):''}</div>${(w=>w?`<p class="erw">저절로 붙은 이름 · ${w}</p>`:'')(roleWhy(e))}
    <div class="er esub ebl"><span>기준일 통장에 있던 돈 <small class="balDl">(${balDay()})</small></span><input class="ein num money" type="text" inputmode="numeric" autocomplete="off" data-k="bal.${e.id}" value="${balHas(e.id)?S.bal.a[e.id].toLocaleString('ko-KR'):''}" placeholder="안 넣음" aria-label="${esc(e.n)} 기준일 통장에 있던 돈"><span class="won">원</span><i></i></div></div>`}).join('')+`</div>
   <div class="er"><input class="memo" id="envNewN" placeholder="새 계좌 이름 (예: 지역화폐 계좌)" maxlength="14" autocomplete="off" style="margin:0;flex:1"></div>
   <div class="er esub nve"><span class="hbx"><span>매월 옮기는 날과 금액</span>${HB('enva')}</span><small>없으면 비워 두기</small></div>${HP('enva')}
@@ -2239,9 +2243,10 @@ function editView(){incHero();
   <details class="terms"><summary><span class="m">용어 설명</span></summary><dl>
    <dt>수시지출계좌</dt><dd>식비·주유처럼 매월 금액이 달라지는 돈을 쓰는 계좌입니다. 수입에서 다른 계좌 몫을 뺀 나머지가 모두 이 계좌의 금액이 됩니다. 하나만 정할 수 있습니다.</dd>
    <dt>급여 계좌</dt><dd>월급과 수당 등 수입이 들어오는 계좌입니다. 다른 계좌로 바로 들어오는 수입은 위 수입 칸에서 항목 이름 아래의 계좌를 바꿔 주세요. 여기서 다른 계좌로 돈을 옮기거나 고정지출을 바로 냅니다. 하나만 정할 수 있습니다.</dd>
-   <dt>충전해 쓰는 계좌</dt><dd>급여 계좌에서 정해 둔 금액을 옮겨 받아 쓰는 계좌입니다. 고정지출 탭에 '내 계좌로 옮기는 돈'으로 넣은 항목이 있고 이 계좌로 연결한 결제 방법이 있으면 자동으로 충전해 쓰는 계좌가 됩니다.</dd>
-   <dt>모으는 계좌</dt><dd>비상금이나 저축처럼 매월 돈을 옮겨 모으기만 하는 계좌입니다. 옮기는 돈은 있는데 연결한 결제 방법이 없으면 자동으로 모으는 계좌가 되고, 모으는 돈은 이번 달 쓸 돈에서 빠집니다. 이 계좌의 카드나 페이로 돈을 쓰신다면 결제 방법 편집에서 이 계좌를 골라 주세요.</dd>
-   <dt>고정지출 계좌</dt><dd>자동이체로 고정지출만 나가는 계좌입니다. 그 계좌에서 나갈 만큼 급여 계좌에서 옮깁니다.</dd>
+   <dt>나머지 계좌 (이름이 저절로 붙음)</dt><dd>위 세 역할이 아닌 계좌는 모두 한 가지 역할이고, 이름만 계좌에 넣어 둔 내용에 따라 아래 셋 가운데 하나로 저절로 붙습니다. 직접 고르지 않으며, 고정지출이나 결제 방법을 바꾸면 이름도 따라 바뀝니다.</dd>
+   <dt>충전해 쓰는 계좌</dt><dd>지역화폐나 페이처럼 정해 둔 금액을 옮겨 받아 쓰는 계좌입니다. 고정지출 탭에 이 계좌로 '내 계좌로 옮기는 돈'을 넣은 항목이 있고, 이 계좌에 연결한 결제 방법이 있으면(또는 이 계좌로 바로 들어오는 수입이 있으면) 이 이름이 붙습니다.</dd>
+   <dt>모으는 계좌</dt><dd>비상금이나 저축처럼 매월 돈을 옮겨 모으기만 하는 계좌입니다. 옮겨 받는 돈만 있고 연결한 결제 방법이 없으면 이 이름이 붙고, 모으는 돈은 이번 달 쓸 돈에서 빠집니다. 이 계좌의 카드나 페이로 돈을 쓰신다면 결제 방법 편집에서 이 계좌를 골라 주세요.</dd>
+   <dt>고정지출 계좌</dt><dd>자동이체로 고정지출만 나가는 계좌입니다. 이 계좌로 '내 계좌로 옮기는 돈'을 넣은 항목이 없으면 이 이름이 붙습니다. 결제 방법만 연결했거나, 넣어 둔 돈을 다른 계좌로 보내기만 하는 계좌도 여기에 듭니다. 옮겨 받는 돈과 고정지출이 함께 있고 결제 방법이 없을 때도 같습니다.</dd>
    <dt>연간목돈계좌</dt><dd>명절 수당·성과급처럼 1년에 몇 번 들어오는 돈을 모아 세금·명절·생일 등 연간 지출을 내는 계좌입니다. 지금 잔액과 앞으로 12개월 예상은 연간 탭에서 보며, 하나만 정할 수 있습니다.</dd></dl></details>`+
   `</div></details>`;
  h+=`<details class="eg"><summary><span class="m" style="width:auto">고정지출<br><small>날짜 · 금액</small></span>${HB('fx')}<span class="io"></span><span class="num sub">${won(fixTotal())}</span></summary><div class="items">${HP('fx',`<p>고정지출 탭에 넣어 둔 항목의 날짜와 금액을 한 번에 고치는 곳입니다.</p><ul><li>새 항목은 고정지출 탭의 '고정지출 추가할 때' 버튼을 눌러 먼저 넣습니다.</li><li>고친 금액은 이번 월부터 바뀌고, 지난 월은 그대로입니다.</li>${S.fixed.some(x=>x.w)?'<li>매일·매주 나가는 항목은 한 번 금액을 고칩니다. 오늘부터 바뀌고 지난 날은 그대로입니다. 요일은 왼쪽 버튼을 눌러 고칩니다.</li>':''}</ul>`)}`+(S.fixed.length?'':'<p class="note" style="margin:0 0 6px">고정지출 탭에서 먼저 등록해 주세요.</p>')+
@@ -3732,7 +3737,7 @@ $('fxMv').addEventListener('change',envLab);$('fsMv').addEventListener('change',
 ['fx','fs'].forEach(k=>{$(k+'Env').addEventListener('change',()=>{frDraw(k);bnDraw(k);frNote(k)});['Amt','Bn'].forEach(i=>$(k+i).addEventListener('input',()=>{bnDraw(k);frNote(k)}));$(k+'Fr').addEventListener('change',()=>frNote(k))});
 /* 보내는 계좌 칸: 내 계좌로 옮기는 돈이고 급여 계좌 말고도 고를 계좌가 있을 때만. 급여 계좌가 기본이고, 그때는 x.fr을 적지 않음 */
 function frDraw(k,v){const s=$(k+'Fr'),sal=salEnv(),to=envById($(k+'Env').value),L=sal?S.envs.filter(e=>e===sal||frOk(e)&&e!==to):[],h=L.map(e=>`<option value="${esc(e.id)}">${esc(e.n)}</option>`).join('');v=v||s.value;
- if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h}s.value=L.some(e=>e.id===v)?v:sal?sal.id:'';$(k+'FrB').hidden=$(k+'Mv').value!=='1'||L.length<2||!frOk(to);frNote(k)}
+ if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h}s.value=L.some(e=>e.id===v)?v:sal?sal.id:'';$(k+'FrB').hidden=$(k+'Mv').value!=='1'||!frOk(to)||L.length<2&&$('evEdit').parentNode!==$(k+'FrHost');frNote(k)}
 /* 고른 계좌에 이미 돈이 있는지(방법 2), 따로 입금해야 하는지(방법 1) 알려 주는 글 */
 function frNote(k){const n=$(k+'FrN'),e=envById($(k+'Fr').value);let t='';
  if(!$(k+'FrB').hidden&&e){if(isSalE(e))t=bnVal(k)>0?'급여 계좌에 있는 돈으로 바로 삽니다. 살 돈을 다른 계좌에 따로 옮겨 두었다가 사시면 그 계좌를 고르세요.':'';
@@ -3765,13 +3770,15 @@ $('fsClose').addEventListener('click',closeFs);
 /* 수정 창 안에서 분류·결제 방법 편집: 편집 칸을 창 안으로 옮겨 와서 보여 줌 */
 const homes={};['ftEdit','pyEdit','evEdit','catEdit'].forEach(id=>{const m=document.createComment(id);$(id).before(m);homes[id]=m});
 function fsPark(){{const b=$('pyEvBtn');b.setAttribute('aria-expanded',false);b.textContent='계좌 목록 편집'}['ftEdit','pyEdit','evEdit','catEdit'].forEach(id=>{const el=$(id);if(el.parentNode.classList.contains('edhost')){homes[id].after(el);el.hidden=true}});
- ['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn'].forEach(id=>{const b=$(id);b.setAttribute('aria-expanded',false);if(b.dataset.l)b.textContent=b.dataset.l})}
+ ['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn','fxFrBtn','fsFrBtn'].forEach(id=>{const b=$(id);b.setAttribute('aria-expanded',false);if(b.dataset.l)b.textContent=b.dataset.l})}
 $('pyEvBtn').addEventListener('click',e=>{const ev=$('evEdit');if(ev.parentNode===$('pyEvHost')){homes.evEdit.after(ev);ev.hidden=true;e.target.setAttribute('aria-expanded',false);e.target.textContent='계좌 목록 편집';return}
  $('pyEvHost').append(ev);ev.hidden=false;e.target.setAttribute('aria-expanded',true);e.target.textContent='계좌 목록 편집 닫기';evRows()});
 function fsOpenEd(id,btn,rows,host){const open=$(id).parentNode===$(host);fsPark();if(open)return;$(host).append($(id));$(id).hidden=false;btn.setAttribute('aria-expanded',true);btn.dataset.l=btn.dataset.l||btn.textContent;btn.textContent=btn.dataset.l+' 닫기';rows()}
 $('fsFtBtn').addEventListener('click',e=>fsOpenEd('ftEdit',e.target,ftRows,'fsFtHost'));
 $('fsPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'fsPyHost'));
 $('fsEvBtn').addEventListener('click',e=>fsOpenEd('evEdit',e.target,evRows,'fsEvHost'));
+/* 보내는 계좌 칸에서도 같은 계좌 편집을 엶(12.20-242) */
+['fx','fs'].forEach(k=>$(k+'FrBtn').addEventListener('click',e=>fsOpenEd('evEdit',e.target,evRows,k+'FrHost')));
 /* 계좌 편집 (고정지출 화면용) */
 function evRows(){const L=S.envs;if(!$('evNewN').value&&!$('evNewA').value)$('evNewD').value=envDay();$('evRows').innerHTML=L.map((e,i)=>`<div class="er"><input class="memo cin" data-vr="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="계좌 이름" style="margin:0"><button type="button" class="del" data-vd="${e.id}" aria-label="${esc(e.n)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 dragSort($('evRows'),(f,t)=>{if(f!==t){const[x]=S.envs.splice(f,1);S.envs.splice(t,0,x);persist();renderAll();toast('순서를 바꿨습니다')}evRows()});
@@ -3951,7 +3958,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-241';
+const VER='12.20-243';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4509,11 +4516,12 @@ Object.assign(HX,{
   t:()=>[...fxO(),tap('fixed','#fxPay+.chips','결제 방법을 하나 눌러 보세요','계좌에서 바로 나가면 이체, 카드로 내면 그 카드를 고릅니다.',{ok:'[data-i]'}),look('fixed','#pyEditBtn','고를 방법이 없으면 여기서 만듭니다','지출 탭의 결제 방법과 같은 목록입니다.')]},
  fr:{f:[FXH,FXN('지역화폐 충전'),FXD('~5일'),FXA('~5만 원'),FXM,FXE('~지역화폐 계좌'),FXF('~생활비 계좌'),FXG,['목록에서 확인|이름 밑에 보내는 계좌','#fixList']],fc:[[1,3],4,5,6,7,8],
   h:'보내는 계좌',g:'fixed',n:'보내는 계좌 고르기',s:'급여 계좌가 아닌 곳에서 옮길 때',i:'swap',
-  d:()=>`<p>옮기는 돈이 어느 계좌에서 나가는지 고릅니다. 보통은 급여 계좌입니다.</p><ul><li>모아 둔 계좌에서 매달 상품권을 사거나 다른 계좌로 보내면 그 계좌를 고릅니다. 그러면 급여 계좌에서는 빼지 않고, 그날 고른 계좌에서 저절로 뺍니다.</li><li>예: 20일에 급여 계좌에서 준비금 계좌로 264,000원, 1일에 준비금 계좌에서 상품권 계좌로 264,000원과 할인·덤 36,000원. 두 항목을 모두 고정지출에 넣고, 둘째 항목의 보내는 계좌만 준비금 계좌로 고릅니다.</li><li>급여 계좌나 수시지출계좌처럼 이미 돈이 있는 계좌에서 바로 사면 한 항목만 넣습니다. 보내는 계좌에 살 돈을 따로 입금하면 그 이체도 한 항목으로 넣어야 합니다. 고른 계좌에 돈을 넣는 항목이 있는지는 칸 바로 밑에 나옵니다.</li><li>같은 돈을 '채움'에 또 적으면 두 번 옮긴 것이 됩니다.</li><li>연간목돈계좌는 보내는 계좌로 고를 수 없고, 받는 계좌가 급여 계좌나 연간목돈계좌이면 이 칸이 나오지 않습니다. 그럴 때는 '채움'으로 적습니다.</li></ul>`,y:['bnx'],
+  d:()=>`<p>옮기는 돈이 어느 계좌에서 나가는지 고릅니다. 보통은 급여 계좌입니다.</p><ul><li>모아 둔 계좌에서 매달 상품권을 사거나 다른 계좌로 보내면 그 계좌를 고릅니다. 그러면 급여 계좌에서는 빼지 않고, 그날 고른 계좌에서 저절로 뺍니다.</li><li>예: 20일에 급여 계좌에서 준비금 계좌로 264,000원, 1일에 준비금 계좌에서 상품권 계좌로 264,000원과 할인·덤 36,000원. 두 항목을 모두 고정지출에 넣고, 둘째 항목의 보내는 계좌만 준비금 계좌로 고릅니다.</li><li>급여 계좌나 수시지출계좌처럼 이미 돈이 있는 계좌에서 바로 사면 한 항목만 넣습니다. 보내는 계좌에 살 돈을 따로 입금하면 그 이체도 한 항목으로 넣어야 합니다. 고른 계좌에 돈을 넣는 항목이 있는지는 칸 바로 밑에 나옵니다.</li><li>같은 돈을 '채움'에 또 적으면 두 번 옮긴 것이 됩니다.</li><li>고를 계좌를 더하거나 이름을 고치려면 '보내는 계좌 편집'을 누릅니다. 돈을 받는 계좌는 이 목록에 나오지 않습니다.</li><li>연간목돈계좌는 보내는 계좌로 고를 수 없고, 받는 계좌가 급여 계좌나 연간목돈계좌이면 이 칸이 나오지 않습니다. 그럴 때는 '채움'으로 적습니다.</li></ul>`,y:['bnx'],
   t:()=>{const s=S.envs.find(e=>e.k==='allow');return[...fxO(),look('fixed','#fixForm','이름, 날짜, 옮길 금액을 적습니다',`${esc(s.n)}에서 지역화폐를 매달 5만 원 충전한다고 해 보겠습니다. 지금은 제가 적습니다.`,{max:190,pre(){cyNew('fx');typeIn('fxName','지역화폐 충전');setTimeout(()=>TUT&&typeIn('fxDay','5'),450);setTimeout(()=>TUT&&typeIn('fxAmt','50000'),800)}}),
    tap('fixed','#fxMv+.chips',"<b>'내 계좌로 옮기는 돈'</b>을 눌러 보세요",'그러면 밑에 보내는 계좌를 고르는 칸이 나옵니다.',{ok:'[data-i="1"]',til:()=>$('fxMv').value==='1'}),
    tap('fixed','#fxEnv+.chips','돈을 받을 계좌를 누릅니다',"<b>'지역화폐 계좌'</b>를 눌러 보세요.",{ok:`[data-i="${S.envs.findIndex(x=>x.id==='chg')}"]`,til:()=>$('fxEnv').value==='chg'}),
    tap('fixed','#fxFr+.chips','돈이 나가는 계좌를 누릅니다',`<b>'${esc(s.n)}'</b>를 눌러 보세요. 처음에는 급여 계좌가 골라져 있습니다.`,{ok:`[data-i="${S.envs.filter(e=>isSalE(e)||frOk(e)&&e.id!=='chg').indexOf(s)}"]`,til:()=>$('fxFr').value===s.id}),
+   look('fixed','#fxFrBtn','고를 계좌가 없으면 여기서 만듭니다','계좌를 더하거나 이름을 고칠 수 있습니다. 지금은 보기만 합니다.'),
    tap('fixed','#fxGo',"<b>'고정지출 항목으로 등록'</b>을 눌러 보세요",'매달 그날 저절로 옮긴 것으로 셉니다.',{til:()=>(S.fixed[S.fixed.length-1]||{}).fr===s.id}),
    look('fixed',()=>fxLast()[0],'보내는 계좌가 이름 밑에 나옵니다','급여 계좌에서는 빼지 않고, 고른 계좌에서만 뺍니다.',{el2:()=>fxLast().pop()})]}},
  ft:{f:[FXH,['지출 유형|하나 고르기','#fxType+.chips'],['?지출 유형 편집|맞는 이름이 없을 때','#ftEditBtn']],fc:[1,2],
@@ -4593,7 +4601,7 @@ Object.assign(HX,{
   t:()=>[egO(0,'생활비·고정지출 기간','며칠부터 셀지 정하는 곳입니다.'),look('edit','.perbox .perg','시작일을 고르면 됩니다','제가 월급날인 25일로 골라 보겠습니다. 끝일은 저절로 맞춰집니다.',{pre(){setTimeout(()=>{const e=$('perD');if(!TUT||!e)return;e.value='25';e.dispatchEvent(new Event('change',{bubbles:true}))},700)}}),look('edit',()=>qa('.perbox .items>.er',1),'이번 기간이 바뀌었습니다','지출, 통계, 고정지출 탭이 모두 이 기간으로 셉니다. 적어 둔 기록은 그대로입니다.')]},
  env:{f:[['계좌 목록','#edit>details.eg:nth-of-type(2)>summary'],['역할','#edit .erol'],['기준일','#edit .ebd'],['기준일 통장에 있던 돈|~150만 원','#edit [data-k^="bal."]'],'@month',['지금 잔액','#acSeg [data-av="1"]'],['계좌마다 지금 잔액 확인','#acctBox']],fc:[0,1,2,3,4,5,6],
   h:'계좌 목록',g:'edit',n:'통장에 있는 돈 넣기',s:'지금 잔액과 모자람 알림이 나오게',i:'bank',
-  t:()=>[egO(1,'계좌 목록','계좌마다 하는 일과 통장에 있는 돈을 넣는 곳입니다.'),look('edit','#edit .erol','계좌마다 하는 일(역할)을 고릅니다','월급이 들어오는 계좌, 쓰는 계좌, 큰돈을 모으는 계좌로 나눕니다.'),look('edit','#edit .ebd','언제의 잔액인지 고릅니다','보통은 오늘 그대로 두시면 됩니다.'),
+  t:()=>[egO(1,'계좌 목록','계좌마다 하는 일과 통장에 있는 돈을 넣는 곳입니다.'),look('edit','#edit .erol','계좌마다 하는 일(역할)을 고릅니다','월급이 들어오는 계좌, 쓰는 계좌, 큰돈을 모으는 계좌 셋은 직접 고르고, 나머지 계좌의 이름은 저절로 붙습니다.'),look('edit','#edit .ebd','언제의 잔액인지 고릅니다','보통은 오늘 그대로 두시면 됩니다.'),
    look('edit',()=>{const e=qs('#edit [data-k="bal.sal"]');return e&&e.closest('.er')},'그때 통장에 있던 돈을 적습니다','은행 앱에서 잔액을 보고 적으면 됩니다. 지금은 제가 적어 보겠습니다.',{pre:()=>typeIn(qs('#edit [data-k="bal.sal"]'),'1500000')}),tap(undefined,navA('month'),`이제 ${qE('통계',eul)} 눌러 보세요`,'넣은 금액부터 저절로 세어 줍니다.',{nav:'month'}),
    tap('month','#acSeg [data-av="1"]',`${qE('지금 잔액',eul)} 눌러 보세요`,'통장에 지금 얼마가 있는지 보는 표입니다.',{til:()=>+acV===1}),look('month','#acctBox','넣은 계좌의 지금 잔액이 나옵니다','2주 안에 모자랄 계좌가 있으면 지출 탭에서 미리 알려 드립니다.',{max:270})]},
  enva:{f:[['계좌 목록','#edit>details.eg:nth-of-type(2)>summary'],['새 계좌 이름|~여행 적금','#envNewN'],['?매월 옮기는 날과 금액|~25일, 10만 원','#envNewD,#envNewA'],['!계좌 추가','#envAdd'],['새 계좌 확인','#edit>details.eg:nth-of-type(2)'],'@fixed',['함께 생긴 고정지출 확인','#fixList']],fc:[0,[1,2],3,4,5,6],
@@ -4653,7 +4661,7 @@ const gdDraw=()=>{document.querySelectorAll('#guide [data-g]').forEach(d=>{const
 const lsAllDraw=()=>{lsDraw();gdDraw()};lsAllDraw();
 document.querySelectorAll('[data-hb]').forEach(b=>{const x=HX[hxK(b.dataset.hb)];if(x)b.setAttribute('aria-label',x.h+' 설명')});
 /* ── 보던 자리 ── 연습을 시작하기 전의 자리(탭, 화면, 펼친 줄, 적던 칸, 열린 창, 내린 만큼)를 들고 있다가 그대로 되돌리는 함수를 돌려줌 */
-const PLO=['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn'];
+const PLO=['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn','fxFrBtn','fsFrBtn'];
 const plKey=e=>e.id||(Object.keys(e.dataset).length?JSON.stringify(e.dataset):''),plIn=()=>[...document.querySelectorAll('main,#sheet,#fxSheet')].flatMap(r=>[...r.querySelectorAll('input:not([type=file]),select,textarea')]);
 function plTake(){const m=$('main'),u=location.href,y=m.scrollTop,h=[...helpOn],F=new Map(plIn().map(e=>[plKey(e),e.type==='checkbox'?e.checked:e.value])),D=[...m.querySelectorAll('details')].map(d=>d.open),ac=[...document.querySelectorAll('#acctBox .fdet:not([hidden])')].map(d=>d.dataset.acd),ob=PLO.find(i=>$(i).getAttribute('aria-expanded')==='true'),ae=document.activeElement&&document.activeElement.closest('[data-try]'),af=ae&&ae.dataset.try,
   v={vp,sel:new Set(sel),mp,acV,trSel,mode,annPreOn,annFixOn,balFixOn,curOpen,chartSel,apM,apId,incEd,incNew,incArm,balDayOn,am,dsel,cseg,lsAll,hv,hvD,fq,fdAll,smode,flSt,pmHand,fxOpen,ey,em,bgOn,cat},oM=[...openM],cf=JSON.stringify(cy.fx),
@@ -4810,7 +4818,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 /* ── 궁금한 것 물어보기 ── 묻고 답하는 화면(#help)과 자주 묻는 질문은 faq.js에 있음. 처음 누를 때 불러오고, 기록과 계산 함수(fqB)만 넘겨주므로 답에 나오는 숫자는 늘 화면과 같음.
    ★ 화면의 말이나 기능을 바꾸면 faq.js의 답도 함께 고칠 것. 다른 곳에서 열 때는 fqOpen({q:'물을 말'}), fqOpen({id:'질문 이름표'}), fqOpen({c:'분야'}), fqOpen({k:'설명의 키'}) */
 let FQ=null,fqP=null;
-const fqB=()=>({get S(){return S},get hv(){return hv},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,roleN,roleX,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,balHas,balNow,annNow,proj,lkAll,lkWhen,mvDue,mvOn,planP,NT,cmpPrev,clAsk,clN,TIC,CHR,homeGo,crSet,tuOpen,HX,lesson,lsN,tryB,
+const fqB=()=>({get S(){return S},get hv(){return hv},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,roleN,roleX,roleWhy,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,balHas,balNow,annNow,proj,lkAll,lkWhen,mvDue,mvOn,planP,NT,cmpPrev,clAsk,clN,TIC,CHR,homeGo,crSet,tuOpen,HX,lesson,lsN,tryB,
  clr(){closePop();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs()},
  see(d){homeGo('c');goP(+d.slice(0,4),+d.slice(5,7),+d.slice(8));dsel=dkS(d);spendView()}});
 const fqLoad=()=>fqP||(fqP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='faq.js?v='+VER;s.onload=()=>{try{ok(FQ=fqMake(fqB()))}catch(e){no(e)}};s.onerror=no;document.head.append(s)}).catch(e=>{fqP=null;throw e}));
