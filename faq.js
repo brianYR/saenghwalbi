@@ -1179,6 +1179,14 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 2) 지출을 적을 때 그 결제 방법을 고릅니다.
 실제로도 그 계좌에서 돈이 나가야 잔액이 맞습니다.
 > go=pays les=ap re=w-ap,y-pay,t-payacct
+? w-acct|이 지출만 다른 계좌에서 냈습니다. 어떻게 적나요?
+~ 이 지출만 다른 계좌에서|이번만 다른 통장에서 냈어|지출의 계좌 고르기|지출 적을 때 계좌 고르기|결제 방법은 같은데 계좌가 달라|이 지출만 계좌 바꾸기|한 번만 다른 계좌에서 빠지게|지출마다 계좌 고르기|지출할 때 어느 계좌인지 고르기|결제 방법 고르면 계좌도 고를 수 있어|이체인데 다른 통장에서 보냈어|같은 카드인데 다른 통장에서 나갔어|지출 계좌 선택|쓴 돈 계좌 바꾸기|이번 것만 급여 계좌에서 냈어|이 기록만 나가는 계좌 바꾸기|지출 적는데 계좌 고르는 칸|결제 방법 밑에 돈이 빠져나가는 계좌|적을 때 돈이 빠져나가는 계좌가 나와요|지출의 돈이 빠져나가는 계좌는 뭐예요|결제 방법 계좌 말고 다른 계좌로 적기|지출 한 건만 다른 통장으로|이번 결제만 다른 계좌|체크카드인데 이번엔 급여 통장에서 빠졌어요|카드인데 이번엔 다른 통장에서 빠졌어
+지출 탭 '적기'에서 결제 방법을 고르면 바로 밑 **'돈이 빠져나가는 계좌'** 에 그 방법에 이어 둔 계좌가 나옵니다. 계좌 이름을 누르면 계좌 표가 열리고, 다른 계좌를 누르면 **이 지출 하나만** 그 계좌에서 나간 것으로 적습니다.
+- 결제 방법에 이어 둔 계좌는 바뀌지 않습니다. 다음에 적을 때는 다시 그 계좌가 나옵니다.
+- 이미 적은 기록은 눌러서 여는 창에서 같은 칸으로 바꿉니다.
+- 늘 다른 계좌에서 나가면 '결제 방법 편집'에서 그 방법의 계좌를 바꾸세요. 편집을 펼친 동안에는 이 칸이 숨고, 닫으면 다시 나옵니다.
+- 결제일을 정한 신용카드는 카드값이 빠지는 계좌 하나로 정해져 있어 바꿀 수 없습니다.
+> go=w les=ac re=t-payacct,l-out,y-pay
 ? w-ap|'연간 탭에 적을 곳'은 무엇인가요?
 ~ 연간 탭에 적을 곳 뭐 골라|별도지출이라고 나와|연간 항목 고르라고 나와|계획한 항목인지 물어봐|연간 탭에 적을 곳이 뭐야|적을 곳 고르라는데|연간 탭 어디에 적으라는 거야|재산세 적으려니까 어디에 적을지 고르래요|연간 탭 항목을 고르라고 나와요|적을 곳을 뭘로 골라야 해요|별도로 할지 항목을 고를지 모르겠어요|연간 탭에 적을 곳 안 고르면 어떻게 돼|연간 항목 안 고르면|연간 탭에 적을 곳 이게 무슨 말이에요
 연간목돈계좌로 결제할 때만 나오는 칸입니다. 전에 계획해 둔 연간 항목(예: 자동차세)을 낸 것이면 **그 항목을 고르세요.**
@@ -1240,7 +1248,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 매일 같은 금액이면 고정지출에 '매일'이나 '매주'로 넣어 두는 방법도 있습니다.
 > go=w re=f-daily,w-sum
 ? h-local|지역화폐나 페이에 충전한 돈은 어떻게 적나요?
-~ 지역사랑상품권 충전|카카오페이 머니 충전|네이버페이 충전|제로페이|선불카드 충전|충전한 돈|지역화폐 충전 적기|페이 충전한 거|네이버페이로 충전|충전은 지출이야|선불 충전|지역화폐로 쓴 돈|네이버페이 충전한 돈 적기|카카오페이 충전 어떻게 적어|제로페이 10만원 충전했어요|온누리상품권 샀어요|카카오페이에 돈 넣었어요|네이버페이 머니 충전한 건 지출인가요|동네 상품권 충전|서울사랑상품권 충전한건 지출이야?|네이버페이 포인트 충전 어떻게 적어|서울사랑상품권 앱에 5만원 충전했습니다|동백전 충전했어요
+~ 지역사랑상품권 충전|카카오페이 머니 충전|네이버페이 충전|제로페이|선불카드 충전|충전한 돈|지역화폐 충전 적기|페이 충전한 거|네이버페이로 충전|충전은 지출이야|선불 충전|지역화폐로 쓴 돈|네이버페이 충전한 돈 적기|카카오페이 충전 어떻게 적어|제로페이 10만원 충전했어요|온누리상품권 샀어요|카카오페이에 돈 넣었어요|네이버페이 머니 충전한 건 지출인가요|동네 상품권 충전|서울사랑상품권 충전한건 지출이야?|네이버페이 포인트 충전 어떻게 적어|서울사랑상품권 앱에 5만원 충전했습니다|동백전 충전했어요|충전한 걸로 장 봤는데 또 적어야 해요
 충전은 쓴 돈이 아니라 **옮긴 돈**입니다.
 - 매달 같은 금액을 충전하면: 고정지출에 '내 계좌로 옮기는 돈'으로 한 번만 넣습니다.
 - 가끔 충전하면: 지출 탭에서 '채움'으로 적습니다.
@@ -1448,7 +1456,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 지출 탭에 적고 지출 유형은 '기타'로 고르시면 됩니다. 몇백 원짜리 이체 수수료는 적지 않으셔도 괜찮습니다.
 > go=w re=w-add,t-add
 ? h-type|어떤 지출 유형에 넣어야 할지 모르겠습니다
-~ 배달음식은 식비야 외식이야|편의점은 뭐로 적어|미용실은 어떤 유형|강아지 사료는|애매한 지출|유형 고르기 어려워|헬스장은 어디|유형을 뭘로 해야 할지 모르겠어|이건 무슨 유형이야|식비인지 외식인지 모르겠어|어느 유형에 넣어|미용실 유형|옷 산 거 유형|술값은 어떤 유형|이거 어디에 넣어야 해|네일샵은 뭘로 해요|머리 자른 돈은 무슨 유형이에요|이건 어디에 넣어야 맞아요|강아지 병원비는 무슨 유형|애매한 건 어디에 넣어요|담배는 무슨 유형이에요|고양이 병원비는 의료예요 기타예요|이거 생활용품이에요 식비예요|미용실은 어디에 넣어요|지출 유형은 뭐 하는 거예요|이건 식비야 외식이야 헷갈려|미용실은 어떤 유형이에요|머리 자른 돈은 무슨 유형으로|네일샵은 뭘로 해|고양이 병원비는 의료예요 아니면 기타예요|세탁소에 맡긴 건 어떤 유형
+~ 배달음식은 식비야 외식이야|편의점은 뭐로 적어|미용실은 어떤 유형|강아지 사료는|애매한 지출|유형 고르기 어려워|헬스장은 어디|유형을 뭘로 해야 할지 모르겠어|이건 무슨 유형이야|식비인지 외식인지 모르겠어|어느 유형에 넣어|미용실 유형|옷 산 거 유형|술값은 어떤 유형|이거 어디에 넣어야 해|네일샵은 뭘로 해요|머리 자른 돈은 무슨 유형이에요|이건 어디에 넣어야 맞아요|강아지 병원비는 무슨 유형|애매한 건 어디에 넣어요|담배는 무슨 유형이에요|고양이 병원비는 의료예요 기타예요|이거 생활용품이에요 식비예요|미용실은 어디에 넣어요|지출 유형은 뭐 하는 거예요|이건 식비야 외식이야 헷갈려|미용실은 어떤 유형이에요|머리 자른 돈은 무슨 유형으로|네일샵은 뭘로 해|고양이 병원비는 의료예요 아니면 기타예요|세탁소에 맡긴 건 어떤 유형|지출 유형이 뭔지 모르겠어요
 정답은 없습니다. **나중에 보고 싶은 묶음**으로 고르시면 됩니다. 배달 음식을 줄이고 싶으시면 '배달'을 새로 만들어 따로 모아 보세요.
 중요한 것은 늘 같은 유형에 넣는 것입니다. 급하시면 '기타'에 넣고 나중에 고치셔도 됩니다.
 > go=cats les=cat re=t-add,t-count,t-ess
@@ -1625,6 +1633,13 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 기간 제한이 없습니다. 지우지 않으시면 몇 년 치라도 그대로 남습니다. 달력에서 ‹ 를 눌러 지난 달을 보시면 됩니다.
 다만 이 휴대폰에만 있으니 한 달에 한 번 파일로 저장해 두세요.
 > go=c re=k-save,d-gone
+? l-out|목록의 '○○에서 나감'은 무엇인가요?
+~ 에서 나감이 뭐야|목록에 계좌 이름이 나와요|결제 방법 밑에 계좌가 적혀 있어요|에서 나감|어느 계좌에서 나갔는지 보기|지출 목록에 나가는 계좌|기록마다 계좌가 나와요|주황색 에서 나감|에서 나감이 주황색이에요|지출 목록 결제 방법 아래 작은 글씨|이 지출이 어느 통장에서 나갔는지|쓴 돈이 어느 계좌에서 빠졌는지 보기|목록에서 나간 계좌 확인|결제 방법 아래 계좌 이름이 주황색이에요
+그 지출이 **어느 계좌에서 빠졌는지**입니다. 금액 밑에 결제 방법이, 그 밑에 '○○에서 나감'이 나옵니다.
+- 보통은 결제 방법에 이어 둔 계좌입니다.
+- **주황색**이면 그 지출만 다른 계좌에서 낸 것으로 적으신 기록입니다.
+- 계좌가 틀렸으면 기록을 눌러 '돈이 빠져나가는 계좌'에서 바꾸세요.
+> go=c les=ac re=w-acct,t-payacct
 ? l-pay|카드별로 얼마 썼는지 볼 수 있나요?
 ~ 결제 방법별 합계|신한카드로 쓴 돈|현금으로 쓴 돈 합계|카드마다 쓴 금액|결제수단별 보기|카드별로 보기|한 카드로 쓴 돈 보기|카드 하나만 골라서 보기|특정 카드로 쓴 돈|결제 방법별로 보기|삼성카드로 쓴 것만 보기|국민카드로 쓴 돈만 보기|현대카드로만 쓴 거 합계|현금으로 쓴 것만 보고 싶어요|카드마다 얼마 썼는지 보기|이 카드로 뭐 샀는지 보기|카드 여러 장인데 카드별로 나눠 볼 수 있나요|카드마다 얼마 썼는지 따로 보기|어느 카드로 많이 썼나 보고 싶어|카드별로 나눠서 보는 법|현금이랑 카드 쓴 거 따로 보기|삼성카드로 쓴 것만 보고싶어|현대카드로만 쓴거 합계 볼수있나|롯데카드로 얼마 긁었는지
 네. 통계 탭의 **'결제 방법별 지출'** 에 나옵니다. 누르면 그 방법으로 쓴 기록이 펼쳐집니다.
@@ -1672,7 +1687,8 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ~ 돈이 빠져나가는 계좌|카드에 연결된 통장|결제 방법 계좌 연결|카드 출금 계좌|어느 통장에서 빠지는지|돈이 빠져나가는 계좌 고르기|카드가 어느 통장에서 빠져나가는지 정하기|결제 방법에 계좌 연결|빠져나가는 계좌 뭘 골라|이 카드는 어느 계좌|이 카드가 어느 통장에서 빠지는지 정하기|결제 방법마다 통장을 고르라는데|돈이 빠지는 통장을 바꾸고 싶어요|카드 연결 통장 바꾸기|결제 방법에 계좌는 왜 골라요|결제 방법마다 계좌를 고르라는데|카드에 계좌를 왜 연결해요|빠져나가는 계좌 안 고르면 어떻게 돼|결제 방법 계좌 안 골라도 돼|돈이 빠져나가는 계좌 뭘 골라야 돼|이 카드가 어느 통장에서 빠지는지 정하는 데가 어디예요
 그 방법으로 썼을 때 **어느 계좌에서 돈이 빠지는지** 정하는 칸입니다. 생활비 통장의 체크카드면 생활비 계좌를, 지역화폐 카드면 지역화폐 계좌를 고르세요.
 고르지 않으면 수시지출계좌에서 빠지는 것으로 봅니다. 이것이 맞아야 계좌별 남은 돈이 맞습니다.
-> go=pays les=pm re=t-payadd,e-role
+한 번만 다른 계좌에서 냈으면 지출을 적을 때 결제 방법 밑의 '돈이 빠져나가는 계좌'에서 그 지출만 바꾸시면 됩니다.
+> go=pays les=pm re=t-payadd,w-acct,e-role
 ? t-payren|결제 방법의 이름을 바꾸려면 어떻게 하나요?
 ~ 카드 이름 변경|결제수단 이름 수정|결제 방법 합치기|같은 카드가 두 개야|카드 이름 고치기|결제 방법 이름 바꾸기|카드 이름 수정|카드 이름을 바꾸고 싶어요|결제 방법 이름을 별명으로|카드 이름이 틀렸어요|카드 이름 바꾸고싶음
 '결제 방법 편집'에서 이름을 눌러 고치시면 됩니다. 지난 기록도 함께 바뀝니다.
@@ -1988,6 +2004,13 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 날짜끼리는 **나가는 날이 빠른 것부터** 저절로 놓입니다. 매일이나 매주 나가는 돈은 맨 위에 나옵니다.
 '유형별'을 누르시면 금액이 큰 유형부터 보실 수 있습니다.
 > go=fx les=fxo re=f-sum,f-change
+? f-from|고정지출이 어느 계좌에서 나가는지 어디서 보나요?
+~ 고정지출 목록 결제 방법 밑의 작은 글씨|결제 방법 아래 작은 글씨는 뭐예요|결제 방법 밑에 계좌 이름이 나와요|고정지출 목록에 계좌 이름이 적혀 있어요|고정지출이 어느 계좌에서 나가는지 보기|고정지출 나가는 계좌 확인|이 고정지출은 어느 통장에서 빠져요|고정지출마다 빠지는 계좌 보는 곳|목록에서 나가는 계좌 보기|옮기는 돈이 어느 계좌에서 나가는지|고정지출 목록의 급여 계좌 글씨|결제 방법 밑에 급여 계좌라고 나와요|고정지출 출금 계좌 어디서 봐요|어느 계좌에서 나감 표시|결제 방법 아래 계좌 이름은 뭔가요
+고정지출 탭의 **'고정지출 목록'** 에서 줄마다 결제 방법 밑에 작은 글씨로 나옵니다. 그 돈이 **나가는 계좌**입니다.
+- 쓰는 돈과 남에게 보내는 돈: 넣을 때 고른 '돈이 빠져나가는 계좌'입니다.
+- 내 계좌로 옮기는 돈(초록 글씨): '보내는 계좌'입니다. 고르지 않았으면 급여 계좌입니다.
+생각하신 계좌와 다르면 그 줄을 눌러 계좌를 고치시면 됩니다.
+> go=fx les=fxl re=f-pay,h-reserve,f-change
 ? f-high|고정지출이 너무 많은 것 같습니다. 줄이는 방법이 있나요?
 ~ 고정비 줄이기|고정지출 비율|고정지출이 월급의 절반이야|매달 나가는 돈이 많아|고정지출이 많아|고정비 줄이는 법|고정지출 줄이기|고정비가 너무 커|월급 절반이 고정비|매달 고정으로 나가는 게 너무 많아요|숨만 쉬어도 나가는 돈이 많아요|고정지출 줄일 방법 알려 주세요|보험이며 통신비며 다달이 나가는 게 너무 많아요|매달 빠지는 돈이 너무 많아서 걱정이에요|고정지출이 월급 절반인데 줄이고 싶어|매달 고정으로 나가는게 너무 많은데 어떻게 줄이죠|숨만 쉬어도 150 나가는데 줄일 방법 없나|보험이며 통신비며 다달이 나가는 것이 너무 많습니다
 고정지출은 한 번 줄이면 **매달 저절로** 아껴집니다. 이 순서로 살펴보시면 좋습니다.
@@ -2378,7 +2401,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 초기설정 탭의 '연간 항목'에서도 똑같이 하실 수 있습니다.
 > go=annmon les=ann2 re=y-extra,y-edit,y-holiday
 ? y-extra|연간 항목의 '별도'는 무엇인가요?
-~ 별도지출 별도수입|올해만 나가는 큰돈|이번 한 번만 나가는 목돈|해마다 되풀이 별도 차이|연간 별도|별도가 뭐야|별도지출이 뭐야|별도수입이 뭐야|번외가 뭐야|연간 항목 별도 뜻|올해만 있는 돈|올해만 이사비로 200만원 나가요|별도로 체크하면 어떻게 돼요|내년에는 안 나갈 돈이에요|별도는 뭐가 달라요|이번에만 치과 치료로 300만원 들어가요|올해 한 번만 나가는 큰돈|내년 봄에 이사하는데 이사 비용 한 번만 넣으려면|한 번만 나갈 큰돈을 연간에 넣기|별도지출은 뭐 하는 거예요|별도지출 뜻|별도가 무슨 말이에요|별도가 뭐예요|번외지출이 뭔데|별도 뜻|올해만 이사비로 200 나가는데|이번에만 치과 임플란트 300만원 들어가요
+~ 별도지출 별도수입|올해만 나가는 큰돈|이번 한 번만 나가는 목돈|해마다 되풀이 별도 차이|연간 별도|별도가 뭐야|별도지출이 뭐야|별도수입이 뭐야|번외가 뭐야|연간 항목 별도 뜻|올해만 있는 돈|올해만 이사비로 200만원 나가요|별도로 체크하면 어떻게 돼요|내년에는 안 나갈 돈이에요|별도는 뭐가 달라요|이번에만 치과 치료로 300만원 들어가요|올해 한 번만 나가는 큰돈|내년 봄에 이사하는데 이사 비용 한 번만 넣으려면|한 번만 나갈 큰돈을 연간에 넣기|별도지출은 뭐 하는 거예요|별도지출 뜻|별도가 무슨 말이에요|별도가 뭐예요|번외지출이 뭔데|별도 뜻|올해만 이사비로 200 나가는데|이번에만 치과 임플란트 300만원 들어가요|별도 지출이 뭔가요
 **그해 그 달에만** 들어가는 항목입니다. 해마다 되풀이되지 않습니다. 이사 비용이나 한 번 받은 상금처럼 올해만 있는 돈을 넣으시면 됩니다.
 지출 탭에서 연간목돈계좌로 결제한 기록은 저절로 별도지출이 되므로 여기에 또 적지 않으셔도 됩니다.
 > go=annmon les=ann2 re=y-add,y-pay
@@ -2407,8 +2430,8 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ? y-pay|연간목돈계좌의 돈을 썼을 때는 어떻게 적나요?
 ~ 목돈 쓴 거 적기|명절 선물 샀어|자동차세 냈어|재산세 납부했어|연간 지출 기록|모아둔 목돈에서 냈어|모아 둔 돈으로 세금 냈어|연간 돈 쓴 거 적기|연간목돈계좌에서 냈어|명절 선물 산 거 적기|목돈 통장에서 결제했어|명절에 쓴 돈은 어디다 기록해요|자동차세 연간 통장에서 냈어요|모아 둔 돈으로 선물 샀어요|연간에 있던 거 진짜로 냈어요|재산세 냈는데 어디다 적어요|자동차세 냈어요 어디에 적어요|연간에 넣은 거 진짜로 냈을 때|연간 항목을 결제했는데 또 적나요|모아둔 연간 돈으로 자동차세 냈어|재산세를 연간 통장에서 냈는데 뭘 눌러야 돼요|추석 선물 세트 샀는데 연간 통장 돈으로 냈어
 지출 탭에 평소처럼 적되, 결제 방법을 **연간목돈계좌에서 빠지는 것**으로 고르시면 됩니다. 그러면 연간 탭에 적히고 이번 달 쓸 돈은 줄지 않습니다.
-계획해 둔 항목을 낸 것이면 '연간 탭에 적을 곳'에서 그 항목을 고르세요. 그런 결제 방법이 없으면 '결제 방법 편집'에서 하나 만드시면 됩니다.
-> go=w les=ap re=w-ap,w-big,t-payadd
+계획해 둔 항목을 낸 것이면 '연간 탭에 적을 곳'에서 그 항목을 고르세요. 그런 결제 방법이 없으면 '결제 방법 편집'에서 하나 만드시거나, 결제 방법 밑의 '돈이 빠져나가는 계좌'에서 이 지출만 연간목돈계좌로 고르셔도 됩니다.
+> go=w les=ap re=w-ap,w-big,w-acct
 ? y-fix|연간목돈계좌의 잔액이 실제와 다릅니다
 ~ 연간 잔액 맞추기|연간목돈계좌 금액 수정|지금 연간목돈계좌 잔액 틀려|연간 잔액 넣기|연간목돈계좌 잔액 고치기|연간 잔액이 틀려|연간목돈계좌 금액이 달라|연간 잔액 수정|연간목돈 통장에 실제로 있는 돈이랑 달라요|연간 통장 금액을 고치고 싶어요|목돈 통장 잔액을 새로 넣으려면|연간 통장 잔액 고치기
 연간 탭 맨 위의 **'실제 잔액과 맞추기'** 를 누르고 은행 앱의 금액을 넣으시면 됩니다. 앞으로 12개월의 예상도 그 금액부터 다시 계산합니다.
@@ -2505,7 +2528,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 네. '생활비·고정지출 기간'에서 주기를 1개월부터 12개월까지 고르시면 됩니다. 2개월 이상이면 '지금 기간'에서 몇 월부터 시작하는 기간인지도 고르실 수 있습니다.
 > go=per les=per re=d-set,d-safe
 ? d-now|이번 기간이 언제까지인가요?
-~ 며칠 남았어|이번 달 남은 날|기간 끝나는 날|언제 새 달로 바뀌어|이번 달 언제까지야|이번 기간 며칠까지|기간이 언제 끝나|이번 기간 남은 날|이번 달이 며칠에 끝나는 걸로 돼 있어요|지금 기간이 언제부터 언제까지예요|오늘 기준으로 며칠 남았는지 보기|이번 기간 언제 끝나
+~ 며칠 남았어|이번 달 남은 날|기간 끝나는 날|언제 새 달로 바뀌어|이번 달 언제까지야|이번 기간 며칠까지|기간이 언제 끝나|이번 기간 남은 날|이번 달이 며칠에 끝나는 걸로 돼 있어요|지금 기간이 언제부터 언제까지예요|오늘 기준으로 며칠 남았는지 보기|이번 기간 언제 끝나|언제부터 언제까지가 이번 달이야
 지출 탭 맨 위 큰 숫자 아래에 '오늘부터 며칠까지 며칠'이라고 나옵니다.
 > n=period go=hero re=d-set,a-day
 ? d-end|시작일을 29일이나 30일, 31일로 하면 어떻게 되나요?
@@ -3546,7 +3569,7 @@ function bub(r){const n=MS.push(r)-1,x=r.k==='faq'?`<p class="fqt">${B.esc(r.q.g
 const L0=()=>{const b=qs('#v-home:not([hidden])')?'home':(qs('main>section:not([hidden])')||{id:'v-home'}).id.slice(2);return B.S.demo&&b==='home'?['s-first','s-demo','w-add','a-calc','p-how']:START[b]||START.home};
 function hello(){MS.length=0;last=asked=null;qs('#fqL').innerHTML=`<div class="fqm">${HELLO()}${rows(L0(),'이런 것을 물어보실 수 있습니다')}</div>`;qs('#fqC').scrollTop=0}
 /* 설명란의 '더 물어보기'로 열었을 때: 그 항목(HX의 키)에서 물어볼 만한 것을 보여 줌. KX는 '설명의 키|찾을 때 앞에 붙일 말|질문들'. last에 넣어 두어 '언제 해?'처럼 짧게 물어도 그 항목으로 알아들음 */
-const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-twodiff h-two f-kind/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-past q-most q-print q-flow/flow|수입이 간 곳|q-flow a-saveout m-howmuch/inc|수입|n-month n-extra n-guess/out|지출 내역|q-out l-fixed f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-split f-twice f-done f-vary/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-order f-end f-vary/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-del f-stop f-end/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay e-role e-add/fpm|고정지출 결제 방법|f-pay c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-install c-prepay c-holiday/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-high f-sum/yr|연간 항목|y-add y-short y-pay y-no/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-must s-forget e-role/incs|월 수입|n-month n-extra n-net n-acct/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-name e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|k-save x-size x-update s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
+const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-twodiff h-two f-kind/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-past q-most q-print q-flow/flow|수입이 간 곳|q-flow a-saveout m-howmuch/inc|수입|n-month n-extra n-guess/out|지출 내역|q-out l-fixed f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-split f-twice f-done f-vary/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-order f-end f-vary/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-del f-stop f-end/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay e-role e-add/fpm|고정지출 결제 방법|f-pay c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-install c-prepay c-holiday/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-high f-sum/yr|연간 항목|y-add y-short y-pay y-no/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-must s-forget e-role/incs|월 수입|n-month n-extra n-net n-acct/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-name e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|k-save x-size x-update s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
 function about(k){const x=B.HX[k];if(!x)return;const f=!MS.length&&!qs('#fqL .me'),{t,L}=KX[k]||{t:x.h,L:[]},h=`<div class="fqm fqab"><p><b>${x.h}</b>에 대해 궁금한 것을 적어 주세요.</p>${f?SAFE:''}${rows(L,'이런 것을 물어보실 수 있습니다')}</div>`,z=qs('#fqL').lastElementChild;last={k:'about',q:ID[L[0]],tp:t,L,...(k==='hero'?{o:{k:'left',t:''}}:{})};asked=null;if(f)qs('#fqL').innerHTML=h;else{if(z&&z.matches('.fqab'))z.remove();top(add(h))}}
 const add=h=>{const L=qs('#fqL');L.insertAdjacentHTML('beforeend',h);return L.lastElementChild};
 /* 방금 물은 말이 맨 위에 오게 옮김. 글자 크기(zoom)에 따라 자리 값이 달라져 비율로 맞춤 */
