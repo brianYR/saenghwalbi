@@ -1254,7 +1254,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 - **덤을 받은 경우**: 10만 원을 충전하고 11만 원이 들어왔으면 금액 10만 원, 할인·덤 1만 원입니다.
 가끔 충전하면 지출 탭의 '채움'에, 매달 충전하면 고정지출의 '내 계좌로 옮기는 돈'에 적습니다. 한 곳에만 적어 주세요.
 수입이 아니라서 수입 합계에는 넣지 않습니다. 더 받은 돈을 별도 수입으로 이미 적으셨으면 그 수입은 지워 주세요. 둘 다 있으면 두 번 더해집니다.
-> go=fill les=bn re=h-monthbn,h-local,f-kind
+> go=fill les=bn re=h-monthbn,h-two,h-local
 ? h-monthbn|매달 할인받아 사는 상품권은 고정지출에 어떻게 넣나요?
 ~ 지역사랑상품권 매달 30만원씩 사는데 고정지출로 어떻게 넣어|매달 사는 상품권 고정지출에 넣기|상품권을 매달 할인받아 사요|매달 지역사랑상품권을 사는데 고정지출에 넣는 법|고정지출에 할인·덤 넣기|고정지출 할인 덤 칸이 안 보여요|할인·덤 칸이 안 나와요|매월 상품권 구매 자동으로 넣기|매달 30만원 상품권을 264000원에 사는데 자동으로 넣고 싶어요|상품권 할인 금액을 매달 저절로 더하기|매달 충전할 때마다 덤을 받는데 한 번만 적고 싶어요
 고정지출에 한 번만 넣어 두시면 매달 저절로 되풀이됩니다.
@@ -1262,15 +1262,28 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 2) 돈의 종류를 **'내 계좌로 옮기는 돈'** 으로 고르고, 돈을 받는 계좌를 그 상품권 계좌로 고릅니다.
 3) 그때 나오는 **'할인·덤'** 칸에 더 들어오는 돈을 적고 등록합니다. 30만 원을 264,000원에 사시면 36,000원입니다.
 받는 계좌가 급여 계좌, 수시지출계좌, 연간목돈계좌이거나 매일·매주 옮기는 돈이면 이 칸이 나오지 않습니다. '채움'에 또 적으시면 두 번 더해집니다.
-> go=fxadd les=bnx re=h-bonus10,f-kind,a-charge
+> go=fxadd les=bnx re=h-two,h-bonus10,f-kind
 ? h-reserve|급여 계좌가 아닌 다른 계좌에서 매달 옮기는 돈은 어떻게 넣나요?
-~ 보내는 계좌|보내는 계좌 고르기|보내는 계좌는 무엇인가요|준비금 계좌에서 상품권을 사요|준비금 통장에 모았다가 상품권 사기|급여 계좌 말고 다른 계좌에서 이체|생활비 계좌에서 저축 계좌로 매달 옮겨요|다른 통장에서 자동이체로 옮기는 돈|계좌를 두 번 거쳐서 옮겨요|고정지출 보내는 계좌가 안 보여요|통장에서 통장으로 매달 옮기기|상품권 살 돈을 미리 모아 두는 계좌
+~ 보내는 계좌|보내는 계좌 고르기|준비금 계좌에서 상품권 사는 건 고정지출에 어떻게 넣어|보내는 계좌는 무엇인가요|준비금 계좌에서 상품권을 사요|준비금 통장에 모았다가 상품권 사기|급여 계좌 말고 다른 계좌에서 이체|생활비 계좌에서 저축 계좌로 매달 옮겨요|다른 통장에서 자동이체로 옮기는 돈|계좌를 두 번 거쳐서 옮겨요|고정지출 보내는 계좌가 안 보여요|통장에서 통장으로 매달 옮기기|상품권 살 돈을 미리 모아 두는 계좌
 고정지출에 '내 계좌로 옮기는 돈'으로 넣고, 밑에 나오는 **'보내는 계좌'**에서 돈이 나가는 계좌를 고르시면 됩니다. 매달 그날 저절로 옮긴 것으로 셉니다.
 준비금 계좌에 모았다가 상품권을 사시면 두 항목을 넣습니다.
 1) 급여 계좌 → 준비금 계좌: 20일, 264,000원. 보내는 계좌는 급여 계좌 그대로 둡니다.
 2) 준비금 계좌 → 상품권 계좌: 1일, 264,000원, 할인·덤 36,000원. 보내는 계좌를 준비금 계좌로 고릅니다.
 같은 돈을 '채움'에 또 적으시면 두 번 옮긴 것이 됩니다. 연간목돈계좌에서 보내거나 급여 계좌로 돌려보내는 돈은 '채움'으로 적으세요.
-> go=fxadd les=mv re=h-monthbn,f-kind,h-local
+> go=fxadd les=fr re=h-two,h-monthbn,f-kind
+? h-two|할인받아 사는 상품권은 준비금 계좌도 두나요, 상품권 계좌 하나만 두나요?
+~ 상품권 적는 두 가지 방법|상품권 두 가지 방법|할인·덤 두 가지 방법|할인 덤 적는 방법 두 가지|준비금 계좌가 필요한가요|준비금 계좌 없이 상품권 사기|상품권 계좌만 있어도 되나요|준비금 계좌랑 상품권 계좌 둘 다 적어야 해요|계좌 두 개를 다 적어야 하나요 하나만 적어도 되나요|상품권 계좌 하나만 두고 쓰기|지역사랑상품권 어떤 방법이 나아요|준비금 계좌를 거치는 방법과 바로 사는 방법|준비금 계좌에 36000원이 쌓여요|준비금 계좌에 돈이 남아요|준비금은 30만원을 옮기나요 264000원을 옮기나요
+실제로 돈이 지나가는 통장대로 고르시면 됩니다. 달마다 '더 쓸 수 있는 돈'에서 빠지는 금액은 두 방법이 같습니다. 아래는 30만 원 상품권을 매달 1일에 264,000원에 사는 예입니다.
+**방법 1. 준비금 계좌를 거칩니다**(살 돈을 미리 다른 통장에 옮겨 두실 때)
+1) 고정지출: 20일, 264,000원, 받는 계좌 준비금 계좌, 보내는 계좌 급여 계좌. 할인·덤은 비웁니다.
+2) 고정지출: 1일, 264,000원, 할인·덤 36,000원, 받는 계좌 상품권 계좌, 보내는 계좌 준비금 계좌.
+**방법 2. 상품권 계좌만 둡니다**(살 때 바로 결제하실 때)
+1) 고정지출: 1일, 264,000원, 할인·덤 36,000원, 받는 계좌 상품권 계좌. 보내는 계좌는 돈이 나가는 계좌로 고릅니다.
+돈의 종류는 모두 '내 계좌로 옮기는 돈'이고, 결제 방법은 '고르지 않음'으로 두셔도 됩니다. 매달이 아니라 가끔 사시면 방법 2의 내용을 '채움'에 적습니다.
+- 물건을 살 때는 두 방법 모두 지출로 적고, 상품권 계좌에 연결한 결제 방법을 고릅니다.
+- 준비금 계좌로 30만 원을 옮기시면 매달 36,000원이 그 계좌에 남습니다. 남기지 않으시려면 264,000원만 옮기세요.
+- 넣으신 뒤 '지금 잔액'이 은행 앱과 다르면 '실제 잔액과 맞추기'로 한 번 맞춰 주세요.
+> go=fxadd les=fr re=h-monthbn,h-reserve,b-fix
 ? h-gift|상품권을 사거나 받았을 때는 어떻게 적나요?
 ~ 상품권 구매|기프티콘|문화상품권|백화점 상품권|선물 받은 상품권|상품권 산 거|기프티콘 산 거|상품권으로 결제|선물 받은 기프티콘 쓴 거|상품권은 어떻게|스타벅스 기프티콘으로 커피 마셨어요|백화점 상품권으로 신발 샀어요|상품권 선물했어요|기프티콘 선물 보냈어요|문화상품권 선물받았는데 써도 적어야해?|스타벅스 기프티콘으로 커피 마셨어|백화점 상품권으로 신발 샀음|회사에서 받은 상품권으로 장을 봤어요|생일에 받은 올리브영 기프티콘 썼어요
 산 상품권은 **산 날 한 번만** 지출로 적고, 쓸 때는 적지 않습니다. 둘 다 적으면 두 번 빠집니다.
@@ -3444,7 +3457,7 @@ function bub(r){const n=MS.push(r)-1,x=r.k==='faq'?`<p class="fqt">${B.esc(r.q.g
 const L0=()=>{const b=qs('#v-home:not([hidden])')?'home':(qs('main>section:not([hidden])')||{id:'v-home'}).id.slice(2);return B.S.demo&&b==='home'?['s-first','s-demo','w-add','a-calc','p-how']:START[b]||START.home};
 function hello(){MS.length=0;last=asked=null;qs('#fqL').innerHTML=`<div class="fqm">${HELLO()}${rows(L0(),'이런 것을 물어보실 수 있습니다')}</div>`;qs('#fqC').scrollTop=0}
 /* 설명란의 '더 물어보기'로 열었을 때: 그 항목(HX의 키)에서 물어볼 만한 것을 보여 줌. KX는 '설명의 키|찾을 때 앞에 붙일 말|질문들'. last에 넣어 두어 '언제 해?'처럼 짧게 물어도 그 항목으로 알아들음 */
-const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-monthbn h-local w-fillvs/fr|보내는 계좌|h-reserve h-monthbn f-kind/bnx|매달 받는 할인·덤|h-monthbn h-bonus10 f-kind e-fillvs/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-diff b-noalert e-fill/st|통계 탭|q-past q-most q-print q-flow/flow|수입이 간 곳|q-flow a-saveout m-howmuch/inc|수입|n-month n-extra n-guess/out|지출 내역|q-out l-fixed f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-split f-twice f-done f-vary/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-order f-end f-vary/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-del f-stop f-end/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay e-role e-add/fpm|고정지출 결제 방법|f-pay c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-install c-prepay c-holiday/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-high f-sum/yr|연간 항목|y-add y-short y-pay y-no/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-must s-forget e-role/incs|월 수입|n-month n-extra n-net n-acct/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-name e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|k-save x-size x-update s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
+const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-two f-kind/bnx|매달 받는 할인·덤|h-monthbn h-two h-bonus10 f-kind/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-diff b-noalert e-fill/st|통계 탭|q-past q-most q-print q-flow/flow|수입이 간 곳|q-flow a-saveout m-howmuch/inc|수입|n-month n-extra n-guess/out|지출 내역|q-out l-fixed f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-split f-twice f-done f-vary/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-order f-end f-vary/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-del f-stop f-end/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay e-role e-add/fpm|고정지출 결제 방법|f-pay c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-install c-prepay c-holiday/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-high f-sum/yr|연간 항목|y-add y-short y-pay y-no/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-must s-forget e-role/incs|월 수입|n-month n-extra n-net n-acct/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-name e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|k-save x-size x-update s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
 function about(k){const x=B.HX[k];if(!x)return;const f=!MS.length&&!qs('#fqL .me'),{t,L}=KX[k]||{t:x.h,L:[]},h=`<div class="fqm fqab"><p><b>${x.h}</b>에 대해 궁금한 것을 적어 주세요.</p>${f?SAFE:''}${rows(L,'이런 것을 물어보실 수 있습니다')}</div>`,z=qs('#fqL').lastElementChild;last={k:'about',q:ID[L[0]],tp:t,L,...(k==='hero'?{o:{k:'left',t:''}}:{})};asked=null;if(f)qs('#fqL').innerHTML=h;else{if(z&&z.matches('.fqab'))z.remove();top(add(h))}}
 const add=h=>{const L=qs('#fqL');L.insertAdjacentHTML('beforeend',h);return L.lastElementChild};
 /* 방금 물은 말이 맨 위에 오게 옮김. 글자 크기(zoom)에 따라 자리 값이 달라져 비율로 맞춤 */
