@@ -4382,7 +4382,7 @@ const fwP=e=>{let s=e,q='',nd='',no='';if(Array.isArray(e))[s,q,nd='',no='']=e;i
    f:[FXH,FXN('상품권 구입'),FXD('1일'),FXA('264,000원'),FXM,FXEE('상품권 계좌가 없을 때'),FXE('상품권 계좌'),FXF('결제하는 계좌'),FXB('36,000원'),FXG,FXL]}};
 Object.assign(HX,{
  /* ── 지출 탭 ── */
- amt:{f:[['금액|~1만 원',AMW],['?날짜|오늘이 아닐 때','#spForm .drow'],['지출 유형','#chips'],['결제 방법','#spPay+.chips'],['?돈이 빠져나가는 계좌|이번만 다른 계좌에서 냈을 때','#spAcB','',NOAC],['?메모|적지 않아도 됨','#spMemo'],['!기록하기','#spGo'],['더 쓸 수 있는 돈 확인',HRO]],fc:[0,0,2,6,7],
+ amt:{f:[['금액|~1만 원',AMW],['?날짜|오늘이 아닐 때','#spForm .drow'],['지출 유형','#chips'],['결제 방법','#spPay+.chips'],['?돈이 빠져나가는 계좌|이번만 다를 때','#spAcB','',NOAC],['?메모|적지 않아도 됨','#spMemo'],['!기록하기','#spGo'],['더 쓸 수 있는 돈 확인',HRO]],fc:[0,0,2,6,7],
   h:'쓴 돈 적는 칸',g:'home',v:'w',n:'쓴 돈 적기',s:'금액을 넣고 기록하기',i:'pen',m:1,
   d:`<p>쓴 금액을 넣고 '기록하기'를 누르면 끝입니다.</p><ul><li><b>+1만</b> 같은 버튼은 누를 때마다 더해집니다. 금액 칸을 눌러 바로 적어도 됩니다.</li><li>금액을 넣으면 쓰고 나서 얼마가 남는지 먼저 보여 줍니다.</li><li>날짜는 오늘로 되어 있습니다. 앞으로의 날짜를 고르면 '지출 예정'으로 적습니다.</li><li>메모는 적지 않아도 됩니다. 적어 두면 나중에 찾기 쉽습니다.</li></ul>`,t:()=>stAdd},
  ps:{f:[['결제 문자·알림 복사|문자나 카드 앱에서'],['문자·알림 붙여넣기','#psBtn'],['읽은 내용 확인|가게, 금액, 날짜','#popB .psr'],['!기록하기','#psGo'],['적힌 것 확인','#tdLine']],fc:[[0,1],2,3,4],
@@ -4444,7 +4444,7 @@ Object.assign(HX,{
   t:()=>{const n=newNm(S.pays,['카드 (신한)','카드 (국민)','카드 (우리)'],'새 카드 '),i=()=>S.pays.indexOf(n);return[tap('home','#spPyBtn',`${qE('결제 방법 편집',eul)} 눌러 보세요`,'카드나 페이를 더하고, 어느 계좌에서 빠지는지 정하는 곳입니다.',{til:()=>!$('pyEdit').hidden}),
    tap('home',()=>$('pyAdd').closest('.er'),'새 카드를 더해 보겠습니다',`제가 <b>'${n}'</b> 이름을 적었습니다. <b>'추가'</b>를 눌러 보세요.`,{ok:'#pyAdd',pre:()=>typeIn('pyNew',n),til:()=>S.pays.includes(n)}),
    look('home',()=>{const e=qs(`#pyRows [data-pr="${i()}"]`);return e&&e.closest('.er')},"<b>'돈이 빠져나가는 계좌'</b>만 고르면 됩니다",'이 카드로 쓴 돈은 여기서 고른 계좌에서 빠진 것으로 셉니다.'),look('home',()=>chT('#spPay',n),'고르는 칸에 새 카드가 생겼습니다','이제 지출을 적을 때 고를 수 있습니다.')]}},
- ac:{f:[['금액|~1만 원',AMW],['돈이 빠져나가는 계좌|결제 방법에 이어 둔 계좌가 나와 있음','#spAcB','',NOAC],['계좌 이름 누르기|오른쪽','#spAcBtn','#spAcB'],['돈이 나간 계좌 고르기|이 지출만 바뀜','#spAc+.chips','#spAcBtn'],['!기록하기','#spGo'],['적힌 것 확인|결제 방법 밑에 나간 계좌','#tdLine']],fc:[0,1,2,3,3,4,5],
+ ac:{f:[['금액|~1만 원',AMW],['돈이 빠져나가는 계좌|결제 방법의 계좌가 나와 있음','#spAcB','',NOAC],['계좌 이름 누르기|오른쪽','#spAcBtn','#spAcB'],['돈이 나간 계좌 고르기|이 지출만 바뀜','#spAcW','#spAcBtn'],['!기록하기','#spGo'],['적힌 것 확인|눌러 보면 ○○에서 나감','#tdLine']],fc:[0,1,2,3,3,4,5],
   h:'돈이 빠져나가는 계좌',g:'home',v:'w',n:'이 지출만 다른 계좌에서 내기',s:'결제 방법은 같고 계좌만 다를 때',i:'bank',m:()=>S.envs.length>1&&S.pays.some(p=>!crOf(p)),
   d:`<p>이 지출이 어느 계좌에서 나갔는지 고릅니다. 결제 방법을 고르면 그 방법에 이어 둔 계좌가 골라져 나옵니다.</p><ul><li>오른쪽의 계좌 이름을 누르면 계좌 표가 열립니다. 다른 계좌를 누르면 이 지출 하나만 그 계좌에서 나간 것으로 적습니다.</li><li>결제 방법에 이어 둔 계좌는 바뀌지 않습니다. 늘 다른 계좌에서 나가면 '결제 방법 편집'에서 그 방법의 계좌를 바꿉니다.</li><li>연간목돈계좌를 고르면 연간 탭에 적히고 더 쓸 수 있는 돈은 줄지 않습니다.</li><li>결제일을 정한 신용카드는 카드값이 빠지는 계좌 하나로 정해져 있어 바꿀 수 없습니다.</li><li>목록에는 결제 방법 밑에 '○○에서 나감'으로 나옵니다. 이 지출만 다른 계좌에서 냈으면 주황색입니다.</li></ul>`,
   t:()=>{const pm0=crOf($('spPay').value)?S.pays.find(p=>!crOf(p)):$('spPay').value,d=pmEnv(pm0),e=S.envs.find(e=>e.id!==d&&e.k!=='annual')||S.envs.find(e=>e.id!==d),pre=()=>{if($('spPay').value!==pm0){$('spPay').value=pm0;pmHand=true;syncChips()}},own=()=>$('spAc').value===e.id;
@@ -4794,8 +4794,8 @@ function gdMark(i,quiet){const F=gdF();if(!F||!F[i])return;const e=F[i];/* 앞�
  if(!L.length){toast('지금 화면에서는 그 자리를 찾지 못했습니다');return}
  /* 먼저 해야 하는 칸을 가리킬 때와 이미 펼쳐져 있을 때는 꼬리표 밑에 한 줄로 알림(화면 아래 알림 줄은 누를 곳을 가릴 수 있어서 안 씀) */
  gdHere(F);gdBar();mkOn(L,`${j+1} ${fwNm(F[j])}`,j!==i?`이것을 먼저 하시면 ${i+1}번이 나타납니다`:!quiet&&fwOpen(e)?'이미 펼쳐져 있습니다. 누르면 접힙니다':'')}
-/* 누른 곳이 순서 줄의 어느 칸인지 보고 ✓를 함. 같은 곳을 가리키는 칸이 여럿이면 방금 한 칸에서 가까운 것(같으면 뒤의 것) */
-function gdTouch(t){const F=gdF();if(!F||TUT||!t||!t.closest||t.closest('#gd'))return;const C=[];F.forEach((e,i)=>{if(e.q&&fwEls(e).some(x=>x.contains(t)))C.push(i)});if(!C.length)return;
+/* 누른 곳이 순서 줄의 어느 칸인지 보고 ✓를 함. 한 칸의 자리 안에 다른 칸의 자리가 들어 있으면(계좌 줄 안의 계좌 이름 버튼처럼) 누른 곳을 가장 좁게 감싸는 칸. 같은 곳을 가리키는 칸이 여럿이면 방금 한 칸에서 가까운 것(같으면 뒤의 것) */
+function gdTouch(t){const F=gdF();if(!F||TUT||!t||!t.closest||t.closest('#gd'))return;const C=[];let D=0;F.forEach((e,i)=>{if(!e.q)return;let d=0;fwEls(e).forEach(x=>{if(!x.contains(t))return;let n=1;for(let y=x.parentElement;y;y=y.parentElement)n++;if(n>d)d=n});if(!d||d<D)return;if(d>D){D=d;C.length=0}C.push(i)});if(!C.length)return;
  const c=gd.cur,i=C.reduce((a,b)=>Math.abs(b-c)<Math.abs(a-c)||Math.abs(b-c)===Math.abs(a-c)&&b>a?b:a),k=gd.k;if(i===gd.cur&&gd.seen.has(i))return;gd.seen.add(i);gd.cur=i;
  /* 탭이나 화면을 옮긴 뒤에는 다음에 할 칸의 자리를 한 번 알려 줌 */if(F[i].nav||F[i].hv)setTimeout(()=>{if(gd.k!==k||gd.cur!==i)return;const n=gdNext(F);if(n>=0)gdMark(n,1)},350)}
 /* 글자판이 올라오면(아이폰·안드로이드) 화면이 좁아지므로 한 줄로 줄이고, 화면이 밀려 올라가도 보이게 보이는 곳의 맨 위에 맞춤. 글자판이 내려가면 되돌림 */
