@@ -273,7 +273,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 #quick{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}#quick button{padding:6px 0;font-size:14px;min-width:0}#quick button{white-space:nowrap}#fixTotal{white-space:nowrap;flex:none}.figs .v small{white-space:normal}:is(#edit,#popB) .eg .items{padding:0 12px 6px}:is(#edit,#popB) .eg .items .er{padding:5px 0;gap:5px;font-size:14px}:is(#edit,#popB) .eg .items .epair>.er:first-child{padding:6px 0 4px}:is(#edit,#popB) .eg .items .er.esub{padding:0 0 6px!important;gap:5px;min-height:0}:is(#edit,#popB) .eg .memo{height:32px;min-height:0;font-size:14px;padding:0 10px;border-radius:10px}:is(#edit,#popB) .eg .ein{height:32px;min-height:0;font-size:14px;padding:0 8px;border-radius:10px;width:96px}:is(#edit,#popB) .eg .ein.day{width:40px;padding:0 2px}:is(#edit,#popB) .eg .ein.day{-moz-appearance:textfield;appearance:textfield}:is(#edit,#popB) .eg .ein.day::-webkit-inner-spin-button,:is(#edit,#popB) .eg .ein.day::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}:is(#edit,#popB) .eg #envNewA{width:150px}:is(#edit,#popB) .eg .won{font-size:12px}:is(#edit,#popB) .eg .hdl{width:34px;height:32px;font-size:20px}:is(#edit,#popB) .eg .del{width:34px;height:32px;font-size:18px;border-radius:8px}:is(#edit,#popB) .eg .esub .del{height:32px}:is(#edit,#popB) .eg .essb{height:32px;min-width:40px}:is(#edit,#popB) .eg .amon{height:32px;font-size:14px}:is(#edit,#popB) .eg .addc{min-height:0;height:32px;font-size:14px;padding:0 12px;border-radius:10px}:is(#edit,#popB) .eg .ecalc{font-size:14px}:is(#edit,#popB) .eg .el{font-size:14px;line-height:1.3}:is(#edit,#popB) .eg .el small{font-size:12px;margin-top:1px}:is(#edit,#popB) .eg .note{font-size:12px;line-height:1.5}.fxe{flex-wrap:wrap;row-gap:4px}.fxe .el{flex:1 0 auto;max-width:100%;min-width:0}.fxe .fxi{display:flex;align-items:center;gap:5px;margin-left:auto;flex:none}.fxe.two .el small{display:inline;margin:0 0 0 6px}.chips.split .cgx button,.chips.pgrid button{font-size:14px;font-weight:700;line-height:1.5;min-height:0;padding-top:6px;padding-bottom:6px}.chips.split .cgh{font-size:12px}#spMemo{font-size:14px;font-weight:700;min-height:0;padding:6px 10px}#spMemo::placeholder{font-weight:500}@media (max-width:350px){#quick{gap:4px}#quick button{font-size:13px;letter-spacing:-.3px}}
 .ghost{margin-top:8px;border:1px solid var(--line);background:none;color:var(--mut)}
 .spt{display:flex;align-items:center;justify-content:space-between;gap:8px}.sw2{display:grid;grid-template-columns:1fr 1fr;background:var(--s2);border-radius:10px;padding:2px;flex:none}.sw2 button{border:0;background:none;color:var(--mut);font:inherit;font-size:14px;min-height:32px;padding:0 16px;border-radius:8px}.sw2 button[aria-pressed=true]{background:var(--rose);color:var(--onrose);font-weight:700}.sw2 [data-sm=fill][aria-pressed=true]{background:var(--teal);color:var(--bg)}
-.chips.split.flp{margin-top:10px}.chips.split.flp .cgx button[aria-pressed=true]{background:var(--teal);color:var(--bg)}.chips.split.flp .cgx button:disabled{opacity:.35}.li[data-fl] .a{color:var(--ink)}.li[data-fl] .t b{color:var(--teal);font-weight:700}
+.chips.split.flp{margin-top:10px}.chips.split.flp .cgx button[aria-pressed=true]{background:var(--teal);color:var(--bg)}.chips.split.flp .cgx button:disabled{opacity:.35}.li[data-fl] .a{color:var(--ink)}.li[data-fl] .t b{color:var(--flk);font-weight:700}
 .lbe{display:flex;align-items:center;gap:10px;margin-top:10px}.lbr{justify-content:space-between;margin-top:14px}.lbr .link{padding-right:0}.lbt{margin-top:22px}.lbp{margin:9px 0 5px}.lbr~select+.chips.sc{margin-top:0}.lbr+.edhost:not(:empty),.lbr+.hp+.edhost:not(:empty){margin:0 0 8px!important}
 /* 지출 유형 표: 제목(필수·줄일 수 있는)은 위에, 고르는 칸만 결제 방법 표와 같은 둥근 테두리 */
 .chips.split.ct{display:block;margin-top:0}.chips.split.ct .cghs,.chips.split.ct .cgb{display:grid;grid-template-columns:1fr 1fr}.chips.split.ct .cgb{border:1px solid var(--line);border-radius:12px;overflow:hidden}.chips.split.ct .cgx{padding:0}.chips.split.ct .cgh{padding:5px 0 1px}.chips.split.ct .cgx button:first-child{border-top:0}
@@ -570,6 +570,8 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 .link,.hq,.fslinks .link{color:var(--altk)}.link[aria-expanded]{text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
 /* 주황 글 버튼(사용자 지정, 12.20-228. 227의 노랑은 잘 안 보여 바꿈): 수입 항목 추가·항목 편집, 지출 유형 편집, 결제 방법 편집, 이미 들어 있는 ○월 항목, 실제 잔액과 맞추기. 흰바탕은 읽히도록 조금 진한 주황 */
 :root{--org:#ffa24d}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--org:#c74a00}}:root[data-mode=light]{--org:#c74a00}
+/* 채움 내역의 계좌 이름은 자주색(사용자 지정, 12.20-265): 고정지출 목록의 초록 글씨(매달 옮기는 돈)와 헷갈리지 않게 */
+:root{--flk:#f29be0}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--flk:#a8127f}}:root[data-mode=light]{--flk:#a8127f}
 .link:is(#incAddBtn,#incEdBtn,#catEditBtn,#ftEditBtn,#edCatBtn,#fsFtBtn,#spPyBtn,#pyEditBtn,#edPyBtn,#fsPyBtn,#spEvBtn,#edEvBtn,#annPreBtn,#annFixBtn,#lkX,[data-bfo]){color:var(--org)}
 /* 아래 탭 메뉴: 줄 대신 옅은 그림자, 보고 있는 탭은 그림에 연한 바탕 */
 nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -6px 20px #1c275a0a}nav a{gap:1px;padding:6px 0 8px;font-weight:600}nav a svg{box-sizing:content-box;padding:3px 13px;border-radius:14px;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{font-weight:700}nav a[aria-current] svg{background:var(--rsf)}
@@ -687,7 +689,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
   <div id="hvCal">
   <p class="sln" id="selNote" hidden><span></span><button type="button" class="link" id="selOff">전체 보기</button></p>
   <div class="card dcw"><div id="dcSeg" class="mpk" role="group" aria-label="볼 달" hidden></div><div class="dcal" id="dcal" role="group" aria-label="날마다 쓴 돈"></div><p class="dcf"><span>날을 누르면 그날 기록만 나옵니다</span><b class="num" id="dcSum"></b></p></div>
-  <div class="lsh"><h3 id="listLabel">수시지출</h3><button type="button" class="link" id="dayAll" hidden>전체 보기</button></div>
+  <div class="lsh"><h3 id="listLabel">수시 지출</h3><button type="button" class="link" id="dayAll" hidden>전체 보기</button></div>
   <div class="hp" data-hp="list" hidden></div>
   <div class="list" id="spList"></div>
   <button type="button" class="ghost" id="dayAdd" style="margin-top:12px" hidden></button>
@@ -3298,7 +3300,7 @@ function spendView(){
  if(dsel&&(dsel<v.a||dsel>v.b))dsel=0;fillView();
  const LA=VA.filter(inS).sort((a,b)=>dk(b)-dk(a)||a.o-b.o);dayCal(v,VS,LA);
  const L=dsel?LA.filter(x=>dk(x)===dsel):LA,ds=dsel&&dnS(dsel);
- {$('listLabel').innerHTML=dsel?dayNm(ds)+' 수시지출'+(L.length>1?` <small class="hsub">(${L.length}건 ${won(sumOf(VS.filter(x=>dk(x)===dsel)))})</small>`:''):(sel.size?'선택한 지출 유형 수시지출':'수시지출')+HB('list')}
+ {$('listLabel').innerHTML=dsel?dayNm(ds)+' 수시 지출'+(L.length>1?` <small class="hsub">(${L.length}건 ${won(sumOf(VS.filter(x=>dk(x)===dsel)))})</small>`:''):(sel.size?'선택한 지출 유형 수시 지출':'수시 지출')+HB('list')}
  $('dayAll').hidden=$('dayAdd').hidden=!dsel;if(dsel)$('dayAdd').textContent=dayNm(ds)+(ds>NOW()?' 지출 예정 추가':'에 기록 추가');
  /* 최근 6건쯤만 먼저 보이고(같은 날은 나누지 않음) 나머지는 단추를 누르거나 달력에서 날을 고르면 보임. 몇 건 안 남으면 모두 보임 */
  let LN=L.length;if(!lsAll&&!dsel&&LN>9){LN=6;while(LN<L.length&&dk(L[LN])===dk(L[LN-1]))LN++;if(L.length-LN<4)LN=L.length}
@@ -4312,7 +4314,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-264';
+const VER='12.20-265';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4765,7 +4767,7 @@ Object.assign(HX,{
     look('edit',()=>{const i=qs('#edit [data-k="bal.chg"]');return i&&i.closest('.epair')},`${qE(e.n,e=>e+'에')} 지금 남아 있는 돈을 적습니다`,'지역화폐 앱이나 페이 앱에서 보고 적으면 됩니다. 지금은 제가 적어 보겠습니다.',{pre(){qa('#edit>details.eg',1).open=true;typeIn(qs('#edit [data-k="bal.chg"]'),bal())}}),
     navS('home'),look('home',()=>ln('전부터 남아 있던 충전 돈'),'전부터 남아 있던 돈이 나왔습니다','지금 남은 돈에서 이번 달에 충전하고 쓴 돈을 거꾸로 세어 찾습니다. 다음 달에도 남은 만큼 저절로 이어집니다.'),
     look('home',()=>ln('충전해 쓸 돈 중 남은 돈'),'앞으로 이 계좌에서 쓸 수 있는 돈입니다',"<b>'더 쓸 수 있는 돈'</b>은 그대로입니다. 충전한 돈은 쓸 수 있는 곳이 정해져 있어 섞지 않습니다.",{el2:()=>qs('#spBudget .chg')})]}},
- flist:{h:'채움 내역',w:'fill',d:`<p>내 계좌끼리 옮긴 돈을 모아 둔 목록입니다. 쓴 돈이 아니라서 지출 합계에는 넣지 않습니다.</p><ul><li>줄을 누르면 고치거나 지울 수 있습니다.</li><li>새로 적을 때는 '적기' 화면에서 금액 칸 위의 '채움'을 누릅니다.</li></ul>`},
+ flist:{h:'채움 내역',w:'fill',d:`<p>내 계좌끼리 옮긴 돈을 모아 둔 목록입니다. 쓴 돈이 아니라서 지출 합계에는 넣지 않습니다.</p><ul><li><b>자주색 글씨</b>: 한 번씩 따로 옮긴 돈입니다. 매달 옮기는 돈은 고정지출 탭의 목록에 초록 글씨로 나옵니다.</li><li>줄을 누르면 고치거나 지울 수 있습니다.</li><li>새로 적을 때는 '적기' 화면에서 금액 칸 위의 '채움'을 누릅니다.</li></ul>`},
  cat:{f:[['지출 유형 편집','#catEditBtn'],['?이름과 필수 고치기|바꿀 때만','#catRows'],['새 이름 적기|~커피','#catNew'],['!추가','#catAdd'],['고르는 칸에서 확인','#chips']],fc:[0,1,[2,3],4],
   h:'지출 유형',g:'home',v:'w',n:'지출 유형 더하기',s:'식비, 교통처럼 묶는 이름',i:'shop',m:1,
   d:`<p>무엇에 썼는지 고릅니다. 고른 대로 유형별 합계와 통계가 나옵니다.</p><ul><li>왼쪽은 꼭 써야 하는 돈(필수), 오른쪽은 줄일 수 있는 돈입니다.</li><li>유형을 고르면 지난번에 그 유형에 쓴 결제 방법도 함께 골라집니다.</li><li>'지출 유형 편집'에서 더하고, 이름과 자리를 바꿉니다. 지운 유형의 기록은 '기타'로 옮겨집니다.</li></ul>`,
