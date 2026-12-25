@@ -50,6 +50,7 @@ netto:세전|세후|실수령|실수령액|떼기전|뗀뒤|떼고|공제전|공
 card:카드|신용체크|카드사
 card credit:신용카드|신카|크레딧카드|외상카드
 card check:체크카드|체카|직불카드|선불카드
+ledger:장부|장부값|외상|외상값|외상장부|장부결제|장부거래|달아놓|달아둔|달아두|외상거래
 cbill card:카드값|카드대금|카드결제대금|카드비|이용대금|결제대금|카드요금|카드결제금액|카드이용금액|청구금액|청구액|카드갚|카드금액
 stmt cbill card:명세서|청구서|이용내역서
 cday card:결제일|카드출금일|카드납부일|카드결제날|결제날
@@ -2190,6 +2191,47 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 **계좌의 '지금 잔액'이 실제 통장과 맞게 됩니다.** 정하지 않으면 카드로 쓴 날 바로 통장에서 빠진 것으로 보고, 정하면 결제일에 한꺼번에 빠지는 것으로 봅니다.
 다음 카드값이 얼마인지도 미리 볼 수 있습니다. '더 쓸 수 있는 돈'은 어느 쪽이든 쓴 날 바로 줄어듭니다.
 > go=crset les=cr re=c-set,b-card
+? c-ob|장부처럼 갚는 날이 일정하지 않은 외상은 어떻게 적나요?
+~ 장부 결제는 어떻게 해요|외상으로 샀어요|외상값은 어떻게 적어|장부로 산 거 적는 법|동네 가게에 달아 놓고 사요|장부 결제일이 일정하지 않아요|외상인데 결제일이 정해져 있지 않아요|갚는 날이 그때그때 달라요|장부에 적어 놓고 나중에 갚아요|장부 외상 처리|외상 장부 쓰는 법|장부도 신용카드처럼 되나요|가게 장부에 달아 두고 한꺼번에 내요|외상 관리
+**산 날에 지출로 한 번만** 적고, 갚은 날에는 '갚았음'만 누르시면 됩니다.
+1) 산 날: 지출 탭에 적고 결제 방법을 장부로 고릅니다. 계좌 잔액은 그대로 두고 갚을 돈으로 모읍니다.
+2) 갚은 날: 고정지출 탭의 '갚을 장부값'에서 **'갚았음'** 을 누릅니다. 그날 계좌 잔액에서 한 번만 빠집니다.
+처음 한 번은 그 결제 방법을 외상으로 정해 두셔야 합니다.
+> go=ob les=ob re=c-obset,c-obpay,c-obpart
+? c-obset|장부를 외상으로 정하려면 어떻게 하나요?
+~ 장부 외상 설정|외상 정하기|결제일 일정하지 않음 고르기|장부를 외상으로 바꾸기|결제일 없는 외상 등록|장부 결제일을 뭘로 골라요|장부 설정하는 곳|외상 설정 고치기|외상 설정 지우기|장부에 결제일 정해야 해|외상으로 정하는 법|장부 갚을 계좌 바꾸기
+1) 고정지출 탭의 '갚을 장부값'에서 '장부를 외상으로 정하기'를 누릅니다. 결제 방법 이름에 장부나 외상이 없으면 신용카드 결제일을 정하는 창에서 그 결제 방법을 고르세요.
+2) 결제일은 **'일정하지 않음 (장부·외상)'** 으로 두고 갚을 계좌를 고릅니다.
+3) 지금까지 적은 것을 갚으셨는지 고르고 '저장'을 누릅니다.
+이미 다 갚으셨으면 '모두 갚음'을 고르세요. 예전처럼 산 날 빠진 것으로 두어 계좌 잔액이 바뀌지 않습니다. 고치거나 지우실 때는 '외상 설정 고치기'를 누릅니다.
+> go=obset les=obs re=c-ob,c-obpay
+? c-obpay|장부값을 갚은 날에는 무엇을 하나요?
+~ 외상값 갚았어요|장부값 갚았어|장부 갚은 날 표시|외상 갚은 거 적기|장부값 냈어요|갚았음 버튼 어디 있어|외상값 갚은 것도 지출로 적어요|장부값을 지출로 또 적어야 해|외상 갚으면 두 번 빠지나요|장부 정산했어요|외상값 다 갚음|다른 계좌로 외상값 갚았어요|장부값 현금으로 갚았어요
+지출로 **또 적지 마세요.** 산 날 이미 적으셨기 때문입니다.
+1) 고정지출 탭의 '갚을 장부값'에서 '갚았음'을 누릅니다. 지출 탭에서 결제 방법을 장부로 고르셔도 아래에 같은 버튼이 나옵니다.
+2) 갚은 날과 돈이 빠진 계좌를 확인합니다.
+3) 맨 아래 버튼을 누릅니다.
+앱에 넣지 않은 현금으로 갚으셨으면 '앱에 없는 계좌'를 고르세요. 계좌 잔액은 그대로 두고 갚을 돈만 줄입니다.
+> go=ob les=ob re=c-obpart,c-obback,c-ob
+? c-obpart|장부값을 일부만 갚았습니다
+~ 외상값 일부만 갚았어요|장부값 반만 냈어|외상 중에 몇 개만 갚았어|장부 5만원만 먼저 갚았어요|외상값 조금만 갚음|장부값 나눠서 갚아요|외상 일부 갚기|갚은 항목만 고르기|장부값이랑 실제 갚은 금액이 달라요
+'갚았음'을 누르면 모두 골라져 있습니다. **안 갚은 항목을 눌러 풀고** 맨 아래 버튼을 누르세요. 남은 것은 계속 갚을 돈으로 모입니다.
+항목마다 표시하므로 금액이 딱 맞지 않으면 합계가 비슷하게 고르시고, 계좌 잔액의 차이는 '실제 잔액과 맞추기'로 맞추시면 됩니다.
+> go=ob les=ob re=c-obpay,c-obback,b-fix
+? c-obback|갚은 것으로 잘못 표시한 장부값을 되돌리려면 어떻게 하나요?
+~ 갚았음 잘못 눌렀어요|외상 갚은 거 취소|갚은 날짜를 고치고 싶어요 장부|장부값 갚은 표시 지우기|외상값 갚은 것 되돌리기|갚은 계좌를 잘못 골랐어요|갚았음 되돌리기|장부 갚은 날 고치기
+1) 고정지출 탭의 '갚을 장부값'에서 그 줄을 누릅니다.
+2) 갚은 묶음의 '고치기'를 누릅니다.
+3) 날짜나 계좌를 고치거나, 안 갚은 항목을 눌러 풀고 맨 아래 버튼을 누릅니다.
+> go=ob les=ob re=c-obpay,c-obpart
+? c-obvar|장부나 카드로 쓰는 금액이 매달 다른데 괜찮나요?
+~ 카드값이 매달 달라요|장부값이 매달 일정하지 않아요|매달 쓴 값이 일정하지 않아요 카드|카드값 금액이 들쭉날쭉해요|외상값이 달마다 달라요|신용카드 매달 금액이 다른데|장부 금액이 일정하지 않은데
+괜찮습니다. 미리 정해 두실 금액은 없습니다. **산 날 적으신 지출을 앱이 더해서** 카드값과 갚을 장부값을 계산합니다. 많이 쓴 달은 많게, 적게 쓴 달은 적게 저절로 나옵니다.
+> go=cr re=c-next,c-ob,c-statement
+? c-obshort|장부값은 왜 돈이 모자란다는 알림에 안 나오나요?
+~ 외상값도 미리 알려 주나요|장부값 알림|외상 갚을 돈 모자라면 알려줘|장부값 때문에 모자랄지|갚고 나면 얼마 남아|외상 갚고 나면 남을 돈
+언제 갚으실지 앱이 알 수 없어서 날짜대로 세는 알림에는 넣지 않습니다. 대신 통계 탭 '계좌별 돈 흐름'의 **'지금 잔액'** 에 갚을 장부값과 갚고 나면 남을 돈이 함께 나옵니다.
+> go=ob les=ob re=c-ob,c-obpay
 == acct|계좌와 옮길 돈|swap|계좌 나누기, 월급날 옮길 돈, 채움
 ? e-add|계좌를 추가하려면 어떻게 하나요?
 ~ 통장 추가|새 계좌 만들기|통장 등록|비상금 통장 추가|계좌 넣는 법|은행 계좌 등록|계좌 추가|통장 새로 만들기|계좌 하나 더 넣기|계좌 등록하는 법|통장 하나 더 추가|통장 하나 더 넣고 싶어요|케이뱅크 통장도 추가하고 싶어요|새로 만든 통장 넣기|통장이 하나 더 생겼어요|공동 생활비 통장을 새로 만들었어요 어떻게 등록해요|새 통장 등록하기|계좌 어디서 넣어요|계좌 입력은 어디서 해요|통장 어떻게 넣어|통장은 어떻게 넣어요|통장 어디서 넣어요|통장 입력은 어디서 해요|계좌 등록하려면|통장 등록하려면|계좌 등록은 어디서 해요|통장 추가하기|새 계좌 만드는 법|통장 하나 더 넣고 싶은데요|케뱅 통장도 추가하고싶음|계좌 넣는 방법 알려줘
@@ -3308,6 +3350,8 @@ function asks(t){if(notn(t,gl(t)))return null;const s=gl(t).replace(/(금액|돈
  if(has(/왜/)&&has(/(조금|적|이거|이것|이금액|이만큼|이것|안|별로|얼마).*(남|밖에|야|지|없)|금액이(야|지)/)&&has(/남|쓸수|돈|밖에/)&&!has(/통장|계좌|잔액|알림|기록|카드값|벌써/))return K('why');
  if(has(/하루/)&&has(/얼마|예산|씩|쓸수/)&&!has(/썼|쓴|연간|지출한/)||has(/오늘/)&&has(/얼마(까지|나|를|씩)?(더)?(쓸|써도|써야|쓰면)/))return K('day');
  if(has(/이번주|일주일|한주/)&&has(/(쓸수|써도|남|쓰면|예산)/)&&has(/얼마|남/)&&!has(/썼|쓴|나갈|빠질|월급/))return K('week');
+ /* 외상 */
+ if(has(/장부|외상/)&&has(/얼마|남았|남은|총|합계|갚을(돈|거|것|금액)/)&&!has(/어떻게|왜|방법|일부|달라|다르|다른|일정|적어|적나|적는|신고|갚고|갚았|냈|모자|알림|매달|달마다|썼|쓴/))return K('ob');
  /* 카드값 */
  if(has(/카드값|카드대금|카드(결제)?금액|카드(얼마|언제)나|청구금액|카드결제일/)&&has(/얼마|언제|며칠|몇일|나와|나가|남|총|합|이번|다음|담달|$/)&&!has(/왜|주말|휴일|정하|정해|명세서|빼|포함|냈|나갔|빠졌|빠지고|갚|선결제|차이|없는데|두번|이미|또|떠|뜨/))return K('card');
  /* 모자람·옮길 돈 */
@@ -3408,6 +3452,9 @@ const SAY={
   return t?{h:p(`${c.length?b(c.map(B.esc).join(', '))+': ':''}${t}.`,`${B.tNow()}에 지금까지 쓴 돈은 ${B.won(s)}입니다.`),go:'k',re:['l-cmp','q-month']}:{h:p('지난달 첫 주부터 적은 기록이 있어야 비교할 수 있습니다. 다음 달부터 여기에서 알려 드리겠습니다.',`${B.tNow()}에 지금까지 쓴 돈은 ${B.won(s)}입니다.`),go:'k',re:['l-cmp','l-type']}},
  avg(o){const C=B.CP(),T=B.NOW(),w=o.w&&!o.w.one&&o.w.a<=T?{...o.w,b:o.w.b>T?T:o.w.b}:{a:C.s,b:T,n:B.tNow()},f0=real().map(isD).sort()[0];if(!f0||w.b<f0)return{h:p(`${at(w)} 적은 지출이 없습니다.`,f0?`적어 두신 기록은 ${B.dayNm(f0)}부터 있습니다.`:''),go:'c',re:['a-day','l-past']};if(w.a<f0)w.a=f0;const n=B.dayN(w.a,w.b)+1,s=B.sumOf(real().filter(x=>inW(x,w)));
   return{h:p(`${at(w).replace(/에$/,'에는')} 하루 평균 ${W(Math.round(s/n/100)*100)}을 쓰셨습니다.`,`${n}일 동안 쓴 돈 ${B.won(s)}을 날짜 수로 나눈 금액입니다. 고정지출은 빼고 셌습니다.`),go:'c',re:['a-day','l-cmp']}},
+ ob(){const N=B.obN();if(!N.length)return{h:p('외상으로 정해 두신 결제 방법이 없습니다. 장부처럼 갚는 날이 일정하지 않은 결제 방법을 외상으로 정하시면 갚을 돈을 모아서 알려 드립니다.'),go:'obset',re:['c-ob','c-obset']};
+  const L=B.obDue();if(!L.length)return{h:p(`갚을 ${B.esc(B.obT())}이 없습니다.`),go:'ob',re:['c-obpay','c-ob']};
+  return{h:p(`갚을 ${B.esc(B.obT())}은 ${W(B.sumOf(L))}입니다. (${L.length}건)`,N.length>1?li(N.map(n=>[B.esc(n),B.won(B.sumOf(L.filter(u=>u.o.pm===n)))])):'',"산 날 이미 지출로 셌으니, 갚으신 날에는 '갚았음'만 눌러 주세요."),go:'ob',re:['c-obpay','c-obpart']}},
  card(o){const N=B.crN();if(!N.length)return{h:p('결제일을 정해 두신 신용카드가 없습니다. 결제일을 정하시면 다음 카드값과 빠지는 날을 알려 드립니다.'),go:'cr',re:['c-set','c-next']};
   let L=B.crList(B.NOW()).filter(x=>!(o.L||[]).length||o.L.includes(x.n));const f=[];L.forEach(x=>{if(!f.some(y=>y.n===x.n&&f.filter(z=>z.n===x.n).length>1))f.push(x)});
   if(!f.length)return{h:p('지금까지 쌓인 카드값이 없습니다.'),go:'cr',re:['c-next','c-when']};
@@ -3603,7 +3650,7 @@ const PL={hero:['더 쓸 수 있는 돈 보기','home','#hvW .hero',hm('w')],cal
  w:['쓴 돈 적으러 가기','home','#spForm',sp],amt:['금액 넣으러 가기','home','#spForm .amw',sp],date:['날짜 고르러 가기','home','#spDate',hm('w')],memo:['메모 칸으로 가기','home','#spMemo',sp],ps:['붙여넣기 버튼으로 가기','home','#psBtn',hm('w')],fill:['채움 적으러 가기','home','#spSw',()=>{hm('w')();hit('#spSw [data-sm=fill]')}],cats:['지출 유형 편집하러 가기','home','#catEditBtn',unf('#catEditBtn','#catEdit')],pays:['결제 방법 고치러 가기','home','#spPyBtn',sp],
  c:['달력 보기','home','#dcal',x=>x.day?B.see(x.day):hm('c')()],find:['기록 찾으러 가기','home','#hvC .fnd',x=>{hm('c')();if(x.qs){const i=$('fdQ');i.value=x.qs;i.dispatchEvent(new Event('input',{bubbles:true}))}}],k:['유형별 합계 보기','home','#catSums',hm('k')],
  stat:['통계 탭으로 가기','home#month','#stNav'],flow:['돈 흐름 보기','month','#flowW'],sout:['지출 내역 보기','month','#outHead'],acct:['계좌별 돈 흐름 보기','month','#acctHead',()=>hit('#acSeg [data-av="0"]')],bal:['지금 잔액 보기','month','#acctHead',()=>hit('#acSeg [data-av="1"]')],payst:['결제 방법별 지출 보기','month','#payHead'],tr:['달마다 비교 보기','month','#trHead'],
- fx:['고정지출 목록 보기','fixed','#fixList'],fxadd:['고정지출 넣으러 가기','fixed','#fixForm',()=>{if($('fixForm').hidden)hit('#fxHead')}],mv:['옮기는 날 보기','fixed','#mvAuto'],cr:['신용카드 결제일 보기','fixed','#crBox'],crset:['결제일 정하러 가기','fixed','',()=>B.crSet('')],up:['앞으로 나갈 돈 보기','fixed','#upHead'],fxg:['고정지출 그래프 보기','fixed','#fxSw'],
+ fx:['고정지출 목록 보기','fixed','#fixList'],fxadd:['고정지출 넣으러 가기','fixed','#fixForm',()=>{if($('fixForm').hidden)hit('#fxHead')}],mv:['옮기는 날 보기','fixed','#mvAuto'],cr:['신용카드 결제일 보기','fixed','#crBox'],crset:['결제일 정하러 가기','fixed','',()=>B.crSet('')],ob:['갚을 외상값 보기','fixed','#obBox',()=>{if(!B.$('obBox').firstChild)B.crSet('')}],obset:['외상 정하러 가기','fixed','',()=>B.crSet(B.S.pays.find(n=>/장부|외상/.test(n))||'')],up:['앞으로 나갈 돈 보기','fixed','#upHead'],fxg:['고정지출 그래프 보기','fixed','#fxSw'],
  ann:['연간 탭 보기','annual','#annualBox'],annbal:['연간 탭 보기','annual','#annualBox'],annchart:['연간 그래프 보기','annual','#chart'],annmon:['달마다 넣은 항목 보기','annual','#months'],
  edit:['초기설정 탭으로 가기','edit','#v-edit h2'],inc:['월 수입 넣으러 가기','edit','#edit .card'],incadd:['수입 항목 추가하러 가기','edit','#incAddBtn'],per:['기간 정하러 가기','edit','#edit details.perbox',()=>{const d=qs('#edit details.perbox');if(d)d.open=true}],env:['계좌 목록 보기','edit','#envNewN',opn('#envNewN')],envadd:['계좌 추가하러 가기','edit','#envNewN',opn('#envNewN')],baldate:['통장에 있던 돈 넣으러 가기','edit','#balD',opn('#balD')],ann2:['연간 항목 넣으러 가기','edit','#edit details.annd',()=>{const d=qs('#edit details.annd');if(d)d.open=true}],
  set:['시스템 탭으로 가기','set','#v-set h2'],bk:['기록 저장하러 가기','set','#bkOut'],bkin:['되살리기 버튼으로 가기','set','label[for=bkIn]'],reins:['앱을 다시 설치하는 방법 보기','set','#reIns',()=>{$('reIns').open=true}],tut:['따라 하며 시작하기','','',()=>B.tuOpen()],les:['하나씩 골라 배우기 보기','set','#tuLes',opn('#tuLes')],man:['사용 설명서 보기','set','#guideBtn',()=>{if($('guide').hidden)hit('#guideBtn')}],share:['앱 주소 보내러 가기','set','#shareApp'],zoom:['화면 크기 바꾸러 가기','set','#zoomSeg'],bg:['배경색 바꾸러 가기','set','.seg:has([data-th])'],ver:['버전 보러 가기','set','#updBtn'],reset:['초기화하는 곳 보기','set','details.rst',()=>{qs('details.rst').open=true}]};
@@ -3637,7 +3684,7 @@ function bub(r){const n=MS.push(r)-1,x=r.k==='faq'?`<p class="fqt">${B.esc(r.q.g
 const L0=()=>{const b=qs('#v-home:not([hidden])')?'home':(qs('main>section:not([hidden])')||{id:'v-home'}).id.slice(2);return B.S.demo&&b==='home'?['s-first','s-demo','w-add','a-calc','p-how']:START[b]||START.home};
 function hello(){MS.length=0;last=asked=null;qs('#fqL').innerHTML=`<div class="fqm">${HELLO()}${rows(L0(),'이런 것을 물어보실 수 있습니다')}</div>`;qs('#fqC').scrollTop=0}
 /* 설명란의 '더 물어보기'로 열었을 때: 그 항목(HX의 키)에서 물어볼 만한 것을 보여 줌. KX는 '설명의 키|찾을 때 앞에 붙일 말|질문들'. last에 넣어 두어 '언제 해?'처럼 짧게 물어도 그 항목으로 알아들음 */
-const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-past q-most q-print q-flow/flow|수입이 간 곳|q-flow a-saveout m-howmuch/inc|수입|n-month n-extra n-guess/out|지출 내역|q-out l-fixed f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-split f-twice f-done f-vary/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-order f-end f-vary/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-del f-stop f-end/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-install c-prepay c-holiday/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-high f-sum/yr|연간 항목|y-add y-short y-pay y-no/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-must s-forget e-role/incs|월 수입|n-month n-extra n-net n-acct/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|k-save x-size x-update s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
+const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-past q-most q-print q-flow/flow|수입이 간 곳|q-flow a-saveout m-howmuch/inc|수입|n-month n-extra n-guess/out|지출 내역|q-out l-fixed f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-split f-twice f-done f-vary/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-order f-end f-vary/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-del f-stop f-end/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-install c-prepay c-holiday/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-high f-sum/yr|연간 항목|y-add y-short y-pay y-no/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-must s-forget e-role/incs|월 수입|n-month n-extra n-net n-acct/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|k-save x-size x-update s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
 function about(k){const x=B.HX[k];if(!x)return;const f=!MS.length&&!qs('#fqL .me'),{t,L}=KX[k]||{t:x.h,L:[]},h=`<div class="fqm fqab"><p><b>${x.h}</b>에 대해 궁금한 것을 적어 주세요.</p>${f?SAFE:''}${rows(L,'이런 것을 물어보실 수 있습니다')}</div>`,z=qs('#fqL').lastElementChild;last={k:'about',q:ID[L[0]],tp:t,L,...(k==='hero'?{o:{k:'left',t:''}}:{})};asked=null;if(f)qs('#fqL').innerHTML=h;else{if(z&&z.matches('.fqab'))z.remove();top(add(h))}}
 const add=h=>{const L=qs('#fqL');L.insertAdjacentHTML('beforeend',h);return L.lastElementChild};
 /* 방금 물은 말이 맨 위에 오게 옮김. 글자 크기(zoom)에 따라 자리 값이 달라져 비율로 맞춤 */

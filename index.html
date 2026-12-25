@@ -197,7 +197,7 @@ p,.note,.hp,.rsl li,.guide li,.fslinks{word-break:keep-all;overflow-wrap:anywher
 .pill.xt{display:inline-block;font-size:12px;line-height:1.3;padding:1px 5px;border-radius:4px;vertical-align:1px;margin-left:4px}.li .t .pill.xt{white-space:normal}
 :is(#spList,#fdList) button.li.an{background:#80808026;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
 :is(#spList,#fdList) button.li.an+button.li.an{margin-top:3px}
-.acb[hidden]{display:none}.acb .acd{display:block;text-align:left;min-height:36px;padding:0 2px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.acb .acd[hidden]{display:none}.acb .lbr{margin:6px 0 0;gap:0}.acb .lbr .link{min-height:36px}.acb .lbr .hbx{gap:6px}.acb .lbr :is(.sub,.link){font-size:calc(14px*var(--lb));letter-spacing:-.03em}.acb .note{margin:6px 2px 0}.acb .chips[hidden]{display:none}.li .oac{display:block;font-size:11px;line-height:1.3;color:var(--mut);opacity:.85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li .oac.own{color:var(--org);opacity:1}
+.obn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 0;padding:6px 8px 6px 12px;border-radius:12px;background:var(--s2);font-size:13.5px;word-break:keep-all}.obn[hidden]{display:none}.obn b{white-space:nowrap}.obn .essb{flex:none;height:36px;padding:0 14px;font-size:13px}.acb[hidden]{display:none}.acb .acd{display:block;text-align:left;min-height:36px;padding:0 2px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.acb .acd[hidden]{display:none}.acb .lbr{margin:6px 0 0;gap:0}.acb .lbr .link{min-height:36px}.acb .lbr .hbx{gap:6px}.acb .lbr :is(.sub,.link){font-size:calc(14px*var(--lb));letter-spacing:-.03em}.acb .note{margin:6px 2px 0}.acb .chips[hidden]{display:none}.li .oac{display:block;font-size:11px;line-height:1.3;color:var(--mut);opacity:.85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li .oac.own{color:var(--org);opacity:1}
 .apb{margin:8px 0 0}.apb .memo{margin-top:4px}.apb .note{margin:4px 2px 0}
 :is(#edit,#popB) .eg .axh{display:block;border:0;border-top:2px solid var(--line);margin-top:6px;padding:8px 0 2px;font-size:13px;font-weight:700;color:var(--mut)}
 :is(.ir,#edit summary .m,.axh) small{font-size:12px}#outBox .ir.sm{border-top:0;color:var(--mut);font-size:12px;padding:0 0 3px 22px;display:block;line-height:1.45}#outBox .ir.st{font-weight:700}
@@ -401,9 +401,9 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 /* 카드값(12.20-173): .cbh 빠지는 날, .cbr 카드값 한 줄(누르면 창), .cbl 쓴 돈 목록, .csf 결제일 정하기 칸, .css 고른 대로면 언제 빠지는지 */
 .cbh{display:flex;justify-content:space-between;gap:10px;margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--mut)}.cbh:first-child{margin-top:0}.cbh b{color:var(--ink)}
 .cbr{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:7px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}.cbr>span:first-child{flex:1;font-size:14.5px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.cbr small{display:block;font-size:12px;font-weight:500;color:var(--mut)}.cbr .num{font-size:15px;font-weight:700;white-space:nowrap}.cbr::after{content:"›";font-size:18px;line-height:1;color:var(--mut)}
-#crBox .card{padding:12px 16px}:is(#crBox,#popB) .cbr:last-child{border-bottom:0}#crBox .card p.sub{margin:0;font-size:13.5px;line-height:1.55;word-break:keep-all}#crBox .link.wd{display:block;width:100%;min-height:38px;margin-top:2px}#crBox .crx{margin:0 0 10px;padding:10px 14px}.crx .ibt{display:flex;gap:8px;margin-top:8px}.crx .essb{flex:1;height:36px;font-size:13px}.crx .essb.y{border-color:var(--rose);color:var(--rose);font-weight:700}
+:is(#crBox,#obBox) .card{padding:12px 16px}:is(#crBox,#obBox,#popB) .cbr:last-child,#obBox .cbr{border-bottom:0}#obBox .card+.card{margin-top:10px}#obBox .obp{margin:2px 0 6px}:is(#crBox,#obBox) .card p.sub{margin:0;font-size:13.5px;line-height:1.55;word-break:keep-all}#crBox .link.wd{display:block;width:100%;min-height:38px;margin-top:2px}#crBox .crx{margin:0 0 10px;padding:10px 14px}.crx .ibt{display:flex;gap:8px;margin-top:8px}.crx .essb{flex:1;height:36px;font-size:13px}.crx .essb.y{border-color:var(--rose);color:var(--rose);font-weight:700}
 .cbn{margin:10px 0 0}.cbn h3{flex:1;margin:0;color:var(--ink);text-align:center;line-height:1.3;word-break:keep-all}.cbn small{display:block;font-size:13px;font-weight:500;color:var(--mut)}#popB .cba{margin:6px 0 8px;font-size:32px;text-align:center}.cbs{margin:0;font-size:13.5px;line-height:1.55;color:var(--mut);word-break:keep-all}.cbs b{color:var(--ink)}
-.cbl{margin-top:12px;border-top:1px solid var(--line)}.cbl p{display:flex;align-items:baseline;gap:10px;margin:0;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}.cbl p>span:first-child{flex:none;min-width:38px;color:var(--mut);font-size:13px}.cbl p>span:nth-child(2){flex:1;word-break:keep-all;overflow-wrap:anywhere}.cbl small{margin-left:5px;font-size:12px;color:var(--mut)}.cbl .num{white-space:nowrap}.cbl .note{border:0}
+.css .seg button[aria-pressed=false]{background:var(--s1)}.cbl{margin-top:12px;border-top:1px solid var(--line)}.cbl p{display:flex;align-items:baseline;gap:10px;margin:0;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}.cbl p>span:first-child{flex:none;min-width:38px;color:var(--mut);font-size:13px}.cbl p>span:nth-child(2){flex:1;word-break:keep-all;overflow-wrap:anywhere}.cbl small{margin-left:5px;font-size:12px;color:var(--mut)}.cbl .num{white-space:nowrap}.cbl .note{border:0}
 .cbv{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--s2)}.cbv label{display:block;font-size:13.5px;font-weight:700;word-break:keep-all}.cbv>div{display:flex;align-items:center;gap:6px;margin-top:6px}.cbv .ein{flex:1;width:auto;background:var(--s1)}.cbv p{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--mut);word-break:keep-all}.cbv .link{min-height:32px;padding:0;font-size:13px}
 .csf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:14px;font-size:14.5px;font-weight:700}.csf .amon{width:100%;height:42px;margin:0;font-size:15px}.csf .amon:disabled{opacity:.5}.csc button{padding:7px 12px;min-height:40px}
 .css{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--s2)}.css:empty{display:none}.css p{margin:0;font-size:13.5px;line-height:1.55;color:var(--mut);word-break:keep-all}.css p+p{margin-top:5px}.css b{color:var(--ink);white-space:nowrap}#popB .wd{display:block;width:100%;margin-top:4px;font-size:13.5px}
@@ -647,6 +647,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
     <div class="acb" id="spAcB" hidden><div class="lbe lbr"><span class="hbx"><span class="sub">돈이 빠져나가는 계좌</span><button type="button" class="essb hb" data-hb="ac" aria-expanded="false">설명</button></span><button type="button" class="link" id="spEvBtn" aria-expanded="false">계좌 목록 편집</button></div><div class="hp" data-hp="ac" hidden></div>
     <div id="spEvHost" class="edhost"></div>
     <select class="memo" id="spAc" data-chips aria-label="돈이 빠져나가는 계좌"></select><p class="note" id="spAcN" aria-live="polite"></p><button type="button" class="link acd" id="spAcD" hidden></button></div>
+    <div class="obn" id="spOb" hidden><span></span><button type="button" class="essb" id="spObG">갚았음</button></div>
     <div class="apb" id="spApB" hidden><span class="hbx"><span class="sub">연간 탭에 적을 곳</span><button type="button" class="essb hb" data-hb="ap" aria-expanded="false">설명</button></span><div class="hp" data-hp="ap" hidden></div><select class="memo" id="spAp" aria-label="연간 탭에 적을 곳"></select><p class="note" id="spApN"></p></div>
     </div>
     <input class="memo" id="spMemo" placeholder="메모 (선택)" autocomplete="off">
@@ -764,6 +765,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
     </div>
   </form>
   <div id="crBox"></div>
+  <div id="obBox"></div>
   <h3 class="hu" id="upHead">다가오는 지출<button type="button" class="essb hb" data-hb="up" aria-expanded="false">설명</button><small class="hunit">금액 단위: 원</small></h3>
   <div class="hp" data-hp="up" hidden></div>
   <div id="upcoming"></div>
@@ -927,13 +929,14 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
       <li>연간목돈계좌로 결제한 기록은 연간 탭의 그 달 별도지출이 됩니다. 계획해 둔 연간 항목을 낸 것이면 기록할 때 그 항목을 골라 주세요. 고르지 않으면 계획과 별도가 둘 다 빠집니다.</li></ul></details>
       <h4>5. 신용카드<small>고정지출 탭 → 카드값</small></h4>
       <div class="gf" role="group" aria-label="신용카드로 쓴 날에는 지출로 세고 계좌 잔액은 그대로이며, 카드값이 빠지는 날에는 계좌 잔액만 줄고 지출로는 다시 세지 않는 그림"><p class="gt c">예: 이용 기간 17일~16일, 결제일 1일, 5만 원을 썼을 때</p><div class="gr eq gh2"><span>쓴 날 (12/20)</span><i></i><span>카드값이 빠지는 날 (2/1)</span></div><div class="gr eq"><span class="gb cV">지출로 셈<small>더 쓸 수 있는 돈 − 5만 원</small></span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cN">또 세지 않음<small>더 쓸 수 있는 돈 그대로</small></span></div><div class="gr eq"><span class="gb cN">계좌 잔액 그대로<small>아직 안 빠짐</small></span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cF">계좌 잔액에서 빠짐<small>− 5만 원</small></span></div><p class="gt c">쓴 날에 한 번만 적습니다. 카드값은 적지 않습니다.</p></div>
-      <details class="gm"><summary>순서, 따라 하기, 자세한 설명</summary><div data-g="cr cbs cbp"></div><ul><li><b>적는 법</b>: 카드로 쓴 날마다 지출을 적습니다. 카드값(이용대금)이 빠지는 날에는 적지 않습니다. 또 적으면 두 번 빠집니다.</li>
+      <details class="gm"><summary>순서, 따라 하기, 자세한 설명</summary><div data-g="cr cbs cbp ob obs"></div><ul><li><b>적는 법</b>: 카드로 쓴 날마다 지출을 적습니다. 카드값(이용대금)이 빠지는 날에는 적지 않습니다. 또 적으면 두 번 빠집니다.</li>
       <li><b>결제일 정하기</b>: 고정지출 탭의 '카드값'에서 카드마다 결제일과 이용 기간, 빠지는 계좌를 고릅니다. 그러면 계좌 잔액이 쓴 날이 아니라 카드값이 빠지는 날 줄고, 다음 카드값이 얼마인지 미리 나옵니다. 정하지 않으면 쓴 날 바로 빠진 것으로 봅니다.</li>
       <li><b>내 기간과 카드 이용 기간</b>: 서로 달라도 됩니다. 이번 달 지출은 쓴 날로 세고, 카드값은 카드의 이용 기간으로 따로 모읍니다.</li>
       <li><b>쉬는 날</b>: 결제일이 토·일요일이나 공휴일이면 그다음 은행 영업일에 빠지는 것으로 봅니다. 임시공휴일은 앱이 알 수 없습니다.</li>
       <li><b>선결제</b>: 카드 앱에서 카드값을 미리 갚았으면(선결제, 즉시결제) '카드값'에서 그 줄을 눌러 '선결제한 항목 빼기'를 누르고 갚은 항목을 고릅니다. 결제일에 빠질 카드값이 그만큼 줄고, 계좌 잔액은 갚은 날 한 번만 줄어듭니다. 지출 기록은 그대로입니다.</li>
       <li><b>할부·할인·연회비</b>: 명세서 금액이 다르면 '카드값'에서 그 줄을 눌러 명세서 금액을 넣습니다. 계좌 잔액에서 그 금액이 빠집니다.</li>
-      <li><b>체크카드</b>: 쓴 날 바로 빠지므로 결제일을 정하지 않습니다.</li></ul></details>
+      <li><b>체크카드</b>: 쓴 날 바로 빠지므로 결제일을 정하지 않습니다.</li>
+      <li><b>장부·외상</b>: 갚는 날이 일정하지 않으면 '갚을 장부값'에서 외상으로 정해 둡니다. 산 날 지출로 한 번만 세고, 갚은 날 '갚았음'을 누르면 그날 계좌 잔액에서 한 번만 빠집니다. 전부 갚거나 갚은 항목만 고를 수 있습니다.</li></ul></details>
       <h4>6. 이번 달 쓸 돈<small>지출 탭 맨 위</small></h4>
       <div class="gf" role="group" aria-label="수입 300만 원이 고정지출 90, 모으는 돈 40, 이번 달 쓸 돈 90, 충전해 쓸 돈 80으로 나뉘고, 쓴 돈을 빼면 더 쓸 수 있는 돈 50, 충전해 쓸 돈 중 남은 돈 40이 남는 그림"><p class="gt c">예: 수입이 300만 원일 때 (단위: 만 원)</p><div class="gs"><i class="cS" style="flex:300 1 0">수입<b>300</b></i></div><div class="gs"><i class="cF" style="flex:90 1 0">고정<br>지출<b>90</b></i><i class="cA" style="flex:40 1 0">모으는<br>돈<b>40</b></i><i class="cV" style="flex:90 1 0">이번 달<br>쓸 돈<b>90</b></i><i class="cC" style="flex:80 1 0">충전해<br>쓸 돈<b>80</b></i></div><div class="gs"><i class="no" style="flex:130 1 0"></i><i class="cN" style="flex:40 1 0">쓴 돈<b>40</b></i><i class="cG" style="flex:50 1 0">남은 돈<b>50</b></i><i class="cN" style="flex:40 1 0">쓴 돈<b>40</b></i><i class="cG" style="flex:40 1 0">남은 돈<b>40</b></i></div><div class="gs lb"><i class="no" style="flex:130 1 0"></i><i class="no" style="flex:90 1 0">더 쓸 수<br>있는 돈</i><i class="no" style="flex:80 1 0">충전해 쓸 돈<br>중 남은 돈</i></div></div>
       <details class="gm"><summary>순서, 따라 하기, 자세한 설명</summary><div data-g="hero cc"></div><ul><li>수입 − 고정지출 − <b>모으는 돈</b> = <b>이번 달 쓸 돈</b> + <b>충전해 쓸 돈</b></li>
@@ -1223,11 +1226,11 @@ function normW(x){const dy=q=>/^\d{4}-\d\d-\d\d$/.test(q),wk=w=>Array.isArray(w)
  x.w=w;['ev','ef','eh'].forEach(k=>delete x[k]);if(!dy(x.we)||x.we<x.ws)delete x.we;
  const X=Object.entries(x.wx||{}).filter(([q])=>dy(q)).map(([q,v])=>[q,v?1:0]),H=(Array.isArray(x.wh)?x.wh:[]).filter(h=>h&&dy(h.t)&&Array.isArray(h.w)).map(h=>({t:h.t,w:wk(h.w),a:+h.a||0})).sort((a,b)=>a.t<b.t?-1:1);
  if(X.length)x.wx=Object.fromEntries(X);else delete x.wx;if(H.length)x.wh=H;else delete x.wh}
-/* 신용카드 설정(S.payCr, crOf 참고)과 선결제 표시(S.crPre, crPaid 참고)도 쓸 수 있는 값만 남김 */
-function normCr(){const R={};Object.entries(S.payCr||{}).forEach(([k,o])=>{const d=Math.round(+(o||{}).d),c=Math.round(+(o||{}).c);if(!(d>=1&&d<=28&&c>=1&&c<=31))return;
+/* 신용카드와 외상 설정(S.payCr, crOf·obOf 참고)과 선결제 표시(S.crPre, crPaid 참고)도 쓸 수 있는 값만 남김 */
+function normCr(){const R={};Object.entries(S.payCr||{}).forEach(([k,o])=>{if(o&&o.o){R[k]={id:o.id||nid('c'),o:1};return}const d=Math.round(+(o||{}).d),c=Math.round(+(o||{}).c);if(!(d>=1&&d<=28&&c>=1&&c<=31))return;
  const b=Object.entries(o.b||{}).filter(([q,a])=>/^\d{4}-\d\d-\d\d$/.test(q)&&Number.isFinite(a)&&a>=0);R[k]={id:o.id||nid('c'),d,c,...(b.length?{b:Object.fromEntries(b)}:{})}});
  if(Object.keys(R).length)S.payCr=R;else delete S.payCr;
- const P=Object.entries(S.crPre||{}).filter(([k,m])=>/^[sf]:./.test(k)&&m&&/^\d{4}-\d\d-\d\d$/.test(m.d));P.forEach(([,m])=>{if(!/^\d\d:\d\d(:1)?$/.test(m.h||''))delete m.h;if(!m.e)delete m.e});if(P.length)S.crPre=Object.fromEntries(P);else delete S.crPre}
+ const P=Object.entries(S.crPre||{}).filter(([k,m])=>/^[sf]:./.test(k)&&m&&/^\d{4}-\d\d-\d\d$/.test(m.d));P.forEach(([,m])=>{if(!/^\d\d:\d\d(:1)?$/.test(m.h||''))delete m.h;if(!m.e)delete m.e;if(m.s)m.s=1;else delete m.s});if(P.length)S.crPre=Object.fromEntries(P);else delete S.crPre}
 /* 한 달 마감(S.close, clOf 참고)도 쓸 수 있는 값만 남김 */
 function normCl(){const dy=q=>/^\d{4}-\d\d-\d\d$/.test(q),nn=Number.isFinite,L=Object.entries(S.close||{}).filter(([e,o])=>o&&dy(e)&&dy(o.s)&&o.s<=e);
  L.forEach(([,o])=>{if(!/^(save|next|keep)$/.test(o.k))delete o.k;if(!nn(o.v)||!nn(o.r)){delete o.v;delete o.r}if(!nn(o.z)||!o.z)delete o.z});
@@ -1504,6 +1507,15 @@ let sel=new Set();
    선결제(12.20-193): 카드값이 빠지기 전에 미리 갚은 항목은 그 카드값에서 빼고, 갚은 날 갚은 계좌에서 한 번만 뺌(crPaid). 지출 합계는 그대로.
    S.crPre = {항목(crKey): {d 갚은 날, h 갚은 시각(그날 표시했을 때만. 잔액을 맞춘 때와 견줌), e 갚은 계좌(카드값이 빠지는 계좌와 다를 때만. '-'는 앱에 없는 계좌라 어느 잔액도 줄지 않음)}}. 표시는 항목에 붙으므로 기록의 금액, 날짜, 카드를 고치면 함께 따라가고, 지운 기록의 표시는 쓰이지 않음 */
 const crOf=pm=>{const c=(S.payCr||{})[pm||''];return c&&c.d?c:null},crN=()=>S.pays.filter(crOf);
+/* ── 갚는 날을 정하지 않는 외상 (12.20-258, 장부) ── 산 날에 지출로 한 번만 세는 것은 신용카드와 같고, 계좌 잔액은 '갚았음'을 누른 날 갚은 계좌에서 한 번만 줄어듦. 결제일이 없어 언제 빠질지 미리 셀 수 없으므로 앞날 잔액(balRun의 N)에는 넣지 않고 '갚을 장부값'으로 따로 보임.
+   S.payCr = {결제 방법: {id, o:1}}. 갚은 표시는 선결제와 같은 S.crPre['s:기록 id'] = {d 갚은 날, h 갚은 시각, e 갚은 계좌(늘 적음. '-'는 앱에 없는 계좌)}. {d, s:1}은 외상으로 정하기 전에 이미 갚은 것: 예전처럼 산 날 빠진 것으로 봄.
+   고정지출은 나가는 날이 정해져 있으므로 이 결제 방법으로 내도 그날 빠짐. obLt = 산 날 잔액에서 빼지 않을 기록, obU = 외상 기록(늦은 날부터. e = 이 지출에 고른 계좌, pp = 갚은 표시), obDue = 그날 T에 아직 안 갚은 것(id를 주면 그 계좌에서 갚을 것) */
+const obOf=pm=>{const c=(S.payCr||{})[pm||''];return c&&c.o?c:null},obN=()=>S.pays.filter(obOf),obLike=n=>/장부|외상/.test(n),
+ obLt=x=>!!obOf(x.pm)&&!((S.crPre||{})['s:'+x.id]||{}).s,
+ obAll=()=>memo('ob',()=>{if(!obN().length)return[];const M=S.crPre||{};return spends.filter(x=>!x.p&&x.a&&obOf(x.pm)).map(x=>{const m=M['s:'+x.id];return{k:mkd(x.y,x.m,x.d),a:x.a,n:x.t||x.c,s:x.t?x.c:'',o:x,e:spEnv(x),...(m?{pp:m}:{})}}).sort((p,q)=>(p.k<q.k)-(p.k>q.k))}),
+ obU=n=>obAll().filter(u=>u.o.pm===n),obDue=(id,T=NOW())=>obAll().filter(u=>(!id||u.e===id)&&u.k<=T&&(!u.pp||!u.pp.s&&u.pp.d>T)),
+ /* 부르는 말: '장부값'(이름이 장부나 외상으로 끝나는 방법 하나뿐일 때), 아니면 '외상값' */
+ obT=(n=obN().length===1?obN()[0]:'')=>/(장부|외상)$/.test(n)?n+'값':'외상값';
 /* 날짜 k 뒤(same이면 k부터)에 처음 오는 n일, k보다 앞에 마지막으로 온 n일. 짧은 달은 말일 */
 const nextD=(k,n,same)=>{let t=ymI(+k.slice(0,4),+k.slice(5,7));while(same?dtI(t,n)<k:dtI(t,n)<=k)t++;return dtI(t,n)},prevD=(k,n)=>{let t=ymI(+k.slice(0,4),+k.slice(5,7));while(dtI(t,n)>=k)t--;return dtI(t,n)};
 const crDue=(c,k)=>nextD(nextD(k,c.c,1),c.d),crPer=(c,q)=>{const e=prevD(q,c.c);return[addD(prevD(e,c.c),1),e]};
@@ -1524,7 +1536,7 @@ const crOut=q=>{while(dow(q)%6===0||holOf(+q.slice(0,4)).has(q))q=addD(q,1);retu
 const crKey=u=>u.o?'s:'+u.o.id:'f:'+u.f+'@'+(u.w?u.k:u.k.slice(0,7));
 function crUse(n,a,b){const L=[],an=anId(),E=pmEnv(n);spends.forEach(x=>{if(x.pm===n&&!x.p)L.push({k:mkd(x.y,x.m,x.d),a:x.a,n:x.t||x.c,s:x.t?x.c:'',o:x})});
  for(let p=perAt(perOf(...a.split('-').map(Number)).t-pN());p.s<=b;p=perAt(p.t+p.n))fxOcc(p,1).forEach(x=>{const e=envOf(x);if(x.pm===n&&!isTr(x)&&(e!==an||E===an))L.push({k:x.dt,a:x.a,n:x.n,s:'고정지출',f:x.id,e,...(x.w?{w:x.w}:{})})});
- const M=S.crPre||{};return L.filter(x=>x.a&&x.k>=a&&x.k<=b).map(x=>{const m=M[crKey(x)];return m?{...x,pp:m}:x}).sort((p,q)=>(p.k<q.k)-(p.k>q.k))}
+ const M=S.crPre||{};return L.filter(x=>x.a&&x.k>=a&&x.k<=b).map(x=>{const m=M[crKey(x)];return m&&!m.s?{...x,pp:m}:x}).sort((p,q)=>(p.k<q.k)-(p.k>q.k))}
 /* 결제일 q의 카드값: w 실제로 빠지는 날, s~e 이용 기간, U 그 기간에 오늘까지 쓴 돈, sum 그 합계, more 기간이 끝날 때까지 더 나갈 고정지출, v 명세서 금액(넣었으면. 선결제한 돈까지 더한 전체), pre 선결제한 돈, a 계산에 쓰는 금액(그날 빠질 돈), end 이용 기간이 끝났는지 */
 const crBill=(n,q)=>memo('c'+n+'@'+q,()=>{const c=crOf(n),[s,e]=crPer(c,q),T=NOW(),L=crUse(n,s,e),U=L.filter(x=>x.k<=T),sum=sumOf(U),v=(c.b||{})[q],pre=sumOf(U.filter(x=>x.pp));return{n,id:c.id,env:pmEnv(n),q,w:crOut(q),s,e,U,sum,more:sumOf(L)-sum,v,pre,a:Math.max(0,(v===undefined?sum:v)-pre),end:e<T}});
 /* 날짜 a부터 z까지 실제로 빠지는 카드값. crCut은 카드 n의 [결제일, 빠지는 날], crList는 모든 카드의 카드값을 빠지는 날 순서로(z가 없으면 지금 쓰고 있는 것까지. p면 모두 선결제해서 0원이 된 것도) */
@@ -1537,9 +1549,11 @@ const crWait=id=>crList(addD(NOW(),1)).filter(b=>b.env===id);
 const crPk=(c,e,h)=>'cp:'+c.id+'@'+e+'@'+(h||'');
 function crPaid(B,ok){const L=[],an=anId();if(S.crPre)crN().forEach(n=>{const c=crOf(n),E=pmEnv(n);crCut(n,B,addD(NOW(),75)).forEach(([q])=>crBill(n,q).U.forEach(u=>{const m=u.pp;if(!m)return;
   const e=m.e||E,x=E!==an?'':u.o?an:u.e,k=crPk(c,e,m.h),o={d:m.d,h:m.h,k,n};if(u.f&&x===e)return;
-  if(ok(m.d,k,m.h))L.push({...o,e,a:u.a});if(x&&ok(u.k,u.o?'s:'+u.o.id:'f:'+u.f,u.o&&u.o.h))L.push({...o,e:x,a:-u.a})}))});return L}
-/* 계좌 잔액에서 쓴 날이 아니라 결제일에 뺄 것인지. 연간목돈계좌의 고정지출(f)은 날짜 그대로 둠(그 계좌 잔액은 annNow가 계산) */
-const crLate=(x,f)=>!!crOf(x.pm)&&!(f&&anId()&&[pmEnv(x.pm),envOf(x)].includes(anId()));
+  if(ok(m.d,k,m.h))L.push({...o,e,a:u.a});if(x&&ok(u.k,u.o?'s:'+u.o.id:'f:'+u.f,u.o&&u.o.h))L.push({...o,e:x,a:-u.a})}))});
+ /* 외상(ob): 갚은 날 갚은 계좌에서. 연간목돈계좌에서 낼 것으로 적은 기록은 카드와 같이 산 날 이미 뺐으므로 되돌려 놓음 */
+ obAll().forEach(u=>{const m=u.pp;if(!m||m.s)return;const e=m.e||u.e,k=crPk(obOf(u.o.pm),e,m.h),o={d:m.d,h:m.h,k,n:u.o.pm,ob:1};if(ok(m.d,k,m.h))L.push({...o,e,a:u.a});if(u.e===an&&ok(u.k,'s:'+u.o.id,u.o.h))L.push({...o,e:an,a:-u.a})});return L}
+/* 계좌 잔액에서 쓴 날이 아니라 결제일(외상은 갚은 날)에 뺄 것인지. 연간목돈계좌의 고정지출(f)은 날짜 그대로 둠(그 계좌 잔액은 annNow가 계산) */
+const crLate=(x,f)=>!!crOf(x.pm)&&!(f&&anId()&&[pmEnv(x.pm),envOf(x)].includes(anId()))||!f&&obLt(x);
 /* 채움(12.20-130): 월 중간에 내 계좌에서 내 다른 계좌로 한 번 옮긴 돈. S.fills = {id,y,m,d,a,from,to,t}. 지출 기록과 따로 두어 소비 합계에는 들어가지 않음.
    지워진 계좌는 고정지출과 같이 급여 계좌로 봄.
    한 달 마감(12.20-176)으로 옮긴 돈은 x.cl = 마감한 기간의 끝날. 옮긴 날은 새 기간이지만 마감한 기간의 돈이므로, 쓸 돈을 셀 때는 그 기간의 것으로 봄(fillsBy). 계좌 잔액과 채움 내역은 옮긴 날짜대로(fillsOf·fillsIn) */
@@ -1674,21 +1688,22 @@ function stat(){
    balCard=(m,n)=>{const id=m.e.id;if(m.e.k==='annual')return`<div class="eln esub"><span>계산 과정은 <a class="link" href="#annual">연간 탭</a> 맨 위에 있습니다. 실제 잔액과 맞추기도 거기서 합니다.</span></div>`;const/* 연간 탭처럼 기준일이 이번 달(기간)일 때만 */af=S.bal.d>=C.s?'기준일 뒤에 ':'',nw=cu?tn:M+'월',s1=(l,v)=>v?sub(l,won(v)):'';
     return li(`기준일 통장에 있던 돈 <small style="display:inline-block">(${balDay()})</small>`,won(n.base))+(n.p0?li(cu?'± 지난 기간까지 드나든 돈':'± 지난달까지 드나든 돈',sgn(n.p0)):'')+
      li(`+ ${af}${nw}에 들어온 돈`,won(n.i))+s1('수입',n.in.inc)+s1(m.sal?'다른 계좌에서 옮겨 온 돈':`${esc(salN())}에서 옮겨 온 돈`,n.in.mv)+s1('채움으로 받은 돈',n.in.fl)+s1('할인·덤',n.in.bn)+
-     li(`− ${af}${nw}에 나간 돈`,won(n.o))+s1('고정지출',n.out.fx)+s1('수시지출',n.out.vs)+s1('카드값',n.out.cb)+s1('선결제한 카드값',n.out.cp)+s1('다른 계좌로 옮긴 돈',n.out.mv)+s1('채움으로 보낸 돈',n.out.fl)+
+     li(`− ${af}${nw}에 나간 돈`,won(n.o))+s1('고정지출',n.out.fx)+s1('수시지출',n.out.vs)+s1('카드값',n.out.cb)+s1('선결제한 카드값',n.out.cp)+s1('갚은 외상값',n.out.ob)+s1('다른 계좌로 옮긴 돈',n.out.mv)+s1('채움으로 보낸 돈',n.out.fl)+
      (balFixes(id).length?`<div class="eln anl"><span>± 실제 잔액에 맞춘 금액</span><button type="button" class="essb anr" data-bun="${id}">되돌리기</button><span class="num">${sgn(n.fix)}</span></div>`:'')+
-     li('= 지금 잔액',won(n.now),' elt'+ng(n.now))+(W=>W.length?W.map(b=>sub(`${crAt(b.w)} 빠질 카드값 <small>(${esc(b.n)})</small>`,won(b.a))).join('')+li('= 카드값이 빠진 뒤 잔액',won(n.now-sumOf(W)),ng(n.now-sumOf(W))):'')(crWait(id))+
+     li('= 지금 잔액',won(n.now),' elt'+ng(n.now))+((W,O)=>W.length||O?W.map(b=>sub(`${crAt(b.w)} 빠질 카드값 <small>(${esc(b.n)})</small>`,won(b.a))).join('')+(O?sub(`갚을 ${esc(obT())} <small>(갚는 날 정하지 않음)</small>`,won(O)):'')+li(`= ${!O?'카드값이 빠진 뒤 잔액':W.length?'모두 빠진 뒤 잔액':'갚고 나면 남을 돈'}`,won(n.now-sumOf(W)-O),ng(n.now-sumOf(W)-O)):'')(crWait(id),sumOf(obDue(id)))+
      `<button type="button" class="link" data-bfo="${id}" aria-expanded="${balFixOn===id}">실제 잔액과 맞추기</button>`+
      (balFixOn===id?`<div class="er esub" style="padding:0 0 4px!important"><input class="ein num money" id="balFixV" type="text" inputmode="numeric" autocomplete="off" placeholder="계좌의 실제 잔액" aria-label="${esc(m.e.n)}의 실제 잔액" style="width:150px"><span class="won">원</span><button type="button" class="addc" data-bfg="${id}">맞추기</button></div><p class="note" style="margin:0 0 6px">차이만큼 한 번 더하거나 빼고, 그 뒤로는 다시 자동으로 계산합니다.</p>`:'')+
-     (P=>!S.crOff&&!crN().length&&P.some(crLike)?`<p class="note" style="margin:4px 0 0">신용카드로 쓴 돈도 쓴 날 빠진 것으로 봅니다. <button type="button" class="link" id="crs_${id}" data-cset="${esc(P.find(crLike))}" style="min-height:0;padding:0;font-size:inherit">신용카드 결제일 정하기</button></p>`:'')(S.pays.filter(p=>pmEnv(p)===id))};
+     (P=>!S.crOff&&!crN().length&&P.some(crLike)?`<p class="note" style="margin:4px 0 0">신용카드로 쓴 돈도 쓴 날 빠진 것으로 봅니다. <button type="button" class="link" id="crs_${id}" data-cset="${esc(P.find(crLike))}" style="min-height:0;padding:0;font-size:inherit">신용카드 결제일 정하기</button></p>`:'')(S.pays.filter(p=>pmEnv(p)===id))+
+     (p=>p?`<p class="note" style="margin:4px 0 0">'${esc(p)}'로 산 돈도 산 날 빠진 것으로 봅니다. <button type="button" class="link" id="obs_${id}" data-cset="${esc(p)}" style="min-height:0;padding:0;font-size:inherit">갚은 날 빠지게 하기</button></p>`:'')(S.pays.find(p=>pmEnv(p)===id&&obLike(p)&&!(S.payCr||{})[p]))};
   /* 지금 잔액 보기(12.20-174): 기준일 통장에 있던 돈을 넣은 계좌와 연간목돈계좌의 지금 잔액을 한 표로. 줄을 누르면 계산 과정과 '실제 잔액과 맞추기' */
-  const balV=()=>{const L=MD.map(m=>({m,n:!BF?null:m.e.k==='annual'?balHas(m.e.id)?annNow():null:balNow(m.e.id,BF)})),G=L.filter(x=>x.n),T=sumOf(G.map(x=>({a:x.n.now}))),/* 앞으로 빠질 카드값 */W=sumOf(G.flatMap(({m,n})=>m.e.k==='annual'?[{a:n.cr.w+n.cr.l}]:crWait(m.e.id)));
-   const HA=HP('acct',`<p>계좌마다 지금 얼마가 있는지 앱이 셈한 표입니다.</p><ul><li>초기설정 탭에 넣은 '기준일 통장에 있던 돈'에 ${balFrom()} 들어온 돈을 더하고 나간 돈을 뺐습니다.</li><li>수입·고정지출·옮기는 돈은 정해 둔 날짜에 드나든 것으로 봅니다. 실제와 다르면 계좌를 눌러 '실제 잔액과 맞추기'를 해 주세요.</li>${crN().length?`<li>신용카드로 쓴 돈은 쓴 날이 아니라 카드값이 빠지는 날 뺍니다.</li>`:''}<li>'${tn} 흐름'의 남은 돈은 계획에서 남은 돈이라 여기 잔액과 다를 수 있습니다.</li></ul>`);
+  const balV=()=>{const L=MD.map(m=>({m,n:!BF?null:m.e.k==='annual'?balHas(m.e.id)?annNow():null:balNow(m.e.id,BF)})),G=L.filter(x=>x.n),T=sumOf(G.map(x=>({a:x.n.now}))),/* 앞으로 빠질 카드값 */W=sumOf(G.flatMap(({m,n})=>m.e.k==='annual'?[{a:n.cr.w+n.cr.l-n.cr.bw-n.cr.bl}]:crWait(m.e.id))),/* 갚을 외상값 */O=sumOf(G.map(({m,n})=>({a:m.e.k==='annual'?n.cr.bw+n.cr.bl:sumOf(obDue(m.e.id))})));
+   const HA=HP('acct',`<p>계좌마다 지금 얼마가 있는지 앱이 셈한 표입니다.</p><ul><li>초기설정 탭에 넣은 '기준일 통장에 있던 돈'에 ${balFrom()} 들어온 돈을 더하고 나간 돈을 뺐습니다.</li><li>수입·고정지출·옮기는 돈은 정해 둔 날짜에 드나든 것으로 봅니다. 실제와 다르면 계좌를 눌러 '실제 잔액과 맞추기'를 해 주세요.</li>${crN().length?`<li>신용카드로 쓴 돈은 쓴 날이 아니라 카드값이 빠지는 날 뺍니다.</li>`:''}${obN().length?`<li>외상으로 산 돈은 산 날이 아니라 '갚았음'을 누른 날 뺍니다.</li>`:''}<li>'${tn} 흐름'의 남은 돈은 계획에서 남은 돈이라 여기 잔액과 다를 수 있습니다.</li></ul>`);
    if(!G.length)return HA+`<p class="note" style="margin:0 0 10px">지금 통장에 있는 돈을 계좌마다 한 번만 넣어 주시면, 그 뒤로는 적으신 기록과 고정지출 날짜로 지금 잔액을 자동으로 계산합니다. 2주 안에 모자랄 계좌도 미리 알려 드립니다.</p><button type="button" class="ghost" data-bset="">통장에 있는 돈 넣기</button>`;
    return HA+
     `<div class="pmg fl bmg"><span class="h">계좌</span><span class="h">지금 잔액</span>`+L.map(({m,n})=>{const e=m.e,o=wasOpen.has(e.id);
      return n?`<span class="pmn${o?' on':''}" data-acr="${e.id}" role="button" aria-expanded="${o}"><i class="chv" aria-hidden="true">${CHV}</i><span class="acn">${esc(e.n)}${rl(e.id)}</span></span><span class="num lc${ng(n.now)}${o?' on':''}" data-acr="${e.id}"><b>${n.now.toLocaleString('ko-KR')}</b></span><div class="fdet" data-acd="${e.id}"${o?'':' hidden'}>${balCard(m,n)}</div>`
       :`<span class="pmn no"><span class="acn">${esc(e.n)}${rl(e.id)}</span></span><span class="num lc no"><button type="button" class="link" data-bset="${e.id}">금액 넣기</button></span>`}).join('')+
-    `<span class="pmn t">합계</span><span class="num t lc${ng(T)}">${T.toLocaleString('ko-KR')}</span>${W?`<span class="pmn sb">앞으로 빠질 카드값</span><span class="num lc">−${W.toLocaleString('ko-KR')}</span><span class="pmn sb">카드값이 빠진 뒤</span><span class="num lc${ng(T-W)}"><b>${(T-W).toLocaleString('ko-KR')}</b></span>`:''}</div>`+
+    `<span class="pmn t">합계</span><span class="num t lc${ng(T)}">${T.toLocaleString('ko-KR')}</span>${W?`<span class="pmn sb">앞으로 빠질 카드값</span><span class="num lc">−${W.toLocaleString('ko-KR')}</span>`:''}${O?`<span class="pmn sb">갚을 ${esc(obT())}</span><span class="num lc">−${O.toLocaleString('ko-KR')}</span>`:''}${W||O?`<span class="pmn sb">${!O?'카드값이 빠진 뒤':W?'모두 빠진 뒤':'갚고 나면 남을 돈'}</span><span class="num lc${ng(T-W-O)}"><b>${(T-W-O).toLocaleString('ko-KR')}</b></span>`:''}</div>`+
     `<p class="note" style="margin:6px 0 0">${G.length<L.length?'금액을 넣지 않은 계좌는 합계에서 뺐습니다. ':''}줄을 누르면 계산 과정이 나오고, 실제 잔액과 맞출 수 있습니다.</p>`};
   /* 이 계좌로 바로 들어오는 수입과, 급여 계좌에서 옮겨 올 나머지 */
   const dirRows=(m,t)=>{const L=dirL(m.e.id);if(!L.length)return'';const d=sumA(L),r=m.plan0-d;return gr(L.map(x=>({...x,id:x.iid,D:x.d}))).map(x=>sub(`${x.d?nmF(x):esc(x.n)} <small>· 바로 들어오는 수입</small>`,won(x.a))).join('')+(t&&r>0?sub(`${esc(salN())}에서 옮겨 올 돈`,won(r)):'')};
@@ -1952,11 +1967,13 @@ const annPre=(k,x)=>{const o=((S.annPre||{})[k]||{})[x.id];if(o!==undefined)retu
 /* 기준일이 든 월의 연간 항목: 이번 달이면 지금 목록, 지난 월이면 적어 둔 목록 */
 const annItems=(y,m)=>(ymI(y,m)<ymI(Y,M)&&((S.annH||{})[mk(y,m)]||{}).L)||A().filter(x=>x.m===m);
 /* 연간목돈계좌로 이어진 신용카드. cnt(x) = 나간 돈으로 센 기록인지. w 나간 돈으로 셌지만 아직 안 빠진 돈, o 기준일 전에 써서 세지 않았는데 기준일 뒤에 빠진 돈(명세서와의 차이도), l 기준일 전에 썼고 앞으로 빠질 돈, p 선결제로 더 나간 돈(다른 계좌로 갚아 이 계좌에서 나가지 않게 된 돈은 −).
+   bw, bl, bp = w, l, p 가운데 외상의 몫.
    지금 잔액 = 쓴 날대로 센 잔액 + w − o − p. 다음 달을 시작할 때 잔액에서는 w와 l도 뺌. t, h를 주면 그때(balSeen) 기준 */
-function crAnn(id,cnt,B,on,t,h){const r={w:0,o:0,l:0,p:0},T=t||NOW(),M=S.crPre||{},pd=x=>{const m=M['s:'+x.id];return!!m&&balSeen(m.d,m.h,T,h)};if(!id)return r;crN().filter(n=>pmEnv(n)===id).forEach(n=>{const c=crOf(n);
+function crAnn(id,cnt,B,on,t,h){const r={w:0,o:0,l:0,p:0,bw:0,bl:0,bp:0},T=t||NOW(),M=S.crPre||{},pd=x=>{const m=M['s:'+x.id];return!!m&&balSeen(m.d,m.h,T,h)};if(!id)return r;crN().filter(n=>pmEnv(n)===id).forEach(n=>{const c=crOf(n);
  spends.forEach(x=>{const k=mkd(x.y,x.m,x.d);if(x.pm===n&&!x.p&&(!t||balSeen(k,x.h,t,h))&&!pd(x)&&crOut(crDue(c,k))>T)r[cnt(x)?'w':'l']+=x.a});
  crCut(n,B,T).forEach(([q,w])=>{if(on(w,'cb:'+c.id)){const b=crBill(n,q);r.o+=sumOf(b.U.filter(u=>u.o&&!u.pp&&!cnt(u.o)))+b.a+b.pre-b.sum}})});
- crPaid(B,(k,key,h)=>k>=B&&on(k,key,h)).forEach(x=>{if(x.e===id&&balSeen(x.d,x.h,T,h))r.p+=x.a});return r}
+ obAll().forEach(({o:x,k,e,a})=>{if(e!==id||!obLt(x)||t&&!balSeen(k,x.h,t,h)||pd(x))return;const g=cnt(x)?'w':'l';r[g]+=a;r['b'+g]+=a});
+ crPaid(B,(k,key,h)=>k>=B&&on(k,key,h)).forEach(x=>{if(x.e===id&&balSeen(x.d,x.h,T,h)){r.p+=x.a;if(x.ob)r.bp+=x.a}});return r}
 function annNow(){const E=kindEnv('annual'),id=E&&E.id,has=!!id&&balHas(id),B=has?S.bal.d:'',[by,bm]=(has?B:S.annBase).split('-').map(Number),sum=L=>L.reduce((s,x)=>s+x.a,0),
   used=(y,m,ok=()=>true)=>{if(!id)return{sp:0,fo:0,fi:0};const F=fillsOf(y,m).filter(x=>flEnv(x.from)!==flEnv(x.to)&&ok(x));return{sp:sum(spends.filter(x=>x.y===y&&x.m===m&&!x.p&&spEnv(x)===id&&ok(x))),fo:sum(F.filter(x=>flEnv(x.from)===id)),fi:(L=>sum(L)+sumBn(L,bnL))(F.filter(x=>flEnv(x.to)===id))}},
   aft=x=>balAft(mkd(x.y,x.m,x.d),(x.from?'m:':'s:')+x.id,x.h),bef=x=>!aft(x),axA=x=>balAft(mkd(x.y,x.m,axDay(x)),'ax:'+x.id);
@@ -2005,11 +2022,11 @@ function balDayList(){if(!S.bal||!Object.keys(S.bal.a).length)return[];const[y,m
  PS.flatMap(p=>fxOcc(p,1)).filter(x=>!isTr(x)&&!crLate(x,1)&&x.dt===S.bal.d).forEach(x=>add('f:'+x.id,x.n,'고정지출',x.a,[envOf(x)]));
  spends.filter(x=>x.y===y&&x.m===m&&x.d===d&&!x.p&&!crLate(x)).forEach(x=>add('s:'+x.id,x.t||x.c,'수시지출',x.a,[spEnv(x)],x.h,x.ms));
  crN().forEach(n=>crCut(n,S.bal.d,S.bal.d).forEach(([q])=>add('cb:'+crOf(n).id,n,'카드값',crBill(n,q).a,[pmEnv(n)])));
- {const G=new Map();crPaid(S.bal.d,k=>k===S.bal.d).forEach(x=>{if(x.a<0||x.d!==S.bal.d)return;const g=G.get(x.k);if(g)g.a+=x.a;else G.set(x.k,x)});G.forEach(x=>add(x.k,x.n+' 선결제','카드값',x.a,[x.e],x.h))}
+ {const G=new Map();crPaid(S.bal.d,k=>k===S.bal.d).forEach(x=>{if(x.a<0||x.d!==S.bal.d)return;const g=G.get(x.k);if(g)g.a+=x.a;else G.set(x.k,x)});G.forEach(x=>add(x.k,x.n+(x.ob?' 갚음':' 선결제'),x.ob?'외상값':'카드값',x.a,[x.e],x.h))}
  fillsOf(y,m).filter(x=>x.d===d&&flEnv(x.from)!==flEnv(x.to)).forEach(x=>add('m:'+x.id,mvn(flEnv(x.from),flEnv(x.to)),'채움',x.a,[flEnv(x.from),flEnv(x.to)],x.h));
  S.annX.filter(x=>x.y===y&&x.m===m&&axDay(x)===d).forEach(x=>add('ax:'+x.id,x.n,x.in?'별도수입':'별도지출',x.a,[anId()]));
  return L}
-/* 계좌 id → {p0 지난 기간까지 드나든 돈, in·out 이번 기간 {inc 수입, mv 옮긴 돈, fl 채움, bn 할인·덤(있을 때만), fx 고정, vs 수시, cb 카드값, cp 선결제한 카드값}}. 기간을 따로 정하지 않았으면 기간 = 달.
+/* 계좌 id → {p0 지난 기간까지 드나든 돈, in·out 이번 기간 {inc 수입, mv 옮긴 돈, fl 채움, bn 할인·덤(있을 때만), fx 고정, vs 수시, cb 카드값, cp 선결제한 카드값, ob 갚은 외상값(있을 때만)}}. 기간을 따로 정하지 않았으면 기간 = 달.
    드나든 날짜는 달력 그대로라 기간을 바꿔도 잔액 합계는 같음. 기간마다 계산하는 것은 수시지출계좌로 자동으로 가는 돈뿐임.
    T와 시각 H를 주면 오늘이 아니라 그때까지 드나든 돈.
    balRun에 Z를 주면 T 뒤부터 Z까지 드나들 돈도 N에 모음(12.20-177): {d 날짜, id 계좌, a 들어오면 +, 나가면 −, n 이름, k 종류:id}. 같은 규칙으로 세므로 지금 잔액에 그날까지의 a를 더하면 그날 앱을 열었을 때의 잔액과 같음.
@@ -2041,10 +2058,10 @@ function balRun(T=NOW(),H='',Z=''){const R={},N=[],B=S.bal.d,C=CP(),b=perOf(...B
   if(aid&&aid!==sid){add(sid,'out','mv',a0,p.e);add(aid,'in','mv',a0,p.e)}}
  /* 신용카드로 쓴 돈은 위에서 빼지 않고, 카드값이 빠진 날 카드가 이어진 계좌에서 한 번에 뺌. 기준일 전에 썼어도 기준일 뒤에 빠지면 그때 뺌 */
  crN().forEach(n=>{const r=R[pmEnv(n)],k='cb:'+crOf(n).id;if(r)crCut(n,B,T).forEach(([q,w])=>{if(!balAft(w,k))return;const a=crBill(n,q).a;if(w>=C.s)r.out.cb+=a;else r.p0-=a})});
- crPaid(B,balAft).forEach(x=>{const r=R[x.e];if(!r||!balSeen(x.d,x.h,T,H))return;if(x.d>=C.s)r.out.cp+=x.a;else r.p0-=x.a});
+ crPaid(B,balAft).forEach(x=>{const r=R[x.e];if(!r||!balSeen(x.d,x.h,T,H))return;if(x.d>=C.s){const k=x.ob?'ob':'cp';r.out[k]=(r.out[k]||0)+x.a}else r.p0-=x.a});
  if(Z){const P=spends.filter(x=>x.p).map(x=>({x,d:mkd(x.y,x.m,x.d)}));
   /* 카드로 쓸 것은 카드값에 넣음. 그 카드값이 이미 빠졌으면(명세서 금액을 넣었으면 그대로) 오늘 빠지는 것으로. 연간 계획에 묶인 지난 달 것은 계획만큼 이미 뺐음 */
-  P.forEach(({x,d})=>{if(d>Z||x.ap&&spEnv(x)===an&&ymI(x.y,x.m)<ymI(Y,M))return;const c=crLate(x)&&crOf(x.pm),q=c&&crDue(c,d),w=c&&crOut(q);
+  P.forEach(({x,d})=>{/* 외상으로 살 것은 갚는 날을 모름 */if(obOf(x.pm))return;if(d>Z||x.ap&&spEnv(x)===an&&ymI(x.y,x.m)<ymI(Y,M))return;const c=crLate(x)&&crOf(x.pm),q=c&&crDue(c,d),w=c&&crOut(q);
    if(c?w<=T&&balAft(w,'cb:'+c.id)&&(c.b||{})[q]===undefined:balAft(d,'s:'+x.id,d===T?nowHM():x.h))nx(d>T?d:T,spEnv(x),-x.a,x.t||x.c,'p:'+x.id)});
   /* 연간목돈계좌의 고정지출은 날짜대로 이미 뺐으므로 그 카드값에서는 뺌(선결제한 것은 a에서 이미 빠졌음).
      명세서 금액에는 이용 기간 끝까지의 고정지출이 다 들어 있으므로, 명세서 금액을 넣은 카드값에서는 앞으로 나갈 고정지출(more)도 뺌(12.20-244. 이용 기간을 바꿔 기간이 끝나기 전의 명세서 금액이 남으면 앞날 잔액에서 두 번 빠졌음) */
@@ -2093,7 +2110,7 @@ function annual(){const R0=RM[0],RE=RM[11],ym=r=>r.y+'년 '+r.m+'월';$('annTitl
    li(no()+`+ ${af}${M}월에 들어온 돈`,sg(mi))+inL(n.gotL,true)+n.xiL.map(x=>sub(xs(x),x.a)).join('')+sub('모으는 돈',n.sv)+sub('채움으로 받은 돈',n.fi)+
    li(no()+`− ${af}${M}월에 나간 돈`,sg(-mo))+n.spL.map(x=>{const q=annPlanOf(x);return sub(`${x.d}일 ${esc(x.t||x.c)} <small>${q?'계획: '+esc(q.n):'별도'}</small>`,x.a)}).join('')+n.xoL.map(x=>sub(xs(x),x.a)).join('')+sub('다른 계좌로 채워 보낸 돈',n.fo)+
    (n.fixN?`<div class="eln anl"><span>± 실제 잔액에 맞춘 금액</span><button type="button" class="essb anr" id="annFixUndo">되돌리기</button><span class="num">${sg(n.fix)}</span></div>`:'')+
-   (n.cr.w?li('+ 신용카드로 쓰고 아직 안 빠진 돈',sg(n.cr.w)):'')+(n.cr.o?li('− 기준일 전에 쓴 신용카드 값',sg(-n.cr.o)):'')+(n.cr.p?li(n.cr.p>0?'− 선결제한 신용카드 값':'+ 다른 계좌로 선결제한 신용카드 값',sg(-n.cr.p)):'')+
+   ((v=>v?li('+ 신용카드로 쓰고 아직 안 빠진 돈',sg(v)):'')(n.cr.w-n.cr.bw))+(n.cr.bw?li('+ 외상으로 쓰고 아직 안 갚은 돈',sg(n.cr.bw)):'')+(n.cr.o?li('− 기준일 전에 쓴 신용카드 값',sg(-n.cr.o)):'')+((v=>v?li(v>0?'− 선결제한 신용카드 값':'+ 다른 계좌로 선결제한 신용카드 값',sg(-v)):'')(n.cr.p-n.cr.bp))+(n.cr.bp?li(n.cr.bp>0?'− 갚은 외상값':'+ 다른 계좌로 갚은 외상값',sg(-n.cr.bp)):'')+
    li(`= 지금 ${esc(annBk())} 잔액`,won(n.now),' elt'+(n.now<0?' minus':''))+
    `<div class="lnr"><button type="button" class="link" id="annFixBtn" aria-expanded="${annFixOn}">실제 잔액과 맞추기</button></div>`+
    (annFixOn?`<div class="er esub" style="padding:0 0 4px!important"><input class="ein num money" id="annFixV" type="text" inputmode="numeric" autocomplete="off" placeholder="계좌의 실제 잔액" aria-label="계좌의 실제 잔액" style="width:150px"><span class="won">원</span><button type="button" class="addc" id="annFixGo">맞추기</button></div>
@@ -2567,9 +2584,9 @@ const pvN=()=>perOn()?BP===null?'지난 기간':'앞 기간':mI(clPv().t)+'월',
    ccOk: 결제 방법이 이어져 있고 '기준일 통장에 있던 돈'을 넣은 일반 계좌 가운데, 옮기는 돈이나 바로 들어오는 수입이 있거나 채워서만 쓰는 계좌. 고정지출만 나가는 계좌는 뺌. 기준일보다 앞에 끝난 기간은 잔액을 모르므로 예전처럼 셈 */
 const ccOk=(id,C=CP())=>{const e=envById(id);if(!e||e.k!=='set'||!payTo(id)||isRes(id)||!balHas(id)||!salEnv()||C.e<S.bal.d)return false;
  const F=S.fixed.filter(x=>envOf(x)===id);return F.some(isTr)||S.income.some(x=>x.env===id)||!F.length&&(S.fills||[]).some(x=>flEnv(x.to)===id&&!x.lk&&mkd(x.y,x.m,x.d)<=C.e)};
-/* 그날 T까지의 잔액과 그때 아직 안 빠진 카드값 */
+/* 그날 T까지의 잔액에서 그때 아직 안 빠진 카드값과 안 갚은 외상값을 뺀 것 */
 const ccBal=(id,T)=>{const now=T===NOW(),n=balNow(id,now?undefined:memo('cb'+T,()=>balFlow(T,''))),z=sumOf(balFixes(id).filter(f=>mkd(f.y,f.m,f.d)>T));
- return n.now-z-(now?sumOf(crWait(id)):sumOf(crN().filter(c=>pmEnv(c)===id).flatMap(c=>crCut(c,addD(T,1),addD(T,75)).flatMap(([q])=>crUse(c,...crPer(crOf(c),q)).filter(u=>u.k<=T&&!u.pp)))))};
+ return n.now-z-(now?sumOf(crWait(id)):sumOf(crN().filter(c=>pmEnv(c)===id).flatMap(c=>crCut(c,addD(T,1),addD(T,75)).flatMap(([q])=>crUse(c,...crPer(crOf(c),q)).filter(u=>u.k<=T&&!u.pp)))))-sumOf(obDue(id,T))};
 const ccLeft=id=>memo('cc'+id+CP().t,()=>{const C=CP(),T=C.e<NOW()?C.e:NOW(),O=new Map(fxOcc(C,1).map(x=>[x.oid,x.dt]));let v=ccBal(id,T);
  planP(C,1).ev.forEach(e=>{const a=e.a+(e.bn||0);if(e.k==='in'){if(e.env===id&&e.dt>T)v+=a}else if(e.tr&&e.tid===id){const nx=e.oid&&e.dt>O.get(e.oid);if(nx?e.dt<=T:e.dt>T)v+=nx?-a:a}});
  frL(C,1).forEach(x=>{if(x.dt>T)v+=x.to===id?x.a+bnL(x):x.from===id?-x.a:0});
@@ -2747,7 +2764,8 @@ const mvOn=g=>!!(S.mvd||{})[g.k];
 function mvKeep(){if(!kindEnv('allow'))return'';const w=sumOf(crList(NOW()).filter(b=>b.env===salEnv().id)),T=NOW(),C=CP(),e=[perAt(C.t-C.n),C].flatMap(p=>planP(p).ev).filter(e=>!e.env&&e.dt<=T).reduce((r,e)=>!r||e.dt>=r.dt?e:r,null),b=e?e.bal:0,
  t=sumOf(fxOcc().filter(x=>!isTr(x)&&x.dt===T&&isSalE(envById(envOf(x)))));
  return(b>0?`<p class="mvk">${esc(salN())}에는 <b>${won(b)}</b>을 남겨 두세요. 앞으로 나갈 고정지출에 쓸 돈입니다.${t?` 오늘 나갈 <b>${won(t)}</b>이 아직 안 빠졌으면 그만큼 더 남겨 두세요.`:''}</p>`:'')+
-  (w?`<p class="mvk">아직 안 빠진 카드값 <b>${won(w)}</b>도 ${esc(salN())}에서 빠지니 ${b>0?'더 ':''}남겨 두세요.</p>`:'')}
+  (w?`<p class="mvk">아직 안 빠진 카드값 <b>${won(w)}</b>도 ${esc(salN())}에서 빠지니 ${b>0?'더 ':''}남겨 두세요.</p>`:'')+
+  (v=>v?`<p class="mvk">아직 안 갚은 ${esc(obT())} <b>${won(v)}</b>도 ${esc(salN())}에서 갚으실 돈이니 ${b>0||w?'더 ':''}남겨 두세요.</p>`:'')(sumOf(obDue(salEnv().id)))}
 /* 매일·매주 옮기는 돈(g.w)만 있는 날은 계좌마다 한 줄로 묶음(옮겼음을 누른 것과 안 누른 것은 따로): f 첫 날, c 번, k 열쇠들 */
 const mvRows=()=>{const R=new Map();mvDue().forEach(g=>{const k=g.w?g.id+(g.fr||'')+mvOn(g):g.k,o=R.get(k);R.delete(k);R.set(k,o?{...g,k:o.k+' '+g.k,a:o.a+g.a,p:o.p+g.p,b:o.b+g.b,L:[...new Set(o.L.concat(g.L))],f:o.f,c:o.c+1}:{...g,f:g.d,c:1})});return[...R.values()]};
 function mvHtml(){let d='';
@@ -2967,18 +2985,22 @@ const crLike=n=>(/카드|신용/.test(n)||/페이/.test(n)&&!/이체|송금/.tes
 const crC0=d=>{const c=d===14?31:d>14?d-14:d+16,p=pD()-1;return p>0&&Math.abs(p-c)<3?p:c};
 /* 정하기 창에서 고르는 값: n 결제 방법, d 결제일, c 끝일, e 계좌, all 결제 방법을 모두 보임 */
 let cs=null;
-const csOf=n=>{const c=crOf(n)||{d:0,c:0};return{n,d:c.d,c:c.c,e:n?pmEnv(n):''}};
+/* d가 CSO(99)면 갚는 날이 일정하지 않은 외상. 처음 외상으로 정할 때 이미 적은 기록이 있으면 갚았는지 여쭤봄(g: 1 이미 갚음, 0 아직) */
+const CSO=99,csOf=n=>{const c=crOf(n)||{d:obOf(n)||n&&obLike(n)&&!(S.payCr||{})[n]?CSO:0,c:0};return{n,d:c.d,c:c.c,e:n?pmEnv(n):''}},csOld=()=>obOf(cs.n)?[]:spends.filter(x=>x.pm===cs.n&&!x.p&&x.a&&!(S.crPre||{})['s:'+x.id]);
 /* 어느 카드인지 알 수 없으면 하나뿐일 때만 골라 두고, 여럿이면 잘못 정하지 않게 먼저 고르게 함(연습에서는 첫 카드) */
-function crSet(n,r){const L=S.pays.filter(x=>crOf(x)||crLike(x));closeAsk();cs={...csOf(S.pays.includes(n)?n:L.length===1||TUT?L[0]||S.pays[0]:''),all:L.length?0:1};openPop('신용카드 결제일','',r,'','crs');csDraw()}
-function csDraw(){const L=S.pays.filter(x=>cs.all||x===cs.n||crOf(x)||crLike(x)),o=(v,t,s)=>`<option value="${v}"${v===s?' selected':''}>${t}</option>`,N=k=>Array.from({length:k},(_,i)=>i+1);
- $('popB').innerHTML=`<p class="sub">${cs.n?'카드마다 한 번만 정해 두시면 됩니다.':'<b class="ink">어느 신용카드인가요?</b> 카드마다 한 번만 정하면 됩니다.'}</p><div class="chips csc" role="group" aria-label="신용카드">${L.map(x=>`<button type="button" data-cn="${esc(x)}" aria-pressed="${x===cs.n}">${esc(x)}${crOf(x)?' ✓':''}</button>`).join('')}${L.length<S.pays.length?'<button type="button" data-cn="">다른 결제 방법</button>':''}</div>`+
-  `<div class="csf"><label for="csD">결제일</label><select class="amon" id="csD"${cs.n?'':' disabled'}>${cs.d?'':o(0,cs.n?'고르기':'카드를 먼저 고르세요',0)}${N(28).map(d=>o(d,`매달 ${d}일`,cs.d)).join('')}</select><label for="csC">이용 기간</label><select class="amon" id="csC"${cs.d?'':' disabled'}>${cs.d?'':o(0,cs.n?'결제일을 먼저 고르세요':'',0)}${N(31).map(c=>o(c,crPN(c),cs.c)).join('')}</select><label for="csE">빠지는 계좌</label><select class="amon" id="csE"${cs.n?'':' disabled'}>${cs.n?'':o('','','')}${S.envs.map(e=>o(e.id,esc(e.n),cs.e)).join('')}</select></div>`+
-  `<div class="css" id="csS" aria-live="polite">${csWhen()}</div><button type="button" class="go" id="csGo">저장</button>${crOf(cs.n)?'<button type="button" class="link wd" id="csOff">신용카드가 아닙니다 (결제일 지우기)</button>':''}`+
-  `<p class="note">이용 기간은 카드마다 하루 이틀 다릅니다. 명세서나 카드 앱에서 확인해 주세요. 체크카드는 쓴 날 바로 빠지므로 정하지 않으셔도 됩니다.</p>`}
+function crSet(n,r){const L=S.pays.filter(x=>crOf(x)||crLike(x)||(S.pays.includes(n)&&x===n));closeAsk();cs={...csOf(S.pays.includes(n)?n:L.length===1||TUT?L[0]||S.pays[0]:''),all:L.length?0:1};openPop('신용카드 결제일','',r,'','crs');csDraw()}
+function csDraw(){const ob=cs.d===CSO,L=S.pays.filter(x=>cs.all||x===cs.n||(S.payCr||{})[x]||crLike(x)||obLike(x)),o=(v,t,s)=>`<option value="${v}"${v===s?' selected':''}>${t}</option>`,N=k=>Array.from({length:k},(_,i)=>i+1);
+ $('popT').textContent=ob?'외상 정하기':'신용카드 결제일';{const k=ob?'obs':'crs';if($('popHb').dataset.hb!==k)hpKey('popHb',k,'popHp')}
+ $('popB').innerHTML=`<p class="sub">${ob?'갚는 날이 그때그때 다른 외상입니다. 한 번만 정해 두시면 됩니다.':cs.n?'카드마다 한 번만 정해 두시면 됩니다.':'<b class="ink">어느 신용카드인가요?</b> 카드마다 한 번만 정하면 됩니다.'}</p><div class="chips csc" role="group" aria-label="신용카드">${L.map(x=>`<button type="button" data-cn="${esc(x)}" aria-pressed="${x===cs.n}">${esc(x)}${(S.payCr||{})[x]?' ✓':''}</button>`).join('')}${L.length<S.pays.length?'<button type="button" data-cn="">다른 결제 방법</button>':''}</div>`+
+  `<div class="csf"><label for="csD">결제일</label><select class="amon" id="csD"${cs.n?'':' disabled'}>${cs.d?'':o(0,cs.n?'고르기':'카드를 먼저 고르세요',0)}${o(CSO,'일정하지 않음 (장부·외상)',cs.d)}${N(28).map(d=>o(d,`매달 ${d}일`,cs.d)).join('')}</select>${ob?'':`<label for="csC">이용 기간</label><select class="amon" id="csC"${cs.d?'':' disabled'}>${cs.d?'':o(0,cs.n?'결제일을 먼저 고르세요':'',0)}${N(31).map(c=>o(c,crPN(c),cs.c)).join('')}</select>`}<label for="csE">${ob?'갚을 계좌':'빠지는 계좌'}</label><select class="amon" id="csE"${cs.n?'':' disabled'}>${cs.n?'':o('','','')}${S.envs.map(e=>o(e.id,esc(e.n),cs.e)).join('')}</select></div>`+
+  `<div class="css" id="csS" aria-live="polite">${csWhen()}</div><button type="button" class="go" id="csGo">저장</button>${crOf(cs.n)?'<button type="button" class="link wd" id="csOff">신용카드가 아닙니다 (결제일 지우기)</button>':obOf(cs.n)?'<button type="button" class="link wd" id="csOff">외상이 아닙니다 (산 날 바로 빠짐)</button>':''}`+
+  (ob?`<p class="note">갚으실 때 다른 계좌를 고르셔도 됩니다. 고정지출에 넣은 항목은 외상으로 모으지 않고 정해 둔 날 빠집니다.</p>`:`<p class="note">이용 기간은 카드마다 하루 이틀 다릅니다. 명세서나 카드 앱에서 확인해 주세요. 체크카드는 쓴 날 바로 빠지므로 정하지 않으셔도 됩니다.</p>`)}
 /* 고른 대로면 언제 빠지는지: 아직 안 빠진 지난 이용 기간과 지금 쓰고 있는 이용 기간 */
-function csWhen(){if(!cs.d)return'';const T=NOW(),q=crDue(cs,T),p=prevD(q,cs.d);
+function csWhen(){if(!cs.d)return'';
+ if(cs.d===CSO){const O=csOld();return`<p>산 날에는 <b>지출로만</b> 셉니다. 계좌 잔액은 <b>'갚았음'</b>을 누른 날 한 번만 줄어듭니다.</p>`+(O.length?`<p style="margin-top:10px"><b style="white-space:normal">지금까지 적은 ${O.length}건, ${won(sumOf(O))}은 갚으셨나요?</b></p><div class="seg" role="group" aria-label="지금까지 적은 것을 갚았는지" style="margin-top:6px"><button type="button" data-csg="0" aria-pressed="${cs.g===0}">아직 안 갚음</button><button type="button" data-csg="1" aria-pressed="${cs.g===1}">모두 갚음</button></div><p style="margin-top:6px">일부만 갚으셨으면 '아직 안 갚음'을 고르고, 저장한 뒤 갚은 것만 '갚았음'으로 표시해 주세요.</p>`:'')}
+ const T=NOW(),q=crDue(cs,T),p=prevD(q,cs.d);
  return(crOut(p)>=T?[p,q]:[q]).map(q=>{const[a,b]=crPer(cs,q),w=crOut(q);return`<p><b>${md2(a)} ~ ${md2(b)}</b>에 쓴 돈은 <b>${md2(w)}</b>에 빠집니다.${w===q?'':` ${md2(q).replace(' ','&nbsp;')}이 쉬는 날이라 그다음 영업일입니다.`}</p>`}).join('')}
-$('popB').addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if(id==='csD'){cs.d=+v;cs.c=crC0(cs.d);document.querySelectorAll('.csf [value="0"]').forEach(o=>o.remove());$('csC').disabled=false;$('csC').value=cs.c}else if(id==='csC')cs.c=+v;else if(id==='csE')cs.e=v;else return;$('csS').innerHTML=csWhen()});
+$('popB').addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if(id==='csD'&&(+v===CSO||cs.d===CSO)){cs.d=+v;cs.c=+v===CSO?0:crC0(cs.d);csDraw();$('csD').focus({preventScroll:true});return}if(id==='csD'){cs.d=+v;cs.c=crC0(cs.d);document.querySelectorAll('.csf [value="0"]').forEach(o=>o.remove());$('csC').disabled=false;$('csC').value=cs.c}else if(id==='csC')cs.c=+v;else if(id==='csE')cs.e=v;else return;$('csS').innerHTML=csWhen()});
 /* 카드값 하나를 보는 창: n 결제 방법, q 결제일, all 쓴 돈을 모두 보임, p 선결제한 항목을 고르는 중(cpOpen) */
 let cb=null;
 function cbShow(n,q,r){cb={n,q};openPop('카드값','',r,'','cbs');cbDraw()}
@@ -3004,16 +3026,16 @@ const cbRows=(L,p)=>[...new Set(L.map(b=>b.w))].map(w=>{const G=L.filter(b=>b.w=
    cb.p = {g 고치는 묶음(갚은 날@계좌. 새로 고르면 ''), on 고른 항목(crKey), d 갚은 날, e 갚은 계좌, i 확인해 둔 잔액에서 이미 빠져 있었는지(1·0, 여쭤볼 때만), z 처음 값(바뀐 것이 있는지 견줌), sc 고를 수 있는 것}.
    카드 앱의 선결제 목록은 이용 기간을 가르지 않으므로, 아직 안 빠진 그 카드의 다른 카드값도 아래에 함께 보임. 이미 선결제로 뺀 것은 고치는 묶음의 것만 */
 const cpEn=e=>e==='-'?'앱에 없는 계좌':envName(e)||'지운 계좌',cpG=m=>m.d+'@'+(m.e||''),cpDay=d=>md2(d)+(d===NOW()?' (오늘)':'');
-const cpSec=()=>{const T=NOW(),b=crBill(cb.n,cb.q);return[b,...(b.w<T?[]:crCut(cb.n,T,addD(T,75)).filter(([q])=>q!==cb.q).map(([q])=>crBill(cb.n,q)))].map(b=>({b,L:b.U.filter(u=>!u.pp||cpG(u.pp)===cb.p.g)})).filter(o=>o.L.length)};
+const cpSec=()=>{const T=NOW();if(cb.ob){const L=obU(cb.n).filter(u=>!u.pp||!u.pp.s&&cpG(u.pp)===cb.p.g);return L.length?[{b:{w:T,a:sumOf(obU(cb.n).filter(u=>!u.pp))},L}]:[]}const b=crBill(cb.n,cb.q);return[b,...(b.w<T?[]:crCut(cb.n,T,addD(T,75)).filter(([q])=>q!==cb.q).map(([q])=>crBill(cb.n,q)))].map(b=>({b,L:b.U.filter(u=>!u.pp||cpG(u.pp)===cb.p.g)})).filter(o=>o.L.length)};
 /* 갚은 날 그 계좌의 실제 잔액을 확인해 두었으면(실제 잔액과 맞추기, 기준일 통장에 있던 돈), 그 잔액이 갚은 뒤의 것인지 앱이 알 수 없어 여쭤봄. 그보다 뒤에 또 맞춘 적이 있으면 지금 잔액은 어느 쪽이든 같으므로 묻지 않음. h = 확인한 시각 */
 const cpAsk=(d,e)=>{if(!balHas(e)||!salEnv())return null;const F=balFixes(e),D=f=>mkd(f.y,f.m,f.d);if(F.some(f=>D(f)>d))return null;const f=F.filter(f=>D(f)===d).pop(),h=f?f.h||'':S.bal.t||'';return f||d===S.bal.d?{h,t:`${d===NOW()?'오늘':md2(d)}${h?' '+hmKo(h)+'에':d===NOW()?'':'에'} ${f?'맞춘':'넣은'} ${envName(e)} 잔액`}:null};
-function cpOpen(g=''){const T=NOW(),b=crBill(cb.n,cb.q),m=(b.U.find(u=>u.pp&&cpG(u.pp)===g)||{}).pp,d=m?m.d:b.w<T?b.w:T,e=m&&m.e||b.env,q=m&&cpAsk(d,e);
- cb.p={g,on:new Set(),d,e,i:q?+(q.h&&m.h?m.h<=q.h:d!==S.bal.d||!balAft(d,crPk(crOf(cb.n),e,m.h),m.h)):undefined};cb.p.sc=cpSec();cb.p.sc.forEach(o=>o.L.forEach(u=>u.pp&&cb.p.on.add(crKey(u))));cb.p.z=[d,e,cb.p.i].join();
- openPop('선결제한 항목 빼기','',popR,'','cbp');cpDraw()}
-function cpDraw(){const p=cb.p,T=NOW(),w=p.sc.length?p.sc[0].b.w:T;
- $('popB').innerHTML=`<p class="cbs" style="margin-top:6px"><b>${esc(cb.n)}</b><br>카드 앱에서 미리 갚은 항목을 눌러 주세요. 카드값에서만 빼고, 지출 기록은 그대로 둡니다.</p>`+
-  `<div class="cpf"><label for="cpD">선결제한 날<input class="memo" type="date" id="cpD" value="${p.d}" max="${w<T?w:T}"></label><label for="cpE">돈이 빠진 계좌<select class="memo" id="cpE">${S.envs.map(e=>[e.id,e.n]).concat([['-',cpEn('-')]],envById(p.e)||p.e==='-'?[]:[[p.e,cpEn(p.e)]]).map(([i,n])=>`<option value="${esc(i)}"${i===p.e?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div><div id="cpQ" aria-live="polite"></div>`+
-  p.sc.map((o,i)=>`<div class="cph"><span>${crAt(o.b.w)} ${o.b.w<T?'빠진':'빠질'} 카드값</span><button type="button" class="link" data-cpa="${i}"></button></div>`+
+function cpOpen(g=''){const T=NOW(),b=cb.ob?obBill():crBill(cb.n,cb.q),m=(b.U.find(u=>u.pp&&cpG(u.pp)===g)||{}).pp,d=m?m.d:b.w<T?b.w:T,e=m&&m.e||b.env,q=m&&cpAsk(d,e);
+ cb.p={g,on:new Set(),d,e,i:q?+(q.h&&m.h?m.h<=q.h:d!==S.bal.d||!balAft(d,crPk((S.payCr||{})[cb.n],e,m.h),m.h)):undefined};cb.p.sc=cpSec();cb.p.sc.forEach(o=>o.L.forEach(u=>(u.pp||cb.ob&&!g)&&cb.p.on.add(crKey(u))));cb.p.z=[d,e,cb.p.i].join();
+ openPop(cb.ob?'갚은 '+obT(cb.n):'선결제한 항목 빼기','',popR,'',cb.ob?'ob':'cbp');cpDraw()}
+function cpDraw(){const p=cb.p,T=NOW(),ob=cb.ob,w=p.sc.length?p.sc[0].b.w:T;
+ $('popB').innerHTML=`<p class="cbs" style="margin-top:6px"><b>${esc(cb.n)}</b><br>${ob?p.g?'갚은 것만 골라 두시면 됩니다. 푼 항목은 아직 안 갚은 것이 됩니다.':'모두 갚으셨으면 그대로 맨 아래 버튼을 눌러 주세요. 일부만 갚으셨으면 안 갚은 항목을 눌러 풀어 주세요.':'카드 앱에서 미리 갚은 항목을 눌러 주세요. 카드값에서만 빼고, 지출 기록은 그대로 둡니다.'}</p>`+
+  `<div class="cpf"><label for="cpD">${ob?'갚은 날':'선결제한 날'}<input class="memo" type="date" id="cpD" value="${p.d}" max="${w<T?w:T}"></label><label for="cpE">돈이 빠진 계좌<select class="memo" id="cpE">${S.envs.map(e=>[e.id,e.n]).concat([['-',cpEn('-')]],envById(p.e)||p.e==='-'?[]:[[p.e,cpEn(p.e)]]).map(([i,n])=>`<option value="${esc(i)}"${i===p.e?' selected':''}>${esc(n)}</option>`).join('')}</select></label></div><div id="cpQ" aria-live="polite"></div>`+
+  p.sc.map((o,i)=>`<div class="cph"><span>${ob?'외상으로 산 것':`${crAt(o.b.w)} ${o.b.w<T?'빠진':'빠질'} 카드값`}</span><button type="button" class="link" data-cpa="${i}"></button></div>`+
    o.L.map(u=>`<button type="button" class="cpr" role="checkbox" aria-checked="false" data-cpk="${esc(crKey(u))}"><span class="ck"></span><span>${md1(u.k)}</span><span>${esc(u.n)}${u.s?`<small>${esc(u.s)}</small>`:''}</span><span class="num">${won(u.a)}</span></button>`).join('')).join('')+
   `<div class="psf"><p class="gos" id="cpS" aria-live="polite"></p><div class="cpb"><button type="button" class="ghost" id="cpNo">취소</button><button type="button" class="go" id="cpGo"></button></div></div>`;cpView()}
 /* 고른 것이 바뀔 때마다: 줄의 표시, 여쭤볼 것, 저장하면 카드값과 잔액이 얼마가 될지(사본으로 저장해 보고 그 값을 보임) */
@@ -3021,24 +3043,45 @@ function cpView(){const p=cb.p,on=u=>p.on.has(crKey(u)),A=p.sc.flatMap(o=>o.L),O
  $('popB').querySelectorAll('.cpr').forEach(r=>{const k=r.dataset.cpk;r.setAttribute('aria-checked',p.on.has(k));if(A.find(u=>crKey(u)===k).k>p.d)r.setAttribute('aria-disabled','true');else r.removeAttribute('aria-disabled')});
  p.sc.forEach((o,i)=>{const L=o.L.filter(u=>u.k<=p.d),b=$('popB').querySelector(`[data-cpa="${i}"]`);b.textContent=L.length&&L.every(on)?'모두 풀기':'모두 고르기';b.hidden=!L.length});
  $('cpQ').innerHTML=q?`<div class="cpq"><p>${esc(q.t)}에서 이 돈이 이미 빠져 있었나요?</p><div class="seg" role="group" aria-label="이미 빠져 있었는지"><button type="button" data-cpi="1" aria-pressed="${p.i===1}">네</button><button type="button" data-cpi="0" aria-pressed="${p.i===0}">아니요</button></div></div>`:'';
- const B=e=>!balHas(e)||!salEnv()?null:(e===anId()?annNow():balNow(e)).now,v0=B(p.e),r=ok&&!(q&&p.i===undefined)?cpTry(()=>[p.sc.map(o=>crBill(cb.n,o.b.q).a),B(p.e)]):null;
- $('cpS').innerHTML=!ok?'':!r?'위의 물음에 답해 주시면 바뀔 금액을 보여 드립니다.':p.sc.map((o,i)=>r[0][i]===o.b.a?'':`<span>${p.sc.length>1?md1(o.b.w)+' ':''}카드값 ${won(o.b.a)} → <b>${won(r[0][i])}</b></span>`).concat(v0===null?'':r[1]===v0?`<span>${esc(envName(p.e))} 지금 잔액은 <b>그대로</b></span>`:`<span>${esc(envName(p.e))} 지금 잔액 ${won(v0)} → <b>${won(r[1])}</b></span>`).filter(Boolean).join(' ');
- $('cpGo').disabled=!ok;$('cpGo').textContent=!A.length||!ok&&!p.g?'선결제한 항목을 골라 주세요':!O.length?`${X.length}건 ${won(sumOf(X))} 되돌리기`:p.g?'고친 대로 저장':`${O.length}건 ${won(sumOf(O))} 빼기`}
+ const B=e=>!balHas(e)||!salEnv()?null:(e===anId()?annNow():balNow(e)).now,v0=B(p.e),r=ok&&!(q&&p.i===undefined)?cpTry(()=>[p.sc.map(o=>cb.ob?obBill().a:crBill(cb.n,o.b.q).a),B(p.e)]):null;
+ $('cpS').innerHTML=!ok?'':!r?'위의 물음에 답해 주시면 바뀔 금액을 보여 드립니다.':p.sc.map((o,i)=>r[0][i]===o.b.a?'':`<span>${p.sc.length>1?md1(o.b.w)+' ':''}${cb.ob?'갚을 '+esc(obT(cb.n)):'카드값'} ${won(o.b.a)} → <b>${won(r[0][i])}</b></span>`).concat(v0===null?'':r[1]===v0?`<span>${esc(envName(p.e))} 지금 잔액은 <b>그대로</b></span>`:`<span>${esc(envName(p.e))} 지금 잔액 ${won(v0)} → <b>${won(r[1])}</b></span>`).filter(Boolean).join(' ');
+ $('cpGo').disabled=!ok;$('cpGo').textContent=!A.length||!ok&&!p.g?cb.ob?'갚은 항목을 골라 주세요':'선결제한 항목을 골라 주세요':!O.length?`${X.length}건 ${won(sumOf(X))} 되돌리기`:p.g?'고친 대로 저장':`${O.length}건 ${won(sumOf(O))} ${cb.ob?'갚았음':'빼기'}`}
 /* 고른 대로 표시를 붙이고, 푼 것은 뗌. 지운 기록에 남은 표시도 이때 치움. 여쭤본 답은 갚은 시각으로 적어 둠(이미 빠져 있었으면 시각 없음 = 확인하기 전, 아니면 확인한 바로 뒤). 기준일 그날이면 초기설정 탭의 '기준일 그날 항목'에도 같은 답을 넣음 */
-function cpPut(){const p=cb.p,c=crOf(cb.n),n=nowHM(),q=cpAsk(p.d,p.e),h=!q?p.d===NOW()?n:'':p.i||!q.h?'':p.d===NOW()&&n>q.h?n:q.h+':1',id=new Set(spends.map(x=>'s:'+x.id)),M=Object.fromEntries(Object.entries(S.crPre||{}).filter(([k])=>k[0]!=='s'||id.has(k))),as=[p.d,p.e,p.i].join()===p.z;
- p.sc.forEach(o=>o.L.forEach(u=>{const k=crKey(u);if(!p.on.has(k))delete M[k];else if(!u.pp||!as)M[k]={d:p.d,...(h?{h}:{}),...(p.e===pmEnv(cb.n)?{}:{e:p.e})}}));S.crPre=M;
+function cpPut(){const p=cb.p,c=(S.payCr||{})[cb.n],n=nowHM(),q=cpAsk(p.d,p.e),h=!q?p.d===NOW()?n:'':p.i||!q.h?'':p.d===NOW()&&n>q.h?n:q.h+':1',id=new Set(spends.map(x=>'s:'+x.id)),M=Object.fromEntries(Object.entries(S.crPre||{}).filter(([k])=>k[0]!=='s'||id.has(k))),as=[p.d,p.e,p.i].join()===p.z;
+ p.sc.forEach(o=>o.L.forEach(u=>{const k=crKey(u);if(!p.on.has(k))delete M[k];else if(!u.pp||!as)M[k]={d:p.d,...(h?{h}:{}),...(p.e===pmEnv(cb.n)&&!cb.ob?{}:{e:p.e})}}));S.crPre=M;
  if(q&&p.on.size&&p.d===S.bal.d)S.bal.pre={...S.bal.pre,[p.d]:{...(S.bal.pre||{})[p.d],[crPk(c,p.e,h)]:p.i?1:0}}}
 function cpTry(f){const b=S.bal,m=S.crPre;try{if(b)S.bal=JSON.parse(JSON.stringify(b));crKeep(cpPut);return f()}finally{if(b)S.bal=b;if(m)S.crPre=m;else delete S.crPre;PC={}}}
 /* 고르기를 마치고 카드값 창으로 돌아감 */
-const cpBack=()=>{delete cb.p;openPop('카드값','',popR,'','cbs');cbDraw()};
+const cpBack=()=>{delete cb.p;if(cb.ob){openPop(obT(cb.n),'',popR,'','ob');obDraw();return}openPop('카드값','',popR,'','cbs');cbDraw()};
 function cpSave(){const p=cb.p,A=p.sc.flatMap(o=>o.L),O=A.filter(u=>p.on.has(crKey(u))),X=A.filter(u=>u.pp&&!p.on.has(crKey(u)));if(O.length&&cpAsk(p.d,p.e)&&p.i===undefined){toast('이미 빠져 있었는지 골라 주세요');$('cpQ').scrollIntoView({block:'center'});return}
- const u=snap(),w=cb;crEdit(cpPut);cpBack();toast(!O.length?`${won(sumOf(X))}을 카드값에 되돌려 넣었습니다`:p.g?'선결제한 항목을 고쳤습니다':`${O.length}건 ${won(sumOf(O))}을 카드값에서 뺐습니다`,()=>{undoTo(u)();if(cb===w&&!$('pop').hidden&&$('popB').querySelector('.cba,.cpr'))cpBack()})}
+ const u=snap(),w=cb;crEdit(cpPut);cpBack();toast(w.ob?!O.length?`${won(sumOf(X))}을 아직 안 갚은 것으로 되돌렸습니다`:p.g?'갚은 것을 고쳤습니다':`${won(sumOf(O))}을 갚은 것으로 적었습니다${cpEnd(p.e)}`:!O.length?`${won(sumOf(X))}을 카드값에 되돌려 넣었습니다`:p.g?'선결제한 항목을 고쳤습니다':`${O.length}건 ${won(sumOf(O))}을 카드값에서 뺐습니다`,()=>{undoTo(u)();if(cb===w&&!$('pop').hidden&&$('popB').querySelector('.cba,.cpr'))cpBack()})}
+const cpEnd=e=>e==='-'?'':`. ${envName(e)}에서 한 번만 뺍니다`;
+/* ── 외상값 창 (12.20-258) ── data-obs(결제 방법)를 누르면 갚을 돈과 갚은 것이 나오고, data-obp를 누르면 바로 '갚은 것' 고르기(cpOpen, 모두 골라 둠)로. obBill = 아직 안 갚은 것 */
+const obBill=()=>{const U=obU(cb.n);return{w:NOW(),env:(E=>E.length===1?E[0]:pmEnv(cb.n))([...new Set(U.filter(u=>!u.pp).map(u=>u.e))]),U,a:sumOf(U.filter(u=>!u.pp))}};
+function obShow(n,r){cb={n,ob:1};openPop(obT(n),'',r,'','ob');obDraw()}
+function obDraw(){const n=cb.n,b=obBill(),L=b.U.filter(u=>!u.pp),Z=b.U.filter(u=>u.pp&&u.pp.s),G=new Map(),t=esc(obT(n)),
+ rw=L=>L.map(u=>`<p><span>${md1(u.k)}</span><span>${esc(u.n)}${u.s?`<small>${esc(u.s)}</small>`:''}</span><span class="num">${won(u.a)}</span></p>`).join(''),
+ /* 계좌마다 지금 잔액과 갚고 나면 남을 돈(다른 외상과 카드값은 셈에 넣지 않음) */E=[...new Set(L.map(u=>u.e))].map(e=>{const s=sumOf(L.filter(u=>u.e===e)),v=!balHas(e)||!salEnv()?null:(e===anId()?annNow():balNow(e)).now;return v===null?'':`<p class="cbs">${esc(envName(e))} 지금 잔액 ${won(v)}, <b>갚고 나면 ${v-s<0?'−':''}${won(Math.abs(v-s))}</b></p>`}).join('');
+ b.U.forEach(u=>{if(u.pp&&!u.pp.s){const k=cpG(u.pp);G.set(k,[...(G.get(k)||[]),u])}});const K=[...G].sort((p,q)=>(p[0]<q[0])-(p[0]>q[0])),KV=cb.all?K:K.slice(0,3),LV=cb.all||L.length<9?L:L.slice(0,6);
+ $('popB').innerHTML=`<div class="mnav cbn"><h3>${esc(n)}<small>아직 안 갚은 돈</small></h3></div><div class="big num cba">${won(b.a)}</div><p class="cbs"><b>산 날에 이미 지출로 셌으니 갚은 날 또 적지 마세요.</b><br>${L.length?`갚으신 날 '갚았음'을 누르면 계좌 잔액에서 한 번만 빠집니다.`:'지금은 갚을 돈이 없습니다.'}</p>${E}`+
+  (L.length?`<button type="button" class="go" id="obPay">갚았음</button><div class="cbl">${rw(LV)}</div>`:'')+
+  KV.map(([k,U])=>`<div class="cbx"><div class="cbt"><span>${cpDay(U[0].pp.d)} 갚음<small>${esc(cpEn(U[0].pp.e||U[0].e))}에서 나감</small></span><span class="num">${won(sumOf(U))}</span><button type="button" class="essb" data-cpg="${esc(k)}" aria-label="${cpDay(U[0].pp.d)} 갚은 것 고치기">고치기</button></div><div class="cbl">${rw(U)}</div></div>`).join('')+
+  (LV.length<L.length||KV.length<K.length?`<button type="button" class="link wd" id="obMore">모두 보기</button>`:'')+
+  (Z.length?`<div class="cbv"><p style="margin:0">외상으로 정하기 전에 이미 갚은 ${Z.length}건, ${won(sumOf(Z))}은 산 날 빠진 것으로 봅니다.</p><button type="button" class="link" id="obUs">아직 안 갚은 것으로 바꾸기</button></div>`:'')+
+  `<button type="button" class="link wd" id="obSet" data-cset="${esc(n)}">외상 설정 고치기</button>`}
+$('popB').addEventListener('click',e=>{const id=e.target.id;if(!cb||!cb.ob||!/^ob(Pay|More|Us)$/.test(id))return;if(id==='obPay'){cpOpen();return}if(id==='obMore'){cb.all=1;obDraw();return}
+ const u=snap(),w=cb;crEdit(()=>obU(cb.n).forEach(x=>{if(x.pp&&x.pp.s)delete S.crPre['s:'+x.o.id]}));obDraw();toast('아직 안 갚은 것으로 바꿨습니다',()=>{undoTo(u)();if(cb===w&&!$('pop').hidden&&$('obSet'))obDraw()})});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-obs]'),b=e.target.closest('[data-obp]');if(!a&&!b)return;let r=$('pop').hidden?(a||b).id:popR;if(!$('ask').hidden){const f=askF;closeAsk();if(f)f();r='psBtn'}obShow((a||b).dataset[a?'obs':'obp'],r);if(b&&$('obPay'))cpOpen()});
+/* 고정지출 탭: 외상마다 갚을 돈 한 줄과 '갚았음'. 장부처럼 보이는 결제 방법을 아직 정하지 않았으면 정하는 버튼 */
+function obView(){const N=obN(),X=S.pays.filter(n=>obLike(n)&&!(S.payCr||{})[n]),B=$('obBox');if(!N.length&&!X.length){B.innerHTML='';return}
+ B.innerHTML=`<h3>갚을 ${esc(N.length?obT():obT(X[0]))}${HB('ob')}</h3>${HP('ob')}`+(N.length?`<div class="card">${N.map((n,i)=>{const L=obU(n).filter(u=>!u.pp),z=L.length;return`<button type="button" class="cbr" id="obr${i}" data-obs="${esc(n)}"><span>${esc(n)}<small>${z?`${z}건 · ${md1(L[z-1].k)}${L[z-1].k===L[0].k?'':'~'+md1(L[0].k)}에 산 것`:'갚을 돈이 없습니다'}</small></span><span class="num">${won(sumOf(L))}</span></button>${z?`<button type="button" class="ghost obp" id="obp${i}" data-obp="${esc(n)}">갚았음</button>`:''}`}).join('')}</div>`:'')+
+  X.map((n,i)=>`<div class="card"><p class="sub">${esc(iga(n))} 갚는 날이 일정하지 않은 외상이면 정해 두세요. 산 날에는 <b class="ink">지출로 한 번만</b> 세고, 계좌 잔액은 실제로 갚은 날 줄어듭니다.</p><button type="button" class="go" id="obGo${i||''}" data-cset="${esc(n)}">${esc(eul(n))} 외상으로 정하기</button></div>`).join('')}
 /* 다른 창에서 바로 고르러 올 때: 볼 카드값이 카드 하나뿐이거나 어느 카드(n)인지 알면 그 카드의 가장 가까운 카드값, 모르면 고정지출 탭의 카드값 목록으로 */
 function cpGoTo(n,r){const L=crList(NOW()),c=[...new Set(L.map(b=>b.n))],b=L.find(b=>b.n===(c.includes(n)?n:c.length===1?c[0]:''));if(b){cbShow(b.n,b.q,r);cpOpen()}else popGo('#fixed',()=>$('crBox').scrollIntoView({block:'start'}))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cpo]');if(!b)return;if(!$('ask').hidden){const f=askF;closeAsk();if(f)f()}cpGoTo(b.dataset.cpo,popR||b.dataset.cpr||'')});
 $('popB').addEventListener('click',e=>{const t=e.target,g=t.closest('[data-cpg]'),r=t.closest('.cpr'),a=t.closest('[data-cpa]'),p=cb&&cb.p;
  if(t.id==='cpOn'||g){cpOpen(g?g.dataset.cpg:'');return}if(!p||!$('popB').querySelector('.cpb'))return;
- if(r){const k=r.dataset.cpk;if(r.getAttribute('aria-disabled')){toast(`${md2(p.d)} 뒤에 쓴 돈이라 그날 선결제할 수 없습니다`);return}if(!p.on.delete(k))p.on.add(k);cpView()}
+ if(r){const k=r.dataset.cpk;if(r.getAttribute('aria-disabled')){toast(`${md2(p.d)} 뒤에 쓴 돈이라 그날 ${cb.ob?'갚을':'선결제할'} 수 없습니다`);return}if(!p.on.delete(k))p.on.add(k);cpView()}
  else if(a){const L=p.sc[+a.dataset.cpa].L.filter(u=>u.k<=p.d).map(crKey),all=L.every(k=>p.on.has(k));L.forEach(k=>all?p.on.delete(k):p.on.add(k));cpView()}
  else if(t.dataset.cpi){p.i=+t.dataset.cpi;cpView();const b=$('cpQ').querySelector('[aria-pressed=true]');if(b)b.focus({preventScroll:true})}
  else if(t.id==='cpNo')cpBack();else if(t.id==='cpGo')cpSave()});
@@ -3051,13 +3094,16 @@ $('popB').addEventListener('click',e=>{if(e.target.id!=='cbOk')return;const u=sn
 const cpName=t=>/즉시\s*결제|카드.*선\s*결제|선\s*결제.*카드|^\s*선\s*결제\s*(금액?|대금|함|했음|완료)?\s*$/.test(t);
 const cbName=t=>/카드\s*(값|비(?![가-힣])|비용|대금|요금|금액|청구)|(이용|결제|청구)\s*대금/.test(t),cbFix=t=>cbName(t)||/카드(\s*결제)?$/.test(t.trim())&&!/교통|충전|기프트|선불|체크|하이패스|지역|화폐|상품권|생활비|용돈/.test(t);
 const cbSeen=()=>{const F=addD(NOW(),-62);return spends.some(x=>!x.p&&x.pm&&(crOf(x.pm)||crLike(x.pm))&&mkd(x.y,x.m,x.d)>=F)};
-/* 카드값(hit 1)이나 선결제한 돈(hit 2)을 지출로 또 적으려 하면 먼저 여쭤봄. '그래도 적기'를 누르면 그 칸을 다시 보냄(cbOkd). 멈춰야 하면 true */
+/* 외상 갚은 것으로 보이는 메모인지: 안 갚은 외상이 있고, 외상이 아닌 결제 방법으로 적을 때만 */
+const obPaid=(t,pm)=>!obOf(pm)&&/(장부|외상)\s*(값|대금|금액|갚|정산|결제|계산|냄|냈)/.test(t)&&obDue().length>0;
+/* 카드값(hit 1)이나 선결제한 돈(hit 2), 외상 갚은 돈(hit 3)을 지출로 또 적으려 하면 먼저 여쭤봄. '그래도 적기'를 누르면 그 칸을 다시 보냄(cbOkd). 멈춰야 하면 true */
 let cbOkd=0;
-function cbStop(hit,form,no){if(cbOkd||TUT){cbOkd=0;return false}if(!hit||!cbSeen())return false;
+function cbStop(hit,form,no){if(cbOkd||TUT){cbOkd=0;return false}if(hit===3){const n=obN().find(n=>obU(n).some(u=>!u.pp));ask('이미 센 돈이 아닌가요?',`<p class="sub">${esc(ro(n))} 산 날마다 지출을 적으셨으면 갚은 돈은 이미 센 돈입니다. <b class="ink">또 적으면 두 번 빠집니다.</b></p><p class="sub">대신 갚은 것으로 표시해 주세요. <button type="button" class="link" data-obp="${esc(n)}" style="min-height:0;padding:0">갚았음</button></p>`,'적지 않기',no,'그래도 적기',()=>{cbOkd=1;$(form).dispatchEvent(new Event('submit',{cancelable:true}))});return true}
+ if(!hit||!cbSeen())return false;
  ask('이미 센 돈이 아닌가요?',`<p class="sub">카드로 쓴 날마다 지출을 적으셨으면 ${hit>1?'선결제한 돈도':'카드값은'} 이미 센 돈입니다. <b class="ink">또 적으면 두 번 빠집니다.</b></p>${crN().length?hit>1?`<p class="sub">대신 갚은 항목을 카드값에서 빼 주세요. <button type="button" class="link" data-cpo="" data-cpr="${form==='spForm'?'psBtn':'fxGo'}" style="min-height:0;padding:0">선결제한 항목 고르기</button></p>`:'':`<p class="sub">결제일을 정해 두시면 그날 계좌 잔액에서 저절로 빠집니다. <button type="button" class="link" id="askCr" data-cset="" style="min-height:0;padding:0">신용카드 결제일 정하기</button></p>`}<p class="sub">카드로 쓴 돈을 하나하나 적지 않으셨으면 적으셔도 됩니다.</p>`,
   '적지 않기',no,'그래도 적기',()=>{cbOkd=1;$(form).dispatchEvent(new Event('submit',{cancelable:true}))});return true}
 /* 고정지출 탭의 카드값: 정한 카드가 없으면 정하라고 알림(S.crOff = 신용카드를 안 씀). 이미 있던 고정지출 가운데 카드값으로 보이는 것(x.cb = 그대로 두기로 함)은 지울지 여쭤봄 */
-function crView(){const N=crN(),any=S.pays.some(crLike),B=$('crBox');if(!N.length&&(S.crOff||!any)){B.innerHTML='';return}
+function crView(){obView();const N=crN(),any=S.pays.some(crLike),B=$('crBox');if(!N.length&&(S.crOff||!any)){B.innerHTML='';return}
  const L=crList(NOW(),undefined,1),X=cbSeen()?S.fixed.filter(x=>x.a&&!x.cb&&!isTr(x)&&(cbFix(x.n)||cpName(x.n))):[];
  B.innerHTML=`<h3>카드값${HB('cr')}</h3>${HP('cr')}`+
   X.map(x=>`<div class="card due crx"><p>고정지출의 <b class="ink">'${esc(x.n)}'</b> 항목이 카드값인가요? 카드로 쓴 날마다 지출을 적으셨으면 두 번 빠지니 지워 주세요.</p><div class="ibt"><button type="button" class="essb y" data-cxd="${x.id}">지우기</button><button type="button" class="essb" data-cxk="${x.id}">그대로 두기</button></div></div>`).join('')+
@@ -3071,10 +3117,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-cset]'),b=
 $('popB').addEventListener('click',e=>{const id=e.target.id,n=e.target.dataset.cn;
  if(n!==undefined){if(n)cs={...csOf(n),all:cs.all};else cs.all=1;csDraw();const b=$('popB').querySelector('.csc [aria-pressed=true]')||$('popB').querySelector('.csc button');if(b)b.focus({preventScroll:true});return}
  if(id==='cbMore'){cb.all=1;cbDraw();return}
+ if(e.target.dataset.csg){cs.g=+e.target.dataset.csg;$('csS').innerHTML=csWhen();const b=$('csS').querySelector('[aria-pressed=true]');if(b)b.focus({preventScroll:true});return}
  if(!/^(csGo|csOff|cbSave|cbClr|cbEnv)$/.test(id))return;const u=snap();
- if(id==='csGo'){if(!cs.n){toast('카드를 먼저 골라 주세요');const b=$('popB').querySelector('[data-cn]');if(b)b.focus();return}if(!cs.d){toast('결제일을 골라 주세요');$('csD').focus();return}const{n,d,c,e:to}=cs,o=crOf(n);
+ if(id==='csGo'){if(!cs.n){toast('카드를 먼저 골라 주세요');const b=$('popB').querySelector('[data-cn]');if(b)b.focus();return}if(!cs.d){toast('결제일을 골라 주세요');$('csD').focus();return}const{n,d,c,e:to}=cs,o=(S.payCr||{})[n];
+  if(d===CSO){const O=csOld(),was=obOf(n);if(O.length&&cs.g===undefined){toast('지금까지 적은 것을 갚으셨는지 골라 주세요');$('csS').scrollIntoView({block:'center'});return}
+   crEdit(()=>{(S.payCr=S.payCr||{})[n]={id:o?o.id:nid('c'),o:1};if(pmEnv(n)!==to)(S.payEnv=S.payEnv||{})[n]=to;if(cs.g)O.forEach(x=>(S.crPre=S.crPre||{})['s:'+x.id]={d:mkd(x.y,x.m,x.d),s:1})});closePop();toast(was?`${n} 갚을 계좌를 ${ro(envName(to))} 정했습니다`:`${eul(n)} 외상으로 정했습니다. 갚은 날 '갚았음'을 눌러 주세요`,undoTo(u));return}
   crEdit(()=>{(S.payCr=S.payCr||{})[n]={id:o?o.id:nid('c'),d,c,...(o&&o.d===d&&o.b?{b:o.b}:{})};if(pmEnv(n)!==to)(S.payEnv=S.payEnv||{})[n]=to;delete S.crOff});closePop();toast(`${n} 결제일을 매달 ${d}일로 정했습니다`,undoTo(u));return}
- if(id==='csOff'){const n=cs.n;crEdit(()=>{delete S.payCr[n]});closePop();toast(n+' 결제일을 지웠습니다. 쓴 날 바로 빠진 것으로 봅니다',undoTo(u));return}
+ if(id==='csOff'){const n=cs.n,ob=obOf(n);crEdit(()=>{delete S.payCr[n]});closePop();toast(n+(ob?' 외상 설정을':' 결제일을')+' 지웠습니다. 쓴 날 바로 빠진 것으로 봅니다',undoTo(u));return}
  const c=crOf(cb.n),b=crBill(cb.n,cb.q);
  if(id==='cbSave'){if(!/\d/.test($('cbV').value)){toast('명세서에 적힌 금액을 넣어 주세요');$('cbV').focus();return}const v=digits($('cbV').value)+b.pre;crEdit(()=>{(c.b=c.b||{})[b.q]=v});cbDraw();toast(b.pre?'넣으신 금액으로 맞췄습니다':'명세서 금액으로 맞췄습니다')}
  else if(id==='cbClr'){crEdit(()=>{delete c.b[b.q]});cbDraw();toast('적어 둔 지출 합계로 계산합니다')}
@@ -3210,7 +3259,7 @@ const dnS=k=>mkd(Math.floor(k/1e4),Math.floor(k/100)%100,k%100);
 const dayHd=(k,v)=>{const ds=dnS(k),t=NOW(),w=ds===t?'오늘':ds===addD(t,-1)?'어제':'';return`<div class="dh"><span>${perOn()?md2(ds):k%100+'일'} ${'일월화수목금토'[new Date(ds.replace(/-/g,'/')).getDay()]}요일${w?`<small>${w}</small>`:''}</span><span class="num">${v}</span></div>`};
 /* 기록 한 줄. w를 주면 왼쪽에 날짜를 넣음(찾은 목록) */
 /* 결제 방법 아랫줄 '○○에서 나감' (12.20-247, 고정지출 목록의 .fac과 같은 말). 그 지출만 다른 계좌에서 냈으면 주황 */
-const outN=id=>id&&envName(id)?esc(envName(id))+'에서 나감':'',outL=x=>{const n=outN(spEnv(x));return n?`<small class="oac${x.ac&&spEnv(x)===x.ac&&x.ac!==pmEnv(x.pm)?' own':''}">${n}</small>`:''};
+const outN=id=>id&&envName(id)?esc(envName(id))+'에서 나감':'',outL=x=>{if(!x.p&&obLt(x)){const m=(S.crPre||{})['s:'+x.id];return`<small class="oac${m?'':' own'}">${m?`${md1(m.d)} 갚음${m.e==='-'?'':' · '+esc(cpEn(m.e||spEnv(x)))}`:'아직 안 갚음'}</small>`}const n=outN(spEnv(x));return n?`<small class="oac${x.ac&&spEnv(x)===x.ac&&x.ac!==pmEnv(x.pm)?' own':''}">${n}</small>`:''};
 const spRow=(x,w)=>`<button type="button" class="li${x.p?' pl':isAnn(x)?' an':''}${nwR&&nwR.id===x.id?' nw':''}" data-r="${esc(x.id)}" data-sp="${esc(x.id)}">${w?`<div class="d">${x.m}월<b>${x.d}</b></div>`:''}<div class="t">${esc(x.c)}${x.p?' <span class="pill plan">예정</span>':''}${isAnn(x)&&!x.p?' <span class="pill xt">연간 탭에 적음</span>':''}<small>${esc(x.t||' ')}</small></div><div class="fr"><div class="a num">${x.p?'':'−'}${won(x.a)}</div><div class="fe">${x.pm?`<span class="pill">${esc(x.pm)}</span>`:''}</div>${outL(x)}</div></button>`;
 /* ── 채움: 고르기 표(보내는 계좌 | 받는 계좌), 안내 줄, 내역, 입력·수정 ── */
 let smode='spend',flSt=null,flSt2=null;
@@ -3398,7 +3447,7 @@ const dayNm=ds=>{const t=NOW();return ds===t?'오늘':ds===addD(t,-1)?'어제':d
 /* 방금 적은 것을 되돌리면 적던 칸도 그대로 채워 둠(잘못 고른 것만 고쳐 다시 적게) */
 const undoNew=b=>{const a=amtVal(),t=$('spMemo').value,ds=$('spDate').value,ap=$('spAp').value,bn=$('spBn').value,h=pmHand,k=hvD;return()=>{undoTo(b)();if(hv!=='w'&&!$('v-home').hidden)homeGo('w');hvD=k;$('spMemo').value=t;$('spDate').value=ds;$('spBn').value=bn;pmHand=h;apSync('sp',ap);setAmt(a)}};
 $('spForm').addEventListener('submit',e=>{e.preventDefault();const a=amtVal();if(!a)return;if(smode==='fill'){addFill(a);return}
- if(cbStop(cpName($('spMemo').value)?2:cbName($('spMemo').value+' '+cat),'spForm',()=>{setAmt(0);$('spMemo').value=''}))return;
+ if(cbStop(obPaid($('spMemo').value,$('spPay').value)?3:cpName($('spMemo').value)?2:cbName($('spMemo').value+' '+cat),'spForm',()=>{setAmt(0);$('spMemo').value=''}))return;
  const ds=$('spDate').value||todayStr(),{y,m,d}=ymd(ds),pl=ds>todayStr(),pm=$('spPay').value,u=undoNew(snap());
  if(!pl&&!isAnn({pm})){S.lastPm=pm;persist()}
  payLearn(pm,acVal('sp'));const x={id:nid('u'),y,m,d,c:cat,a,pm,...acOf(pm,acVal('sp')),...apOf('sp'),...(pl?{p:true}:{}),t:$('spMemo').value.trim(),o:topOf(dkS(ds)),...hmIf(ds)};spends.push(x);saveSp();
@@ -3430,11 +3479,13 @@ document.addEventListener('change',e=>{if(/^(sp|ed)(Pay|Date|Ap|Ac)$/.test(e.tar
    결제 방법의 계좌(S.payEnv)도 여기서 정함(12.20-249, 결제 방법 편집의 계좌 칸을 없앰, 사용자 지정): 새 방법은 처음 적을 때 고른 계좌를 기억하고(payNew·payLearn), 있던 방법은 '늘 이 계좌에서 나가게 하기'(AcD)로 바꿈. 결제일을 정한 신용카드는 결제일 창에서.
    acPm = 지금 고른 계좌가 어느 결제 방법일 때 고른 것인지. 결제 방법이 바뀌면(눌러서든 지출 유형을 따라서든) 그 방법의 계좌로 되돌림.
    계좌 표는 늘 펴 두고, 제목 옆에는 '계좌 목록 편집'(EvBtn)을 둠(12.20-252, 사용자 지정) */
-function acSync(k){const el=$(k+'Ac'),pm=$(k+'Pay').value,d=pmEnv(pm),c=crOf(pm),B=$(k+'AcB');B.hidden=S.envs.length<2&&$('evEdit').parentNode!==$(k+'EvHost');if(B.hidden){el.innerHTML='';delete el.dataset.h;return}
+/* 외상으로 정한 결제 방법을 고르면 지금까지 안 갚은 돈과 '갚았음' */
+function obLine(){const n=$('spPay').value,a=obOf(n)?sumOf(obU(n).filter(u=>!u.pp)):0;$('spOb').hidden=!a;if(!a)return;$('spOb').firstChild.innerHTML=`갚을 ${esc(obT(n))} <b class="num">${won(a)}</b>`;$('spObG').dataset.obp=n}
+function acSync(k){if(k==='sp')obLine();const el=$(k+'Ac'),pm=$(k+'Pay').value,d=pmEnv(pm),c=crOf(pm),B=$(k+'AcB');B.hidden=S.envs.length<2&&$('evEdit').parentNode!==$(k+'EvHost');if(B.hidden){el.innerHTML='';delete el.dataset.h;return}
  const h=S.envs.map(e=>`<option value="${esc(e.id)}">${esc(e.n)}</option>`).join('');if(el.dataset.h!==h){const v=el.value;el.innerHTML=h;el.dataset.h=h;el.value=v}
  if(acPm[k]!==pm||c||el.selectedIndex<0){acPm[k]=pm;el.value=d}else if(el.value===el.dataset.d)el.value=d;/* 편집에서 이 방법의 계좌를 바꾸면, 직접 고른 계좌가 아닌 한 따라감 */el.dataset.d=d;
  const v=el.value,own=v!==d;el.dataset.lock=c?1:'';
- $(k+'AcN').textContent=c?`결제일을 정한 신용카드는 카드값이 빠지는 ${envName(d)}에서만 나갑니다.`:payNew(pm)?`'${pm}' 결제 방법으로 처음 적는 지출입니다. 여기서 고른 계좌를 이 방법의 계좌로 기억합니다.`:own?`이 지출만 ${envName(v)}에서 나간 것으로 적습니다. ${pm?`'${pm}'에 이어 둔 계좌는 그대로 ${envName(d)}입니다.`:''}`:pm?`'${pm}'에 이어 둔 계좌입니다. 다른 계좌를 누르면 이 지출만 그 계좌에서 나갑니다.`:'결제 방법을 고르지 않으면 이 계좌에서 나간 것으로 봅니다. 다른 계좌를 누르면 이 지출만 그 계좌에서 나갑니다.';
+ $(k+'AcN').textContent=c?`결제일을 정한 신용카드는 카드값이 빠지는 ${envName(d)}에서만 나갑니다.`:payNew(pm)?`'${pm}' 결제 방법으로 처음 적는 지출입니다. 여기서 고른 계좌를 이 방법의 계좌로 기억합니다.`:obOf(pm)?`외상이라 지금은 빠지지 않습니다. '갚았음'을 누른 날 빠지고, ${own?`이 지출만 ${ro(envName(v))} 갚을 것으로 적습니다`:`갚을 때 다른 계좌를 고르셔도 됩니다`}.`:own?`이 지출만 ${envName(v)}에서 나간 것으로 적습니다. ${pm?`'${pm}'에 이어 둔 계좌는 그대로 ${envName(d)}입니다.`:''}`:pm?`'${pm}'에 이어 둔 계좌입니다. 다른 계좌를 누르면 이 지출만 그 계좌에서 나갑니다.`:'결제 방법을 고르지 않으면 이 계좌에서 나간 것으로 봅니다. 다른 계좌를 누르면 이 지출만 그 계좌에서 나갑니다.';
  const D=$(k+'AcD');D.hidden=!(c||own&&pm&&!payNew(pm));D.textContent=c?'카드값이 빠지는 계좌 바꾸기':'늘 이 계좌에서 나가게 하기'}
 ['sp','ed'].forEach(k=>$(k+'AcD').addEventListener('click',()=>{const pm=$(k+'Pay').value,v=$(k+'Ac').value;if(crOf(pm)){crSet(pm,k+'AcD');return}
  const u=snap();(S.payEnv=S.payEnv||{})[pm]=v;persist();renderAll();toast(`'${pm}' 결제 방법은 이제 늘 ${envName(v)}에서 나갑니다`,k==='sp'?undoTo(u):undefined)}));
@@ -4043,7 +4094,7 @@ const addFt=()=>{const n=$('ftNew').value.trim();if(!n)return;if(S.ftypes.includ
  S.ftypes.push(n);persist();$('ftNew').value='';ftRows();renderAll();if(fsId)$('fsType').value=n;else $('fxType').value=n;toast(n+' 지출 유형을 추가했습니다')};
 $('ftAdd').addEventListener('click',addFt);
 $('ftNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addFt()}});
-function pyRows(){$('pyRows').innerHTML=S.pays.map((c,i)=>`<div class="er"><input class="memo cin" data-pr="${i}" value="${esc(c)}" maxlength="16" aria-label="결제 방법 이름" style="margin:0"><button type="button" class="essb" data-ps="${i}" aria-label="${esc(c)} 표에서 왼쪽·오른쪽 바꾸기">${paySide(c)?'오른쪽':'왼쪽'}</button><button type="button" class="del" data-pd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span>${crOf(c)||crLike(c)?`<button type="button" class="link pyc" id="pyc${i}" data-cset="${esc(c)}">${crOf(c)?`신용카드 · 매달 ${crOf(c).d}일에 카드값 빠짐`:'신용카드라면 결제일 정하기'}</button>`:''}</div>`).join('')}
+function pyRows(){$('pyRows').innerHTML=S.pays.map((c,i)=>`<div class="er"><input class="memo cin" data-pr="${i}" value="${esc(c)}" maxlength="16" aria-label="결제 방법 이름" style="margin:0"><button type="button" class="essb" data-ps="${i}" aria-label="${esc(c)} 표에서 왼쪽·오른쪽 바꾸기">${paySide(c)?'오른쪽':'왼쪽'}</button><button type="button" class="del" data-pd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span>${(S.payCr||{})[c]||crLike(c)||obLike(c)?`<button type="button" class="link pyc" id="pyc${i}" data-cset="${esc(c)}">${crOf(c)?`신용카드 · 매달 ${crOf(c).d}일에 카드값 빠짐`:obOf(c)?'외상 · 갚은 날 계좌에서 빠짐':obLike(c)?'갚는 날이 일정하지 않은 외상이면 정하기':'신용카드라면 결제일 정하기'}</button>`:''}</div>`).join('')}
 dragSort($('pyRows'),(f,t)=>{if(f!==t){const T=S.pays,[c]=T.splice(f,1);T.splice(t,0,c);persist();renderAll();toast('순서를 바꿨습니다')}pyRows()});
 $('spPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'spEdHost'));
 $('edPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'edEdHost'));
@@ -4055,7 +4106,7 @@ $('pyRows').addEventListener('change',e=>{const i=e.target.dataset.pr;if(i===und
  const merge=T.includes(nw);if(merge)T.splice(+i,1);else T[+i]=nw;
  if(S.payEnv&&S.payEnv[old]){if(!merge)S.payEnv[nw]=S.payEnv[old];delete S.payEnv[old]}
  {const sd=paySide(old);S.paySide=S.paySide||{};delete S.paySide[old];if(!merge)S.paySide[nw]=sd}
- if(crOf(old)){if(!merge)S.payCr[nw]=S.payCr[old];delete S.payCr[old]}Object.values(S.balH||{}).forEach(h=>(h.f||[]).forEach(x=>{if(x.pm===old)x.pm=nw}));
+ if((S.payCr||{})[old]){if(!merge)S.payCr[nw]=S.payCr[old];delete S.payCr[old]}Object.values(S.balH||{}).forEach(h=>(h.f||[]).forEach(x=>{if(x.pm===old)x.pm=nw}));
  S.fixed.forEach(x=>{if(x.pm===old)x.pm=nw});if(S.lastPm===old)S.lastPm=nw;spends.forEach(x=>{if(x.pm===old)x.pm=nw});saveSp();persist();renderAll();if(merge)pyRows();toast(merge?old+' 기록을 '+ro(nw)+' 합쳤습니다':old+' → '+nw+' 로 바꿨습니다',merge?undoTo(u):0)});
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(()=>Object.keys(FIT).forEach(id=>{const g=document.querySelector('#'+id+' .pmg.fit');if(g&&g.clientWidth&&(g.clientWidth!==FIT[id].w||FIT[id].d))fitT(id)})));ro.observe($('acctBox'));ro.observe($('payBox'))}
 /* 계좌 잔액: 실제 잔액과 맞추기 · 되돌리기 */
@@ -4191,7 +4242,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-256';
+const VER='12.20-258';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4810,7 +4861,7 @@ Object.assign(HX,{
   d:`<p>신용카드로 쓴 돈이 언제, 얼마나 계좌에서 빠지는지 보는 곳입니다.</p><ul><li>신용카드로 쓴 돈은 <b>쓴 날에 지출로 한 번만</b> 셉니다.</li><li>카드값(이용대금)이 빠지는 날에는 계좌 잔액만 줄어듭니다. 지출이나 고정지출에 또 적지 마세요.</li><li>결제일이 토·일요일이나 공휴일이면 그다음 은행 영업일에 빠집니다.</li><li>카드 앱에서 미리 갚은(선결제) 항목이 있으면, 그 줄을 눌러 '선결제한 항목 빼기'로 빼 주세요.</li><li>할부나 할인 때문에 명세서 금액이 다르면, 이용 기간이 끝난 뒤 그 줄을 눌러 명세서 금액을 넣어 주세요.</li></ul>`,
   t:()=>[tap('fixed','#crGo',"<b>'신용카드 결제일 정하기'</b>를 눌러 보세요",'카드마다 한 번만 정하면 됩니다.',{til:()=>!$('pop').hidden}),look(undefined,'#popB .csf','결제일과 이용 기간을 고릅니다','지금은 제가 골라 보겠습니다. 이용 기간은 명세서나 카드 앱에 나옵니다.',{pre(){const e=$('csD');e.value='1';e.dispatchEvent(new Event('change',{bubbles:true}))}}),
    tap(undefined,'#csGo',"<b>'저장'</b>을 눌러 보세요",'언제든 다시 고칠 수 있습니다.',{til:()=>$('pop').hidden}),look('fixed','#crBox .card','빠질 날과 카드값이 나옵니다','쓴 날에 이미 지출로 셌으니 카드값은 또 적지 않습니다.')]},
- crs:{h:'신용카드 결제일',w:'cr',d:`<p>카드마다 결제일과 이용 기간을 정하는 창입니다.</p><ul><li><b>결제일</b>: 카드값이 계좌에서 빠지는 날입니다.</li><li><b>이용 기간</b>: 그 카드값에 들어가는 기간입니다. 카드마다 다르니 명세서나 카드 앱에서 확인해 주세요.</li><li><b>빠지는 계좌</b>: 카드값이 빠지는 계좌입니다.</li></ul>`},
+ crs:{h:'신용카드 결제일',w:'cr',d:`<p>카드마다 결제일과 이용 기간을 정하는 창입니다.</p><ul><li><b>결제일</b>: 카드값이 계좌에서 빠지는 날입니다.</li><li><b>이용 기간</b>: 그 카드값에 들어가는 기간입니다. 카드마다 다르니 명세서나 카드 앱에서 확인해 주세요.</li><li><b>빠지는 계좌</b>: 카드값이 빠지는 계좌입니다.</li><li>장부처럼 갚는 날이 그때그때 다른 외상이면 결제일에서 <b>'일정하지 않음 (장부·외상)'</b>을 고르세요. 갚으신 날 '갚았음'을 누를 때 계좌 잔액이 줄어듭니다.</li></ul>`},
  cbs:{f:[['카드값 누르기','#crBox .cbr'],['이날 빠질 카드값','#popB .cba'],['?명세서 금액|다를 때만 넣음','#popB .cbv'],['더한 지출 목록','#popB .cbl']],fc:[0,1,2,3],
   h:'카드값 보기',g:'fixed',n:'카드값과 명세서 맞추기',s:'명세서 금액이 다를 때',i:'bill',
   d:`<p>이 카드로 쓴 돈을 이용 기간대로 더해, 언제 얼마가 빠지는지 보여 드립니다.</p><ul><li>양옆의 ‹ ›로 앞뒤 카드값을 봅니다.</li><li>카드 앱에서 미리 갚은(선결제) 항목은 '선결제한 항목 빼기'로 뺍니다.</li><li>할부, 할인, 연회비 때문에 명세서와 다르면 이용 기간이 끝난 뒤 명세서 금액을 넣어 주세요. 계좌 잔액에서 그 금액이 빠집니다.</li></ul>`,
@@ -4823,6 +4874,20 @@ Object.assign(HX,{
   t:()=>[tap('fixed','#crBox .cbr','미리 갚은 카드의 카드값을 눌러 보세요','카드 앱에서 선결제(즉시결제)를 하신 뒤에 합니다.',{til:()=>!$('pop').hidden}),tap(undefined,'#cpOn',"<b>'선결제한 항목 빼기'</b>를 눌러 보세요",'이 카드로 쓴 돈이 하나씩 나옵니다.',{til:()=>!!qs('#popB .cpr')}),
    look(undefined,'#popB .cpf','언제, 어느 계좌에서 갚았는지 고릅니다','오늘 이 카드에 이어진 계좌에서 갚으셨으면 그대로 두시면 됩니다.'),tap(undefined,'#popB .cpr','미리 갚은 항목을 눌러 보세요','여러 개를 골라도 됩니다.',{til:()=>!!qs('#popB .cpr[aria-checked=true]')}),
    tap(undefined,'#cpGo','맨 아래 버튼을 눌러 보세요','버튼에 적힌 금액이 카드 앱에서 갚은 금액과 같은지 봐 주세요.',{til:()=>!qs('#popB .cpb')}),look(undefined,'#popB .cba','그만큼 카드값이 줄었습니다',"지출 기록은 그대로입니다. 잘못 골랐으면 아래의 '고치기'에서 되돌릴 수 있습니다.",{el2:()=>qs('#popB .cbe')})]},
+ ob:{f:[['?장부를 외상으로 정하기|처음 한 번만','#obGo,#obBox .cbr'],['갚았음|갚은 날에','#obBox [data-obp]'],['갚은 날과 계좌','#popB .cpf'],['?안 갚은 항목 풀기|일부만 갚았을 때','#popB .cpr'],['!맨 아래 버튼|금액을 확인한 뒤','#cpGo'],['남은 외상값 확인','#popB .cba']],fc:[1,2,3,4,5],y:['obs'],
+  h:'갚을 외상값',g:'fixed',n:'장부·외상 갚은 날 표시하기',s:'갚는 날이 일정하지 않을 때',i:'shop',
+  d:`<p>장부처럼 먼저 사고 나중에 갚는 돈을 모아 보는 곳입니다. 신용카드와 달리 갚는 날이 정해져 있지 않을 때 씁니다.</p><ul><li><b>산 날</b>: 지출 탭에 적고 결제 방법을 장부로 고릅니다. 지출로는 이때 한 번만 셉니다.</li><li><b>갚은 날</b>: '갚았음'을 누르고 날짜와 계좌를 확인합니다. 그날 계좌 잔액에서 한 번만 빠집니다. 지출로 또 적지 마세요.</li><li>모두 갚으셨으면 그대로 저장하고, 일부만 갚으셨으면 안 갚은 항목을 눌러 풀어 주세요.</li><li>금액이 매달 달라도 적어 두신 지출을 더하므로 따로 넣을 것은 없습니다.</li><li>언제 갚을지 알 수 없는 돈이라 '계좌에서 돈이 모자람' 알림에는 들어가지 않습니다. 통계 탭의 '지금 잔액'에서 갚고 나면 남을 돈을 볼 수 있습니다.</li><li>잘못 눌렀으면 줄을 눌러 '고치기'에서 되돌리시면 됩니다.</li></ul>`,
+  x:(s,sp)=>{HX.obs.x(s,sp);s.payCr={...s.payCr,'장부':{id:nid('o'),o:1}}},
+  t:()=>[tap('fixed','#obBox [data-obp]',"장부값을 갚았으면 <b>'갚았음'</b>을 눌러 보세요",'산 날 적어 둔 지출이 여기에 모여 있습니다.',{til:()=>!!qs('#popB .cpr')}),look(undefined,'#popB .cpf','언제, 어느 계좌에서 갚았는지 봅니다','오늘 갚으셨으면 그대로 두시면 됩니다.'),
+   tap(undefined,'#popB .cpr','안 갚은 항목 하나를 눌러 풀어 보세요','처음에는 모두 골라져 있습니다. 모두 갚으셨으면 건드리지 않으셔도 됩니다.',{til:()=>!!qs('#popB .cpr[aria-checked=false]')}),
+   tap(undefined,'#cpGo','맨 아래 버튼을 눌러 보세요','버튼에 적힌 금액이 실제로 갚은 금액과 같은지 봐 주세요.',{til:()=>!qs('#popB .cpb')}),look(undefined,'#popB .cba','갚을 돈이 그만큼 줄었습니다','계좌 잔액은 갚은 날 한 번만 줄고, 지출 기록은 그대로입니다.')]},
+ obs:{f:[['장부를 외상으로 정하기','#obGo,#obBox .cbr'],['결제일 일정하지 않음과 갚을 계좌','#popB .csf','#obGo'],['지금까지 적은 것을 갚았는지','#csS','#obGo'],['!저장','#csGo','#obGo'],['갚을 외상값 확인','#obBox .card']],fc:[0,1,2,3,4],
+  h:'외상 정하기',g:'fixed',n:'장부를 외상으로 정하기',s:'처음 한 번만',i:'pen',
+  d:`<p>갚는 날이 그때그때 다른 결제 방법을 외상으로 정하는 창입니다. 한 번만 하시면 됩니다.</p><ul><li>결제일은 '일정하지 않음 (장부·외상)'으로 두고, 갚을 계좌를 고릅니다.</li><li>지금까지 적은 장부 지출이 있으면 갚으셨는지 여쭤봅니다. '모두 갚음'을 고르면 예전처럼 산 날 빠진 것으로 두고, '아직 안 갚음'을 고르면 갚을 돈으로 모읍니다.</li></ul>`,
+  x:(s,sp)=>{const T=NOW(),n='장부';if(!s.pays.includes(n))s.pays.push(n);if(s.payCr)delete s.payCr[n];[[-3,'식비',18000,'정육점'],[-8,'식비',23000,'동네 슈퍼'],[-12,'생활용품',9000,'']].forEach(([k,c,a,t],i)=>sp.push({id:nid('u'),...ymd(addD(T,k)),c,a,t,pm:n,o:i-9}))},
+  t:()=>[tap('fixed','#obGo',"<b>'장부를 외상으로 정하기'</b>를 눌러 보세요",'이름에 장부나 외상이 든 결제 방법이 있으면 나오는 버튼입니다.',{til:()=>!$('pop').hidden}),look(undefined,'#popB .csf','결제일은 이미 골라져 있습니다',"갚는 날이 정해져 있지 않으니 <b>'일정하지 않음'</b>입니다. 갚을 계좌만 확인하시면 됩니다."),
+   tap(undefined,'#csS [data-csg="0"]',"<b>'아직 안 갚음'</b>을 눌러 보세요",'지금까지 적은 것을 이미 갚으셨으면 모두 갚음을 고르시면 됩니다.',{til:()=>cs&&cs.g===0}),tap(undefined,'#csGo',"<b>'저장'</b>을 눌러 보세요",'언제든 다시 고칠 수 있습니다.',{til:()=>$('pop').hidden}),
+   look('fixed','#obBox .card','갚을 장부값이 모였습니다',"실제로 갚으신 날 '갚았음'을 누르시면 됩니다.")]},
  up:{f:[['다가오는 지출','#upHead,#upcoming'],['언제까지 나갈 돈인지','#upcoming .note']],fc:[0,1],
   h:'다가오는 지출',g:'fixed',n:'곧 나갈 돈 보기',s:'이번 주와 그다음 2주',i:'bell',m:()=>!!qs('#upcoming .fxg'),
   d:`<p>이번 주와 그다음 2주 안에 나갈 돈을 날짜 순서로 모았습니다.</p><ul><li>굵은 선 위가 이번 주입니다.</li><li>고정지출뿐 아니라 연간 계획과 지출 예정도 나옵니다.</li><li>초록 글씨는 내 계좌로 옮기는 돈입니다.</li></ul>`,
@@ -5084,7 +5149,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 /* ── 궁금한 것 물어보기 ── 묻고 답하는 화면(#help)과 자주 묻는 질문은 faq.js에 있음. 처음 누를 때 불러오고, 기록과 계산 함수(fqB)만 넘겨주므로 답에 나오는 숫자는 늘 화면과 같음.
    ★ 화면의 말이나 기능을 바꾸면 faq.js의 답도 함께 고칠 것. 다른 곳에서 열 때는 fqOpen({q:'물을 말'}), fqOpen({id:'질문 이름표'}), fqOpen({c:'분야'}), fqOpen({k:'설명의 키'}) */
 let FQ=null,fqP=null;
-const fqB=()=>({get S(){return S},get hv(){return hv},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,roleN,roleX,roleWhy,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,balHas,balNow,annNow,proj,lkAll,lkWhen,lkRec,lkF0,mvDue,mvOn,planP,NT,cmpPrev,clAsk,clN,TIC,CHR,homeGo,crSet,tuOpen,HX,lesson,lsN,tryB,lsB,fwOf,gdPin,mkOn,mkOff,
+const fqB=()=>({get S(){return S},get hv(){return hv},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,roleN,roleX,roleWhy,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,obN,obU,obDue,obT,obShow,balHas,balNow,annNow,proj,lkAll,lkWhen,lkRec,lkF0,mvDue,mvOn,planP,NT,cmpPrev,clAsk,clN,TIC,CHR,homeGo,crSet,tuOpen,HX,lesson,lsN,tryB,lsB,fwOf,gdPin,mkOn,mkOff,
  clr(){closePop();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs()},
  see(d){homeGo('c');goP(+d.slice(0,4),+d.slice(5,7),+d.slice(8));dsel=dkS(d);spendView()}});
 const fqLoad=()=>fqP||(fqP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='faq.js?v='+VER;s.onload=()=>{try{ok(FQ=fqMake(fqB()))}catch(e){no(e)}};s.onerror=no;document.head.append(s)}).catch(e=>{fqP=null;throw e}));
