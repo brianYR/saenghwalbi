@@ -873,7 +873,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 - **고정지출**: 매달 나가는 돈과 카드값
 - **초기설정**: 달마다 들어오는 월 수입과, 기간·계좌 같은 기본 설정
 - **시스템**: 화면 크기, 도움말, 기록 저장
-연간 탭 말고는 맨 위의 버튼으로 두세 화면을 오갑니다.
+탭마다 맨 위의 버튼으로 두세 화면을 오갑니다.
 평소에는 가운데 **지출** 탭만 쓰셔도 됩니다.
 > go=w re=s-daily,s-first
 ? s-daily|매일 무엇을 하면 되나요?
@@ -2478,7 +2478,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 1) 통계 탭 → '계좌·결제'의 계좌별 돈 흐름에서 '지금 잔액'을 누릅니다.
 2) 맞출 계좌의 줄을 누르고 '실제 잔액과 맞추기'를 누릅니다.
 3) 은행 앱에 나온 금액을 넣고 '맞추기'를 누릅니다.
-차이만큼 한 번 더하거나 빼고, 그 뒤로는 다시 저절로 계산합니다. 연간목돈계좌는 연간 탭에서 맞추시면 됩니다. **이번 달 쓸 돈은 바뀌지 않습니다.**
+차이만큼 한 번 더하거나 빼고, 그 뒤로는 다시 저절로 계산합니다. 연간목돈계좌는 연간 탭 → '이번 달'에서 맞추시면 됩니다. **이번 달 쓸 돈은 바뀌지 않습니다.**
 > go=bal les=acct re=b-diff,b-unfix
 ? b-unfix|잔액을 잘못 맞췄습니다. 되돌릴 수 있나요?
 ~ 맞추기 취소|잔액 되돌리기|잘못된 금액으로 맞췄어|잔액 맞춘 거 취소|맞추기 되돌리기|잔액을 틀리게 맞췄어|잔액을 잘못된 숫자로 맞춰 버렸어요|맞추기 전으로 돌리고 싶어요|아까 맞춘 잔액 취소|잔액 맞추기를 잘못 눌렀어요|맞춘 잔액 되돌리기|잔액 맞춘 걸 취소하고 싶어요|잔액을 틀리게 맞췄어요|잔액 잘못 맞췄어 원래대로
@@ -2562,16 +2562,27 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ~ 연간 탭 설명|연간목돈계좌가 뭐야|연간이 뭐하는 데야|1년 계획 보는 곳|목돈 관리|연간 탭이 뭐야|연간 탭은 뭐 하는 곳|연간목돈이 뭐야|연간 화면 설명|연간은 언제 써|연간 탭은 왜 있는 거예요|연간에 뭐가 나와요|1년 치 큰돈 보는 화면|연간 탭 뜻|연간 탭은 뭐 하는 거예요|연간탭은 뭐하는데야|연간목돈계좌가 뭐예요
 명절, 자동차세, 생일처럼 **1년에 한두 번 나가는 큰돈**을 미리 준비하는 곳입니다.
 달마다 무엇이 나갈지 적어 두면 앞으로 12개월 동안 잔액이 어떻게 될지 그래프로 보여 드립니다. 모자랄 달이 있으면 매달 얼마씩 더 모으면 되는지도 알려 드립니다.
-이번 달에 나간 연간 지출과 나갈 연간 지출은 잔액 바로 아래에 따로 나옵니다.
-> go=ann les=yr re=y-add,y-short,m-lumpsum
+맨 위의 버튼으로 세 화면을 오갑니다.
+- **이번 달**: 지금 잔액, 이번 달에 나간 연간 지출과 나갈 연간 지출
+- **월별**: 달마다 들어오고 나갈 돈을 보고 고치기
+- **그래프**: 앞으로 12개월 잔액 미리 보기
+> go=ann les=yr re=y-view,y-add,y-short
+? y-view|연간 탭의 이번 달, 월별, 그래프는 무엇인가요?
+~ 연간 탭 나누기|연간 탭의 세 화면|연간 화면이 나뉘었어요|연간 탭에 버튼 세 개가 생겼어요|연간 탭 위에 있는 버튼|연간 탭 맨 위 빨간 버튼|연간 탭이 짧아졌어요|연간 탭 바뀌었어요|연간 탭에서 그래프가 안 보여요|연간 그래프가 없어졌어요|연간 그래프 어디로 갔어요|연간에서 보던 그래프가 없어졌어요|연간에 있던 그래프 어디 갔어요|월별 수입 지출이 없어졌어요|연간 탭에 달마다 나오던 목록이 안 보여요|연간 탭에서 1월 2월 목록 어디로 갔어요|연간에 달별 목록이 사라졌어요|연간 탭 월별은 뭐예요|연간 탭 이번 달 화면|2027년 계획이 안 보여요|연간 항목 목록이 안 보여요
+연간 탭 맨 위의 버튼으로 세 화면을 오갑니다. 색이 가득 찬 버튼이 지금 보는 화면입니다.
+- **이번 달**: 지금 잔액과 이번 달 연간 수입·지출. 탭을 열면 늘 이 화면입니다.
+- **월별**: 다음 달부터 열두 달. 달을 누르면 항목이 펼쳐지고, 항목을 누르면 고칩니다.
+- **그래프**: 앞으로 12개월 동안 들어올 돈, 나갈 돈, 그달 말 잔액
+그래프에서 달을 누르고 '○월 항목 보기'를 누르시면 '월별'에서 그달이 펼쳐집니다.
+> go=ann les=yr re=y-month,y-edit,y-chart
 ? y-month|이번 달에 나가는 연간 지출만 보려면 어떻게 하나요?
 ~ 이번 달 연간 지출|이번 달 연간 지출 합계|연간 지출 소계|연간 지출 소계가 뭐예요|이번 달 명절 비용 얼마|이번 달에 나갈 목돈|이번 달에 연간 계좌에서 나간 돈|연간 지출 이번 달 것만|연간목돈계좌에서 이번 달에 얼마 나갔어|지난달 연간 지출|이번 달 경조사 세금 합계|연간 지출 내역 보기|연간 탭에서 이번 달 보기|이번 달 연간 수입 지출
-연간 탭에서 잔액 바로 아래의 **'○월 연간 수입·지출'** 을 보시면 됩니다.
+연간 탭 → '이번 달'에서 잔액 바로 아래의 **'○월 연간 수입·지출'** 을 보시면 됩니다.
 오늘까지 나간 연간 지출과 앞으로 나갈 연간 지출이 항목마다 나오고, 둘을 더한 **연간 지출 소계**가 있습니다. 항목을 누르면 고칠 수 있습니다. 지난 기록이 있으면 제목 양옆의 ‹ ›로 지난 달도 보실 수 있습니다.
 > go=annmo les=amo re=y-what,y-edit,q-out
 ? y-add|명절이나 세금 같은 연간 항목은 어떻게 넣나요?
 ~ 연간 항목 추가|생일 선물 예산|설날 추석 비용|재산세 넣기|1년에 한 번 나가는 돈 등록|어버이날|크리스마스 선물|연간 항목 넣기|명절 비용 넣는 곳|생일 선물 어디에 넣어|해마다 나가는 돈 넣기|매년 나가는 돈 등록|1년에 한 번 내는 돈 넣는 곳|명절에 쓸 돈 넣기|엄마 생신마다 20만원 드리는 거 등록하고 싶어요|매년 5월에 내는 세금 미리 넣기|결혼기념일 선물값 넣기|1년에 한 번 내는 보험료 넣기|김장 비용 해마다 나가요|명절비 넣는 곳|부모님 결혼기념일 넣기|해마다 하는 김장비|연간 항목은 어떻게 넣어|연간 항목 어떻게 추가해|연간 지출 추가하는 법|연간 항목 넣는 법|추석 선물값 미리 넣어 두는 방법|명절 선물값을 미리 넣어 두고 싶어요|자동차세 나갈 걸 미리 넣기|일 년에 한 번 나가는 돈 넣기|여름휴가비 미리 넣어 두려면|연간 항목에 뭘 넣어|연간 탭에 무엇을 넣어요|연간 항목 입력은 어디서 해요|연간 지출을 넣고 싶어요|연간 지출 입력은 어디서 해요|생일선물 매년 나가는데 어디에 등록해|명절비용 추가|엄마 생신때마다 20만원 드리는거 등록하고 싶어요|1년에 한번 내는 자동차보험은 어디 넣어요|매년 5월에 내는 종소세 미리 넣어두기|명절비 넣는곧|매년 4월에 부모님 결혼기념일 챙겨요|양가 부모님 생신이 일 년에 네 번인데 미리 챙겨 두고 싶어요
-1) 연간 탭의 '월별 수입·지출'에서 그 달을 누르고 '○월 항목 고치기·추가'를 누릅니다.
+1) 연간 탭 → '월별'에서 그 달을 누르고 '○월 항목 고치기·추가'를 누릅니다.
 2) '해마다 되풀이' 칸에 이름과 금액을 넣고 '추가'를 누릅니다. 이름 옆 버튼으로 수입인지 지출인지 고릅니다.
 초기설정 탭 → '기본 설정'의 연간 항목에서도 똑같이 하실 수 있습니다.
 > go=annmon les=ann2 re=y-extra,y-edit,y-holiday
@@ -2582,19 +2593,19 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > go=annmon les=ann2 re=y-add,y-pay
 ? y-edit|연간 항목의 금액을 고치거나 지우려면 어떻게 하나요?
 ~ 연간 항목 수정|연간 항목 삭제|명절 비용 바꾸기|연간 금액 변경|다른 달로 옮기기|연간 항목 고치기|연간 항목 지우기|연간 금액 바꾸기|명절 금액 고치기|연간에서 지우기|추석 선물 금액 바꾸고 싶어요|연간에 넣은 거 빼고 싶어요|명절 용돈을 올리려고요|연간에 넣은 엄마 생신 용돈 금액 바꾸기|연간에 넣은 금액을 바꾸고 싶어요|넣어 둔 명절 비용 고치기|연간 항목 달을 바꾸려면|연간 탭 금액 수정|연간 항목 고치는 건|연간 항목 지우는 건|연간 항목을 잘못 넣었어요
-연간 탭의 '월별 수입·지출'에서 그 달을 누르고 **항목을 누르시면** 고치는 창이 나옵니다. 이름과 금액을 고치고, 월 칸에서 다른 달로 옮길 수 있습니다. ≡ 를 끌면 순서가 바뀝니다. 지우실 때는 ×를 두 번 누르세요.
+연간 탭 → '월별'에서 그 달을 누르고 **항목을 누르시면** 고치는 창이 나옵니다. 이름과 금액을 고치고, 월 칸에서 다른 달로 옮길 수 있습니다. ≡ 를 끌면 순서가 바뀝니다. 지우실 때는 ×를 두 번 누르세요.
 > go=annmon les=mon re=y-add,y-holiday
 ? y-holiday|설날이나 추석은 해마다 달이 바뀌는데 어떻게 하나요?
 ~ 음력 명절|추석이 9월인지 10월인지|설이 1월 2월|음력 생일|달이 바뀌는 항목|추석이 몇 월인지 해마다 달라|설날 달이 바뀌어|명절 달 바꾸기|음력이라 날짜가 바뀌어|설날이 매년 날짜가 달라요|올해 추석은 9월이고 내년은 10월이에요|음력으로 지내는 제사|내년 설은 1월인데 2월로 넣어 놨어요|설 달을 바꿔야 해요|추석이 9월일때도 있고 10월일때도 있는데|설날이 매년 날짜가 다른데 어떻게 하죠|설날이 해마다 다른데 어떻게 넣어
-항목은 해마다 같은 달에 되풀이되므로, 그 해에 맞는 달로 옮겨 주셔야 합니다. 연간 탭에서 그 항목을 누르고 **월 칸**을 바꾸시면 됩니다. 새해에 한 번만 살펴보시면 됩니다.
+항목은 해마다 같은 달에 되풀이되므로, 그 해에 맞는 달로 옮겨 주셔야 합니다. 연간 탭 → '월별'에서 그 항목을 누르고 **월 칸**을 바꾸시면 됩니다. 새해에 한 번만 살펴보시면 됩니다.
 > go=annmon les=mon re=y-edit,y-add
 ? y-got|연간 탭의 '받음'은 무엇인가요?
 ~ 받음 버튼|명절 수당 받았어|성과급 들어왔는데|연간 수입 받은 표시|받음이 뭐야|받음 언제 눌러|받음 누르면|수당 받았는데 받음 눌러|1월에 정근수당 들어왔는데 뭐 눌러요|성과급 받았으면 뭘 눌러야 해요|받음 안 누르면 어떻게 돼요|설 상여 들어왔는데 표시하는 데가 있나요|수당 받은 거 체크하는 곳|받음 버튼은 언제 눌러|1월에 정근수당 들어왔는데 뭐 눌러야돼
-이번 달에 들어올 연간 수입을 **실제로 받으셨을 때** 누르는 버튼입니다. 누르면 연간목돈계좌의 지금 잔액에 더해집니다. 잘못 누르셨으면 한 번 더 누르세요.
+이번 달에 들어올 연간 수입을 **실제로 받으셨을 때** 누르는 버튼입니다. 연간 탭 → '이번 달'의 잔액 상자에 있습니다. 누르면 연간목돈계좌의 지금 잔액에 더해집니다. 잘못 누르셨으면 한 번 더 누르세요.
 > go=annbal les=ann re=y-bonus,y-fix
 ? y-short|'잔액이 모자랍니다. 매달 얼마씩 더 모으면 됩니다'라고 나옵니다
 ~ 연간 잔액 모자람|모으는 돈 늘리기|매달 모으기 버튼|목돈이 부족하대|매달 얼마씩 모아야 해|연간 탭 경고|연간 잔액이 모자란대|매달 더 모으라고 나와|잔액이 모자랍니다라고 떠|연간목돈계좌가 모자라대|연간 잔액이 부족하다는데 얼마씩 더 모아야 해요|목돈이 모자란다고 나와요|연간 돈이 모자라면 어떻게 해요|매달 얼마씩 더 모으라고 나와요|더 모아야 한다고 나오는데 뭐예요|한 달에 얼마 더 모으라는 말이 떠요|연간 돈이 모자란다고 나와요|매달 얼마씩 더 모으면 됩니다 라고 나와|연간잔액이 부족하다고 나오는데 얼마씩 더 모아야해요|매달 38,000원씩 더 모으라고 나오네요|연간 통장이 9월에 모자란다고 나오는데 매달 얼마씩 넣어야 하나요|연말 예상 금액이 마이너스로 나오는데요
-적어 두신 계획대로면 그 달에 연간목돈계좌의 돈이 모자란다는 뜻입니다. 앱이 계산한 금액만큼 매달 더 모으시면 됩니다.
+적어 두신 계획대로면 그 달에 연간목돈계좌의 돈이 모자란다는 뜻입니다. 앱이 계산한 금액만큼 매달 더 모으시면 됩니다. 어느 달에 모자라는지는 연간 탭 → '그래프'에서 보입니다.
 '매달 모으기'나 '모으는 돈 늘리기'를 누르시면 고정지출 탭에 금액이 미리 채워집니다. **저장을 누르셔야** 반영됩니다.
 > n=annual go=ann les=plan re=y-save,y-add
 ? y-save|연간목돈계좌에 매달 돈을 모으려면 어떻게 하나요?
@@ -2609,7 +2620,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > go=w les=ap re=w-ap,w-big,w-acct
 ? y-fix|연간목돈계좌의 잔액이 실제와 다릅니다
 ~ 연간 잔액 맞추기|연간목돈계좌 금액 수정|지금 연간목돈계좌 잔액 틀려|연간 잔액 넣기|연간목돈계좌 잔액 고치기|연간 잔액이 틀려|연간목돈계좌 금액이 달라|연간 잔액 수정|연간목돈 통장에 실제로 있는 돈이랑 달라요|연간 통장 금액을 고치고 싶어요|목돈 통장 잔액을 새로 넣으려면|연간 통장 잔액 고치기
-연간 탭 맨 위의 **'실제 잔액과 맞추기'** 를 누르고 은행 앱의 금액을 넣으시면 됩니다. 앞으로 12개월의 예상도 그 금액부터 다시 계산합니다.
+연간 탭 → '이번 달'의 **'실제 잔액과 맞추기'** 를 누르고 은행 앱의 금액을 넣으시면 됩니다. 앞으로 12개월의 예상도 그 금액부터 다시 계산합니다.
 > go=annbal re=b-fix,y-got
 ? y-bonus|명절 수당이나 성과급은 이번 달 쓸 돈에 들어가나요?
 ~ 연간 수입|비정기적 수입|보너스가 쓸 돈에 안 들어가|성과급 넣는 곳|상여금 어디에|성과급은 쓸 돈에 들어가|명절 수당 쓸 돈에 더해져|상여금 쓸 수 있는 돈에 들어가|보너스 받으면 쓸 돈 늘어|추석 상여금은 생활비에 포함되나요|보너스는 쓸 수 있는 돈에 왜 안 보여요|성과급을 이번 달에 쓰고 싶어요|명절 수당 받은 거 써도 돼요|성과급 들어오면 쓸 수 있는 돈 늘어나나|명절 상여금 나온 걸로 이번 달 써도 되는 거지?
@@ -2618,8 +2629,8 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > go=annmon les=ann2 re=h-lump,n-extra
 ? y-chart|연간 그래프는 어떻게 보나요?
 ~ 연간 그래프 설명|초록 빨강 막대|검은 선이 뭐야|월말 잔액 그래프|12개월 예상|연간 그래프 뜻|연간 막대 그래프|연간 탭 그래프 보는 법|그래프에 검은 줄|연간 탭 막대가 뭘 뜻해요|막대가 위아래로 있어요|연간 그림에서 선이 뭐예요|연간 그래프 뭘 보는거야|연간탭 막대가 뭘 뜻하는지
-초록 막대는 그 달에 들어오는 돈, 빨간 막대는 나가는 돈, 선은 **그 달 말 잔액**입니다. 선이 0 아래로 내려가는 달이 있으면 돈이 모자란다는 뜻입니다.
-달을 누르시면 아래에 숫자가 나옵니다. 언제 여셔도 다음 달부터 열두 달을 보여 드립니다.
+연간 탭 → '그래프'에서 봅니다. 초록 막대는 그 달에 들어오는 돈, 빨간 막대는 나가는 돈, 선은 **그 달 말 잔액**입니다. 선이 0 아래로 내려가는 달이 있으면 돈이 모자란다는 뜻입니다.
+달을 누르시면 아래에 숫자가 나오고, '○월 항목 보기'를 누르시면 그달 항목으로 갑니다. 언제 여셔도 다음 달부터 열두 달을 보여 드립니다.
 > go=annchart les=plan re=y-short,y-end
 ? y-end|'연말 예상'이나 '○월 말 예상'은 무엇인가요?
 ~ 연말 예상 금액|올해 말에 얼마 남아|연말 잔액 예상|내년 말 잔액|연말 예상이 뭐야|연말에 남을 돈|연말 예상 금액 뜻|올해 끝나면 얼마 남아요|연말에 남는 돈은 어떻게 계산해요|연말 예상이 마이너스예요|연말 예상이 뭐임|12월 말에 남는 돈이 얼마로 예상되는지|연말 예상 금액이 어떻게 계산된 건지|연말 예상 금액이 마이너스로 나오는데요
@@ -2656,7 +2667,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 - **수입**: 초기설정 탭의 '월 수입'. 맨 아래에 수입 총합이 나옵니다.
 - **고정지출**: 고정지출 탭 → '그래프'. 줄을 누르면 항목이 펼쳐집니다.
 - **수시지출**: 지출 탭 → '유형별'. 유형 이름을 누르면 기록이 펼쳐집니다.
-- **연간 지출**: 연간 탭의 '○월 연간 수입·지출'. 연간 지출 소계까지 나옵니다.
+- **연간 지출**: 연간 탭 → '이번 달'의 '○월 연간 수입·지출'. 연간 지출 소계까지 나옵니다.
 통계 탭의 '요약'에서 줄을 누르셔도 그 자리로 갑니다.
 > go=sout les=out re=q-view,q-out,n-total
 ? q-past|지난 달 통계를 보려면 어떻게 하나요?
@@ -3761,7 +3772,7 @@ function goTo(k,x={}){const P=PL[k];if(!P)return;leave(P[1],()=>{if(P[3])P[3](x)
 /* 가려던 자리를 보이게 옮기고 동그라미와 화살표로 알림(앱의 자리 표시 B.mkOn: 깜빡이지 않고, 다른 곳을 누르거나 15초가 지나면 사라짐).
    화면의 절반보다 큰 자리는 통째로 두르지 않고 그 첫머리(맨 앞의 보이는 칸)를 가리킴. 지금 보이지 않는 자리면 표시 없이 그 탭의 맨 위 */
 const head=e=>{for(let i=0;i<3&&e.offsetHeight>innerHeight*.5;i++){const c=[...e.children].find(c=>c.getClientRects().length>0&&c.offsetHeight>8);if(!c)break;e=c}return e};
-function flash(s){B.mkOff();let e=qs(s);/* 통계·초기설정·시스템처럼 여러 화면으로 나뉜 탭에서는 그 자리가 있는 화면을 먼저 엶 */if(e)B.subTo(e);const v=!!e&&e.getClientRects().length>0;if(!v)e=qs('main>section:not([hidden]) .hero')||qs('main>section:not([hidden]) h2');if(!e)return;const d=e.closest('details');if(d)d.open=true;e.scrollIntoView({block:e.offsetHeight>innerHeight*.5?'start':'center'});if(v)B.mkOn([head(e)],'여기입니다')}
+function flash(s){B.mkOff();let e=qs(s);/* 연간·통계·초기설정·시스템처럼 여러 화면으로 나뉜 탭에서는 그 자리가 있는 화면을 먼저 엶 */if(e)B.subTo(e);const v=!!e&&e.getClientRects().length>0;if(!v)e=qs('main>section:not([hidden]) .hero')||qs('main>section:not([hidden]) h2');if(!e)return;const d=e.closest('details');if(d)d.open=true;e.scrollIntoView({block:e.offsetHeight>innerHeight*.5?'start':'center'});if(v)B.mkOn([head(e)],'여기입니다')}
 /* ── 순서 줄과 따라 하기 ── 앱의 묶음(B.lsB: 이름, 순서 줄, '따라 하기', '직접 하기')을 그대로 씀. 도움말을 먼저 닫아야 해서 누른 것은 여기서 받음(data-try 대신 data-fql, data-pin 대신 data-fqpin).
    k = 연습의 키(HX)나 순서만 있는 것의 키(FW). nm = 이름 붙은 '따라 하기' 버튼 하나만(순서 줄을 이미 보여 준 답에 덧붙일 때).
    닫기와 시작을 한 번에 해야 안드로이드의 뒤로 가기 칸이 그대로임. 연습이 끝나거나 그만두면 보던 답으로 돌아옴. '직접 하기'는 도움말을 닫고 순서를 화면 위에 띄워 둠(돌아오지 않음) */
@@ -3784,7 +3795,7 @@ function bub(r){const n=MS.push(r)-1,x=r.k==='faq'?`<p class="fqt">${B.esc(r.q.g
 const L0=()=>{const b=qs('#v-home:not([hidden])')?'home':(qs('main>section:not([hidden])')||{id:'v-home'}).id.slice(2);return B.S.demo&&b==='home'?['s-first','s-demo','w-add','a-calc','p-how']:START[b]||START.home};
 function hello(){MS.length=0;last=asked=null;qs('#fqL').innerHTML=`<div class="fqm">${HELLO()}${rows(L0(),'이런 것을 물어보실 수 있습니다')}</div>`;qs('#fqC').scrollTop=0}
 /* 설명란의 '더 물어보기'로 열었을 때: 그 항목(HX의 키)에서 물어볼 만한 것을 보여 줌. KX는 '설명의 키|찾을 때 앞에 붙일 말|질문들'. last에 넣어 두어 '언제 해?'처럼 짧게 물어도 그 항목으로 알아들음 */
-const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-view q-in q-past q-most/flow|수입이 간 곳|q-flow a-saveout m-howmuch/out|지출 총합|q-out q-in l-type f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-view f-split f-twice f-done/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-month f-order f-vary/mo|이 달 금액만 고치기|f-month f-dollar f-vary c-nostmt/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-month f-del f-stop/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-nostmt c-prepay c-install/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-past f-high f-sum/amo|이번 달 연간 지출|y-month y-edit y-extra y-pay/yr|연간 항목|y-add y-short y-pay y-no/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-setview s-must s-forget e-role/incs|월 수입|n-month n-total n-extra n-net/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|x-sysview k-save x-size s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
+const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-view q-in q-past q-most/flow|수입이 간 곳|q-flow a-saveout m-howmuch/out|지출 총합|q-out q-in l-type f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-view f-split f-twice f-done/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-month f-order f-vary/mo|이 달 금액만 고치기|f-month f-dollar f-vary c-nostmt/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-month f-del f-stop/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-nostmt c-prepay c-install/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-past f-high f-sum/amo|이번 달 연간 지출|y-month y-edit y-extra y-pay/yr|연간 탭|y-view y-add y-short y-pay/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-setview s-must s-forget e-role/incs|월 수입|n-month n-total n-extra n-net/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|x-sysview k-save x-size s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
 function about(k){const x=B.HX[k];if(!x)return;const f=!MS.length&&!qs('#fqL .me'),{t,L}=KX[k]||{t:x.h,L:[]},h=`<div class="fqm fqab"><p><b>${x.h}</b>에 대해 궁금한 것을 적어 주세요.</p>${f?SAFE:''}${rows(L,'이런 것을 물어보실 수 있습니다')}</div>`,z=qs('#fqL').lastElementChild;last={k:'about',q:ID[L[0]],tp:t,L,...(k==='hero'?{o:{k:'left',t:''}}:{})};asked=null;if(f)qs('#fqL').innerHTML=h;else{if(z&&z.matches('.fqab'))z.remove();top(add(h))}}
 const add=h=>{const L=qs('#fqL');L.insertAdjacentHTML('beforeend',h);return L.lastElementChild};
 /* 방금 물은 말이 맨 위에 오게 옮김. 글자 크기(zoom)에 따라 자리 값이 달라져 비율로 맞춤 */
