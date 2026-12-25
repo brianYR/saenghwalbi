@@ -197,7 +197,7 @@ p,.note,.hp,.rsl li,.guide li,.fslinks{word-break:keep-all;overflow-wrap:anywher
 .pill.xt{display:inline-block;font-size:12px;line-height:1.3;padding:1px 5px;border-radius:4px;vertical-align:1px;margin-left:4px}.li .t .pill.xt{white-space:normal}
 :is(#spList,#fdList) button.li.an{background:#80808026;border-radius:12px;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-bottom-color:transparent}
 :is(#spList,#fdList) button.li.an+button.li.an{margin-top:3px}
-.acb[hidden]{display:none}.acb .acd{display:block;text-align:left;min-height:36px;padding:0 2px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.acb .acd[hidden]{display:none}.acb .lbr{margin:6px 0 0;min-height:36px;flex-wrap:wrap;gap:0 10px}.acb .lbr .link{min-height:36px;max-width:100%;margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acb .lbr .hbx{flex:none}.acb .note{margin:6px 2px 0}.acb .chips[hidden]{display:none}.li .oac{display:block;font-size:11px;line-height:1.3;color:var(--mut);opacity:.85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li .oac.own{color:var(--org);opacity:1}
+.acb[hidden]{display:none}.acb .acd{display:block;text-align:left;min-height:36px;padding:0 2px;font-weight:600;text-decoration:underline;text-underline-offset:4px}.acb .acd[hidden]{display:none}.acb .lbr{margin:6px 0 0;gap:0}.acb .lbr .link{min-height:36px}.acb .lbr .hbx{gap:6px}.acb .lbr :is(.sub,.link){font-size:calc(14px*var(--lb));letter-spacing:-.03em}.acb .note{margin:6px 2px 0}.acb .chips[hidden]{display:none}.li .oac{display:block;font-size:11px;line-height:1.3;color:var(--mut);opacity:.85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li .oac.own{color:var(--org);opacity:1}
 .apb{margin:8px 0 0}.apb .memo{margin-top:4px}.apb .note{margin:4px 2px 0}
 :is(#edit,#popB) .eg .axh{display:block;border:0;border-top:2px solid var(--line);margin-top:6px;padding:8px 0 2px;font-size:13px;font-weight:700;color:var(--mut)}
 :is(.ir,#edit summary .m,.axh) small{font-size:12px}#outBox .ir.sm{border-top:0;color:var(--mut);font-size:12px;padding:0 0 3px 22px;display:block;line-height:1.45}#outBox .ir.st{font-weight:700}
@@ -298,7 +298,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 /* 고정지출 고르기 표: 지출 탭의 지출 유형(가운데 굵은 선·글자 가운데)·결제 방법 표와 같은 모양 */
 .chips.pgrid.pty button{text-align:center;padding-left:6px}.chips.pgrid.pty .pcol+.pcol{border-left:3px solid var(--mid)}
 .chips.pgrid.pmv{grid-template-columns:repeat(3,1fr)}.chips.pgrid.pmv button{text-align:center;padding:6px 2px!important;margin:0;border-bottom:0}.chips.pgrid.pmv button+button{border-left:1px solid var(--line)}.pmv small{display:block;font-size:12px;letter-spacing:-.05em;font-weight:500}
-:is(#fixForm,#fsForm) .lbr{--lb:1}:is(#fixForm,#fsForm) .lbr>*{white-space:nowrap;flex:none;font-size:calc(14px*var(--lb))}:is(#fixForm,#fsForm) .lbr{min-height:36px}#fixForm>.edhost{grid-column:1/-1}
+:is(#fixForm,#fsForm,.acb) .lbr{--lb:1}:is(#fixForm,#fsForm,.acb) .lbr>*{white-space:nowrap;flex:none;font-size:calc(14px*var(--lb))}:is(#fixForm,#fsForm,.acb) .lbr{min-height:36px}#fixForm>.edhost{grid-column:1/-1}
 /* ── 그림과 기록 편의 (12.20-167) ── --cut 줄일 수 있는(필수는 --vs), --d1~5 날마다 쓴 돈 달력(많을수록 진하게). 색은 색각 이상·명암 검사를 거친 값 */
 :root{--cut:#d07a20;--d1:#2d3457;--d2:#2f4277;--d3:#325298;--d4:#3562b3;--d5:#386fc9}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--cut:#d9771f;--d1:#e3ecfd;--d2:#c2d6fa;--d3:#9cbdf6;--d4:#74a1f1;--d5:#4f87ec}}:root[data-mode=light]{--cut:#d9771f;--d1:#e3ecfd;--d2:#c2d6fa;--d3:#9cbdf6;--d4:#74a1f1;--d5:#4f87ec}
 /* 맨 위 막대: 채워진 만큼이 쓴 돈, 세로선이 오늘 */
@@ -4052,8 +4052,10 @@ function syncChips(){acSync('sp');if(edId)acSync('ed');document.querySelectorAll
  box.classList.toggle('split',sel.id==='edCat');box.classList.toggle('ct',sel.id==='edCat');box.classList.toggle('pgrid',pg);box.classList.toggle('pty',ty);box.classList.toggle('pmv',mv);
  if(box.innerHTML!==html)box.innerHTML=html;if(pg&&!ty&&!mv)alignPg(box)});fitLbr();apSync('sp');if(edId)apSync('ed');goSync()}
 /* 제목과 편집 단추가 한 줄에 다 들어가지 않으면(화면 크기 확대) 그 줄 글자만 들어갈 만큼 줄임. 설명 단추(h)는 그대로 둠 */
-function fitLbr(){document.querySelectorAll('#fixForm .lbr,#fsForm .lbr').forEach(r=>{const b=r.querySelector('.link'),q=r.querySelector('.hb');if(!b||!r.clientWidth)return;r.style.removeProperty('--lb');
+function fitLbr(){document.querySelectorAll('#fixForm .lbr,#fsForm .lbr,.acb .lbr').forEach(r=>{const b=r.querySelector('.link'),q=r.querySelector('.hb');if(!b||!r.clientWidth)return;r.style.removeProperty('--lb');
  const k=r.getBoundingClientRect().width/r.offsetWidth,h=16+(q?q.getBoundingClientRect().width/k:0),w=(r.firstElementChild.getBoundingClientRect().width+b.getBoundingClientRect().width)/k+8;if(w>r.clientWidth)r.style.setProperty('--lb',Math.floor((r.clientWidth-h)/(w-h)*98)/100)})}
+/* 지출의 계좌 제목 줄은 숨어 있다가 나타나거나 폭이 바뀔 때마다 다시 맞춤 */
+if(window.ResizeObserver){const o=new ResizeObserver(fitLbr);document.querySelectorAll('.acb .lbr').forEach(r=>o.observe(r))}
 /* 결제 방법 표: 칸(열)마다 가장 긴 이름이 가운데 오는 자리에 모든 이름의 시작을 맞춤 */
 function alignPg(box){if(!box.offsetWidth||box.matches('.pty,.pmv'))return;box.querySelectorAll('.pcol').forEach(col=>{const C=[...col.querySelectorAll('button')];if(!C.length)return;const bw=C[0].getBoundingClientRect().width;
  /* 화면 크기를 키워 칸보다 긴 이름은 그 이름만 줄여 …로 잘리지 않게 함 */
@@ -4144,7 +4146,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-253';
+const VER='12.20-254';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
