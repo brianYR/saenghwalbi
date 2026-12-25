@@ -748,9 +748,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
     <button class="go w" type="submit" id="fxGo">고정지출 항목으로 등록</button>
     <div class="w" id="evEdit" hidden>
       <div id="evRows"></div>
-      <div class="er"><input class="memo" id="evNewN" placeholder="새 계좌 이름 (예: 지역화폐 계좌)" autocomplete="off" maxlength="14" style="margin:0"></div>
-      <div class="er esub nve"><span>매달 옮기는 날과 금액</span><small>옮길 돈이 없으면 비워 두기</small></div>
-      <div class="er esub"><input class="ein day num" id="evNewD" type="number" min="1" max="31" inputmode="numeric" placeholder="며칠" aria-label="새 계좌로 매달 옮기는 날"><span class="won">일</span><input class="ein num money" id="evNewA" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="새 계좌로 매달 옮기는 금액" style="flex:1;min-width:0"><span class="won">원</span><button type="button" class="addc" id="evAdd">추가</button></div>
+      <div class="er"><input class="memo" id="evNewN" placeholder="새 계좌 이름 (예: 지역화폐 계좌)" autocomplete="off" maxlength="14" style="margin:0;flex:1;min-width:0"><button type="button" class="addc" id="evAdd">추가</button></div>
       <p class="note" style="margin-top:6px">≡ 를 끌어 순서를 바꾸고, 이름을 눌러 고칩니다. 지운 계좌의 금액은 급여 계좌로 옮겨집니다. 계좌의 역할은 초기설정 탭 → 계좌 목록에서 고릅니다.</p>
     </div>
     <div class="w" id="pyEdit" hidden>
@@ -2456,9 +2454,10 @@ onE('change',e=>{const id=e.target.dataset.axn;if(!id)return;const x=S.annX.find
 onE('change',e=>{const id=e.target.dataset.an;if(!id)return;const x=S.annual.find(x=>x.id===id),nw=e.target.value.trim();if(!x)return;if(!nw){e.target.value=x.n;return}x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
 onE('change',e=>{const id=e.target.dataset.amo;if(!id)return;const i=S.annual.findIndex(x=>x.id===id);if(i<0)return;const[x]=S.annual.splice(i,1);x.m=+e.target.value;S.annual.push(x);S.annual.sort((a,b)=>a.m-b.m);persist();renderAll();toast(x.n+' → '+x.m+'월로 옮겼습니다')});
 onE('click',e=>{const id=e.target.dataset.ak;if(!id)return;const x=S.annual.find(x=>x.id===id);if(!x)return;x.in=x.in?0:1;persist();renderAll();toast(x.n+' → '+(x.in?'수입':'지출'))});
-/* 계좌 추가(초기설정 탭의 계좌 목록, 고정지출 탭의 계좌 편집이 함께 씀): 칸 이름 앞부분 p(envNew·evNew) + N 이름, D 옮기는 날, A 금액. 금액이 있으면 그날 옮기는 고정지출도 만듦.
+/* 계좌 추가(초기설정 탭의 계좌 목록, 고정지출·지출 탭의 계좌 편집이 함께 씀): 칸 이름 앞부분 p(envNew·evNew) + N 이름, D 옮기는 날, A 금액. 금액이 있으면 그날 옮기는 고정지출도 만듦.
+   D·A 칸은 초기설정 탭(envNew)에만 있음. 계좌 편집(evNew)은 이름만 받음(12.20-256).
    done은 화면을 다시 그리기 전에 할 일. 만들지 못했으면 '' */
-function addEnv(p,done){const n=$(p+'N').value.trim(),a=digits($(p+'A').value),d=digits($(p+'D').value);if(!n){toast('계좌 이름을 넣어 주세요');$(p+'N').focus();return''}
+function addEnv(p,done){const n=$(p+'N').value.trim(),A=$(p+'A'),a=A?digits(A.value):0,d=a?digits($(p+'D').value):0;if(!n){toast('계좌 이름을 넣어 주세요');$(p+'N').focus();return''}
  if(a&&(d<1||d>31)){toast(d?'날짜는 1일부터 31일까지입니다':'며칠에 옮길지 넣어 주세요');$(p+'D').focus();return''}
  const r=S.envs.findIndex(x=>x.k==='rest'),id=nid('e');S.envs.splice(r<0?S.envs.length:r,0,{id,n,k:'set',a:0});
  if(a){if(!S.ftypes.includes(TRT))S.ftypes.push(TRT);S.fixed.push({id:nid('f'),n:n+' 이체',t:TRT,d,a,env:id,pm:'',mv:1})}
@@ -4005,15 +4004,17 @@ $('fsEvBtn').addEventListener('click',e=>fsOpenEd('evEdit',e.target,evRows,'fsEv
 /* 지출의 '돈이 빠져나가는 계좌' 제목 옆에서도(12.20-252). 계좌가 하나로 줄어도 편집을 닫을 때까지 칸을 둠 */
 ['sp','ed'].forEach(k=>$(k+'EvBtn').addEventListener('click',e=>{fsOpenEd('evEdit',e.target,evRows,k+'EvHost');if(e.target.getAttribute('aria-expanded')==='true')e.target.textContent='편집 닫기';syncChips()}));
 /* 계좌 편집 (고정지출·지출 화면용) */
-function evRows(){const L=S.envs;if(!$('evNewN').value&&!$('evNewA').value)$('evNewD').value=envDay();$('evRows').innerHTML=L.map((e,i)=>`<div class="er"><input class="memo cin" data-vr="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="계좌 이름" style="margin:0"><button type="button" class="del" data-vd="${e.id}" aria-label="${esc(e.n)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
+function evRows(){const L=S.envs;$('evRows').innerHTML=L.map((e,i)=>`<div class="er"><input class="memo cin" data-vr="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="계좌 이름" style="margin:0"><button type="button" class="del" data-vd="${e.id}" aria-label="${esc(e.n)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 dragSort($('evRows'),(f,t)=>{if(f!==t){const[x]=S.envs.splice(f,1);S.envs.splice(t,0,x);persist();renderAll();toast('순서를 바꿨습니다')}evRows()});
 $('evEditBtn').addEventListener('click',e=>fsOpenEd('evEdit',e.target,evRows,'fxEvHost'));
 $('evRows').addEventListener('change',e=>{const id=e.target.dataset.vr;if(!id)return;const en=envById(id),nw=e.target.value.trim();if(!en)return;if(!nw){e.target.value=en.n;return}
  en.n=nw;persist();renderAll();toast('계좌 이름을 바꿨습니다')});
 $('evRows').addEventListener('click',e=>{const d=e.target.dataset.vd,en=d&&envById(d);if(!en)return;if(salLast(en)){toast(SALDEL);return}const u=snap();S.envs=S.envs.filter(x=>x!==en);persist();evRows();renderAll();toast(en.n+' 계좌를 지웠습니다',undoTo(u))});
-$('evAdd').addEventListener('click',()=>{const id=addEnv('evNew',()=>{['N','A'].forEach(k=>$('evNew'+k).value='');evRows()});if(id&&!$('evEdit').closest('.acb'))$(fsId?'fsEnv':'fxEnv').value=id});
+$('evAdd').addEventListener('click',()=>{const id=addEnv('evNew',()=>{$('evNewN').value='';evRows()});if(!id||$('evEdit').closest('.acb'))return;
+ /* 새 계좌는 편집을 연 칸에 골라 둠(보내는 계좌 편집이면 보내는 계좌, 아니면 그 위의 계좌 칸). 직접 고른 것과 같게 이어지는 칸도 다시 그림 */
+ const k=fsId?'fs':'fx',s=$(k+($('evEdit').parentNode===$(k+'FrHost')?'Fr':'Env'));if(s.id===k+'Fr')frDraw(k,id);else s.value=id;s.dispatchEvent(new Event('change',{bubbles:true}));syncChips()});
 /* 자판의 '완료'가 지출 기록하기나 고정지출 추가로 이어지지 않게 */
-$('evEdit').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();if(e.target.id.startsWith('evNew'))$('evAdd').click();else e.target.blur()});
+$('evEdit').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();if(e.target.id==='evNewN')$('evAdd').click();else e.target.blur()});
 function fsFill(){{const el=$('fsEnv'),v=el.value,L=S.envs;el.innerHTML=L.map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');el.value=envById(v)?v:envOf({});frDraw('fs')}
  for(const[id,L]of[['fsType',S.ftypes],['fsPay',[...S.pays,'']]]){const el=$(id),v=el.value,i=el.selectedIndex;
  el.innerHTML=L.map(t=>`<option value="${esc(t)}">${t?esc(t):'고르지 않음'}</option>`).join('');el.value=L.includes(v)?v:(L[i]??L[0])}}
@@ -4770,8 +4771,8 @@ Object.assign(HX,{
  fe:{f:[FXH,['돈이 빠져나가는 계좌|하나 고르기','#fxEnvL,#fxEnv+.chips'],['?돈이 빠져나가는 계좌 편집|고를 계좌가 없을 때','#evEditBtn'],['?이름 고치기와 새 계좌 더하기','#evEdit']],fc:[1,2,3],
   h:'돈이 빠져나가는 계좌',g:'fixed',n:'돈이 빠져나가는 계좌 고르기',s:'어느 계좌에서 나가는지',i:'bank',m:()=>S.envs.length>1,
   /* 돈의 종류가 '내 계좌로 옮기는 돈'이면 이 칸은 '돈을 받는 계좌'라 글도 받는 쪽으로 바꿈(12.20-245). k = 'fe'(추가 칸) 또는 'fe.s'(고치는 창) */
-  d:k=>{const E=`<li>고를 계좌가 없으면 오른쪽 '편집'에서 만듭니다. 매달 옮길 날과 금액도 함께 넣을 수 있습니다.</li></ul>`;return $(k==='fe.s'?'fsMv':'fxMv').value==='1'?`<p>옮기는 돈이 어느 계좌로 들어가는지 고릅니다.</p><ul><li>고른 계좌가 이 돈을 받습니다. 내 계좌끼리 옮기는 것이라 쓴 돈으로 세지 않습니다.</li><li>어느 계좌에서 나가는지는 여기서 고르지 않습니다. 보통은 급여 계좌에서 나가고, 다른 계좌에서 보내려면 밑에 나오는 '보내는 계좌'에서 고릅니다.</li><li>급여 계좌는 돈을 보내는 쪽이라 받는 계좌로 고르면 등록되지 않습니다. '돈의 종류' 밑에 어디서 어디로 옮기는지 한 문장으로 나오니 맞는지 확인하세요.</li><li>'돈의 종류'를 다른 것으로 바꾸면 이 칸이 '돈이 빠져나가는 계좌'로 돌아갑니다.</li>`+E:`<p>이 돈이 어느 계좌에서 빠지는지 고릅니다.</p><ul><li>계좌마다 나갈 돈을 더해, 언제 얼마를 옮겨 두면 되는지 알려 드립니다.</li><li>'돈의 종류'가 '내 계좌로 옮기는 돈'이면 이 칸이 '돈을 받는 계좌'로 바뀌고, 돈이 들어갈 계좌를 고릅니다.</li>`+E},y:['enva'],
-  t:()=>[...fxO(),tap('fixed','#fxEnv+.chips','계좌를 하나 눌러 보세요','관리비처럼 급여 계좌에서 바로 나가면 급여 계좌를 고릅니다.',{ok:'[data-i]'}),tap('fixed','#evEditBtn','고를 계좌가 없으면 여기서 만듭니다','눌러 보세요.',{til:()=>!$('evEdit').hidden}),look('fixed','#evEdit','이름을 고치고 새 계좌를 더하는 곳입니다','매달 옮길 날과 금액을 함께 넣으면 옮기는 고정지출도 만들어집니다. 계좌의 역할은 초기설정 탭에서 고릅니다.',{max:270})]},
+  d:k=>{const E=`<li>고를 계좌가 없으면 오른쪽 '편집'에서 이름을 적고 '추가'를 누릅니다.</li></ul>`;return $(k==='fe.s'?'fsMv':'fxMv').value==='1'?`<p>옮기는 돈이 어느 계좌로 들어가는지 고릅니다.</p><ul><li>고른 계좌가 이 돈을 받습니다. 내 계좌끼리 옮기는 것이라 쓴 돈으로 세지 않습니다.</li><li>어느 계좌에서 나가는지는 여기서 고르지 않습니다. 보통은 급여 계좌에서 나가고, 다른 계좌에서 보내려면 밑에 나오는 '보내는 계좌'에서 고릅니다.</li><li>급여 계좌는 돈을 보내는 쪽이라 받는 계좌로 고르면 등록되지 않습니다. '돈의 종류' 밑에 어디서 어디로 옮기는지 한 문장으로 나오니 맞는지 확인하세요.</li><li>'돈의 종류'를 다른 것으로 바꾸면 이 칸이 '돈이 빠져나가는 계좌'로 돌아갑니다.</li>`+E:`<p>이 돈이 어느 계좌에서 빠지는지 고릅니다.</p><ul><li>계좌마다 나갈 돈을 더해, 언제 얼마를 옮겨 두면 되는지 알려 드립니다.</li><li>'돈의 종류'가 '내 계좌로 옮기는 돈'이면 이 칸이 '돈을 받는 계좌'로 바뀌고, 돈이 들어갈 계좌를 고릅니다.</li>`+E},y:['enva'],
+  t:()=>[...fxO(),tap('fixed','#fxEnv+.chips','계좌를 하나 눌러 보세요','관리비처럼 급여 계좌에서 바로 나가면 급여 계좌를 고릅니다.',{ok:'[data-i]'}),tap('fixed','#evEditBtn','고를 계좌가 없으면 여기서 만듭니다','눌러 보세요.',{til:()=>!$('evEdit').hidden}),look('fixed','#evEdit','이름을 고치고 새 계좌를 더하는 곳입니다','맨 아래에 이름을 적고 추가를 누릅니다. 계좌의 역할은 초기설정 탭에서 고릅니다.',{max:270})]},
  fpm:{f:[FXH,['결제 방법|하나 고르기','#fxPay+.chips'],['?결제 방법 편집|고를 방법이 없을 때','#pyEditBtn']],fc:[1,2],
   h:'고정지출의 결제 방법',g:'fixed',n:'고정지출의 결제 방법 고르기',s:'이체인지 카드인지',i:'card',m:()=>S.pays.length>1,
   d:`<p>이 돈을 무엇으로 내는지 고릅니다.</p><ul><li>계좌에서 바로 나가면 '이체'를 고릅니다.</li><li>고를 것이 없으면 맨 아래 '고르지 않음'을 누르셔도 됩니다.</li><li>신용카드로 내는 돈이면 그 카드를 골라 주세요. 결제일을 정해 두면 카드값에 함께 들어갑니다.</li><li>'돈의 종류'가 '내 계좌로 옮기는 돈'이면 이 칸이 사라집니다. 옮기는 돈은 결제 방법을 고르지 않고, 어느 계좌에서 나가는지를 '보내는 계좌'에서 고릅니다.</li><li>통계 탭의 '결제 방법별 지출'에서 방법마다 합계를 봅니다.</li></ul>`,
