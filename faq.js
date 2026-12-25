@@ -1974,12 +1974,25 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ~ 고정지출 수정|월세가 올랐어|요금이 바뀌었어|자동이체 날짜 변경|보험료 인상|고정지출 고치는 법|고정지출 금액 바꾸기|월세 오른 거 고치기|통신비 금액 변경|고정지출 날짜 바꾸기|나가는 날 바꾸기|넷플릭스 요금 올랐어요 어디서 바꿔요|월세를 올려 달래요|통신비 요금제 바꿨어요|나가는 날짜가 바뀌었어요|고정지출 고치는 건|고정지출을 잘못 넣었어요|월세 올랐는데 금액 바꾸기|인터넷 바꿔서 요금이 3만3천원에서 2만7천원으로 내렸어요|넷플릭스 요금 인상됐대|고정지출 어떻게 고쳐|고정지출을 바꾸고 싶어요
 고정지출 목록에서 **그 항목을 누르고** 고친 뒤 '저장'을 누르세요. 매달 나가는 항목은 이번 달부터 새 금액이 되고, 지난 달 합계는 그대로 남습니다.
 매일·매주 나가는 항목은 오늘부터 바뀌고 지난 날은 그대로입니다.
-> go=fx les=fxl re=f-vary,f-del
+한 달만 다르거나 지난 달 금액을 고치시려면 '이 달 금액만 고치기'를 누르세요.
+> go=fx les=fxl re=f-month,f-vary,f-del
 ? f-vary|관리비처럼 매달 금액이 다른 돈은 어떻게 하나요?
 ~ 전기요금이 매달 달라|가스비가 바뀌어|금액이 일정하지 않은 고정지출|매달 다른 관리비|매달 다른 전기요금|금액이 달마다 다른 고정지출|관리비가 매달 달라|가스비는 매달 다른데|금액이 바뀌는 고정지출|가스비는 달마다 다른데 고정지출에 넣어요|겨울엔 난방비가 많이 나와요|매달 금액이 들쭉날쭉한 공과금|이번 달 전기세만 다르게|가스요금은 겨울에 확 뛰는데 어떻게 적어요|여름에 전기요금이 많이 나와요|전기세가 매달 다른데|전기요금이 매달 달라서요|가스요금은 겨울에 확 뛰는데 어떻게 적어|관리비가 달마다 들쭉날쭉해요
-평소에 나오는 금액보다 조금 넉넉하게 넣어 두세요. 고지서가 나오면 그 항목을 눌러 **그달 금액으로** 고치시면 됩니다. 고친 금액은 다음 달에도 이어집니다.
-겨울 난방비처럼 많이 나오는 달이 정해져 있으면 그달에만 올려 두시면 됩니다.
-> go=fx les=fxl re=f-change,h-rent
+평소에 나오는 금액보다 조금 넉넉하게 넣어 두세요. 고지서가 나오면 그 항목을 누르고 **'이 달 금액만 고치기'** 에서 그달 금액만 고치시면 됩니다. 다음 달은 평소 금액으로 돌아옵니다.
+달이 바뀐 뒤에 지난 달 금액도 고칠 수 있습니다.
+> go=fx les=mo re=f-month,f-change,h-rent
+? f-month|한 달만 고정지출 금액을 고치려면 어떻게 하나요?
+~ 이 달 금액만 고치기|이달 금액만 고치기|이번 달만 금액 바꾸기 고정지출|지난달 고정지출 금액 고치기|한 달만 고정지출 금액이 달라요|12월 고정지출만 고치고 싶어요|지난달에 나간 고정지출 금액을 고치고 싶어요|고정지출 한 달 치만 수정|이 달만이라고 적혀 있어요|금액 밑에 이 달만이 뭐예요|고친 달을 평소 금액으로 되돌리기
+1) 고정지출 목록에서 그 항목을 누릅니다.
+2) 금액 칸 밑의 '이 달 금액만 고치기'를 누릅니다.
+3) 고칠 달을 고르고 금액을 적은 뒤 맨 아래 버튼을 누릅니다.
+고른 달만 바뀌고 다른 달은 평소 금액 그대로입니다. **지난 달**도 고를 수 있습니다. 지출 합계, 계좌 잔액, 카드값이 함께 바뀝니다. 매일·매주 나가는 항목에는 없습니다.
+> go=fx les=mo re=f-vary,f-dollar,f-change
+? f-dollar|달러로 결제되는 구독료는 금액이 며칠 뒤에 정해집니다. 어떻게 하나요?
+~ 클로드 요금이 달러로 결제돼요|구독료가 달러라 원화 금액이 나중에 나와요|원화 금액이 며칠 뒤에 확정돼요|달러 구독료 고정지출|챗GPT 구독료 달러 결제|해외 구독료 금액이 매달 달라요|환율 때문에 구독료가 매달 달라요|28일에 결제됐는데 금액은 다음 달에 정해져요
+고정지출에는 대략의 원화 금액을 넣어 두세요. 카드 앱에 원화 금액이 확정되면 그 항목의 **'이 달 금액만 고치기'** 에서 결제한 달을 골라 고치시면 됩니다.
+예를 들어 12월 28일 결제 금액이 1월 2일에 확정되면 12월 28일을 고릅니다. 그 금액이 들어가는 카드값도 함께 바뀝니다.
+> go=fx les=mo re=f-month,c-nostmt,w-foreign
 ? f-del|고정지출을 지우려면 어떻게 하나요?
 ~ 고정지출 삭제|구독 해지했어|해지한 보험 빼기|이제 안 나가는 돈|자동이체 끊었어|항목 삭제|고정지출 지우기|고정지출 삭제하는 법|안 나가는 고정지출 없애기|해지한 구독 지우기|끝난 고정지출 빼기|헬스장 끊었어요 이제 안 나가요|구독 해지했으니까 빼 줘|안 내는 보험 지우기|이사해서 월세 안 나가요|요가 그만둬서 안 나가요|이제 안 내는 돈을 빼고 싶어요|고정비 빼기|고정지출에서 빼기|고정지출 하나 없애기|고정지출 지우는 건|고정지출 삭제방법|요가 그만둬서 안 나가
 고정지출 목록에서 그 항목을 누르고 맨 아래의 '이 항목 삭제'를 **두 번** 누르세요. 지난 달 합계는 그대로 남습니다.
@@ -2106,7 +2119,13 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 1) 고정지출 탭의 '카드값'에서 그 줄을 누릅니다.
 2) 명세서에 적힌 금액을 넣고 '저장'을 누릅니다. 이용 기간이 끝난 뒤에 나옵니다.
 그러면 계좌 잔액에서 **명세서 금액**이 빠집니다. 앱의 금액이 더 적으면 빠뜨린 지출이 있는지 봐 주세요.
-> go=cr les=cbs re=c-prepay,c-install,c-next,c-fee
+고정지출 한 항목의 금액만 다르면 그 항목 밑의 '이 달 금액만 고치기'로 고치셔도 됩니다.
+> go=cr les=cbs re=c-nostmt,c-prepay,c-install,c-fee
+? c-nostmt|명세서 금액을 넣는 칸이 안 보입니다
+~ 명세서 금액 칸이 안 떠요|명세서에 적힌 금액이 다르면 칸이 안 나와요|명세서 금액 어디에 넣어요|카드값 고치는 칸이 없어요|명세서 금액 넣는 칸이 없어|1월 카드값에 명세서 금액을 못 넣어요|명세서 칸은 언제 나와요
+명세서 금액 칸은 그 카드값의 **이용 기간이 끝난 다음 날**부터 나옵니다. 아직 쓰고 있는 기간은 금액이 더 늘어날 수 있어서입니다. 카드값을 누르면 며칠부터 나오는지 적혀 있습니다.
+고정지출 한 항목의 금액만 다르면 기다리지 않으셔도 됩니다. 카드값 창의 그 항목 밑에서 '이 달 금액만 고치기'를 누르세요.
+> go=cr les=cbs re=c-statement,f-month,c-period
 ? c-install|할부로 산 것은 어떻게 적나요?
 ~ 할부 결제|3개월 할부|무이자 할부|12개월 할부로 샀어|할부금 적는 법|할부 나눠서 적기|할부로 샀어|할부로 산 거 적기|할부는 어떻게 적어|할부 금액 넣기|무이자 할부로 산 거|냉장고 12개월 할부로 샀어요|할부로 샀는데 전체 금액 적어요 한 달 치 적어요|무이자 6개월로 샀어요|매달 할부 나가는 거|3개월로 나눠 긁은 거 어케 적음|몇 달 나눠 내는 거|6개월 할부 긁었어|할부는 매달 적어야 돼|3개월 할부로 티비 샀는데|할부는 어떻게 입력해|에어팟 3개월 무이자로 긁음|침대를 10개월 할부로 결제했습니다
 두 가지 방법 중 편하신 것으로 하시면 됩니다.
@@ -3689,7 +3708,7 @@ function bub(r){const n=MS.push(r)-1,x=r.k==='faq'?`<p class="fqt">${B.esc(r.q.g
 const L0=()=>{const b=qs('#v-home:not([hidden])')?'home':(qs('main>section:not([hidden])')||{id:'v-home'}).id.slice(2);return B.S.demo&&b==='home'?['s-first','s-demo','w-add','a-calc','p-how']:START[b]||START.home};
 function hello(){MS.length=0;last=asked=null;qs('#fqL').innerHTML=`<div class="fqm">${HELLO()}${rows(L0(),'이런 것을 물어보실 수 있습니다')}</div>`;qs('#fqC').scrollTop=0}
 /* 설명란의 '더 물어보기'로 열었을 때: 그 항목(HX의 키)에서 물어볼 만한 것을 보여 줌. KX는 '설명의 키|찾을 때 앞에 붙일 말|질문들'. last에 넣어 두어 '언제 해?'처럼 짧게 물어도 그 항목으로 알아들음 */
-const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-past q-most q-print q-flow/flow|수입이 간 곳|q-flow a-saveout m-howmuch/inc|수입|n-month n-extra n-guess/out|지출 내역|q-out l-fixed f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-split f-twice f-done f-vary/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-order f-end f-vary/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-del f-stop f-end/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-install c-prepay c-holiday/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-high f-sum/yr|연간 항목|y-add y-short y-pay y-no/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-must s-forget e-role/incs|월 수입|n-month n-extra n-net n-acct/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|k-save x-size x-update s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
+const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-past q-most q-print q-flow/flow|수입이 간 곳|q-flow a-saveout m-howmuch/inc|수입|n-month n-extra n-guess/out|지출 내역|q-out l-fixed f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-split f-twice f-done f-vary/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-month f-order f-vary/mo|이 달 금액만 고치기|f-month f-dollar f-vary c-nostmt/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-month f-del f-stop/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-nostmt c-prepay c-install/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-high f-sum/yr|연간 항목|y-add y-short y-pay y-no/ann|연간목돈계좌|y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-must s-forget e-role/incs|월 수입|n-month n-extra n-net n-acct/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|k-save x-size x-update s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
 function about(k){const x=B.HX[k];if(!x)return;const f=!MS.length&&!qs('#fqL .me'),{t,L}=KX[k]||{t:x.h,L:[]},h=`<div class="fqm fqab"><p><b>${x.h}</b>에 대해 궁금한 것을 적어 주세요.</p>${f?SAFE:''}${rows(L,'이런 것을 물어보실 수 있습니다')}</div>`,z=qs('#fqL').lastElementChild;last={k:'about',q:ID[L[0]],tp:t,L,...(k==='hero'?{o:{k:'left',t:''}}:{})};asked=null;if(f)qs('#fqL').innerHTML=h;else{if(z&&z.matches('.fqab'))z.remove();top(add(h))}}
 const add=h=>{const L=qs('#fqL');L.insertAdjacentHTML('beforeend',h);return L.lastElementChild};
 /* 방금 물은 말이 맨 위에 오게 옮김. 글자 크기(zoom)에 따라 자리 값이 달라져 비율로 맞춤 */

@@ -296,7 +296,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 /* 고정지출 목록: 줄을 길게 눌러 끌기. 잡은 줄은 다섯 칸이 한 덩어리로 보이게 */
 #fixList .fx5{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#v-fixed .fx5>.drag{background:none;opacity:1;position:relative;z-index:3;border-top-color:transparent;will-change:transform}#v-fixed .fx5>.drag.fd{z-index:2}/* 바탕과 그림자는 첫 칸이 줄 전체 폭(--rw)으로 한 번만 그려 칸 사이에 금이 보이지 않게 */.fx5>.drag.fd::before{content:'';position:absolute;z-index:-1;left:0;top:0;bottom:0;width:var(--rw);background:var(--s2);border-radius:12px;box-shadow:0 8px 24px var(--shade)}
 /* 고정지출 목록: 한 줄에 최대한 크게 */
-#fixList .fxc{padding:12px 6px;margin:0 -10px}#v-fixed .fxg.fx5>.fn.ftr{font-weight:600}#v-fixed .fxg.fx5>.ft,#v-fixed .fxg.fx5>.fp{font-size:calc(var(--fx)*.9);letter-spacing:-.03em;padding-right:6px}#v-fixed .fxg.fx5>.fn{letter-spacing:-.03em}#v-fixed .fxg.fx5>.fn:is(:has(.fnt+.fnt),:has(.fsrc)){flex-direction:column;align-items:flex-start;justify-content:center}#v-fixed .fxg.fx5>.fp:has(.fac){flex-direction:column;align-items:flex-end;justify-content:center}.fx5 .fac{font-size:.86em;line-height:1.25;opacity:.85}.fx5 .fnt{max-width:100%}.fxg.ms .fnt{max-width:none}#v-fixed .fxg.fx5>.fd{font-size:calc(var(--fx)*.92);letter-spacing:-.03em;padding-left:2px;padding-right:5px}#v-fixed .fxg.fx5>.fa{padding-right:2px;letter-spacing:-.02em}#v-fixed .fxg.fx5>.h{font-size:12px;letter-spacing:-.03em}
+#fixList .fxc{padding:12px 6px;margin:0 -10px}#v-fixed .fxg.fx5>.fn.ftr{font-weight:600}#v-fixed .fxg.fx5>.ft,#v-fixed .fxg.fx5>.fp{font-size:calc(var(--fx)*.9);letter-spacing:-.03em;padding-right:6px}#v-fixed .fxg.fx5>.fn{letter-spacing:-.03em}#v-fixed .fxg.fx5>.fn:is(:has(.fnt+.fnt),:has(.fsrc)){flex-direction:column;align-items:flex-start;justify-content:center}#v-fixed .fxg.fx5>.fp:has(.fac){flex-direction:column;align-items:flex-end;justify-content:center}.fx5 .fac{font-size:.86em;line-height:1.25;opacity:.85}.fx5 .fnt{max-width:100%}.fxg.ms .fnt{max-width:none}#v-fixed .fxg.fx5>.fd{font-size:calc(var(--fx)*.92);letter-spacing:-.03em;padding-left:2px;padding-right:5px}#v-fixed .fxg.fx5>.fa:has(.fac){flex-direction:column;align-items:flex-end;justify-content:center}#v-fixed .fxg.fx5>.fa{padding-right:2px;letter-spacing:-.02em}#v-fixed .fxg.fx5>.h{font-size:12px;letter-spacing:-.03em}
 /* 고정지출 고르기 표: 지출 탭의 지출 유형(가운데 굵은 선·글자 가운데)·결제 방법 표와 같은 모양 */
 .chips.pgrid.pty button{text-align:center;padding-left:6px}.chips.pgrid.pty .pcol+.pcol{border-left:3px solid var(--mid)}
 .chips.pgrid.pmv{grid-template-columns:repeat(3,1fr)}.chips.pgrid.pmv button{text-align:center;padding:6px 2px!important;margin:0;border-bottom:0}.chips.pgrid.pmv button+button{border-left:1px solid var(--line)}.pmv small{display:block;font-size:12px;letter-spacing:-.05em;font-weight:500}
@@ -405,7 +405,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .cbr{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:7px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left}.cbr>span:first-child{flex:1;font-size:14.5px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}.cbr small{display:block;font-size:12px;font-weight:500;color:var(--mut)}.cbr .num{font-size:15px;font-weight:700;white-space:nowrap}.cbr::after{content:"›";font-size:18px;line-height:1;color:var(--mut)}
 :is(#crBox,#obBox) .card{padding:12px 16px}:is(#crBox,#obBox,#popB) .cbr:last-child,#obBox .cbr{border-bottom:0}#obBox .card+.card{margin-top:10px}#obBox .obp{margin:2px 0 6px}:is(#crBox,#obBox) .card p.sub{margin:0;font-size:13.5px;line-height:1.55;word-break:keep-all}#crBox .link.wd{display:block;width:100%;min-height:38px;margin-top:2px}#crBox .crx{margin:0 0 10px;padding:10px 14px}.crx .ibt{display:flex;gap:8px;margin-top:8px}.crx .essb{flex:1;height:36px;font-size:13px}.crx .essb.y{border-color:var(--rose);color:var(--rose);font-weight:700}
 .cbn{margin:10px 0 0}.cbn h3{flex:1;margin:0;color:var(--ink);text-align:center;line-height:1.3;word-break:keep-all}.cbn small{display:block;font-size:13px;font-weight:500;color:var(--mut)}#popB .cba{margin:6px 0 8px;font-size:32px;text-align:center}.cbs{margin:0;font-size:13.5px;line-height:1.55;color:var(--mut);word-break:keep-all}.cbs b{color:var(--ink)}
-.css .seg button[aria-pressed=false]{background:var(--s1)}.cbl{margin-top:12px;border-top:1px solid var(--line)}.cbl p{display:flex;align-items:baseline;gap:10px;margin:0;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}.cbl p>span:first-child{flex:none;min-width:38px;color:var(--mut);font-size:13px}.cbl p>span:nth-child(2){flex:1;word-break:keep-all;overflow-wrap:anywhere}.cbl small{margin-left:5px;font-size:12px;color:var(--mut)}.cbl .num{white-space:nowrap}.cbl .note{border:0}
+.css .seg button[aria-pressed=false]{background:var(--s1)}.cbl{margin-top:12px;border-top:1px solid var(--line)}.cbl p{display:flex;align-items:baseline;gap:10px;margin:0;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4}.cbl p>span:first-child{flex:none;min-width:38px;color:var(--mut);font-size:13px}.cbl p>span:nth-child(2){flex:1;word-break:keep-all;overflow-wrap:anywhere}.cbl small{margin-left:5px;font-size:12px;color:var(--mut)}.cbl .num{white-space:nowrap}.cbl .note{border:0}.moN{margin-top:0;border-top:0}.cbl .moB{display:block;min-height:32px;padding:0;font-size:13px}
 .cbv{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--s2)}.cbv label{display:block;font-size:13.5px;font-weight:700;word-break:keep-all}.cbv>div{display:flex;align-items:center;gap:6px;margin-top:6px}.cbv .ein{flex:1;width:auto;background:var(--s1)}.cbv p{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--mut);word-break:keep-all}.cbv .link{min-height:32px;padding:0;font-size:13px}
 .csf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:14px;font-size:14.5px;font-weight:700}.csf .amon{width:100%;height:42px;margin:0;font-size:15px}.csf .amon:disabled{opacity:.5}.csc button{padding:7px 12px;min-height:40px}
 .css{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--s2)}.css:empty{display:none}.css p{margin:0;font-size:13.5px;line-height:1.55;color:var(--mut);word-break:keep-all}.css p+p{margin-top:5px}.css b{color:var(--ink);white-space:nowrap}#popB .wd{display:block;width:100%;margin-top:4px;font-size:13.5px}
@@ -899,7 +899,8 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
       <li><b>매달 할인받아 사는 상품권</b>: '내 계좌로 옮기는 돈'으로 넣고, 금액에는 낸 돈을, '할인·덤'에는 더 들어온 돈을 적습니다.</li>
       <li><b>급여 계좌가 아닌 계좌에서 나가는 돈</b>: 준비금 계좌에 모았다가 매달 상품권을 사는 것처럼 다른 계좌에서 옮기면, '돈의 종류' 밑의 '보내는 계좌'에서 그 계좌를 고릅니다. 급여 계좌는 돈을 보내는 쪽이라, 받는 계좌를 급여 계좌로 두면 등록되지 않습니다.</li>
       <li><b>바로잡을 항목 알림</b>: 받는 계좌가 급여 계좌로 되어 있어 계산에 들어가지 않는 옮기는 돈은 지출 탭의 알림 '고칠 고정지출'에 나옵니다. 전에 고른 결제 방법에 이어 둔 계좌가 급여 계좌와 다른 옮기는 돈은 '보내는 계좌 고르기'에 나오고, 실제로 돈이 나가는 계좌를 누르면 정해집니다.</li>
-      <li><b>고정지출 목록</b>: 맨 위의 총 금액은 내 계좌로 옮기는 돈을 뺀 고정지출의 합계입니다. 아직 나가지 않은 돈은 파란 줄로 나옵니다. 결제 방법 밑의 작은 글씨는 그 돈이 나가는 계좌입니다. 같은 날짜의 항목끼리는 길게 누른 뒤 끌면 순서가 바뀝니다.</li></ul></details>
+      <li><b>고정지출 목록</b>: 맨 위의 총 금액은 내 계좌로 옮기는 돈을 뺀 고정지출의 합계입니다. 아직 나가지 않은 돈은 파란 줄로 나옵니다. 결제 방법 밑의 작은 글씨는 그 돈이 나가는 계좌입니다. 같은 날짜의 항목끼리는 길게 누른 뒤 끌면 순서가 바뀝니다.</li>
+      <li><b>달마다 금액이 다른 고정지출</b>: 달러로 결제되는 구독료나 전기요금은 평소 금액을 넣어 두고, 금액이 확정되면 그 줄을 눌러 '이 달 금액만 고치기'에서 그달 것만 고칩니다. 지난 달 것도 고칠 수 있고, 지출 합계·계좌 잔액·카드값이 함께 바뀝니다. 카드값 창의 고정지출 항목 밑에도 같은 버튼이 있습니다.</li></ul></details>
       <h4>3. 채움<small>지출 탭 → 얼마 쓰셨어요? 옆의 채움</small></h4>
       <div class="gf" role="group" aria-label="보낸 계좌에서 5만 원이 빠지고 받은 계좌에 5만 원이 더해지는 그림"><div class="gr eq"><span class="gb cS">보낸 계좌<small>− 5만 원</small></span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cC">받은 계좌<small>+ 5만 원</small></span></div><p class="gt c">내 돈 합계는 그대로라 쓴 돈으로 세지 않습니다</p></div>
       <details class="gm"><summary>순서, 따라 하기, 자세한 설명</summary><div data-g="fill bn"></div><ul><li>월 중간에 내 계좌에서 내 다른 계좌로 한 번 옮긴 돈입니다. 쓴 돈으로 세지 않고, 보낸 계좌에서 빼서 받은 계좌에 더합니다.</li>
@@ -936,7 +937,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
       <li><b>내 기간과 카드 이용 기간</b>: 서로 달라도 됩니다. 이번 달 지출은 쓴 날로 세고, 카드값은 카드의 이용 기간으로 따로 모읍니다.</li>
       <li><b>쉬는 날</b>: 결제일이 토·일요일이나 공휴일이면 그다음 은행 영업일에 빠지는 것으로 봅니다. 임시공휴일은 앱이 알 수 없습니다.</li>
       <li><b>선결제</b>: 카드 앱에서 카드값을 미리 갚았으면(선결제, 즉시결제) '카드값'에서 그 줄을 눌러 '선결제한 항목 빼기'를 누르고 갚은 항목을 고릅니다. 결제일에 빠질 카드값이 그만큼 줄고, 계좌 잔액은 갚은 날 한 번만 줄어듭니다. 지출 기록은 그대로입니다.</li>
-      <li><b>할부·할인·연회비</b>: 명세서 금액이 다르면 '카드값'에서 그 줄을 눌러 명세서 금액을 넣습니다. 계좌 잔액에서 그 금액이 빠집니다.</li>
+      <li><b>할부·할인·연회비</b>: 명세서 금액이 다르면 '카드값'에서 그 줄을 눌러 명세서 금액을 넣습니다. 명세서 금액 칸은 이용 기간이 끝난 뒤에 나옵니다. 계좌 잔액에서 그 금액이 빠집니다.</li>
       <li><b>체크카드</b>: 쓴 날 바로 빠지므로 결제일을 정하지 않습니다.</li>
       <li><b>장부·외상</b>: 갚는 날이 일정하지 않으면 '갚을 장부값'에서 외상으로 정해 둡니다. 산 날 지출로 한 번만 세고, 갚은 날 '갚았음'을 누르면 그날 계좌 잔액에서 한 번만 빠집니다. 전부 갚거나 갚은 항목만 고를 수 있습니다.</li></ul></details>
       <h4>6. 이번 달 쓸 돈<small>지출 탭 맨 위</small></h4>
@@ -1080,6 +1081,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
     <div id="fsDayB"><label class="sub" for="fsDay" id="fsDayL">매달 며칠</label><div class="unit" style="margin-top:4px"><input class="memo num" id="fsDay" type="text" inputmode="numeric" autocomplete="off"><span>일</span></div>
     <p class="note" id="fsMvDay" style="margin:6px 2px 0" hidden></p></div>
     <label class="sub" for="fsAmt" id="fsAmtL">금액</label><div class="unit" style="margin-top:4px"><input class="memo num money" id="fsAmt" type="text" inputmode="numeric" autocomplete="off"><span id="fsAmtU">원</span></div>
+    <div id="fsMoB"><p class="note" id="fsMoN" style="margin:6px 2px 0" hidden></p><button type="button" class="ghost" id="fsMo">이 달 금액만 고치기</button></div>
     <div class="cyw" id="fsW2" hidden></div>
     <div class="lbe lbr"><span class="hbx"><span class="sub" id="fsEnvL">돈이 빠져나가는 계좌</span><button type="button" class="essb hb" data-hb="fe.s" aria-expanded="false">설명</button></span><button type="button" class="link" id="fsEvBtn" aria-expanded="false">돈이 빠져나가는 계좌 편집</button></div><div class="hp" data-hp="fe.s" hidden></div>
     <div class="edhost" id="fsEvHost"></div>
@@ -1237,11 +1239,13 @@ function normCr(){const R={};Object.entries(S.payCr||{}).forEach(([k,o])=>{if(o&
 function normCl(){const dy=q=>/^\d{4}-\d\d-\d\d$/.test(q),nn=Number.isFinite,L=Object.entries(S.close||{}).filter(([e,o])=>o&&dy(e)&&dy(o.s)&&o.s<=e);
  L.forEach(([,o])=>{if(!/^(save|next|keep)$/.test(o.k))delete o.k;if(!nn(o.v)||!nn(o.r)){delete o.v;delete o.r}if(!nn(o.z)||!o.z)delete o.z});
  if(L.length)S.close=Object.fromEntries(L);else delete S.close;(S.fills||[]).forEach(x=>{if(x.cl!==undefined&&!dy(x.cl))delete x.cl})}
+/* 이 달 금액만 고친 것(S.fxAm, moA 참고)도 쓸 수 있는 값만 남김 */
+function normMo(){const L=Object.entries(S.fxAm||{}).filter(([k,a])=>/^.+@\d{4}-\d{1,2}$/.test(k)&&Number.isInteger(a)&&a>=0&&a<1e12);if(L.length)S.fxAm=Object.fromEntries(L);else delete S.fxAm}
 /* 할인·덤(bn)은 0보다 큰 정수만 남김 */
 const normBn=x=>{if(x&&x.bn!==undefined&&!(Number.isInteger(x.bn)&&x.bn>0&&x.bn<1e12))delete x.bn};
 /* 옮기는 날을 바꾼 기록(x.dh, 12.20-251): 날짜와 날이 바른 것만 날짜순으로 */
 function normDh(x){if(!x||x.dh===undefined)return;const H=(Array.isArray(x.dh)?x.dh:[]).filter(h=>h&&/^\d{4}-\d\d-\d\d$/.test(h.u)&&Number.isInteger(h.d)&&h.d>=1&&h.d<=31).map(h=>({u:h.u,d:h.d,...(Number.isInteger(h.e)&&h.e>=1&&h.e<=31&&h.e!==h.d?{e:h.e}:{})})).sort((p,q)=>(p.u>q.u)-(p.u<q.u)).filter((h,i,L)=>!i||h.u!==L[i-1].u);if(H.length)x.dh=H;else delete x.dh}
-function norm(){normPer();normCr();normCl();S.fixed.forEach(normDh);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(normDh));S.fixed.concat(S.fills||[],...Object.values(S.balH||{}).map(h=>h&&Array.isArray(h.f)?h.f:[])).forEach(normBn);S.income.concat(S.fixed).forEach(normEv);S.fixed.forEach(normW);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(x=>x&&x.w&&normW(x)));if(!S.annBase)S.annBase=Y+'-'+M;S.incM=S.incM||{};S.incX=Array.isArray(S.incX)?S.incX:[];S.annX=Array.isArray(S.annX)?S.annX:[];
+function norm(){normPer();normCr();normCl();normMo();S.fixed.forEach(normDh);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(normDh));S.fixed.concat(S.fills||[],...Object.values(S.balH||{}).map(h=>h&&Array.isArray(h.f)?h.f:[])).forEach(normBn);S.income.concat(S.fixed).forEach(normEv);S.fixed.forEach(normW);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(x=>x&&x.w&&normW(x)));if(!S.annBase)S.annBase=Y+'-'+M;S.incM=S.incM||{};S.incX=Array.isArray(S.incX)?S.incX:[];S.annX=Array.isArray(S.annX)?S.annX:[];
  if(!S.envs){const p=S.plan||{};S.envs=[{id:'sal',n:'급여 계좌',k:'sal'},{id:'allow',n:'생활비 계좌',k:'allow',a:p.allow||0},{id:'save',n:'연간목돈계좌',k:'annual',a:p.save||0}]}
  S.ess=Array.isArray(S.ess)?S.ess:['식비','생활용품','교통','주유','의료','경조사'];
  S.ftypes=S.ftypes||['공과금','주거','통신','보험','구독','차량','기타'];
@@ -1330,6 +1334,10 @@ const gOf=(j,d)=>j*31+(d-pD()+31)%31,gAt=(p,g)=>{const d=(g%31+pD()-1)%31+1;retu
 const hAt=t=>t<ymI(Y,M)&&(S.balH||{})[keyI(t)]||null;
 /* 적어 둔 목록을 쓸 곳: 계좌 잔액(bal)은 지난달까지, 나머지는 여러 달 기간에서 이미 지난 구간만 */
 const srcAt=(p,bal)=>{const c=segNow();return(t,j)=>bal||p.t+j<c?hAt(t):null};
+/* ── 이 달 금액만 고치기 (12.20-260, 사용자 요청 12-25) ── 달러로 결제되는 구독료나 전기요금처럼 달마다 금액이 다른 고정지출의 한 달 치만 바꿈.
+   S.fxAm = {'항목 id@년-월': 그 달 금액}. 지금 목록(S.fixed)과 지난 달 목록(S.balH)의 a는 평소 금액 그대로 두고, 셀 때 그 달 것만 바꿔 읽음(fxOcc·segF·mSum). 그래서 지난 달 것도 고칠 수 있고 평소 금액을 나중에 바꿔도 남음.
+   매달·몇 달마다 나가는 항목만(매일·매주는 '오늘부터' 바뀌는 방식 wSet이 따로 있음). moA 그 달 금액, moO 고쳤을 때만 {a 그 달 금액, am 평소 금액}, moX 달 t의 목록에 있는 항목 */
+const moK=(id,t)=>id+'@'+keyI(t),moO=(x,t)=>{const v=x.w?undefined:(S.fxAm||{})[moK(x.id,t)];return v===undefined?null:{a:v,am:x.a}},moA=(x,t)=>{const o=moO(x,t);return o?o.a:x.a},moX=(id,t)=>{const h=hAt(t);return(h?h.f.map(fxOld):S.fixed).find(x=>x.id===id)};
 /* 기간 p에 들어오는 수입 {iid,n,a,d,e 고른 계좌,mt 달력 달,j,g,dt 들어오는 날짜(날짜가 없으면 그 달 1일),x 별도}. 별도수입은 맨 뒤 */
 const inOcc=(p=CP(),bal=0)=>memo('i'+bal+p.t,()=>{const L=[],X=[],at=srcAt(p,bal);
  perEach(p,(t,j,ok)=>{const y=yI(t),m=mI(t),r=incFor(y,m),h=at(t,j),o=(x,a,e)=>({iid:x.id,n:x.n,a,e,d:x.d||0,mt:t,j,g:x.d?gOf(j,x.d):j*31,dt:dtI(t,x.d||1)});
@@ -1362,7 +1370,7 @@ const cutMix=(p,bal,f)=>{if(WU)return f();const U=cutsOf(p,bal);if(!U.length)ret
 const fxOcc=(p=CP(),bal=0)=>memo('f'+bal+p.t+WU,()=>{const L=[],at=srcAt(p,bal);
  perEach(p,(t,j,ok)=>{const h=at(t,j),s=Math.min(pD(),dimI(t)),one=t===p.t+j;(h?h.f.map(fxOld):S.fixed).forEach(x=>{
   if(x.w)wL(x,t,one?s:1,one?dimI(t):s-1).forEach(o=>L.push({...x,...o,mt:t,j,g:one&&o.d===s?j*31:gOf(j,o.d),oid:x.id+'@'+o.dt}));
-  else{const d=dAt(x);if(ok(d===x.d?x:{d})&&occ(x,t))L.push({...x,d,mt:t,j,g:gOf(j,d),dt:dtI(t,d),oid:x.id+'@'+t+'.'+j})}})});return L});
+  else{const d=dAt(x);if(ok(d===x.d?x:{d})&&occ(x,t))L.push({...x,...moO(x,t),d,mt:t,j,g:gOf(j,d),dt:dtI(t,d),oid:x.id+'@'+t+'.'+j})}})});return L});
 /* 이번 기간 고정지출에 옮기는 날을 당긴 것까지 반영: D 나가는 날, dt 그 날짜, on 오늘까지 나갔는지 */
 const perFix=()=>memo('pf'+CP().t,()=>{const T=mkd(Y,M,D),E=new Map(planP().ev.filter(e=>e.d0&&e.at!==e.d0).map(e=>[e.oid,e]));
  return fxOcc().map(x=>{const e=E.get(x.oid),dt=e?e.dt:x.dt;return{...x,g:e?e.g:x.g,D:e?e.at:x.d,dt,on:dt<=T}})});
@@ -1393,9 +1401,9 @@ const segDt=d=>segNow()+(d<pD()?1:0),occS=x=>occ(x,segDt(x.d)),fxOn=x=>x.dh&&!x.
 /* 지금 구간에 나가는 고정지출 목록. 매일·매주 항목은 한 줄로 묶음: a 구간 합계, k 번, u 오늘까지 나간 번, ua 나간 금액 */
 const segF=()=>memo('sf',()=>{const j=segNow()-CP().t,T=mkd(Y,M,D),G=new Map();
  fxOcc().forEach(x=>{if(!x.w||x.j!==j)return;const o=G.get(x.id)||{...x,a:0,k:0,u:0,ua:0};G.set(x.id,o);o.a+=x.a;o.k++;if(x.dt<=T){o.u++;o.ua+=x.a}});
- return S.fixed.map(x=>x.w?G.get(x.id):occS(x)&&x).filter(Boolean)});
+ return S.fixed.map(x=>{if(x.w)return G.get(x.id);if(!occS(x))return;const o=moO(x,segDt(x.d));return o?{...x,...o}:x}).filter(Boolean)});
 /* 항목 x가 달력 달 t에 나가는 금액. u를 주면 그 날(일)까지만 */
-const mSum=(x,t,u)=>x.w?sumOf(wL(x,t,1,u===undefined?dimI(t):Math.min(u,dimI(t)))):occ(x,t)&&(u===undefined||fd(x)<=u)?x.a:0;
+const mSum=(x,t,u)=>x.w?sumOf(wL(x,t,1,u===undefined?dimI(t):Math.min(u,dimI(t)))):occ(x,t)&&(u===undefined||fd(x)<=u)?moA(x,t):0;
 /* 자동 반복 = 실제로 나가는 고정지출. 다른 계좌로 옮기는 돈(옮긴 돈)은 빼서 두 번 세지 않음.
    fixTotal·mvTotal은 지금 구간 한 달 치, pFx·pMv는 이번 기간 전체, fxMon은 달력으로 그 달(t) 치 */
 const fixTotal=()=>sumOf(segF().filter(x=>!isTr(x))),mvTotal=()=>sumOf(segF().filter(isTr));
@@ -1537,10 +1545,10 @@ const crOut=q=>{while(dow(q)%6===0||holOf(+q.slice(0,4)).has(q))q=addD(q,1);retu
    pp = 선결제 표시. crKey = 그 표시의 열쇠: 지출은 기록 id, 매달 나가는 고정지출은 그 달(날짜를 고쳐도 이어지게), 매일·매주 항목은 그 날짜 */
 const crKey=u=>u.o?'s:'+u.o.id:'f:'+u.f+'@'+(u.w?u.k:u.k.slice(0,7));
 function crUse(n,a,b){const L=[],an=anId(),E=pmEnv(n);spends.forEach(x=>{if(x.pm===n&&!x.p)L.push({k:mkd(x.y,x.m,x.d),a:x.a,n:x.t||x.c,s:x.t?x.c:'',o:x})});
- for(let p=perAt(perOf(...a.split('-').map(Number)).t-pN());p.s<=b;p=perAt(p.t+p.n))fxOcc(p,1).forEach(x=>{const e=envOf(x);if(x.pm===n&&!isTr(x)&&(e!==an||E===an))L.push({k:x.dt,a:x.a,n:x.n,s:'고정지출',f:x.id,e,...(x.w?{w:x.w}:{})})});
+ for(let p=perAt(perOf(...a.split('-').map(Number)).t-pN());p.s<=b;p=perAt(p.t+p.n))fxOcc(p,1).forEach(x=>{const e=envOf(x);if(x.pm===n&&!isTr(x)&&(e!==an||E===an))L.push({k:x.dt,a:x.a,n:x.n,s:'고정지출',f:x.id,e,...(x.am===undefined?{}:{am:x.am}),...(x.w?{w:x.w}:{})})});
  const M=S.crPre||{};return L.filter(x=>x.a&&x.k>=a&&x.k<=b).map(x=>{const m=M[crKey(x)];return m&&!m.s?{...x,pp:m}:x}).sort((p,q)=>(p.k<q.k)-(p.k>q.k))}
-/* 결제일 q의 카드값: w 실제로 빠지는 날, s~e 이용 기간, U 그 기간에 오늘까지 쓴 돈, sum 그 합계, more 기간이 끝날 때까지 더 나갈 고정지출, v 명세서 금액(넣었으면. 선결제한 돈까지 더한 전체), pre 선결제한 돈, a 계산에 쓰는 금액(그날 빠질 돈), end 이용 기간이 끝났는지 */
-const crBill=(n,q)=>memo('c'+n+'@'+q,()=>{const c=crOf(n),[s,e]=crPer(c,q),T=NOW(),L=crUse(n,s,e),U=L.filter(x=>x.k<=T),sum=sumOf(U),v=(c.b||{})[q],pre=sumOf(U.filter(x=>x.pp));return{n,id:c.id,env:pmEnv(n),q,w:crOut(q),s,e,U,sum,more:sumOf(L)-sum,v,pre,a:Math.max(0,(v===undefined?sum:v)-pre),end:e<T}});
+/* 결제일 q의 카드값: w 실제로 빠지는 날, s~e 이용 기간, U 그 기간에 오늘까지 쓴 돈, sum 그 합계, more 기간이 끝날 때까지 더 나갈 고정지출(N 그 항목들), v 명세서 금액(넣었으면. 선결제한 돈까지 더한 전체), pre 선결제한 돈, a 계산에 쓰는 금액(그날 빠질 돈), end 이용 기간이 끝났는지 */
+const crBill=(n,q)=>memo('c'+n+'@'+q,()=>{const c=crOf(n),[s,e]=crPer(c,q),T=NOW(),L=crUse(n,s,e),U=L.filter(x=>x.k<=T),sum=sumOf(U),v=(c.b||{})[q],pre=sumOf(U.filter(x=>x.pp));return{n,id:c.id,env:pmEnv(n),q,w:crOut(q),s,e,U,N:L.filter(x=>x.k>T),sum,more:sumOf(L)-sum,v,pre,a:Math.max(0,(v===undefined?sum:v)-pre),end:e<T}});
 /* 날짜 a부터 z까지 실제로 빠지는 카드값. crCut은 카드 n의 [결제일, 빠지는 날], crList는 모든 카드의 카드값을 빠지는 날 순서로(z가 없으면 지금 쓰고 있는 것까지. p면 모두 선결제해서 0원이 된 것도) */
 const crCut=(n,a,z)=>{const c=crOf(n),L=[];for(let q=nextD(addD(a,-15),c.d,1);q<=z;q=nextD(q,c.d)){const w=crOut(q);if(w>=a&&w<=z)L.push([q,w])}return L};
 const crList=(a,z=addD(NOW(),75),p)=>crN().flatMap(n=>crCut(n,a,z).map(([q])=>crBill(n,q))).filter(b=>b.a>0||p&&b.pre>0).sort((p,q)=>(p.w>q.w)-(p.w<q.w));
@@ -1823,11 +1831,11 @@ function upView(){
  /* 매일·매주 항목은 한 주에 한 줄: 그 주 첫날부터('28일~') 몇 번인지와 그 주 합계 */
  fixed().filter(x=>x.w).forEach(x=>{const G={};wIn(x,addD(NOW(),1),mkd(endD.getFullYear(),endD.getMonth()+1,endD.getDate())).forEach(o=>{const k=Math.floor((dayN(NOW(),o.dt)+(T0.getDay()+6)%7)/7);(G[k]=G[k]||[]).push(o)});
   Object.values(G).forEach(L=>{const[y,m]=L[0].dt.split('-').map(Number),d=L[0].d;add(new Date(y,m-1,d),{d:(m===M?'':m+'월 ')+d+'일'+(L.length>1?'~':''),n:x.n,k:L.length,s:x.t,a:sumOf(L),tr:isTr(x)})})});
- fixed().filter(x=>!x.w&&fd(x)>D&&occ(x,ymI(Y,M))).forEach(x=>{const d=Math.min(xd(x),md);add(new Date(Y,M-1,d),{d:d+'일',n:x.n,s:x.t,a:x.a,tr:isTr(x)})});
+ fixed().filter(x=>!x.w&&fd(x)>D&&occ(x,ymI(Y,M))).forEach(x=>{const d=Math.min(xd(x),md);add(new Date(Y,M-1,d),{d:d+'일',n:x.n,s:x.t,a:moA(x,ymI(Y,M)),tr:isTr(x)})});
  annMon(Y,M).IT.filter(o=>o.left).forEach(({x,left})=>{const xd=aDay(x.n),d=xd||md;if(d>D)add(new Date(Y,M-1,d,12),{d:xd?xd+'일':M+'월',n:x.n,s:'연간 계획',a:left,an:1})});
  S.annX.filter(x=>!x.in&&x.a&&!axOn(x)).forEach(x=>add(new Date(x.y,x.m-1,axDay(x),12),{d:(x.m===M&&x.y===Y?'':x.m+'월 ')+(x.d?axDay(x)+'일':x.m===M&&x.y===Y?M+'월':''),n:x.n,s:'연간 별도',a:x.a,an:1}));
  spends.filter(x=>x.p&&dk(x)>=Y*1e4+M*100+D).forEach(x=>add(new Date(x.y,x.m-1,x.d,13),{d:(x.m===M&&x.y===Y?'':x.m+'월 ')+x.d+'일',n:x.t||x.c,s:'지출 예정',a:x.a}));
- fixed().filter(x=>!x.w&&occ(x,ymI(ny,nm))).forEach(x=>{const d=Math.min(xd(x),nd);add(new Date(ny,nm-1,d),{d:nm+'월 '+d+'일',n:x.n,s:x.t,a:x.a,tr:isTr(x)})});
+ fixed().filter(x=>!x.w&&occ(x,ymI(ny,nm))).forEach(x=>{const d=Math.min(xd(x),nd);add(new Date(ny,nm-1,d),{d:nm+'월 '+d+'일',n:x.n,s:x.t,a:moA(x,ymI(ny,nm)),tr:isTr(x)})});
  A().filter(x=>x.m===nm&&!x.in).forEach(x=>{const xd=aDay(x.n);add(new Date(ny,nm-1,xd||nd,12),{d:xd?nm+'월 '+xd+'일':nm+'월',n:x.n,s:'연간 계획',a:x.a,an:1})});
  up.sort((a,b)=>a.t-b.t);
  /* 한 줄 표: 날짜 | 항목 | 구분 | 금액 */
@@ -1912,10 +1920,10 @@ function histSnap(){S.hist=S.hist||{};const k=mk(Y,M),v=fxMon(ymI(Y,M));if(!S.hi
 let mode='date';
 $('mvAuto').addEventListener('click',e=>{if(e.target.id!=='mvTog')return;if(S.mvOff)delete S.mvOff;else S.mvOff=1;persist();fixedView();ntView();toast(S.mvOff?'옮길 돈 알림을 껐습니다':'옮기는 날이 되면 지출 탭에서 알려 드립니다');$('mvTog').focus({preventScroll:true})});
 const gOut=x=>Array.isArray(S.gx)?S.gx.includes(x.id):isLvx(x);
-function gRows(){$('gRowsB').innerHTML=fixed().filter(x=>!isTr(x)).map(x=>`<button type="button" class="gpk" data-gx="${x.id}" aria-pressed="${gOut(x)}"><span class="ck"></span><span class="gpn">${x.w?wS(x):x.d+'일'} ${esc(x.n)}</span><span class="num">${(x.w?(segF().find(o=>o.id===x.id)||{a:0}).a:x.a).toLocaleString('ko-KR')}</span></button>`).join('')||'<p class="note">등록된 고정지출이 없습니다</p>'}
+function gRows(){$('gRowsB').innerHTML=fixed().filter(x=>!isTr(x)).map(x=>`<button type="button" class="gpk" data-gx="${x.id}" aria-pressed="${gOut(x)}"><span class="ck"></span><span class="gpn">${x.w?wS(x):x.d+'일'} ${esc(x.n)}</span><span class="num">${(segF().find(o=>o.id===x.id)||{a:x.w?0:x.a}).a.toLocaleString('ko-KR')}</span></button>`).join('')||'<p class="note">등록된 고정지출이 없습니다</p>'}
 function fixedView(){effDays();fxForm();crView();
  /* 몇 달마다 나가는 항목은 지금 구간에 있을 때만 셈. 없는 것(OF)은 목록 맨 아래에 다음에 나가는 날로 적음. 아직 시작하지 않은 매일·매주 항목도 같고, 끝난 항목은 날짜 대신 '끝남' */
- const SF=new Map(segF().map(x=>[x.id,x])),F=fixed().map(x=>SF.get(x.id)).filter(Boolean),nx=x=>{if(x.w)return wNext(x,mkd(Y,M,D))||'끝남';let t=ymI(Y,M);while(!occ(x,t)||dtI(t,x.d)<mkd(Y,M,D))t++;return dtI(t,x.d)},OF=S.fixed.filter(x=>!SF.has(x.id)).map(x=>({x,dt:nx(x)})).sort((p,q)=>p.dt<q.dt?-1:p.dt>q.dt?1:0),
+ const SF=new Map(segF().map(x=>[x.id,x])),F=fixed().map(x=>SF.get(x.id)).filter(Boolean),nx=x=>{if(x.w)return wNext(x,mkd(Y,M,D))||'끝남';let t=ymI(Y,M);while(!occ(x,t)||dtI(t,x.d)<mkd(Y,M,D))t++;return dtI(t,x.d)},OF=S.fixed.filter(x=>!SF.has(x.id)).map(x=>{const dt=nx(x),o=!x.w&&moO(x,ymI(+dt.slice(0,4),+dt.slice(5,7)));return{x:o?{...x,...o}:x,dt}}).sort((p,q)=>p.dt<q.dt?-1:p.dt>q.dt?1:0),
   C=CP(),sg=segNow(),sgN=C.n<2?tNow():pD()>1?md1(dtI(sg,pD()))+'~'+md1(perAt(sg+1-C.n).e):mI(sg)+'월';
  $('fixTotal').textContent=won(fixTotal());$('fixTotL').textContent=C.n>1||S.fixed.some(x=>x.ev>1||x.w)?sgN+'에 나가는 고정지출':'매달 자동 반복되는 고정지출';
  $('fixMvNote').textContent=[C.n>1?`이번 기간(${pNm(C)}) 전체는 ${won(pFx())}입니다`:'',mvTotal()?`다른 계좌로 옮기는 돈 ${won(mvTotal())}은 뺐습니다`:''].filter(Boolean).join('. ');
@@ -1932,7 +1940,7 @@ function fixedView(){effDays();fxForm();crView();
  /* 내 계좌로 옮기는 돈(초록)은 이름의 '이체 30만원'을 아랫줄로 내려 두 줄로(사용자 지정, 12.20-215). 나머지는 모두 한 줄 */
  const nm2=x=>{const m=isTr(x)&&/^(.*\S\s|.*계좌로?)\s*((?:자동\s?)?(?:이체|송금|충전|입금|저축|적립|채우|채움|모으|모아|옮기|옮김|보내)(?:\s.*|[^\s계통].*)?)$/.exec(x.n.trim());return m?[m[1].trim(),m[2]]:[x.n]};
  /* 결제 방법 밑에는 그 돈이 나가는 계좌를 작은 글씨로(사용자 지정, 12.20-246): 쓰는 돈은 돈이 빠져나가는 계좌, 옮기는 돈은 보내는 계좌(고르지 않았으면 급여 계좌) */
- const fr=(x,dt)=>{const c=dt?' off':(x.w?x.u===x.k:fxOn(x))?' dn':' pl',a=`data-fe="${x.id}" data-fk="${dt?'o'+dt:'k'+fxK(x)}"`,s=x.w?dt?wS(x):(x.u&&x.u<x.k?x.u+'/':'')+x.k+'번':x.ev>1?evN(x.ev):'';return`<span class="fd${c}" ${a}>${dt?dt<'a'?md1(dt):dt:x.w?wS(x):xd(x)+'일'}</span><span class="fn${c}${isTr(x)?' ftr':''}" ${a}>${nm2(x).map((n,i,L)=>`<span class="fnt">${esc(n)}${s&&i===L.length-1?` <small>${s}</small>`:''}</span>`).join('')}${bnV(x)?`<span class="fnt"><small>할인·덤 ${x.bn.toLocaleString('ko-KR')}</small></span>`:''}</span><span class="ft${c}" ${a}><span class="fnt">${esc(x.t||'')}</span></span><span class="fp${c}" ${a}><span class="fnt">${esc(isTr(x)?'이체':x.pm||(x.pm===''?'고르지 않음':'이체'))}</span>${(n=>n?`<span class="fnt fac">${esc(n)}에서 나감</span>`:'')(facN(x))}</span><span class="fa num${c}" ${a}><span class="fnt">${x.a.toLocaleString('ko-KR')}</span></span>`};
+ const fr=(x,dt)=>{const c=dt?' off':(x.w?x.u===x.k:fxOn(x))?' dn':' pl',a=`data-fe="${x.id}" data-fk="${dt?'o'+dt:'k'+fxK(x)}"`,s=x.w?dt?wS(x):(x.u&&x.u<x.k?x.u+'/':'')+x.k+'번':x.ev>1?evN(x.ev):'';return`<span class="fd${c}" ${a}>${dt?dt<'a'?md1(dt):dt:x.w?wS(x):xd(x)+'일'}</span><span class="fn${c}${isTr(x)?' ftr':''}" ${a}>${nm2(x).map((n,i,L)=>`<span class="fnt">${esc(n)}${s&&i===L.length-1?` <small>${s}</small>`:''}</span>`).join('')}${bnV(x)?`<span class="fnt"><small>할인·덤 ${x.bn.toLocaleString('ko-KR')}</small></span>`:''}</span><span class="ft${c}" ${a}><span class="fnt">${esc(x.t||'')}</span></span><span class="fp${c}" ${a}><span class="fnt">${esc(isTr(x)?'이체':x.pm||(x.pm===''?'고르지 않음':'이체'))}</span>${(n=>n?`<span class="fnt fac">${esc(n)}에서 나감</span>`:'')(facN(x))}</span><span class="fa num${c}" ${a}><span class="fnt">${x.a.toLocaleString('ko-KR')}</span>${x.am===undefined?'':'<span class="fnt fac">이 달만</span>'}</span>`};
  /* 옮기는 날 (자동): 급여계좌에서 각 계좌로 언제 얼마 옮기는지. 직접 넣은 옮긴 돈 항목이 있는 계좌는 그 항목대로(1일에 쓰는 계좌는 전날까지로 당김) */
  /* 매일·매주 옮기는 돈은 항목마다 한 줄(c 번)로 묶어 맨 앞에 */
  {const P0=CP(),g0=(segNow()-P0.t)*31,V0=planP(P0).ev.filter(e=>e.k==='out'&&e.tr&&e.g>=g0&&e.g<g0+31).sort((p,q)=>p.g-q.g),V=[...V0.filter(e=>e.w).reduce((G,e)=>{const o=G.get(e.fid);if(o){o.a+=e.a;o.c++}else G.set(e.fid,{...e,c:1});return G},new Map()).values(),...V0.filter(e=>!e.w)],on=e=>!e.w&&mvOn({k:e.tid+'@'+e.dt}),dd=e=>+e.dt.slice(8),AE=kindEnv('allow'),P=V.filter(e=>e.d0&&e.at!==e.d0),W=P.filter(e=>e.lack);
@@ -1981,7 +1989,7 @@ function annNow(){const E=kindEnv('annual'),id=E&&E.id,has=!!id&&balHas(id),B=ha
   aft=x=>balAft(mkd(x.y,x.m,x.d),(x.from?'m:':'s:')+x.id,x.h),bef=x=>!aft(x),axA=x=>balAft(mkd(x.y,x.m,axDay(x)),'ax:'+x.id);
  /* 기준일이 든 월: pi 기준일 통장에 있던 돈에 든 수입, sv 기준일까지 옮긴 적립 */
  const bs=()=>{const k=mk(by,bm),L=annItems(by,bm),PR=L.filter(x=>annPre(k,x)),b=used(by,bm,bef),bt=ymI(by,bm),F=(hAt(bt)||balPlan()).f.filter(x=>envOf(x)===id),ev=planP(perOf(by,bm,+B.slice(8)),1).ev,day=x=>Math.min((isTr(x)&&(ev.find(e=>e.fid===x.id&&e.dt.slice(0,7)===B.slice(0,7))||ev.find(e=>e.fid===x.id)||{}).at)||x.d,dimI(bt));
-  return{k,L,PR,pi:sum(PR.filter(x=>x.in)),rec:b.sp+b.fo,sv:F.some(isTr)?F.reduce((s,x)=>s+(isTr(x)?1:-1)*(x.w?sumOf(wL(x,bt).filter(o=>!balAft(o.dt,'f:'+x.id))):occ(x,bt)&&!balAft(mkd(by,bm,day(x)),'f:'+x.id)?x.a:0),0):0}};
+  return{k,L,PR,pi:sum(PR.filter(x=>x.in)),rec:b.sp+b.fo,sv:F.some(isTr)?F.reduce((s,x)=>s+(isTr(x)?1:-1)*(x.w?sumOf(wL(x,bt).filter(o=>!balAft(o.dt,'f:'+x.id))):occ(x,bt)&&!balAft(mkd(by,bm,day(x)),'f:'+x.id)?moA(x,bt):0),0):0}};
  const Q=has?bs():null,cb=!!Q&&ymI(by,bm)===ymI(Y,M);
  const base=has?S.bal.a[id]:S.plan.annualNow||0;let pin=0,pout=0;
  for(let t=ymI(by,bm);t<ymI(Y,M);t++){const y=Math.floor(t/12),m=t%12+1,h=(S.annH||{})[mk(y,m)]||{i:annPlan(m,true),o:annPlan(m,false),s:annSave(undefined,t)},q=Q&&t===ymI(by,bm)?Q:null,u=used(y,m,q?aft:undefined),X=axL(y,m).filter(x=>!q||axA(x));
@@ -2501,7 +2509,7 @@ const fresh=()=>{const d=DEF();
  spends=[];cats=CATS0();cat=cats[0];return'모두 지웠습니다. 초기설정 탭에서 수입과 계좌부터 넣어 주세요'};
 /* 묻고 답하기가 이 휴대폰에 적어 둔 것(고르신 답 sb-hl, 답을 못 드린 질문 sb-hq)도 함께 비움 */
 twice('freshAll',()=>{['sb-hl','sb-hq'].forEach(k=>load(k,0)&&save(k,[]));return fresh()});
-twice('clearAll',()=>{delete S.demo;delete S.annBase;delete S.annH;delete S.annIn;delete S.annInD;delete S.annPre;delete S.annFix;delete S.annX;delete S.bal;delete S.balH;delete S.close;delete S.lkz;S.income.forEach(x=>x.a=0);S.fixed.forEach(x=>{x.a=0;delete x.wh});S.annual.forEach(x=>x.a=0);Object.keys(S.plan).forEach(k=>S.plan[k]=0);S.envs.forEach(e=>{if('a' in e)e.a=0});Object.values(S.payCr||{}).forEach(c=>delete c.b);delete S.crPre;return'모든 금액을 0원으로 비웠습니다'});
+twice('clearAll',()=>{delete S.demo;delete S.annBase;delete S.annH;delete S.annIn;delete S.annInD;delete S.annPre;delete S.annFix;delete S.annX;delete S.bal;delete S.balH;delete S.close;delete S.lkz;S.income.forEach(x=>x.a=0);S.fixed.forEach(x=>{x.a=0;delete x.wh});S.annual.forEach(x=>x.a=0);Object.keys(S.plan).forEach(k=>S.plan[k]=0);S.envs.forEach(e=>{if('a' in e)e.a=0});Object.values(S.payCr||{}).forEach(c=>delete c.b);delete S.crPre;delete S.fxAm;return'모든 금액을 0원으로 비웠습니다'});
 twice('resetAll',()=>{S={...DEF(),ess:S.ess};return'예시 상태로 되돌렸습니다'});
 
 /* 홈 · 용돈 */
@@ -2573,7 +2581,7 @@ const carry=()=>{const p=clPv(),k=clOf(p);return k&&k!=='keep'?clAv(p).la:0};
    지난 기간(남은 돈이 이어져 온 앞 기간들도)의 기록과 수입(r)은 그대로인데 남은 돈(v)만 달라졌으면 그 차이를 z에 적어 두고 더함.
    아직 마감하지 않았으면 그 기간에 앱을 쓰고 있었을 때만(hAt): 처음 시작해 지난달 것을 채워 넣는 동안에는 고친 대로 셈 */
 const clSig=p=>{const I=[atP(p,incTotal)];let q=p;for(let i=0;i<12;i++){const b=clPv(q),k=clOf(b);if(!k||k==='keep')break;I.push(atP(q=b,incTotal))}
- const R={a:q.a,b:p.b},s=JSON.stringify([spends.filter(x=>!x.p&&inP(R,x)).map(x=>[x.id,x.a,x.pm,dk(x)]),(S.fills||[]).filter(x=>x.cl?x.cl>=q.s&&x.cl<=p.e:inP(R,x)).map(x=>[x.id,x.a,x.from,x.to,...(bnL(x)?[x.bn]:[])]),I]);let h=7;for(let i=0;i<s.length;i++)h=h*31+s.charCodeAt(i)|0;return h};
+ const R={a:q.a,b:p.b},s=JSON.stringify([spends.filter(x=>!x.p&&inP(R,x)).map(x=>[x.id,x.a,x.pm,dk(x)]),(S.fills||[]).filter(x=>x.cl?x.cl>=q.s&&x.cl<=p.e:inP(R,x)).map(x=>[x.id,x.a,x.from,x.to,...(bnL(x)?[x.bn]:[])]),I,...(L=>L.length?[L]:[])(Object.entries(S.fxAm||{}).filter(([k])=>{const[y,m]=k.slice(k.lastIndexOf('@')+1).split('-').map(Number),v=ymI(y,m);return v>=ymI(+q.s.slice(0,4),+q.s.slice(5,7))&&v<=ymI(+p.e.slice(0,4),+p.e.slice(5,7))}).sort())]);let h=7;for(let i=0;i<s.length;i++)h=h*31+s.charCodeAt(i)|0;return h};
 function clKeep(){const p=clPv(),A=S.close||{},o=clO(p)||{s:p.s};if(S.demo||!hAt(p.t)&&!clOf(p)||A[p.e]&&A[p.e].k&&A[p.e]!==o)return;
  const r=clSig(p),v=clAv(p).la;if(o.r===r&&o.v===v)return;
  if(o.r===r)o.z=(o.z||0)+o.v-v;else{o.v=v;o.r=r}
@@ -3009,19 +3017,45 @@ function cbShow(n,q,r){cb={n,q};openPop('카드값','',r,'','cbs');cbDraw()}
 function cbDraw(){const c=crOf(cb.n),b=crBill(cb.n,cb.q),T=NOW(),q0=prevD(b.q,c.d),q1=nextD(b.q,c.d),ac=esc(envName(b.env)),
  /* 첫 기록보다 앞의 이용 기간은 볼 것이 없음 */f0=spends.reduce((m,x)=>{const k=mkd(x.y,x.m,x.d);return!x.p&&k<m?k:m},T),nv=(q,ok,g,t)=>`<button type="button" class="del" data-cq="${esc(cb.n)}@${q}" aria-label="${t}"${ok?'':' disabled'}>${g}</button>`,
  /* 매일·매주 고정지출은 한 줄로 묶음(c 번) */pk=U=>[...U.reduce((G,u)=>{const k=u.w?u.f:u,o=G.get(k);if(o){o.a+=u.a;o.c++}else G.set(k,{...u,c:1});return G},new Map()).values()],
- rw=L=>L.map(u=>`<p><span>${u.w?wS(u):md1(u.k)}</span><span>${esc(u.n)}${u.s?`<small>${esc(u.s)}${u.c>1?` ${u.c}번`:''}</small>`:''}</span><span class="num">${won(u.a)}</span></p>`).join(''),
+ rw=L=>L.map(u=>`<p><span>${u.w?wS(u):md1(u.k)}</span><span>${esc(u.n)}${u.s?`<small>${esc(u.s)}${u.c>1?` ${u.c}번`:''}${u.am===undefined?'':', 이 달만 고침'}</small>`:''}${u.f&&!u.w&&!u.pp?`<button type="button" class="link moB" data-mof="${esc(u.f)}@${u.k.slice(0,7)}" aria-label="${esc(u.n)} ${+u.k.slice(5,7)}월 금액만 고치기">이 달 금액만 고치기</button>`:''}</span><span class="num">${won(u.a)}</span></p>`).join(''),
  /* 선결제해서 뺀 것은 갚은 날과 계좌마다 따로 모음 */G=b.U.reduce((G,u)=>{if(u.pp){const k=cpG(u.pp);G.set(k,[...(G.get(k)||[]),u])}return G},new Map()),
  R=pk(b.U.filter(u=>!u.pp)),L=cb.all||R.length<9?R:R.slice(0,6),pre=b.pre>0,X=[...new Set(b.U.filter(u=>u.f&&u.e!==b.env).map(u=>u.n))],d=b.v===undefined?0:b.v-b.sum;
  $('popB').innerHTML=`<div class="mnav cbn">${nv(q0,crPer(c,q0)[1]>=f0,'‹','앞 카드값')}<h3>${esc(cb.n)}<small>${b.w===T?'오늘 빠지는':crAt(b.w)+(b.w<T?' 빠진':' 빠질')} 카드값</small></h3>${nv(q1,crPer(c,q1)[0]<=T,'›','다음 카드값')}</div><div class="big num cba">${won(b.a)}</div>`+(pre?`<p class="cbs cbe">${b.v===undefined?'쓴 돈':'명세서 금액'} ${won(b.v===undefined?b.sum:b.v)} − <span class="cbd"><b>선결제 ${won(b.pre)}</b></span></p>`:'')+
   `<p class="cbs"><b>쓴 날에 이미 지출로 셌으니 또 적지 마세요.</b><br>${md2(b.s)} ~ ${md2(b.e)}에 쓴 돈입니다${b.end?'':' (오늘까지)'}. ${pre&&!b.a?`모두 선결제해서 이날 ${b.w<T?'빠진':'빠질'} 돈이 없습니다`:`${ac}에서 ${b.w<T?'빠졌습니다':'빠집니다'}`}.${b.w===b.q||pre&&!b.a?'':` 결제일 ${md2(b.q)}이 쉬는 날이라 그다음 영업일에 빠집니다.`}${b.more?` ${md2(b.e)}까지 나갈 고정지출 ${won(b.more)}이 더 있습니다.`:''}</p>`+
+  (b.end?'':`<p class="cbs" style="margin-top:6px">명세서 금액을 넣는 칸은 이용 기간이 끝난 뒤 <b>${md2(addD(b.e,1))}</b>부터 나옵니다. 고정지출 금액이 다르면 지금도 그 항목의 <b>'이 달 금액만 고치기'</b>를 눌러 고치실 수 있습니다.</p>`)+
   (b.s<f0&&b.v===undefined?`<p class="cbs" style="margin-top:6px;color:var(--gold)">${md2(f0)} 전에 쓴 돈은 기록이 없어 빠져 있습니다.${b.end?' 명세서 금액을 넣어 주세요.':''}</p>`:'')+
   (R.length?`<button type="button" class="ghost" id="cpOn">${pre?'또 선결제한 항목 빼기':'선결제한 항목 빼기'}</button>`:'')+
   (b.end?`<div class="cbv"><label for="cbV">${pre?'선결제를 뺀 뒤 이날 빠질 금액이 다르면':'명세서에 적힌 금액이 다르면'} 넣어 주세요</label><div><input class="ein num money" id="cbV" type="text" inputmode="numeric" autocomplete="off" placeholder="${(b.sum-b.pre).toLocaleString('ko-KR')}" value="${b.v===undefined?'':b.a.toLocaleString('ko-KR')}"><span class="won">원</span><button type="button" class="addc" id="cbSave">저장</button></div>`+
    (b.v===undefined?`<p>할부·할인·연회비 때문에 다를 수 있습니다. 넣으시면 그 금액이 계좌 잔액에서 빠집니다.</p>`:`<p>${d?`적어 둔 지출 ${pre?`가운데 남은 ${won(b.sum-b.pre)}`:won(b.sum)}보다 ${won(Math.abs(d))} ${d>0?'많습니다. 빠뜨린 지출이 있으면 쓴 날짜로 적어 주세요.':'적습니다. 할부나 할인이 아니면 잘못 적은 지출이 있는지 봐 주세요.'}`:`적어 둔 지출${pre?' 가운데 남은 금액':' 합계'}과 같습니다.`}</p><button type="button" class="link" id="cbClr">넣은 금액 지우기</button>`)+`</div>`:'')+
   (X.length?`<div class="cbv"><p style="margin:0">고정지출의 ${X.map(n=>`'${esc(n)}'`).join(', ')} 항목은 다른 계좌에서 나가는 것으로 되어 있습니다. 이 카드로 내면 ${ac}에서 빠집니다.</p><button type="button" class="link" id="cbEnv">${esc(ro(envName(b.env)))} 바꾸기</button></div>`:'')+
   (R.length||!pre?`<div class="cbl">${rw(L)||'<p class="note">이 기간에 적은 카드 지출이 없습니다</p>'}</div>`:'')+(L.length<R.length?`<button type="button" class="link wd" id="cbMore">나머지 ${R.length-L.length}건 보기</button>`:'')+
+  (b.N.length?`<div class="cph"><span>${md2(b.e)}까지 더 나갈 고정지출</span></div><div class="cbl moN">${rw(pk(b.N.slice().reverse()))}</div>`:'')+
   [...G].map(([k,U])=>`<div class="cbx"><div class="cbt"><span>${cpDay(U[0].pp.d)} 선결제<small>${esc(cpEn(U[0].pp.e||b.env))}에서 갚음</small></span><span class="num">${won(sumOf(U))}</span><button type="button" class="essb" data-cpg="${esc(k)}" aria-label="${cpDay(U[0].pp.d)} 선결제 고치기">고치기</button></div><div class="cbl">${rw(pk(U))}</div></div>`).join('')+
   `<button type="button" class="link wd" id="cbS" data-cset="${esc(cb.n)}">결제일 고치기</button>`}
+/* ── 이 달 금액만 고치기 창 (12.20-260) ── 고정지출 고치기 창과 카드값 창에서 같은 창을 엶. mox = {id 항목, t 달, cb 카드값 창에서 왔으면 그 cb, v 적어 둔 금액(고치기 창에서 적다 온 것)}. 계산은 moA 참고 */
+let mox=null;
+/* 고를 수 있는 달: 지난 열두 달(기록을 시작한 달부터) ~ 두 달 뒤 가운데 이 항목이 있는 달. moNear = 그중 오늘과 가장 가까운 달 */
+const moL=(id,t0)=>{const N=ymI(Y,M),lo=Math.max(N-12,Math.min(per0(),N)),L=[];for(let t=Math.min(lo,t0||N);t<=N+2;t++){const x=(t>=lo||t===t0)&&moX(id,t);if(x&&!x.w&&occ(x,t))L.push(t)}return L},
+ moNear=id=>{const T=NOW(),g=t=>Math.abs(dayN(T,dtI(t,moX(id,t).d)));return moL(id).reduce((p,t)=>p===undefined||g(t)<g(p)?t:p,undefined)};
+/* 달 t의 금액을 v로(v가 없으면 평소 금액으로). 달마다 적어 둔 합계(S.hist 고정지출, S.annH 연간목돈계좌에 모은 돈)와, 그 뒤에 맞춰 둔 연간목돈계좌 잔액도 함께 고침(다른 계좌는 crKeep이 지킴) */
+function moPut(id,t,v){const x=moX(id,t);if(!x)return;const k=moK(id,t),q=keyI(t),a0=moA(x,t),A={...S.fxAm},N=ymI(Y,M);if(v===undefined||v===x.a)delete A[k];else A[k]=v;if(Object.keys(A).length)S.fxAm=A;else delete S.fxAm;
+ const d=moA(x,t)-a0,e=anId();if(!d)return;if(t<N&&!isTr(x)&&(S.hist||{})[q])S.hist[q].fx+=d;
+ if(!e||envOf(x)!==e||!(hAt(t)||{f:S.fixed}).f.some(o=>envOf(o)===e&&isTr(o)))return;const s=isTr(x)?d:-d,dt=dtI(t,x.d),has=balHas(e);
+ if(t<N&&(S.annH||{})[q])S.annH[q].s+=s;if(has?balAft(dt,'f:'+id):t>=ymI(...S.annBase.split('-').map(Number))){const f=(has?balFixes(e):S.annFix||[]).find(f=>mkd(f.y,f.m,f.d)>=dt);if(f)f.a-=s}}
+function moShow(id,t,o={}){if(t===undefined)t=moNear(id);if(t===undefined){toast('고칠 달이 없습니다');return}mox={id,t,...o};openPop('이 달 금액만 고치기','',o.cb?popR:'','','mo');moDraw()}
+function moDraw(){const{id,t}=mox,x=moX(id,t),L=moL(id,t),i=L.indexOf(t),C=L.slice(Math.max(0,Math.min(i-1,L.length-4)),Math.max(4,i+3)),o=moO(x,t),dt=dtI(t,x.d),T=NOW(),m=mI(t),v=mox.v===undefined?moA(x,t):mox.v,c=!isTr(x)&&crLate(x,1)&&crOf(x.pm),b=c&&crBill(x.pm,crDue(c,dt));
+ $('popB').innerHTML=`<p class="cbs" style="margin-top:6px"><b>${esc(x.n)}</b><br>고른 달 하루치만 바뀌고, 다른 달은 평소 금액 그대로입니다.</p><div class="chips csc" role="group" aria-label="고칠 달">${C.map(k=>`<button type="button" data-mot="${k}" aria-pressed="${k===t}">${md2(dtI(k,moX(id,k).d)).replace(' ','&nbsp;')}${moO(moX(id,k),k)?' ✓':''}</button>`).join('')}</div>`+
+  `<div class="cbv"><label for="moV">${md2(dt)}에 ${isTr(x)?dt<=T?'옮긴':'옮길':dt<=T?'나간':'나갈'} 금액</label><div><input class="ein num money" id="moV" type="text" inputmode="numeric" autocomplete="off" value="${v.toLocaleString('ko-KR')}"><span class="won">원</span></div><p>평소 금액은 ${won(x.a)}입니다.${o?` ${m}월만 ${won(o.a)}으로 고쳐 두셨습니다.`:''}</p>${o?`<button type="button" class="link" id="moClr">${m}월도 평소 금액으로 되돌리기</button>`:''}</div>`+
+  `<p class="cbs" style="margin-top:12px">${isTr(x)?'옮긴 돈과 계좌 잔액이':b?`${m}월 지출 합계${b.v===undefined?`와 <b>${md2(b.w)}에 ${b.w<T?'빠진':'빠질'} ${esc(x.pm)} 카드값</b>이`:'가'}`:`${m}월 지출 합계와 계좌 잔액이`} 함께 바뀝니다.${b&&b.v!==undefined?` ${md2(b.w)} 카드값은 넣어 두신 명세서 금액 그대로입니다.`:''}</p>`+
+  `<div class="cpb" style="margin-top:14px"><button type="button" class="ghost" id="moNo">취소</button><button type="button" class="go" id="moGo">${m}월 금액만 저장</button></div>`}
+/* 카드값 창에서 왔으면 그 창으로 돌아가고, 아니면 닫고 목록의 그 줄로 */
+function moBack(){const{cb:c,id}=mox;mox=null;if(c){cb=c;openPop('카드값','',popR,'','cbs');cbDraw();return}closePop();const e=[...document.querySelectorAll(`#fixList [data-fe="${CSS.escape(id)}"]`)].find(e=>e.offsetParent);if(e)e.focus({preventScroll:true})}
+$('popB').addEventListener('click',e=>{const g=e.target.closest('[data-mof]'),h=e.target.closest('[data-mot]'),i=e.target.id;
+ if(g){const k=g.dataset.mof,q=k.slice(-7).split('-').map(Number);moShow(k.slice(0,-8),ymI(...q),{cb});return}
+ if(!mox||!$('moV'))return;if(h){mox.t=+h.dataset.mot;delete mox.v;moDraw();$('popB').querySelector('[data-mot][aria-pressed=true]').focus({preventScroll:true});return}
+ if(i==='moNo'){moBack();return}if(i!=='moGo'&&i!=='moClr')return;if(i==='moGo'&&!/\d/.test($('moV').value)){toast('금액을 넣어 주세요');$('moV').focus();return}
+ const{id,t,cb:c}=mox,x=moX(id,t),v=i==='moClr'?undefined:digits($('moV').value),same=moA(x,t)===(v===undefined?x.a:v),u=snap();if(!same)crEdit(()=>moPut(id,t,v));moBack();
+ toast(same?`${mI(t)}월은 ${won(moA(x,t))} 그대로입니다`:v===undefined||v===x.a?`${x.n} ${mI(t)}월 금액을 평소대로 되돌렸습니다`:`${x.n} ${mI(t)}월 금액만 ${won(v)}으로 고쳤습니다`,same?undefined:()=>{undoTo(u)();if(c&&cb===c&&!$('pop').hidden&&$('popB').querySelector('.cba'))cbDraw()})});
 /* 카드값 여러 개를 빠지는 날끼리 묶은 목록. p = 단추 id 앞글자(창을 닫으면 누른 단추로 초점이 돌아감) */
 const cbRows=(L,p)=>[...new Set(L.map(b=>b.w))].map(w=>{const G=L.filter(b=>b.w===w);return`<p class="cbh"><span>${crDay(w)}</span>${G.length>1?`<b class="num">${won(sumOf(G))}</b>`:''}</p>`+G.map(b=>`<button type="button" class="cbr" id="${p+L.indexOf(b)}" data-cq="${esc(b.n)}@${b.q}"><span>${esc(b.n)}<small>${md1(b.s)}~${md1(b.e)}에 쓴 돈${b.end?'':' (오늘까지)'}${S.envs.length>1?' · '+esc(envName(b.env)):''}</small>${b.pre?`<small class="cbd">${b.a?`선결제 ${won(b.pre)} 뺌`:'모두 선결제했습니다'}</small>`:''}</span><span class="num">${won(b.a)}</span></button>`).join('')}).join('');
 /* ── 선결제한 항목 고르기 (12.20-193) ── 카드값 창에서 '선결제한 항목 빼기'나 묶음의 '고치기'를 누르면 같은 창에서 바로 고름. 계산은 crPaid 참고.
@@ -3953,7 +3987,7 @@ function cyDraw(k){const c=cy[k];if(!c)return;bnDraw(k);const w=c.m==='w',o=cyO(
  $(k+'Cy').querySelectorAll('[data-cy]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cy===(w?c.w.length>6?'d':'w':c.m)));
  $(k+'EvR').hidden=c.m!=='n';$(k+'EvN').hidden=c.m!=='n'||!$(k+'EvN').textContent;$(k+'DayB').hidden=w;$(k+'AmtU').textContent=w?'원씩':'원';$(k+'W1').hidden=$(k+'W2').hidden=!w;
  if(k==='fx'){$('fxDay').placeholder=dl;$('fxDay').setAttribute('aria-label',dl);A.placeholder=al;A.setAttribute('aria-label',al)}
- else{$('fsDayL').textContent=dl;$('fsAmtL').textContent=al;$('fsStop').hidden=$('fsStopN').hidden=!old||!wCut(o);const L=old&&!w?wIn(o,P.s,T):[];$('fsCyN').hidden=!L.length;$('fsCyN').textContent=L.length?`이렇게 바꾸면 ${tn}에 이미 나간 ${cyN(L)}이 계산에서 빠집니다. 남겨 두시려면 맨 아래 '오늘부터 그만 넣기'를 누르고 새로 추가해 주세요.`:''}
+ else{$('fsDayL').textContent=dl;$('fsAmtL').textContent=al;$('fsStop').hidden=$('fsStopN').hidden=!old||!wCut(o);$('fsMoB').hidden=w||!o||old;const L=old&&!w?wIn(o,P.s,T):[];$('fsCyN').hidden=!L.length;$('fsCyN').textContent=L.length?`이렇게 바꾸면 ${tn}에 이미 나간 ${cyN(L)}이 계산에서 빠집니다. 남겨 두시려면 맨 아래 '오늘부터 그만 넣기'를 누르고 새로 추가해 주세요.`:''}
  if(!w)return;
  const x=cyX(k),W1=$(k+'W1'),W2=$(k+'W2'),a=x.a,q1=e=>W2.querySelector(e);
  W1.querySelectorAll('[data-wd]').forEach(b=>b.setAttribute('aria-pressed',c.w.includes(+b.dataset.wd)));W1.querySelector('[data-cal]').hidden=c.cal;W1.querySelector('.cynv').hidden=W1.querySelector('.wcal').hidden=W1.querySelector('.note').hidden=!c.cal;
@@ -4040,10 +4074,12 @@ function openFs(id){const x=S.fixed.find(x=>x.id===id);if(!x)return;fsId=id;fsAr
  $('fsType').innerHTML=(S.ftypes.includes(x.t)?S.ftypes:S.ftypes.concat(x.t)).map(t=>`<option>${esc(t)}</option>`).join('');$('fsType').value=x.t;
  $('fsEnv').innerHTML=S.envs.map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');$('fsEnv').value=envOf(x);
  $('fsPay').innerHTML=[...(!x.pm||S.pays.includes(x.pm)?S.pays:S.pays.concat(x.pm)),''].map(t=>`<option value="${esc(t)}">${t?esc(t):'고르지 않음'}</option>`).join('');$('fsPay').value=x.pm||'';
- $('fsMv').value=x.mv===2?'2':isTr(x)?'1':'0';$('fsName').value=x.n;$('fsDay').value=x.d;$('fsAmt').value=x.a.toLocaleString('ko-KR');$('fsBn').value=x.bn?x.bn.toLocaleString('ko-KR'):'';cyNew('fs');frDraw('fs',frOf(x)||(salEnv()||{}).id);envLab();{const p=$('fsMvDay'),d=EFF[x.id];p.hidden=!d;p.textContent=d?`이 계좌는 1일에 결제한 기록이 있어, 1일 오전에 바로 쓸 수 있게 ${fd(x)}일에 옮기는 것으로 계산하고 있습니다.`:''}$('fxSheet').hidden=false;$('fsForm').scrollTop=0;$('fsForm').focus({preventScroll:true})}
+ $('fsMv').value=x.mv===2?'2':isTr(x)?'1':'0';$('fsName').value=x.n;$('fsDay').value=x.d;$('fsAmt').value=x.a.toLocaleString('ko-KR');$('fsBn').value=x.bn?x.bn.toLocaleString('ko-KR'):'';cyNew('fs');{const o=occS(x)&&moO(x,segDt(x.d));$('fsMoN').hidden=!o;$('fsMoN').textContent=o?`위는 평소 금액입니다. ${mI(segDt(x.d))}월은 ${won(o.a)}으로 따로 고쳐 두셨습니다.`:''}frDraw('fs',frOf(x)||(salEnv()||{}).id);envLab();{const p=$('fsMvDay'),d=EFF[x.id];p.hidden=!d;p.textContent=d?`이 계좌는 1일에 결제한 기록이 있어, 1일 오전에 바로 쓸 수 있게 ${fd(x)}일에 옮기는 것으로 계산하고 있습니다.`:''}$('fxSheet').hidden=false;$('fsForm').scrollTop=0;$('fsForm').focus({preventScroll:true})}
 const closeFs=()=>{fsPark();$('fxSheet').hidden=true;const b=[...document.querySelectorAll(`#fixList [data-fe="${fsId}"],#outBox [data-fe="${fsId}"],#edit [data-fw="${fsId}"]`)].find(b=>b.offsetParent);fsId=null;b&&b.focus({preventScroll:true})};
 $('fixList').addEventListener('click',e=>{const f=e.target.closest('[data-fe]');if(f)openFs(f.dataset.fe)});
 $('fsClose').addEventListener('click',closeFs);
+/* 금액 칸에 새 금액을 적다가 눌렀으면 그 금액을 가지고 감 */
+$('fsMo').addEventListener('click',()=>{const x=S.fixed.find(x=>x.id===fsId);if(!x)return;const s=$('fsAmt').value,v=digits(s);closeFs();moShow(x.id,undefined,/\d/.test(s)&&v!==x.a?{v}:{})});
 /* 수정 창 안에서 분류·결제 방법 편집: 편집 칸을 창 안으로 옮겨 와서 보여 줌 */
 const homes={};['ftEdit','pyEdit','evEdit','catEdit'].forEach(id=>{const m=document.createComment(id);$(id).before(m);homes[id]=m});
 function fsPark(){['ftEdit','pyEdit','evEdit','catEdit'].forEach(id=>{const el=$(id);if(el.parentNode.classList.contains('edhost')){homes[id].after(el);el.hidden=true}});
@@ -4077,7 +4113,7 @@ $('fsForm').addEventListener('submit',e=>{e.preventDefault();const x=S.fixed.fin
  const n=$('fsName').value.trim(),d=digits($('fsDay').value),B=cyBad('fs');if(!n){toast('항목 이름을 넣어 주세요');return}if(B){toast(B[0]);B[1].focus();return}if(cy.fs.m!=='w'&&(d<1||d>31)){toast('날짜는 1일부터 31일까지입니다');return}if(mvBad('fs')){toast(MVBAD);qs('#fsEnv+.chips button').focus();return}
  /* 오늘부터만 바뀌는지는 저장하기 전 항목과 견줘서 봄 */
  const q=frPut('fs',bnPut('fs',cyPut('fs',{...x,n,t:$('fsType').value,env:$('fsEnv').value,pm:$('fsMv').value==='1'?'':$('fsPay').value,mv:+$('fsMv').value,d}))),cut=x.w&&q.w&&!cy.fs.all&&(cyRe('fs')||(q.a!==x.a||q.w.join()!==x.w.join())&&wCut(x));
- S.fixed[S.fixed.indexOf(x)]=q;persist();renderAll();closeFs();toast('수정했습니다'+(cut?'. 지난 날은 그대로 두고 오늘부터 바뀝니다':''))});
+ S.fixed[S.fixed.indexOf(x)]=q;persist();renderAll();closeFs();{const o=!q.w&&q.a!==x.a&&occS(q)&&moO(q,segDt(q.d));toast('수정했습니다'+(cut?'. 지난 날은 그대로 두고 오늘부터 바뀝니다':o?`. ${mI(segDt(q.d))}월은 따로 고쳐 둔 ${won(o.a)} 그대로입니다`:''))}});
 /* 매일·매주 항목을 어제까지만 나간 것으로 끝냄. 이미 나간 돈은 그대로 */
 $('fsStop').addEventListener('click',()=>{const x=S.fixed.find(x=>x.id===fsId);if(!x||!x.w)return;const u=snap();x.we=addD(todayStr(),-1);persist();renderAll();closeFs();toast(`${x.n}, 오늘부터 넣지 않습니다`,undoTo(u))});
 $('fsDel').addEventListener('click',e=>{if(!fsArm){fsArm=true;e.target.textContent='한 번 더 누르면 삭제합니다';setTimeout(()=>{fsArm=false;e.target.textContent='이 항목 삭제'},3000);return}
@@ -4258,7 +4294,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-259';
+const VER='12.20-260';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4813,9 +4849,16 @@ Object.assign(HX,{
   t:()=>[look('fixed','#mvAuto .card','이 날짜에 이 금액을 옮기면 됩니다','나갈 돈에 맞춰 앱이 계산했습니다.',{max:270}),tap('fixed','#mvTog',`자동이체로 옮기고 있으면 ${qE('알림 끄기',eul)} 누릅니다`,'눌러 보세요.',{til:()=>!!S.mvOff}),look('fixed','#mvAuto .mvn','옮길 돈 알림이 꺼졌습니다',"다시 켜려면 <b>'알림 켜기'</b>를 누르면 됩니다.")]},
  fxl:{f:[['고칠 줄','#fixList'],['금액 고치기|~3,000원 올림','#fsAmt'],['!저장','#fsForm [type=submit]'],FXL],fc:[0,1,2,3],
   h:'고정지출 목록',g:'fixed',n:'고정지출 고치기',s:'금액이나 날짜가 바뀌었을 때',i:'pen',
-  d:`<p>넣어 둔 고정지출을 날짜 순서로 보여 드립니다. 줄을 누르면 고칠 수 있습니다.</p><ul><li><b>순서 바꾸기</b>: 같은 날짜의 항목끼리는 길게 누른 뒤 위아래로 끌면 순서가 바뀝니다.</li><li><b>총 금액</b>: 목록의 고정지출을 모두 더한 돈입니다. 나간 돈과 나갈 돈을 더한 값과 같고, 내 계좌로 옮기는 돈은 뺍니다.</li><li><b>파란 줄</b>: 아직 나가지 않은 돈입니다.</li><li><b>초록 글씨</b>: 내 계좌로 옮기는 돈이라 쓴 돈으로 세지 않습니다.</li><li><b>결제 방법 밑의 작은 글씨</b>: 그 돈이 나가는 계좌입니다. 쓰는 돈은 '돈이 빠져나가는 계좌', 옮기는 돈은 '보내는 계좌'이고, 보내는 계좌를 고르지 않았으면 급여 계좌입니다.</li><li>고친 금액은 이번 달부터 바뀌고, 지난 달은 그대로입니다.</li></ul>`,y:['fxo'],
+  d:`<p>넣어 둔 고정지출을 날짜 순서로 보여 드립니다. 줄을 누르면 고칠 수 있습니다.</p><ul><li><b>순서 바꾸기</b>: 같은 날짜의 항목끼리는 길게 누른 뒤 위아래로 끌면 순서가 바뀝니다.</li><li><b>총 금액</b>: 목록의 고정지출을 모두 더한 돈입니다. 나간 돈과 나갈 돈을 더한 값과 같고, 내 계좌로 옮기는 돈은 뺍니다.</li><li><b>파란 줄</b>: 아직 나가지 않은 돈입니다.</li><li><b>초록 글씨</b>: 내 계좌로 옮기는 돈이라 쓴 돈으로 세지 않습니다.</li><li><b>결제 방법 밑의 작은 글씨</b>: 그 돈이 나가는 계좌입니다. 쓰는 돈은 '돈이 빠져나가는 계좌', 옮기는 돈은 '보내는 계좌'이고, 보내는 계좌를 고르지 않았으면 급여 계좌입니다.</li><li>고친 금액은 이번 달부터 바뀌고, 지난 달은 그대로입니다. 한 달만 다르면 줄을 누른 뒤 '이 달 금액만 고치기'를 누르세요. 고친 달에는 금액 밑에 '이 달만'이라고 나옵니다.</li></ul>`,y:['mo','fxo'],
   t:()=>{const x=fixed().find(x=>!x.w&&!isTr(x))||S.fixed[0],q=`#fixList [data-fe="${CSS.escape(x.id)}"]`;return[tap('fixed',q,'고칠 줄을 눌러 보세요','파란 줄은 아직 나가지 않은 돈입니다.',{el2:()=>qa(q,-1),al:q,til:()=>!$('fxSheet').hidden}),look(undefined,()=>$('fsAmt').closest('.unit'),'금액을 새로 적으면 됩니다','지금은 제가 적어 보겠습니다. 이름, 날짜, 계좌도 여기서 고칩니다.',{pre:()=>typeIn('fsAmt',String(x.a+3000))}),
    tap(undefined,'#fsForm [type=submit]',"<b>'저장'</b>을 눌러 보세요",'이번 달부터 바뀌고, 지난 달은 그대로입니다.',{til:()=>$('fxSheet').hidden}),look('fixed',q,'목록의 금액이 바뀌었습니다','쓸 돈도 저절로 다시 계산합니다. 같은 날짜 항목은 길게 누른 뒤 끌면 순서를 바꿀 수 있습니다.',{el2:()=>qa(q,-1)})]}},
+ mo:{f:[['고칠 줄','#fixList'],['이 달 금액만 고치기','#fsMo'],['고칠 달','#popB .csc'],['금액|~확정된 금액','#moV'],['!○월 금액만 저장','#moGo'],FXL],fc:[0,1,2,3,4,5],
+  h:'이 달 금액만 고치기',g:'fixed',n:'이 달 금액만 고치기',s:'달마다 금액이 다를 때',i:'pen',m:()=>S.fixed.some(x=>!x.w&&!isTr(x)&&occS(x)),
+  d:`<p>고정지출 한 달 치의 금액만 고치는 창입니다. 달러로 결제되는 구독료나 전기요금처럼 달마다 금액이 다를 때 씁니다.</p><ul><li>고른 달만 바뀌고, 다른 달은 평소 금액 그대로입니다.</li><li><b>달이 바뀐 뒤에도</b> 지난 달 금액을 고칠 수 있습니다. 12월 28일에 결제한 금액이 1월에 확정되면 12월 28일을 골라 고치시면 됩니다.</li><li>지출 합계와 계좌 잔액이 함께 바뀌고, 신용카드로 내는 항목이면 카드값도 함께 바뀝니다. 명세서 금액을 넣어 두셨으면 그 카드값은 그대로입니다.</li><li>카드값 창에서도 고정지출 항목 밑의 '이 달 금액만 고치기'를 누르시면 됩니다.</li><li>매일이나 매주 나가는 돈에는 이 버튼이 없습니다.</li></ul>`,
+  t:()=>{const x=fixed().find(x=>!x.w&&!isTr(x)&&occS(x))||S.fixed.find(x=>!x.w),q=`#fixList [data-fe="${CSS.escape(x.id)}"]`;return[tap('fixed',q,'금액이 달라진 항목을 눌러 보세요','고정지출을 고치는 창이 열립니다.',{el2:()=>qa(q,-1),al:q,til:()=>!$('fxSheet').hidden}),
+   tap(undefined,'#fsMo',"<b>'이 달 금액만 고치기'</b>를 눌러 보세요",'위의 금액 칸을 고치면 다음 달에도 이어지고, 이 버튼은 한 달만 고칩니다.',{til:()=>!!$('moV')}),look(undefined,'#popB .csc','어느 달을 고칠지 고릅니다','오늘과 가장 가까운 달이 골라져 있습니다. 지난 달도 고를 수 있습니다.'),
+   look(undefined,()=>$('moV').closest('div'),'확정된 금액을 적습니다','지금은 제가 적어 보겠습니다.',{pre:()=>typeIn('moV',String(x.a+1200))}),tap(undefined,'#moGo','맨 아래 버튼을 눌러 보세요','고른 달의 금액만 바뀝니다.',{til:()=>$('pop').hidden}),
+   look('fixed',()=>qs(q)||$('fixList'),'그달 금액만 바뀌었습니다',"고친 달에는 금액 밑에 <b>'이 달만'</b>이 나오고, 다음 달에는 평소 금액으로 돌아옵니다.",{el2:()=>qa(q,-1)})]}},
  fxo:{f:[['날짜가 같은 두 줄','#fixList'],['길게 누른 뒤 끌기|위아래로','#fixList'],['다른 날짜 사이로는 못 옮김','#fixList']],fc:[0,1,2],
   h:'고정지출 순서',g:'fixed',n:'고정지출 순서 바꾸기',s:'같은 날짜끼리 길게 눌러 끌기',i:'list',m:()=>!!fxTw().length,
   d:`<p>고정지출 목록에서 같은 날짜의 항목끼리 순서를 바꿉니다.</p><ul><li>줄을 길게 누른 뒤 위아래로 끌면 됩니다. 짧게 누르면 고치는 창이 열립니다.</li><li>다른 날짜 사이로는 옮길 수 없습니다. 날짜를 바꾸시려면 줄을 눌러 고쳐 주세요.</li></ul>`,
@@ -4824,7 +4867,7 @@ Object.assign(HX,{
    return[two('날짜가 같은 두 항목입니다','줄을 <b>길게 누른 뒤</b> 위아래로 끌면 순서가 바뀝니다. 제가 바꿔 보겠습니다.'),
     two('위아래가 바뀌었습니다','다가오는 지출과 초기설정 탭의 목록도 같은 순서로 나옵니다.',{pre(){const[a,b]=I().map(i=>S.fixed.findIndex(x=>x.id===i));if(a>=0&&b>=0){[S.fixed[a],S.fixed[b]]=[S.fixed[b],S.fixed[a]];persist();renderAll()}}}),
     look('fixed','#fixList','다른 날짜 사이로는 옮길 수 없습니다','목록은 늘 날짜 순서입니다. 날짜를 바꾸시려면 그 줄을 짧게 눌러 고치면 됩니다.',{max:240})]}},
- fxe:{h:'고정지출 고치기',w:'fxl',d:`<p>이 항목의 이름, 날짜, 금액, 계좌를 고치는 창입니다. 고친 뒤 맨 아래 '저장'을 누릅니다.</p><ul><li>이번 달부터 바뀌고, 지난 달은 그대로입니다. 매일이나 매주 나가는 돈은 오늘부터 바뀝니다.</li><li>더 나가지 않는 돈이면 '이 항목 삭제'를 두 번 누릅니다.</li></ul>`},
+ fxe:{h:'고정지출 고치기',w:'fxl',d:`<p>이 항목의 이름, 날짜, 금액, 계좌를 고치는 창입니다. 고친 뒤 맨 아래 '저장'을 누릅니다.</p><ul><li>이번 달부터 바뀌고, 지난 달은 그대로입니다. 매일이나 매주 나가는 돈은 오늘부터 바뀝니다.</li><li>한 달만 금액이 다르면 금액 칸 밑의 '이 달 금액만 고치기'를 누르세요. 지난 달 금액도 고칠 수 있습니다.</li><li>더 나가지 않는 돈이면 '이 항목 삭제'를 두 번 누릅니다.</li></ul>`,y:['mo']},
  fxa:{f:[FXH,FXN('정수기'),FXD('~20일'),FXA('~3만 원'),['?계좌, 결제 방법, 지출 유형|나중에 골라도 됨','#fxEnv+.chips,#fxPay+.chips,#fxType+.chips'],FXG,FXL],fc:[[1,3],5,6],
   h:'고정지출 추가',g:'fixed',n:'매달 나가는 돈 넣기',s:'이름, 날짜, 금액만 적기',i:'plus',m:1,
   d:`<p>정해진 날 나가는 돈을 새로 넣는 곳입니다. '고정지출 추가할 때' 버튼을 누르면 적는 칸이 펼쳐집니다.</p><ul><li>이름, 날짜, 금액만 적으면 됩니다. 나머지는 나중에 골라도 됩니다.</li><li>한 번 넣으면 매달 저절로 쓸 돈에서 먼저 빠집니다.</li><li>신용카드값(이용대금)은 넣지 마세요. 쓴 날에 이미 센 돈이라 두 번 빠집니다.</li></ul>`,
@@ -4878,9 +4921,9 @@ Object.assign(HX,{
   t:()=>[tap('fixed','#crGo',"<b>'신용카드 결제일 정하기'</b>를 눌러 보세요",'카드마다 한 번만 정하면 됩니다.',{til:()=>!$('pop').hidden}),look(undefined,'#popB .csf','결제일과 이용 기간을 고릅니다','지금은 제가 골라 보겠습니다. 이용 기간은 명세서나 카드 앱에 나옵니다.',{pre(){const e=$('csD');e.value='1';e.dispatchEvent(new Event('change',{bubbles:true}))}}),
    tap(undefined,'#csGo',"<b>'저장'</b>을 눌러 보세요",'언제든 다시 고칠 수 있습니다.',{til:()=>$('pop').hidden}),look('fixed','#crBox .card','빠질 날과 카드값이 나옵니다','쓴 날에 이미 지출로 셌으니 카드값은 또 적지 않습니다.')]},
  crs:{h:'신용카드 결제일',w:'cr',d:`<p>카드마다 결제일과 이용 기간을 정하는 창입니다.</p><ul><li><b>결제일</b>: 카드값이 계좌에서 빠지는 날입니다.</li><li><b>이용 기간</b>: 그 카드값에 들어가는 기간입니다. 카드마다 다르니 명세서나 카드 앱에서 확인해 주세요.</li><li><b>빠지는 계좌</b>: 카드값이 빠지는 계좌입니다.</li><li>장부처럼 갚는 날이 그때그때 다른 외상이면 결제일에서 <b>'일정하지 않음 (장부·외상)'</b>을 고르세요. 갚으신 날 '갚았음'을 누를 때 계좌 잔액이 줄어듭니다.</li></ul>`},
- cbs:{f:[['카드값 누르기','#crBox .cbr'],['이날 빠질 카드값','#popB .cba'],['?명세서 금액|다를 때만 넣음','#popB .cbv'],['더한 지출 목록','#popB .cbl']],fc:[0,1,2,3],
+ cbs:{f:[['카드값 누르기','#crBox .cbr'],['이날 빠질 카드값','#popB .cba'],['?명세서 금액|다를 때만 넣음','#popB .cbv'],['더한 지출 목록','#popB .cbl'],['?이 달 금액만 고치기|금액이 다른 고정지출','#popB .moB','#crBox .cbr','이 카드로 내는 고정지출이 있을 때만 나오는 버튼입니다']],fc:[0,1,2,3],y:['mo'],
   h:'카드값 보기',g:'fixed',n:'카드값과 명세서 맞추기',s:'명세서 금액이 다를 때',i:'bill',
-  d:`<p>이 카드로 쓴 돈을 이용 기간대로 더해, 언제 얼마가 빠지는지 보여 드립니다.</p><ul><li>양옆의 ‹ ›로 앞뒤 카드값을 봅니다.</li><li>카드 앱에서 미리 갚은(선결제) 항목은 '선결제한 항목 빼기'로 뺍니다.</li><li>할부, 할인, 연회비 때문에 명세서와 다르면 이용 기간이 끝난 뒤 명세서 금액을 넣어 주세요. 계좌 잔액에서 그 금액이 빠집니다.</li></ul>`,
+  d:`<p>이 카드로 쓴 돈을 이용 기간대로 더해, 언제 얼마가 빠지는지 보여 드립니다.</p><ul><li>양옆의 ‹ ›로 앞뒤 카드값을 봅니다.</li><li>카드 앱에서 미리 갚은(선결제) 항목은 '선결제한 항목 빼기'로 뺍니다.</li><li>할부, 할인, 연회비 때문에 명세서와 다르면 이용 기간이 끝난 뒤 명세서 금액을 넣어 주세요. 계좌 잔액에서 그 금액이 빠집니다.</li><li>고정지출 한 항목의 금액만 다르면 그 항목 밑의 '이 달 금액만 고치기'를 누르세요. 이용 기간이 끝나기 전에도 고칠 수 있습니다.</li></ul>`,
   x:(s,sp)=>{const T=NOW(),p=s.pays[1],q=ymd(addD(T,6)),c=ymd(addD(T,-3));s.payCr={[p]:{id:nid('c'),d:Math.min(28,q.d),c:c.d}};[[-4,'식비',48000,'장보기'],[-9,'교통',32000,''],[-14,'생활용품',27000,'']].forEach(([n,k,a,t],i)=>sp.push({id:nid('u'),...ymd(addD(T,n)),c:k,a,t,pm:p,o:i-9}))},
   t:()=>[tap('fixed','#crBox .cbr','카드값을 눌러 보세요','언제 얼마가 빠질지 미리 나옵니다.',{til:()=>!$('pop').hidden}),look(undefined,'#popB .cba','이날 빠질 카드값입니다','이용 기간에 적은 카드 지출을 더한 금액입니다.',{el2:()=>qs('#popB .cbs')}),look(undefined,'#popB .cbv','명세서 금액이 다르면 여기에 넣습니다','할부나 할인 때문에 다를 수 있습니다. 같으면 그대로 두시면 됩니다.'),look(undefined,'#popB .cbl','무엇을 더했는지 보입니다','빠진 지출이 있으면 쓴 날짜로 적어 주세요.',{max:200})]},
  cbp:{f:[['카드값 누르기','#crBox .cbr'],['선결제한 항목 빼기','#cpOn'],['갚은 날과 계좌','#popB .cpf'],['미리 갚은 항목 고르기','#popB .cpr'],['!○건 ○원 빼기|맨 아래 버튼','#cpGo'],['줄어든 카드값 확인','#popB .cba']],fc:[0,1,2,3,4,5],
