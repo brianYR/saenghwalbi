@@ -535,6 +535,7 @@ p.fwn,.hp p.fwn{margin:12px 0 7px;font-size:12.5px;line-height:1.35;font-weight:
 .essb.y,#annNeed .essb,.mvr .essb,.essb:not(.anr,.hb)[aria-pressed=true]{border-color:var(--rose);background:var(--rsf);color:var(--rose)}
 .essb.aki,.essb.anr[aria-pressed=true],.mvr .essb[aria-pressed=true]{border-color:var(--teal);background:var(--tlf);color:var(--teal)}
 .seg{gap:4px}.sw2:not(.hvs){gap:2px}.seg button,.sw2:not(.hvs) button{background:var(--alt);color:var(--ink)}.sw2:not(.hvs) button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.sw2:not(.hvs) [data-sm=fill][aria-pressed=true]{background:var(--flk);color:var(--bg)}
+.kpk .sw2{display:grid!important;flex:0 1 212px;margin-left:auto;padding:2px!important;border:0!important}.kpk .sw2 button{padding:0 6px;white-space:nowrap}.sw2:not(.hvs) :is([data-nk],[data-xk])[data-v="1"][aria-pressed=true]{background:var(--teal);color:var(--bg)}
 #updBtn{border-color:var(--teal);background:var(--tlf);color:var(--teal)}
 .seg :is(.cdt,.cty)[aria-pressed=false]{color:var(--ink)}.seg button[aria-pressed=true]{background:var(--rose);color:var(--onrose)}.seg .cdt[aria-pressed=true]{background:var(--cdt);color:var(--bg)}.seg .cty[aria-pressed=true]{background:var(--cty);color:var(--bg)}
 .mpk button,.tlt button,.chips:is(.sc,.csc) button,.clq,.tug button:not(.on){border-color:var(--altl);background:var(--alt);color:var(--ink)}.chips.split .cgx button{border-top-color:var(--altl);background:var(--alt);color:var(--ink)}:is(.chips.pgrid,.chips.split.ct .cgb){border-color:var(--altl)}.pgrid .pcol button+button{box-shadow:inset 0 1px var(--altl)}.chips.pgrid.pmv button+button{border-left-color:var(--altl)}
@@ -1087,6 +1088,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
       <h4>14. 연간 탭의 세 화면<small>연간 탭 맨 위의 이번 달 · 월별 · 그래프</small></h4>
       <div class="gf" role="group" aria-label="이번 달은 지금 잔액과 이번 달 연간 돈, 월별은 달마다 항목을 보고 고치는 곳, 그래프는 앞으로 12개월을 미리 보는 곳임을 나타낸 그림"><div class="g3v"><span class="gb" style="--c:var(--vw)">이번 달<small>지금 잔액과 나갈 돈</small></span><span class="gb" style="--c:var(--vc)">월별<small>달마다 보고 고치기</small></span><span class="gb" style="--c:var(--vk)">그래프<small>앞으로 12개월</small></span></div></div>
       <details class="gm"><summary>순서, 따라 하기, 자세한 설명</summary><div data-g="yr amo dn mon plan"></div><ul><li><b>이번 달</b>: 연간 탭을 열면 늘 이 화면입니다. 지금 연간목돈계좌에 있는 돈과, 이번 달에 나간 연간 지출과 나갈 연간 지출이 '연간 지출 소계'까지 나옵니다. 모자랄 달이 있으면 매달 얼마씩 더 모으면 되는지도 여기에 나옵니다.</li>
+      <li><b>새 항목 넣기</b>: '○월 항목 고치기·추가'에서 수입인지 지출인지 먼저 고르고 이름과 금액을 넣습니다. 고르지 않으면 추가되지 않습니다.</li>
       <li><b>다 냈음</b>: 계획보다 적게 냈거나, 낸 돈을 별도로 적어 두셨으면 그 항목 옆의 '다 냈음'을 누릅니다. 별도로 적은 돈이 있으면 그 항목으로 낸 돈을 고르는 창이 나옵니다. 남은 계획만 없어지고 내년 계획은 그대로입니다. 올해는 내지 않으면 그 창에서 '이번에는 안 냄'을 누릅니다.</li>
       <li><b>월별</b>: 다음 달부터 열두 달이 한 줄씩 나옵니다. 달을 누르면 항목이 펼쳐지고, 항목을 누르면 고칩니다.</li>
       <li><b>그래프</b>: 달마다 들어올 돈과 나갈 돈, 그달 말 잔액을 그림으로 봅니다. 달을 누르고 '○월 항목 보기'를 누르면 '월별'에서 그달이 펼쳐집니다.</li></ul></details>
@@ -2471,18 +2473,20 @@ function morphIn(a,b){const K=new Map(),key=n=>n.dataset&&n.dataset.r,same=(x,y)
   if(x.nodeName==='SELECT'){if(x.selectedIndex!==i)x.selectedIndex=i}else if(x.nodeName==='INPUT'&&x.value!==v)x.value=v});
  while(cur){const n=cur.nextSibling;cur.remove();cur=n}}
 const delB=(k,n)=>`<button type="button" class="del" data-rm="${k}" aria-label="${esc(n)} 삭제">×</button>`;
+/* 새 연간 항목은 수입인지 지출인지 먼저 고름(12.20-278, 사용자 결정). 처음에는 어느 쪽도 골라 두지 않음: 받은 돈이 지출로 적히는 일이 있었음 */
+const kindPk=(k,m,t,a,b)=>`<div class="er anew kpk"><span class="el">${t}</span><div class="sw2" role="group" aria-label="${m}월 ${t}, 수입인지 지출인지"><button type="button" data-${k}="${m}" data-v="1" aria-pressed="false">${a}</button><button type="button" data-${k}="${m}" data-v="0" aria-pressed="false">${b}</button></div></div>`;
 /* 한 달(m)의 연간 항목을 고치는 칸: 초기설정의 '연간 항목'과 연간 탭에서 여는 창(annPop)이 함께 씀. hi = 색으로 밝힐 항목 */
 function annEd(m,hi){const lim=ymI(Y,M)-11,ay=axY(m),yt=x=>x.y===ay?'':x.y+'년 ',cl=x=>x.id===hi?' hi':'',
   /* 별도: 직접 넣은 것과 지출 탭에서 넘어온 기록(최근 12개월과 앞으로) */
   X=S.annX.filter(x=>x.m===m&&ymI(x.y,x.m)>=lim).sort((p,q)=>p.y-q.y||axDay(p)-axDay(q)),XS=spends.filter(x=>x.m===m&&!x.p&&ymI(x.y,x.m)>=lim&&isAnn(x)&&!annPlanOf(x)).sort((p,q)=>p.y-q.y||p.d-q.d),dup=x=>!x.in&&x.a&&!axPlanOf(x)&&XS.some(q=>q.y===x.y&&q.a===x.a);
  return`<div class="axh mh">${m}월 <small>해마다 되풀이</small></div><div class="esort" data-am="${m}">`+
   A().filter(x=>x.m===m).map(x=>`<div class="epair${cl(x)}" data-r="${x.id}"><div class="er"><input class="memo cin" data-an="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="연간 항목 이름" style="margin:0;flex:1"><button type="button" class="essb ${x.in?'aki':''}" data-ak="${x.id}" aria-label="${esc(x.n)} 수입·지출 바꾸기">${x.in?'수입':'지출'}</button><span class="hdl" aria-hidden="true">≡</span></div>
-   <div class="er esub">${pkH(`data-amo="${x.id}"`,x.n+' 월',Array.from({length:12},(_,i)=>[i+1,i+1+'월']),x.m,'sm am')}${inp('annual.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annual.'+x.id,x.n)}</div></div>`).join('')+`</div><div class="er anew"><input class="memo" data-nn="${m}" placeholder="${m}월에 추가할 항목 이름" maxlength="20" autocomplete="off" style="margin:0;flex:1" aria-label="${m}월 새 항목 이름"><button type="button" class="essb" data-nk="${m}" data-v="0" aria-label="새 항목 수입·지출 바꾸기">지출</button></div>
+   <div class="er esub">${pkH(`data-amo="${x.id}"`,x.n+' 월',Array.from({length:12},(_,i)=>[i+1,i+1+'월']),x.m,'sm am')}${inp('annual.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annual.'+x.id,x.n)}</div></div>`).join('')+`</div>`+kindPk('nk',m,'새 항목','수입','지출')+`<div class="er esub"><input class="memo" data-nn="${m}" placeholder="${m}월에 추가할 항목 이름" maxlength="20" autocomplete="off" style="margin:0;flex:1" aria-label="${m}월 새 항목 이름"></div>
    <div class="er esub"><input class="ein num money" data-na="${m}" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="${m}월 새 항목 금액"><span class="won">원</span><button type="button" class="addc" data-nadd="${m}">추가</button></div>`+`<div class="axh">별도 <small>${ay}년 ${m}월에만</small></div>`+
    XS.map(x=>`<button type="button" class="ai" data-asp="${esc(x.id)}" style="font-size:14px"><span>${yt(x)}${x.d}일 ${esc(x.t||x.c)} <span class="pill xt">지출 탭 기록</span></span><span class="num minus">−${won(x.a)}</span></button>`).join('')+
    X.map(x=>`<div class="epair${cl(x)}" data-r="${x.id}"><div class="er"><input class="memo cin" data-axn="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="별도 항목 이름" style="margin:0;flex:1">${yt(x)?`<small class="sub">${x.y}년</small>`:''}<button type="button" class="essb ${x.in?'aki':''}" data-axk="${x.id}" aria-label="${esc(x.n)} 별도수입·별도지출 바꾸기">${x.in?'별도수입':'별도지출'}</button></div>
    <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-k="axd.${x.id}" value="${x.d||''}" placeholder="일" aria-label="${esc(x.n)} 날짜"><span class="won">일</span>${inp('annX.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annX.'+x.id,x.n)}</div>${dup(x)?`<p class="note" style="margin:0 0 6px;color:var(--gold)">지출 탭에도 같은 금액의 별도지출이 있습니다. 같은 돈이면 두 번 빠지므로 여기서 지워 주세요.</p>`:''}${(q=>q?`<p class="note axu"><span>'${esc(q.n)}' 계획으로 낸 돈입니다.</span><button type="button" class="link" data-axu="${x.id}">별도로 되돌리기</button></p>`:'')(axPlanOf(x))}</div>`).join('')+
-   `<div class="er anew"><input class="memo" data-xn="${m}" placeholder="${m}월에 추가할 별도 항목 이름" maxlength="20" autocomplete="off" style="margin:0;flex:1" aria-label="${m}월 새 별도 항목 이름"><button type="button" class="essb" data-xk="${m}" data-v="0" aria-label="새 별도 항목 별도수입·별도지출 바꾸기">별도지출</button></div>
+   kindPk('xk',m,'새 별도 항목','별도수입','별도지출')+`<div class="er esub"><input class="memo" data-xn="${m}" placeholder="${m}월에 추가할 별도 항목 이름" maxlength="20" autocomplete="off" style="margin:0;flex:1" aria-label="${m}월 새 별도 항목 이름"></div>
    <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-xd="${m}" placeholder="일" aria-label="${m}월 새 별도 항목 날짜"><span class="won">일</span><input class="ein num money" data-xa="${m}" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="${m}월 새 별도 항목 금액"><span class="won">원</span><button type="button" class="addc" data-xadd="${m}">추가</button></div>
    <p class="note" style="margin:6px 0 4px">이름과 금액을 눌러 고치고, 월 칸에서 다른 월로 옮깁니다. ≡ 를 끌어 순서를 바꿉니다. ${m===M?'별도의 날짜를 비우면 오늘로 적습니다.':'별도의 날짜를 비우면 말일로 봅니다.'}</p>`}
 function editView(){
@@ -2537,7 +2541,7 @@ function editView(){
  /* 연간 항목: 월을 고르면(am) 그 월의 항목만 보임. 단추의 작은 숫자는 그 월 항목 수 */
  {const m=am,lim=ymI(Y,M)-11,cnt=k=>[A().filter(x=>x.m===k).length,S.annX.filter(x=>x.m===k&&ymI(x.y,x.m)>=lim).length+spends.filter(x=>x.m===k&&!x.p&&ymI(x.y,x.m)>=lim&&isAnn(x)&&!annPlanOf(x)).length];
   h+=`<details class="eg annd"><summary><span class="m" style="width:auto">연간 항목<br><small>명절 · 세금 · 보너스</small></span>${HB('ann2')}<span class="io"></span><span class="num sub">${A().length}개</span></summary><div class="items">`+
-   HP('ann2',`<p>1년에 한두 번 들어오거나 나가는 돈을 그 월에 적어 둡니다. 해마다 같은 월에 되풀이됩니다.</p><ul><li><b>별도</b>는 그해 그 월에만 들어갑니다.</li><li>지출 탭에서 ${esc(ro(AN()))} 결제한 기록은 자동으로 별도지출이 되므로 여기에 다시 적지 않으셔도 됩니다.</li></ul>`)+
+   HP('ann2',`<p>1년에 한두 번 들어오거나 나가는 돈을 그 월에 적어 둡니다. 해마다 같은 월에 되풀이됩니다.</p><ul><li>새로 넣을 때는 <b>수입인지 지출인지</b> 먼저 고릅니다. 잘못 골랐으면 이름 옆의 버튼을 눌러 바꿉니다.</li><li><b>별도</b>는 그해 그 월에만 들어갑니다.</li><li>지출 탭에서 ${esc(ro(AN()))} 결제한 기록은 자동으로 별도지출이 되므로 여기에 다시 적지 않으셔도 됩니다.</li></ul>`)+
    `<div class="mpk" role="group" aria-label="월 고르기">${Array.from({length:12},(_,i)=>{const[a,x]=cnt(i+1);return`<button type="button" data-mp="${i+1}" aria-pressed="${i+1===m}" aria-label="${i+1}월, ${a+x?a+x+'개':'없음'}">${i+1}월<small>${a+x||'·'}</small></button>`}).join('')}</div>`+annEd(m)+'</div></details></div>'}
  morph($('edit'),h);fitFxe();
 }
@@ -2653,21 +2657,22 @@ $('edit').addEventListener('change',e=>{const id=e.target.dataset.in||e.target.d
  if(!nw||nw===x.n){e.target.value=x.n;return}if(mo&&incAll(ey,em).some(o=>o!==x&&o.n===nw)){e.target.value=x.n;toast('이미 있는 항목입니다');return}
  x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
 /* 연간 항목 편집: 이름·수입/지출·달, 달마다 바로 추가 */
-onE('click',e=>{const b=e.target.closest('[data-nk]');if(!b)return;const v=b.dataset.v==='1'?'0':'1';b.dataset.v=v;b.textContent=v==='1'?'수입':'지출';b.classList.toggle('aki',v==='1')});
-onE('click',e=>{const m=e.target.dataset.nadd;if(!m)return;const q=k=>e.currentTarget.querySelector(`[data-${k}="${m}"]`),ni=q('nn'),n=ni.value.trim(),a=digits(q('na').value),k=q('nk').dataset.v==='1'?1:0;
+onE('click',e=>{const b=e.target.closest('.kpk button');if(b)[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+/* 고른 쪽: 1 수입, 0 지출, 아직이면 알리고 null */
+const kindOf=(root,k,m,msg)=>{const q=s=>root.querySelector(`[data-${k}="${m}"]${s}`),b=q('[aria-pressed=true]');if(b)return+b.dataset.v;toast(msg);q('').focus();return null};
+onE('click',e=>{const m=e.target.dataset.nadd;if(!m)return;const q=k=>e.currentTarget.querySelector(`[data-${k}="${m}"]`),ni=q('nn'),n=ni.value.trim(),a=digits(q('na').value),k=kindOf(e.currentTarget,'nk',m,'수입인지 지출인지 먼저 골라 주세요');if(k===null)return;
  if(!n){toast('항목 이름을 넣어 주세요');ni.focus();return}
- S.annual.push({id:nid('a'),m:+m,n,a,in:k});S.annual.sort((x,y)=>x.m-y.m);persist();renderAll();toast(m+'월에 '+n+' 항목을 추가했습니다')});
+ S.annual.push({id:nid('a'),m:+m,n,a,in:k});S.annual.sort((x,y)=>x.m-y.m);persist();renderAll();toast(`${m}월 ${k?'수입':'지출'}에 ${n} 항목을 추가했습니다`)});
 /* 연간 별도: 추가, 이름, 종류. 지출 탭에서 넘어온 기록은 누르면 기록 수정 창 */
-onE('click',e=>{const b=e.target.closest('[data-xk],[data-axu],[data-axk],[data-xadd],[data-asp],[data-ei]');if(!b)return;
+onE('click',e=>{const b=e.target.closest('[data-axu],[data-axk],[data-xadd],[data-asp],[data-ei]');if(!b)return;
  if(b.dataset.ei){const[k,id]=[b.dataset.ei[0],b.dataset.ei.slice(2)],x=(k==='x'?S.annX:S.annual).find(x=>x.id===id);if(x)openAnn(x.m,id);return}
  if(b.dataset.asp){closePop();openEd(b.dataset.asp);return}
- if(b.dataset.xk){const v=b.dataset.v==='1'?'0':'1';b.dataset.v=v;b.textContent=v==='1'?'별도수입':'별도지출';b.classList.toggle('aki',v==='1');return}
  if(b.dataset.axu){const x=S.annX.find(x=>x.id===b.dataset.axu);if(!x)return;const u=snap();annKeep(x.y,x.m,()=>delete x.ap);persist();renderAll();toast(x.n+' → 별도지출',undoTo(u));return}
  if(b.dataset.axk){const x=S.annX.find(x=>x.id===b.dataset.axk);if(!x)return;x.in=x.in?0:1;persist();renderAll();toast(x.n+' → '+(x.in?'별도수입':'별도지출'));return}
- const m=+b.dataset.xadd,q=k=>e.currentTarget.querySelector(`[data-${k}="${m}"]`),n=q('xn').value.trim(),a=digits(q('xa').value),i=q('xk').dataset.v==='1'?1:0,y=axY(m),dv=digits(q('xd').value);
+ const m=+b.dataset.xadd,q=k=>e.currentTarget.querySelector(`[data-${k}="${m}"]`),n=q('xn').value.trim(),a=digits(q('xa').value),y=axY(m),dv=digits(q('xd').value),i=kindOf(e.currentTarget,'xk',m,'별도수입인지 별도지출인지 먼저 골라 주세요');if(i===null)return;
  if(!n){toast('항목 이름을 넣어 주세요');q('xn').focus();return}if(!a){toast('금액을 넣어 주세요');q('xa').focus();return}
  const x={id:nid('x'),y,m,d:dv?Math.min(31,dv):m===M&&y===Y?D:0,n,a,in:i};S.annX.push(x);persist();renderAll();
- toast(S.bal&&mkd(y,m,axDay(x))<=S.bal.d&&balHas(anId())&&!balAft(mkd(y,m,axDay(x)),'ax:'+x.id)?'추가했습니다. 기준일까지의 돈이라 그날 통장에 있던 돈에 든 것으로 봅니다':`${y}년 ${m}월 ${i?'별도수입':'별도지출'}에 추가했습니다`)});
+ toast(S.bal&&mkd(y,m,axDay(x))<=S.bal.d&&balHas(anId())&&!balAft(mkd(y,m,axDay(x)),'ax:'+x.id)?`${i?'별도수입':'별도지출'}에 추가했습니다. 기준일까지의 돈이라 그날 통장에 있던 돈에 든 것으로 봅니다`:`${y}년 ${m}월 ${i?'별도수입':'별도지출'}에 추가했습니다`)});
 onE('change',e=>{const id=e.target.dataset.axn;if(!id)return;const x=S.annX.find(x=>x.id===id),nw=e.target.value.trim();if(!x)return;if(!nw||nw===x.n){e.target.value=x.n;return}x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
 onE('change',e=>{const id=e.target.dataset.an;if(!id)return;const x=S.annual.find(x=>x.id===id),nw=e.target.value.trim();if(!x)return;if(!nw){e.target.value=x.n;return}x.n=nw;persist();renderAll();toast('이름을 바꿨습니다')});
 onE('change',e=>{const id=e.target.dataset.amo;if(!id)return;const i=S.annual.findIndex(x=>x.id===id);if(i<0)return;const[x]=S.annual.splice(i,1);x.m=+e.target.value;S.annual.push(x);S.annual.sort((a,b)=>a.m-b.m);persist();renderAll();toast(x.n+' → '+x.m+'월로 옮겼습니다')});
@@ -4544,7 +4549,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-277';
+const VER='12.20-278';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -5249,7 +5254,7 @@ Object.assign(HX,{
   d:()=>`<p>달을 누르면 항목이 나오고, 항목을 누르면 고칠 수 있습니다. 오른쪽 숫자는 그달 말 잔액입니다.</p><ul><li>${M}월에 드나드는 돈은 '이번 달'의 '${M}월 연간 수입·지출'에 있습니다.</li><li>연간 항목은 해마다 같은 달에 되풀이되고, '별도'는 그해 그달에만 들어갑니다.</li><li>설·추석처럼 해마다 달이 바뀌는 항목은 눌러서 그해에 맞는 달로 옮겨 주세요.</li></ul>`,
   t:()=>{const k=((qs('#months details[data-m] [data-ago]')||{closest:()=>null}).closest('details')||{dataset:{}}).dataset.m,q=`#months details[data-m="${k}"]`;return[tap('annual',q+' summary','달을 하나 눌러 보세요','그달에 들어오고 나갈 돈이 나옵니다.',{til:()=>qs(q).open}),tap('annual',q+' [data-ago]','항목을 누르면 고칠 수 있습니다','눌러 보세요.',{til:()=>!$('pop').hidden}),
    look(undefined,'#popB .epair.hi','이름과 금액을 눌러 바로 고칩니다','달을 바꾸면 그 달로 옮겨집니다. 고치면 바로 저장됩니다.')]}},
- an:{h:'연간 항목 고치기',w:'mon',d:`<p>그달에 해마다 들어오거나 나가는 돈을 고치는 창입니다. 고치면 바로 저장됩니다.</p><ul><li><b>해마다 되풀이</b>에 넣으면 해마다 같은 달에, <b>별도</b>에 넣으면 그해 그달에만 들어갑니다.</li><li>설·추석처럼 달이 바뀌는 항목은 월 칸에서 다른 달로 옮깁니다.</li><li>지울 때는 ×를 두 번 누릅니다.</li></ul>`},
+ an:{h:'연간 항목 고치기',w:'mon',d:`<p>그달에 해마다 들어오거나 나가는 돈을 고치는 창입니다. 고치면 바로 저장됩니다.</p><ul><li><b>해마다 되풀이</b>에 넣으면 해마다 같은 달에, <b>별도</b>에 넣으면 그해 그달에만 들어갑니다.</li><li>새로 넣을 때는 <b>수입인지 지출인지</b> 먼저 고릅니다. 잘못 골랐으면 이름 옆의 버튼을 눌러 바꿉니다.</li><li>설·추석처럼 달이 바뀌는 항목은 월 칸에서 다른 달로 옮깁니다.</li><li>지울 때는 ×를 두 번 누릅니다.</li></ul>`},
  /* ── 초기설정 탭 ── */
  es:{f:[['월 수입','#ivI>.card'],'@a',['생활비·고정지출 기간','#ivA>details.perbox'],['계좌 목록','#ivA>details.eg:nth-of-type(2)'],['고정지출과 연간 항목','#ivA>details.eg:nth-of-type(3),#ivA>details.annd'],'@i'],fc:[0,1,2,3,4,5],
   h:'초기설정 탭의 두 화면',g:'edit',n:'초기설정 탭의 두 화면',s:'월 수입, 기본 설정',i:'pen',m:1,
@@ -5278,9 +5283,10 @@ Object.assign(HX,{
  fx:{f:[['고정지출','#ivA>details.eg:nth-of-type(3)>summary'],['날짜와 금액 고치기|바로 저장됨','#edit .fxe'],['오른쪽 합계 확인','#ivA>details.eg:nth-of-type(3)>summary']],fc:[0,1,2],
   h:'초기설정의 고정지출',g:'edit',v:'a',n:'고정지출 한 번에 고치기',s:'날짜와 금액만 빠르게',i:'pin',
   t:()=>[egO(2,'고정지출','고정지출 탭에 넣어 둔 항목이 모두 나옵니다.'),look('edit','#edit .fxe','날짜와 금액을 바로 고칩니다','지금은 제가 금액을 적어 보겠습니다. 적으면 바로 저장됩니다.',{pre(){const e=qs('#edit .fxe [data-k^="fixed."]');if(e)typeIn(e,digits(e.value)+1000)}}),look('edit',()=>qa('#ivA>details.eg',2).querySelector('summary'),'오른쪽 합계도 함께 바뀝니다','새로 넣을 때는 고정지출 탭에서 넣습니다.')]},
- ann2:{f:[['연간 항목','#ivA>details.annd>summary'],['월 고르기|~8월','#edit .annd [data-mp]'],['이름과 금액|~여름휴가, 50만 원','#edit .annd [data-nn],#edit .annd [data-na]'],['!추가','#edit .annd [data-nadd]'],['생긴 항목 확인','#ivA>details.annd']],fc:[0,1,[2,3],4],
+ ann2:{f:[['연간 항목','#ivA>details.annd>summary'],['월 고르기|~8월','#edit .annd [data-mp]'],['수입 또는 지출|~지출','#edit .annd [data-nk]'],['이름과 금액|~여름휴가, 50만 원','#edit .annd [data-nn],#edit .annd [data-na]'],['!추가','#edit .annd [data-nadd]'],['생긴 항목 확인','#ivA>details.annd']],fc:[0,1,2,[3,4],5],
   h:'연간 항목',g:'edit',v:'a',n:'가끔 나가는 큰돈 넣기',s:'명절, 세금, 생일',i:'gift',
   t:()=>[egO(3,'연간 항목','1년에 한두 번 들어오거나 나가는 돈을 넣는 곳입니다.'),tap('edit','#edit .annd [data-mp="8"]','돈이 나가는 월을 고릅니다',"<b>'8월'</b>을 눌러 보세요.",{til:()=>am===8}),
+   tap('edit','#edit .annd [data-nk="8"][data-v="0"]','수입인지 지출인지 먼저 고릅니다',"나가는 돈이니 <b>'지출'</b>을 눌러 보세요.",{til:()=>!!qs('#edit .annd [data-nk="8"][data-v="0"][aria-pressed=true]')}),
    tap('edit',()=>{const e=qs('#edit .annd [data-nadd]');return e&&e.closest('.er')},'이름과 금액을 적고 추가합니다',"제가 <b>'여름휴가'</b>를 적었습니다. <b>'추가'</b>를 눌러 보세요.",{ok:'[data-nadd]',el2:()=>qs('#edit .annd [data-nn]').closest('.er'),pre(){typeIn(qs('#edit .annd [data-nn]'),'여름휴가');setTimeout(()=>TUT&&typeIn(qs('#edit .annd [data-na]'),'500000'),450)},til:()=>A().some(x=>x.n==='여름휴가')}),
    look('edit',()=>{const x=A().find(x=>x.n==='여름휴가');return x&&qs(`#edit .annd .epair[data-r="${CSS.escape(x.id)}"]`)},'해마다 8월에 나가는 돈이 되었습니다','연간 탭의 12개월 계획에도 바로 들어갑니다.')]},
  /* ── 시스템 탭 ── */
