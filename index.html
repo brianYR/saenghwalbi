@@ -4739,7 +4739,7 @@ function gdBar(){const F=gdF(),G=$('gd'),A=document.querySelector('.app'),C=$('g
  const on=C.querySelector('.on');if(on&&(neu||mn)){const a=on.getBoundingClientRect(),c=C.getBoundingClientRect();if(mn)C.scrollLeft+=a.left-c.left-(c.width-a.width)/2;else if(a.top<c.top)C.scrollTop-=c.top-a.top;else if(a.bottom>c.bottom)C.scrollTop+=a.bottom-c.bottom}
  gdH();gdFix(M,y0)}
 /* o = 되살릴 때의 값(sb-view). 새로 띄울 때는 다음에 할 칸의 자리를 한 번 알려 줌. 화면이 낮은 휴대폰(높이 620 아래)에서는 처음부터 한 줄로 접어 둠('펴기'로 폄) */
-function gdPin(k,o){k=lsK(k);const F=fwOf(k);if(!F)return false;mkOff();gd.k=k;gd.cur=o?+o.c:-1;gd.seen=new Set(o?(o.s||[]).filter(i=>F[i]):[]);gd.min=o?o.m?1:0:innerHeight<620?1:0;gd.tx=o&&o.x?1:0;$('gdC').h_='';
+function gdPin(k,o){k=lsK(k);const F=fwOf(k);if(!F)return false;mkOff();/* 연습이 끝났다는 알림(버튼 '순서 보며 직접 하기')이 아직 떠 있으면 치움: 할 일이 없어졌고 적을 곳을 가림. 되돌리기 알림은 그대로 둠 */if(!o&&toast.b&&!undoOff)toastOff();gd.k=k;gd.cur=o?+o.c:-1;gd.seen=new Set(o?(o.s||[]).filter(i=>F[i]):[]);gd.min=o?o.m?1:0:innerHeight<620?1:0;gd.tx=o&&o.x?1:0;$('gdC').h_='';
  if(!o)gdHere(F);gdBar();if(!o){const i=gdNext(F);if(i>=0)setTimeout(()=>{if(gd.k===k)gdMark(i,1)},80);vwKeep()}return true}
 function gdOff(){gd.k='';mkOff();gdBar();vwKeep()}
 /* 그 칸이 가리키는 곳들을 보이게 해서 돌려줌. 다른 탭이나 지출 탭의 다른 화면, 접힌 칸 안이라 안 보이면 먼저 거기를 엶. 그래도 안 보이면(앞 칸을 해야 나오는 것) 빈 배열 */
