@@ -536,6 +536,8 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 /* 글자를 넣는 칸: 연한 바탕만. 넣는 동안에는 흰 바탕에 빨간 테두리 */
 .memo,.f input,.f select,.ein,.amon,.fnd,.psg,.tua input,.tunm{border-color:transparent}
 .memo,.f input,.f select,.fnd,.psg{border-radius:13px}
+/* 지출 탭의 찾기 칸은 검은 실선 테두리(사용자 지정, 12.20-264). 검은바탕에서는 흰색. 적는 동안은 예전처럼 빨강 */
+.fnd:not(:focus-within){border-color:var(--ink)}
 :is(.memo,.f input,.f select,.ein,.amon):focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 1px var(--rose);background-color:var(--s1)}
 .edhost :is(.memo,.ein),.cbv .ein{border-color:var(--line)}
 .amt{border-bottom-color:var(--line);font-weight:700}
@@ -4310,7 +4312,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-263';
+const VER='12.20-264';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
