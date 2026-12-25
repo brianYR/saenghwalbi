@@ -358,7 +358,10 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 /* 기록 찾기, 고른 지출 유형만 보는 중 안내, 달력 아래 합계 */
 .fnd{display:flex;align-items:center;gap:8px;height:42px;margin:0 0 12px;padding:0 3px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--s2)}.fnd:focus-within{border-color:var(--btn);box-shadow:0 0 0 1px var(--btn)}.fnd svg{flex:none;width:18px;height:18px;color:var(--mut)}.fnd input{flex:1;height:100%;padding:0;border:0;border-radius:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:15px}.fnd .del{flex:none;width:38px;height:38px}
 #fdBox h3{margin:4px 0 10px;color:var(--ink);overflow-wrap:anywhere}#fdN{margin:-4px 2px 10px;line-height:1.5}#fdN a{padding:0}.sln{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px;font-size:14px;line-height:1.4;font-weight:600}.sln[hidden]{display:none}.sln .link{flex:none;min-height:32px;padding:0}
-.dcf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin:10px 4px 0;font-size:13px;line-height:1.4;color:var(--mut)}.dcf b{margin-left:auto;color:var(--ink);white-space:nowrap}.ksum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;margin:2px 0}.ksum .big{font-size:32px}.ksum .link{flex:none;margin-left:auto}.ksum svg{width:11px;height:11px;margin-left:3px;vertical-align:-1px}
+/* 지출의 합계 칸(12.20-289, 사용자 지정): 초기설정의 '○월 수입 총합'처럼 이름과 금액을 색을 채운 칸 하나에 담음. 수입은 붉은색, 지출은 푸른색(--smb). 칸의 높이는 그 자리의 글자 크기에 맞춤(--sz 금액, --sp 위아래 여백). 적기의 맨 위 상자(.hsum), 달력(.dcf), 유형별(.ksum), 고정지출 목록(.fxs)과 그래프(.gsum) */
+:root{--smb:#7cc0ff;--smo:#04122b}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--smb:#1f5fe0;--smo:#fff}}:root[data-mode=light]{--smb:#1f5fe0;--smo:#fff}
+.sumb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;padding:var(--sp,5px) 14px;border-radius:12px;background:var(--smb);color:var(--smo);font-size:14px;font-weight:700;line-height:1.35}.sumb.sumb>*{margin:0;color:inherit;font-weight:700;word-break:keep-all}.sumb.sumb>:first-child{min-width:0;font-size:14px}.sumb.sumb>:last-child{flex:none;margin-left:auto;font-size:var(--sz,17px);line-height:1.3;white-space:nowrap}
+.dcf{margin:10px 0 0}.hsum{--sz:16px;--sp:3px;margin:6px 0 -4px}.note.dcfn{margin:6px 4px 0}.ksum{--sz:23px;--sp:4px}.kln{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin:4px 0 0}.kln .note{flex:1 1 12em;margin:0}.kln>span{display:flex;gap:14px;margin-left:auto}.kln .link{flex:none}.kln svg{width:11px;height:11px;margin-left:3px;vertical-align:-1px}
 /* 날짜별로 묶은 목록: 날 제목 줄에 요일과 그날 쓴 돈(달력과 같은 금액) */
 .dh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px -8px 0;padding:5px 8px;border-radius:9px;background:var(--s2);font-size:13px;line-height:1.4;font-weight:700}.dh small{margin-left:5px;font-size:12px;font-weight:500;color:var(--mut)}:is(#spList,#fdList) .li:has(+.dh){border-bottom:0}#spList .li{gap:12px}#popB .li{font-size:14px;padding:9px 0}#popB .li:last-child{border-bottom:0}#popB .li .t small{font-size:12px}#popB .pill{font-size:12px;padding:1px 7px}
 .duer{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line)}.duer:first-child,.nth+.duer,p+.duer{border-top:0}.duer>span{flex:1;font-size:14px;line-height:1.35;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duer>span b{display:block}.duer .essb{height:34px;font-size:13px;padding:0 10px}.duer .essb.y{border-color:var(--btn);color:var(--btt);font-weight:700}
@@ -381,7 +384,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 #edit .eg .fwb{width:58px;min-width:0;padding:0;font-size:13px;color:var(--ink);white-space:nowrap}#edit .eg .fxe.sm .fwb{width:48px}
 /* 통계 '수입이 간 곳', 고정지출 '나간 돈·나갈 돈' */
 .flw{display:flex;gap:2px;height:14px}.flw i{border-radius:3px;min-width:3px}.flg{display:grid;grid-template-columns:repeat(3,max-content);justify-content:space-between;gap:.25em .66em;margin-top:10px;font-size:15px}.flg span{font-size:.87em;line-height:1.4;color:var(--mut);white-space:nowrap}.flg span::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:2px;margin-right:.38em;background:var(--c)}.flg b{display:block;font-size:1.15em;color:var(--ink)}.flg b.minus{color:var(--neg)}
-.fxm{padding:2px 4px 10px}.fxm>.fxn{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}.fxm .fxs{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px;margin-bottom:8px;font-size:15px;font-weight:700;color:var(--ink)}.fxm .fxs b{margin-left:auto;font-size:21px;line-height:1.3;white-space:nowrap}.fxm .fxs small{flex:0 0 100%;font-size:12.5px;font-weight:500;color:var(--teal)}.fxm b{font-size:14px;color:var(--ink);margin-left:3px}.fxm .bar{height:8px;border-radius:4px;margin:6px 0 0;background:var(--s2);background:color-mix(in srgb,var(--dusk) 24%,transparent)}.fxm .bar i{border-radius:4px;background:var(--dusk)}
+.fxm{padding:2px 4px 10px}.fxm>.fxn{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mut)}.fxs{--sz:20px;margin:4px 0 6px}.fxm>small{display:block;margin:0 0 6px;font-size:12.5px;font-weight:500;color:var(--teal)}.fxm b{font-size:14px;color:var(--ink);margin-left:3px}.fxm .bar{height:8px;border-radius:4px;margin:6px 0 0;background:var(--s2);background:color-mix(in srgb,var(--dusk) 24%,transparent)}.fxm .bar i{border-radius:4px;background:var(--dusk)}
 .lsh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.lsh .link{flex:none;min-height:30px}
 /* ── 통장 쪼개기 (12.20-168) ── 맨 위의 '쓸 곳이 정해진 돈' 줄, 금액 위의 미리 보기 줄('얼마 쓰셨어요?' 자리) */
 .onq{position:relative;display:block;width:100%;margin:6px 0 2px;padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:13px;line-height:1.45;text-align:left;word-break:keep-all}.onq[hidden]{display:none}.onq::after{content:"";position:absolute;inset:-6px 0}.onq b{color:var(--ink);font-weight:700}.onq svg{width:.8em;height:.8em;margin-left:3px;vertical-align:-.06em}
@@ -614,14 +617,14 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 .link,.hq,.fslinks .link{color:var(--altk)}.link[aria-expanded]{text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
 /* 귤색 = 눌러서 아래로 펼치는 것(12.20-282, 사용자 지정. 228의 주황 글 버튼을 모든 꺾쇠로 넓힘): 계산 과정, 실제 잔액과 맞추기, 유형·결제 방법 편집, 설명서의 자세한 설명처럼 글을 눌러 펼치는 것은 글과 꺾쇠가 모두 귤색. 금액이 든 줄(유형별, 월별, 계좌 목록, 통계의 계좌별 줄(286) 등)은 꺾쇠와 밑줄만 귤색이고 이름과 금액은 제 색 그대로. 흰바탕은 읽히도록 조금 진함. 보라로 채운 버튼('고정지출 추가할 때', 사용 설명서) 위의 펼치는 꺾쇠는 밝은 귤색 --orv.
    나머지 꺾쇠는 밝고 선명한 보라 --chc(12.20-288, 사용자 지정): 고르기 칸(.pkb), 다른 화면으로 가는 › (CHR = svg.chr, .cbr), 달을 넘기는 ‹ › (.mnav, .cynv), 묻고 답하기의 질문 줄(faq.js .fqq). 초기설정 '월 수입'의 계좌 고르는 꺾쇠(.iev, 287)와 지출 탭 '오늘' 줄(달력의 색 --vc)은 귤색 그대로 */
-:root{--orv:#ffc36e;--org:#ffa24d;--orgk:#ffa24d;--chc:#d27dff;--chz:#f0c8ff}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--org:#c74a00;--orgk:#9e3a00;--chc:#a01fff;--chz:#8a12e0}}:root[data-mode=light]{--org:#c74a00;--orgk:#9e3a00;--chc:#a01fff;--chz:#8a12e0}svg.chr.chr{color:var(--chc)}.tdl svg.chr.chr{color:var(--vc)}
+:root{--orv:#ffc36e;--org:#ffa24d;--orgk:#ffa24d;--chc:#d27dff;--chz:#e3a2ff}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--org:#c74a00;--orgk:#9e3a00;--chc:#a01fff;--chz:#9512f5}}:root[data-mode=light]{--org:#c74a00;--orgk:#9e3a00;--chc:#a01fff;--chz:#9512f5}svg.chr.chr{color:var(--chc)}.tdl svg.chr.chr{color:var(--vc)}
 /* 지출을 적을 때는 파랑, 채움을 적을 때는 초록(12.20-282, 사용자 지정. 270의 자주색을 대신함): 적기 칸과 기록 수정 창 안에서만 버튼 색 --btn이 바뀜. 채움일 때는 칸에 .fl이 붙음. --spb 지출 버튼(검은바탕은 285에서 더 밝은 푸른색, 사용자 지정), --flb 채움 버튼, --flk 채움 글자(별도 채움 내역의 계좌 이름도), --flf 연한 바탕.
    유형별 화면과 문자·알림 붙여넣기 창도 지출이라 파랑. 고정지출 목록의 옮기는 돈은 청록에 가까운 --teal */
 :root{--spb:#7cc0ff;--spo:#04122b;--spl:#35609f;--spk:#e2efff;--flb:#3fc471;--flo:#04240f;--flk:#7be0a0;--flf:#1d4a30}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--spb:#1f5fe0;--spo:#fff;--spl:var(--otf);--spk:var(--otk);--flb:#15803d;--flo:#fff;--flk:#137a39;--flf:#e2f7e9}}:root[data-mode=light]{--spb:#1f5fe0;--spo:#fff;--spl:var(--otf);--spk:var(--otk);--flb:#15803d;--flo:#fff;--flk:#137a39;--flf:#e2f7e9}
 #spForm,#edForm,#hvK{--btn:var(--spb);--onbtn:var(--spo);--btt:var(--out);--btf:var(--otf);--btk:var(--otk)}#popB:has(#psTx,#psGo){--btn:var(--spb);--onbtn:var(--spo);--btt:var(--out);--btf:var(--otf);--btk:var(--otk)}
 :is(#spForm,#edForm).fl{--btn:var(--flb);--onbtn:var(--flo);--btt:var(--flk);--btf:var(--flf);--btk:var(--flk)}
 .sw2 [data-sm=spend][aria-pressed=false]{background:var(--spl);color:var(--spk)}.sw2 [data-sm=fill][aria-pressed=false]{background:var(--flf);color:var(--flk)}
-.link[aria-expanded],.gm>summary,.terms>summary{color:var(--org)}summary::before{background:var(--org)}summary .m{text-decoration-color:color-mix(in srgb,var(--org) 45%,transparent)}
+.link[aria-expanded],.gm>summary,.terms>summary{color:var(--org)}summary::before{background:var(--org)}/* 시스템 탭 '처음 사용 시 반드시 초기화 클릭!'의 꺾쇠만 선명한 보라(12.20-289, 사용자 지정) */.rst>summary::before{background:var(--chc)}summary .m{text-decoration-color:color-mix(in srgb,var(--org) 45%,transparent)}
 /* 아래 탭 메뉴: 줄 대신 옅은 그림자, 보고 있는 탭은 그림에 연한 바탕 */
 nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -6px 20px #1c275a0a}nav a{gap:1px;padding:6px 0 8px;font-weight:600}nav a svg{box-sizing:content-box;padding:3px 13px;border-radius:14px;stroke-linecap:round;stroke-linejoin:round}nav a[aria-current]{font-weight:700}nav a[aria-current] svg{background:var(--btf)}
 .sbox{border-radius:28px 28px 0 0}:is(#intro,#ask) .sbox{border-radius:26px}.sheet{background:#17142b80}.toast{border-radius:16px;box-shadow:0 8px 24px var(--shade)}
@@ -660,7 +663,8 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
 .lkor+.lkc{margin-top:4px}
 /* 연간 항목의 '수입'·'지출' 버튼(12.20-282, 사용자 지정 "더 밝고 구분이 잘되게"): 이미 적은 항목은 붉은색·파란색으로 가득 채움. 새 항목의 고르기 전 두 칸은 연한 바탕에 같은 색 테두리라, 고른 쪽만 가득 찬 색으로 보임 */
 :root{--inb:#ff4d6d;--ino:#2b030c;--inz:#e0254d}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--inb:#d81b45;--ino:#fff;--inz:#d81b45}}:root[data-mode=light]{--inb:#d81b45;--ino:#fff;--inz:#d81b45}
-.essb.aki:not(.hb){background:var(--inb);color:var(--ino);font-weight:700}.essb.ako:not(.hb){background:var(--spb);color:var(--spo);font-weight:700}.kpk .sw2 button{font-weight:700}
+/* 이미 적은 항목의 '수입'·'별도수입'은 붉은색을 조금 차분하게(--ina, 12.20-289, 사용자 지정) */:root{--ina:#e65d74}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--ina:#c5304f}}:root[data-mode=light]{--ina:#c5304f}
+.essb.aki:not(.hb){background:var(--ina);color:var(--ino);font-weight:700}.essb.ako:not(.hb){background:var(--spb);color:var(--spo);font-weight:700}.kpk .sw2 button{font-weight:700}
 .kpk .sw2 [aria-pressed=false]{box-shadow:inset 0 0 0 1.5px var(--inb)}.kpk .sw2 [data-v="0"][aria-pressed=false]{box-shadow:inset 0 0 0 1.5px var(--spb)}
 /* 지출 탭의 알림 버튼('옮길 돈 외 4건'): 분홍(12.20-282, 사용자 지정). 수입의 붉은색과 헷갈리지 않게 자줏빛이 도는 분홍. 이 버튼에만 쓸 것 */
 :root{--ntb:#ff8cc8;--ntk:#3d0626}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--ntb:#ff9ccf;--ntk:#5c0637}}:root[data-mode=light]{--ntb:#ff9ccf;--ntk:#5c0637}
@@ -719,6 +723,7 @@ summary>.num.minus{margin-right:-6px}
     <button type="button" class="onq" id="oneBtn" hidden></button>
     <p class="mtn" id="spPlan" hidden></p>
     <div class="sub" id="spBudget" style="margin-top:4px"></div>
+    <div class="sumb hsum"><span id="hsL"></span><b class="num" id="hsV"></b></div>
   </div>
   <div class="tdr"><button type="button" class="tdl" id="tdLine" hidden></button><button type="button" class="ntb" id="ntBtn" hidden></button></div>
   <form class="card" id="spForm" style="margin-top:12px" novalidate>
@@ -771,7 +776,7 @@ summary>.num.minus{margin-right:-6px}
   </div>
   <div id="hvCal">
   <p class="sln" id="selNote" hidden><span></span><button type="button" class="link" id="selOff">전체 보기</button></p>
-  <div class="card dcw"><div id="dcSeg" class="mpk" role="group" aria-label="볼 달" hidden></div><div class="dcal" id="dcal" role="group" aria-label="날마다 쓴 돈"></div><p class="dcf"><span>날을 누르면 그날 기록만 나옵니다</span><b class="num" id="dcSum"></b></p></div>
+  <div class="card dcw"><div id="dcSeg" class="mpk" role="group" aria-label="볼 달" hidden></div><div class="dcal" id="dcal" role="group" aria-label="날마다 쓴 돈"></div><div class="sumb dcf"><span id="dcSumL">합계</span><b class="num" id="dcSum"></b></div><p class="note dcfn">날을 누르면 그날 기록만 나옵니다</p></div>
   <div class="lsh"><h3 id="listLabel">수시 지출</h3><button type="button" class="link" id="dayAll" hidden>전체 보기</button></div>
   <div class="hp" data-hp="list" hidden></div>
   <div class="list" id="spList"></div>
@@ -783,8 +788,8 @@ summary>.num.minus{margin-right:-6px}
   <div id="hvK" hidden>
   <div class="hp" data-hp="kind" hidden></div>
   <div class="card">
-    <div class="row"><span class="sub" id="selLabel">전체 합계</span><button type="button" class="link" id="selAll">전체 선택</button></div>
-    <div class="ksum"><div class="big num" id="selSum"></div><button type="button" class="link" id="selGo" hidden>기록 보기</button></div><p class="note" id="cmpN" style="margin:2px 0 0"></p><p class="note" id="planNote" style="margin:0;color:var(--pln)"></p>
+    <div class="sumb ksum"><span id="selLabel">전체 합계</span><b class="num" id="selSum"></b></div>
+    <div class="kln"><p class="note" id="cmpN"></p><span><button type="button" class="link" id="selGo" hidden>기록 보기</button><button type="button" class="link" id="selAll">전체 선택</button></span></div><p class="note" id="planNote" style="margin:0;color:var(--pln)"></p>
     <div id="ctBar"></div>
     <div class="cats olt" id="catSums"></div>
     <p class="note" id="catN" style="margin-top:8px">이름을 누르면 그 유형에 쓴 기록이 펼쳐집니다. 앞의 네모를 누르면 고른 유형만 더합니다.</p>
@@ -886,7 +891,7 @@ summary>.num.minus{margin-right:-6px}
   </div>
   <p class="note hgr">좌우로 밀어도 바뀝니다</p>
   <div class="card" style="margin-bottom:12px">
-    <div class="row"><span class="sub" id="fixTotL">매달 자동 반복되는 고정지출</span><span class="num" id="fixTotal" style="font-weight:700"></span></div><p class="note" id="fixMvNote" style="margin:2px 0 0;font-size:12px"></p>
+    <div class="sumb gsum"><span id="fixTotL">매달 자동 반복되는 고정지출</span><span class="num" id="fixTotal"></span></div><p class="note" id="fixMvNote" style="margin:5px 0 0;font-size:12px"></p>
     <div class="seg gseg" id="gSeg" role="group" aria-label="그래프에 넣을 돈"><button type="button" data-ga="0">내가 쓰는 돈만</button><button type="button" data-ga="1">전체</button></div>
     <div class="typebars olt" id="typebars"></div>
     <p class="note" id="gHint" style="margin:6px 0 0;font-size:12px"></p>
@@ -1114,7 +1119,7 @@ summary>.num.minus{margin-right:-6px}
       <h4>11. 지출 탭의 세 화면<small>지출 탭 맨 위의 적기 · 달력 · 유형별</small></h4>
       <div class="gf" role="group" aria-label="적기는 지출을 적는 곳, 달력은 지난 기록을 보고 찾는 곳, 유형별은 어디에 얼마 썼는지 보는 곳임을 나타낸 그림"><div class="g3v"><span class="gb" style="--c:var(--vw)">적기<small>쓴 돈 적기</small></span><span class="gb" style="--c:var(--vc)">달력<small>지난 기록 보고 찾기</small></span><span class="gb" style="--c:var(--vk)">유형별<small>어디에 얼마 썼는지</small></span></div></div>
       <details class="gm"><summary>순서, 따라 하기, 자세한 설명</summary><div data-g="hv kind find"></div><ul><li><b>적기</b>: 앱을 켜면 늘 이 화면입니다. 적고 나면 방금 적은 것이 위쪽에 금색으로 나오고, 누르면 고치거나 지울 수 있습니다. 오늘 적은 지출이 없으면 '오늘 기록한 지출 없음'과 마지막으로 적은 날이 나옵니다.</li>
-      <li><b>달력</b>: 날마다 쓴 돈이 나옵니다. 예정은 파란 글씨입니다. 날을 누르면 그날 기록만 보이고, 그날 기록을 더 적을 수도 있습니다. 별도 채움 내역은 맨 아래에 있습니다.</li>
+      <li><b>달력</b>: 날마다 쓴 돈이 나옵니다. 달력 아래의 파란 칸은 그 달의 수시지출 합계이고, '적기' 화면의 맨 위 상자 아래에도 이번 달 합계가 나옵니다. 예정은 파란 글씨입니다. 날을 누르면 그날 기록만 보이고, 그날 기록을 더 적을 수도 있습니다. 별도 채움 내역은 맨 아래에 있습니다.</li>
       <li><b>기록 찾기</b>: 달력 맨 위의 칸에 가게, 메모, 금액을 넣으면 지난 달 기록까지 모두 찾아 몇 건에 얼마인지 보여 드립니다. '11월 커피'처럼 띄어 쓰면 둘 다 맞는 기록만 나오고, 'ㅋㅍ'처럼 첫소리만 넣어도 됩니다.</li>
       <li><b>유형별</b>: 지출 유형마다 쓴 돈이 나옵니다. 이름을 누르면 그 유형에 쓴 기록이 펼쳐지고, 앞의 네모를 누르면 고른 유형만 더합니다. 고른 뒤 '기록 보기'를 누르면 달력에도 그 유형만 나옵니다.</li>
       <li><b>다시 켰을 때</b>: 첫 화면은 늘 적기이고, 접거나 펴 둔 칸과 골라 둔 보기는 마지막에 보신 그대로 나옵니다. 적다 만 금액과 찾던 말은 남지 않습니다.</li></ul></details>
@@ -2144,7 +2149,7 @@ function fixedView(){effDays();fxForm();crView();
    `<span class="fd t">합계</span><span class="fn t"></span><span class="fp t"></span><span class="fa num t">${V.reduce((s,e)=>s+e.a,0).toLocaleString('ko-KR')}</span></div></div>`+
    (P.length?`<p class="note" style="margin:6px 0 0">${P.map(e=>`${esc(eun(e.to))} 1일 오전에 바로 쓸 수 있게 ${dd(e)}일에 미리 옮깁니다.`).join(' ')}${W.length?` <b style="color:var(--gold)">다만 ${W.map(e=>esc(e.to)).join(', ')}로 옮기면 ${esc(salN())}이 다음 수입 전에 모자랄 수 있습니다.</b>`:''}</p>`:'')+`<p class="note mvn"><span>${S.mvOff?'옮길 돈 알림을 꺼 두셨습니다.':'옮기는 날이 되면 지출 탭에서 알려 드립니다.'}</span><button type="button" class="link" id="mvTog">알림 ${S.mvOff?'켜기':'끄기'}</button></p>`:'';$('mvAuto').insertAdjacentHTML('beforeend',(L=>L.length?`<p class="note" style="margin:6px 0 0">${[...new Set(L.map(x=>`${x.w?wS(x):x.d+'일'} ${esc(envName(x.from))} → ${esc(envName(x.to))} ${won(x.a)}`))].join('<br>')}<br>${esc(salN())}에서 나가는 돈이 아니라 위의 표에는 넣지 않았습니다.</p>`:'')(frL(P0).filter(x=>x.g>=g0&&x.g<g0+31))+gapNote()+dhNote(P0));fitFx('mvAuto')}
  /* 이번 달 나간 돈과 나갈 돈(내 계좌로 옮기는 돈은 뺌). 통계 탭 지출 내역의 고정과 같은 숫자 */
- const nt=sm(NT),nd=NT.reduce((s,x)=>s+(x.w?x.ua:fxOn(x)?x.a:0),0),fm=nt>0?`<div class="fxm"><div class="fxs"><span>${sgN} 총 금액</span><b class="num">${nt.toLocaleString('ko-KR')}</b>${mvs?`<small>초록 글씨의 옮기는 돈 ${mvs.toLocaleString('ko-KR')}${aus?'(자동기록 포함)':''}은 뺐습니다</small>`:''}</div><div class="fxn"><span>나간 돈<b class="num">${nd.toLocaleString('ko-KR')}</b></span><span>나갈 돈<b class="num">${(nt-nd).toLocaleString('ko-KR')}</b></span></div><div class="bar" role="img" aria-label="고정지출 ${won(nt)} 중 ${pct(nd/nt)} 나감"><i style="width:${nd/nt*100}%"></i></div></div>`:'';
+ const nt=sm(NT),nd=NT.reduce((s,x)=>s+(x.w?x.ua:fxOn(x)?x.a:0),0),fm=nt>0?`<div class="fxm"><div class="sumb fxs"><span>${sgN} 총 금액</span><b class="num">${nt.toLocaleString('ko-KR')}</b></div>${mvs?`<small>초록 글씨의 옮기는 돈 ${mvs.toLocaleString('ko-KR')}${aus?'(자동기록 포함)':''}은 뺐습니다</small>`:''}<div class="fxn"><span>나간 돈<b class="num">${nd.toLocaleString('ko-KR')}</b></span><span>나갈 돈<b class="num">${(nt-nd).toLocaleString('ko-KR')}</b></span></div><div class="bar" role="img" aria-label="고정지출 ${won(nt)} 중 ${pct(nd/nt)} 나감"><i style="width:${nd/nt*100}%"></i></div></div>`:'';
  $('fixList').innerHTML=!F.length&&!OF.length?'<div class="list"><div class="li">등록된 고정지출이 없습니다</div></div>':`<div class="card fxc">${fm}<div class="fxg fx5"><span class="h">날짜</span><span class="h">항목</span><span class="h">지출 유형</span><span class="h">결제 방법</span><span class="h">금액</span>${rowsF}${OF.map(o=>fr(o.x,o.dt)).join('')}</div></div>`+
   `<p class="note" style="margin:6px 0 0">줄을 누르면 고칠 수 있습니다.${[F.map(fxK),OF.map(o=>o.dt)].some(L=>new Set(L).size<L.length)?' 같은 날짜끼리는 길게 누른 뒤 끌면 순서가 바뀝니다.':''} 파란 줄은 아직 나가지 않은 돈, 초록 글씨는 내 계좌로 옮기는 돈입니다. 결제 방법 밑의 작은 글씨는 그 돈이 나가는 계좌입니다.${AU.length?" '자동기록'은 '일정' 화면의 옮기는 날 표에서 앱이 계산한 금액이고, 수입이나 고정지출이 바뀌면 저절로 바뀝니다.":''}${DU.length?` <b style="color:var(--gold)">직접 적으신 ${DU.map(x=>`${x.w?wS(x):xd(x)+'일'} '${esc(x.n)}'`).join(', ')} 줄은 자동기록과 겹치고 계산에 쓰이지 않으니 지우셔도 됩니다.</b>`:''}${F.some(x=>x.w)?` 매일·매주 항목은 ${sgN}에 나가는 돈을 한 줄로 더했습니다.${(o=>o?` '${o.u}/${o.k}번'은 ${o.k}번 중 ${o.u}번 나갔다는 뜻입니다.`:'')(F.find(x=>x.w&&x.u&&x.u<x.k))}`:''}${OF.length?` 맨 아래 흐린 줄은 ${sgN}에 없는 항목이고, 날짜는 다음에 나가는 날입니다.`:''}</p>`;fitFx('fixList')
 }
@@ -3513,6 +3518,8 @@ $('main').addEventListener('touchmove',()=>{if(document.activeElement===$('fdQ')
 $('spBudget').addEventListener('click',e=>{if(e.target.dataset.bset!==undefined)balGo(e.target.dataset.bset)});
 $('selGo').innerHTML='기록 보기'+CHR;$('selGo').addEventListener('click',()=>{dsel=0;homeGo('c')});
 $('selOff').addEventListener('click',()=>{sel=new Set();spendView()});
+/* 그 기간에 쓴 수시지출의 합계(예정과 연간목돈계좌로 쓴 돈은 뺌). 적기의 맨 위 상자(이번 기간)와 달력·유형별(보는 기간)이 함께 씀(12.20-289) */
+const spSum=p=>spends.reduce((s,x)=>s+(inP(p,x)&&!x.p&&!isAnn(x)&&cats.includes(x.c)?x.a:0),0);
 function spendView(){
  [['hvW','w'],['hvC','c'],['hvK','k']].forEach(([i,k])=>$(i).hidden=hv!==k);$('hvNav').hidden=hv==='w';document.querySelectorAll('#hvSw [data-hv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hv===hv)));
  $('demoNote').hidden=!S.demo;tuLab();
@@ -3530,6 +3537,7 @@ function spendView(){
   (av.fv?`<div class="eln xl"><span class="sub">${esc(fn)}에서 쓴 ${won(av.fv)}은 연간 수입에서 계산되는 돈이라 수시지출에 포함하지 않았습니다.</span></div>`:'')+
   ln('= 더 쓸 수 있는 돈',left,(C.length?' in2':'')+' elt grn'+(left<0?' minus':''))+
   (C.length?ln('= 충전해 쓸 돈 중 남은 돈',av.lc,' in2 grn'+(av.lc<0?' minus':''))+'<div class="chg">'+C.map(c=>`<span class="cgn">└ ${esc(c.n)}</span><small>${(c.net+c.cc).toLocaleString('ko-KR')} − ${c.s.toLocaleString('ko-KR')}</small><span class="num">${won(c.l)}</span>`).join('')+'</div>'+(L=>L.length&&salEnv()?`<div class="eln xl"><span class="sub">${L.map(c=>esc(c.n)).join(', ')}에 전부터 있던 돈까지 세려면 통장에 있는 돈을 넣어 주세요. <button type="button" class="link" data-bset="${L[0].id}" style="min-height:0;padding:0;font-size:inherit">금액 넣기</button></span></div>`:'')(C.filter(c=>c.id&&!balHas(c.id))):'')+(gapN()?`<div class="eln xl"><span class="sub">${gapN()}</span></div>`:'')}
+ $('hsL').textContent=tn+' 수시지출 합계';$('hsV').textContent=won(spSum(CP()));
  $('spBudget').hidden=!bgOn;$('bgBtn').setAttribute('aria-expanded',!!bgOn);
  fitChg();
  heroMeter(av,tn);oneView(av);ntView();tdView();hvLab(v);
@@ -3537,7 +3545,7 @@ function spendView(){
  $('mNext').disabled=v.t>=maxP();$('mPrev').setAttribute('aria-label',perOn()?'이전 기간':'이전 달');$('mNext').setAttribute('aria-label',perOn()?'다음 기간':'다음 달');
  if(!cats.includes(cat))cat=cats[0];
  const VA=spends.filter(x=>inP(v,x)),inS=x=>!sel.size||sel.has(x.c),V=VA.filter(x=>!x.p&&!isAnn(x)),anSum=VA.filter(x=>!x.p&&isAnn(x)&&inS(x)).reduce((s,x)=>s+x.a,0),planSum=VA.filter(x=>x.p&&(!sel.size||sel.has(x.c))).reduce((s,x)=>s+x.a,0),sums=cats.map(c=>V.filter(x=>x.c===c).reduce((s,x)=>s+x.a,0)),mx=Math.max(1,...sums),VS=V.filter(inS);
- const total=sums.reduce((s,x)=>s+x,0),selSum=cats.reduce((s,c,i)=>s+(sel.has(c)?sums[i]:0),0);
+ const total=spSum(v),selSum=cats.reduce((s,c,i)=>s+(sel.has(c)?sums[i]:0),0);
  $('selLabel').textContent=sel.size?`선택한 지출 유형 ${sel.size}개 합계`:'전체 합계';
  $('selSum').textContent=won(sel.size?selSum:total);$('planNote').textContent=[planSum?`지출 예정 ${won(planSum)}`:'',anSum?`연간 탭에 적은 ${won(anSum)}`:''].filter(Boolean).join(', ')+(planSum||anSum?'은 합계에서 뺐습니다':'');$('cmpN').textContent=cmpPrev(v,inS,sel.size?selSum:total);
  $('selAll').textContent=sel.size?'선택 해제':'전체 선택';
@@ -3552,7 +3560,7 @@ function spendView(){
   return`<div class="cg"><div class="gh${g?'':' g0'}"><span>${nm}</span><span class="num">${won(gs)}</span><button type="button" class="link" data-g="${g}" aria-pressed="${on}">${nm} ${on?'선택 해제':'전체 선택'}</button></div>${I.filter(i=>sums[i]>0||sel.has(cats[i])).map(csb).join('')}${(Z=>Z.length?`<p class="cs0">쓰지 않은 유형: ${Z.map(i=>esc(cats[i])).join(', ')}</p>`:'')(I.filter(i=>!(sums[i]>0||sel.has(cats[i]))))}</div>`}).join('');
  $('selGo').hidden=!sel.size;
  {const C=cats.filter(c=>sel.has(c)),on=C.length>0&&C.length<cats.length;$('selNote').hidden=!on;if(on)$('selNote').firstChild.textContent=C.slice(0,3).join(', ')+(C.length>3?` 외 ${C.length-3}개`:'')+'만 보는 중'}
- $('dcSum').textContent=(v.n>1?pNm(v)+' ':'')+'합계 '+won(sel.size?selSum:total);
+ $('dcSumL').textContent=pNm(v)+(sel.size?' 고른 유형 합계':' 수시지출 합계');$('dcSum').textContent=won(sel.size?selSum:total);
  if(dsel&&(dsel<v.a||dsel>v.b))dsel=0;fillView();
  const LA=VA.filter(inS).sort((a,b)=>dk(b)-dk(a)||a.o-b.o);dayCal(v,VS,LA);
  const L=dsel?LA.filter(x=>dk(x)===dsel):LA,ds=dsel&&dnS(dsel);
@@ -4601,7 +4609,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-288';
+const VER='12.20-289';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -5023,7 +5031,7 @@ Object.assign(HX,{
    look('home','#tdLine','적은 것이 여기에 나옵니다','누르면 고칠 수 있습니다. 같은 것을 또 붙여넣어도 두 번 적히지 않습니다.')]},
  hero:{f:[['더 쓸 수 있는 돈',HRO],['막대|쓴 만큼 차오름','#spMt'],['계산 과정','#bgBtn'],['한 줄씩 보기','#spBudget']],fc:[0,2,3],
   h:'더 쓸 수 있는 돈',g:'home',v:'w',n:'더 쓸 수 있는 돈 보기',s:'이 숫자 하나만 보시면 됩니다',i:'coin',m:1,
-  d:()=>{const C=availNow().CH.map(c=>c.n);return`<p><b>${md2(CP().e)}까지 더 써도 되는 돈</b>입니다. 돈을 쓰기 전에 이 숫자 하나만 보시면 됩니다.</p><ul><li>수입에서 고정지출과 모으는 돈을 먼저 빼고, 지금까지 쓴 돈을 뺀 금액입니다. '계산 과정'을 누르면 한 줄씩 나옵니다.</li><li><b>하루 약</b>: 남은 날로 똑같이 나눈 금액입니다.</li><li><b>막대</b>: 쓴 만큼 차오르고 세로선이 오늘입니다. 막대가 세로선을 넘으면 날짜보다 빨리 쓰고 있는 것입니다.</li><li><b>모자람</b>: 쓸 돈보다 더 쓰시면 금액이 남색 바탕으로 바뀌고 앞에 '모자람'이 붙습니다.</li>${C.length?`<li><b>충전해 쓸 돈</b>(${esc(C.join(', '))})은 따로 셉니다. '계산 과정' 맨 아래에 나옵니다. 지난달에 남은 충전 돈은 그 계좌의 '지금 잔액'에 맞춰 저절로 이어집니다. 그 계좌에 '기준일 통장에 있던 돈'을 넣어 두셔야 합니다.</li>`:''}</ul>`},y:()=>availNow().CH.length?['cc']:[],
+  d:()=>{const C=availNow().CH.map(c=>c.n);return`<p><b>${md2(CP().e)}까지 더 써도 되는 돈</b>입니다. 돈을 쓰기 전에 이 숫자 하나만 보시면 됩니다.</p><ul><li>수입에서 고정지출과 모으는 돈을 먼저 빼고, 지금까지 쓴 돈을 뺀 금액입니다. '계산 과정'을 누르면 한 줄씩 나옵니다.</li><li><b>하루 약</b>: 남은 날로 똑같이 나눈 금액입니다.</li><li><b>막대</b>: 쓴 만큼 차오르고 세로선이 오늘입니다. 막대가 세로선을 넘으면 날짜보다 빨리 쓰고 있는 것입니다.</li><li><b>모자람</b>: 쓸 돈보다 더 쓰시면 금액이 남색 바탕으로 바뀌고 앞에 '모자람'이 붙습니다.</li><li><b>수시지출 합계</b>: 맨 아래의 파란 칸은 이번 달에 적은 수시지출을 모두 더한 금액입니다. '달력' 화면의 합계와 같습니다. 고정지출과 연간목돈계좌로 쓴 돈은 들어 있지 않습니다.</li>${C.length?`<li><b>충전해 쓸 돈</b>(${esc(C.join(', '))})은 따로 셉니다. '계산 과정' 맨 아래에 나옵니다. 지난달에 남은 충전 돈은 그 계좌의 '지금 잔액'에 맞춰 저절로 이어집니다. 그 계좌에 '기준일 통장에 있던 돈'을 넣어 두셔야 합니다.</li>`:''}</ul>`},y:()=>availNow().CH.length?['cc']:[],
   t:()=>[look('home','#v-home .hrow','이 숫자가 앞으로 써도 되는 돈입니다','돈을 쓰기 전에 여기만 보시면 됩니다.',{el2:()=>qs('#v-home .hbg')}),...($('spMt').hidden?[]:[look('home','#spMt','쓴 만큼 막대가 차오릅니다','세로선이 오늘입니다. 막대가 세로선을 넘으면 날짜보다 빨리 쓰고 있는 것입니다.',{c:1})]),
    tap('home','#bgBtn',`${qE('계산 과정',eul)} 눌러 보세요`,'이 숫자가 어떻게 나왔는지 보여 줍니다.',{pre(){bgOn=0;spendView()},til:()=>!$('spBudget').hidden}),
    look('home','#spBudget','수입에서 한 줄씩 빼 나갑니다',"초록 줄 '= 더 쓸 수 있는 돈'이 맨 위의 숫자와 같습니다.")]},
@@ -5094,7 +5102,7 @@ Object.assign(HX,{
    look('home','#tdLine','쓴 돈으로 바뀌었습니다','아직 쓰지 않았으면 그대로 두시면 됩니다.',{pre:closePop})]},
  cal:{f:[['날짜 누르기','#dcal'],['그날 기록','#listLabel,#spList'],['전체 보기','#dayAll'],['‹ ›|다른 달 보기','#hvNav']],fc:[0,1,2,3],
   h:'달력',g:'home',v:'c',n:'달력에서 날짜별로 보기',s:'날마다 쓴 돈',i:'cal',m:()=>!!qs('#dcal [data-dy][class^=k]'),
-  d:`<p>날마다 얼마를 썼는지 보는 달력입니다.</p><ul><li>파란색이 진할수록 많이 쓴 날입니다.</li><li>날짜를 누르면 그날 기록만 나오고, 그날 기록을 더 적을 수도 있습니다. 한 번 더 누르면 모두 나옵니다.</li><li>'예정'은 앞으로 쓸 돈만, '연간'은 연간목돈계좌로 낸 돈만 있는 날입니다.</li><li>양옆의 ‹ ›로 지난달을 봅니다.</li></ul>`,
+  d:`<p>날마다 얼마를 썼는지 보는 달력입니다.</p><ul><li>파란색이 진할수록 많이 쓴 날입니다.</li><li>날짜를 누르면 그날 기록만 나오고, 그날 기록을 더 적을 수도 있습니다. 한 번 더 누르면 모두 나옵니다.</li><li>달력 아래의 파란 칸은 그 달에 쓴 수시지출의 합계입니다.</li><li>'예정'은 앞으로 쓸 돈만, '연간'은 연간목돈계좌로 낸 돈만 있는 날입니다.</li><li>양옆의 ‹ ›로 지난달을 봅니다.</li></ul>`,
   t:()=>{const k=(qa('#dcal [data-dy][class^=k]',-1)||{dataset:{}}).dataset.dy;return[tap('home',`#dcal [data-dy="${k}"]`,'이 날짜를 눌러 보세요','파란색이 진할수록 많이 쓴 날입니다.',{til:()=>dsel>0}),look('home','#listLabel','그날 적은 기록만 나옵니다','기록을 누르면 고칠 수 있습니다.',{el2:()=>$('spList'),max:230}),
    tap('home','#dayAll',`${qE('전체 보기',eul)} 누르면 다시 모두 나옵니다`,'눌러 보세요.',{til:()=>!dsel}),look('home','#hvNav','다른 달은 양옆의 ‹ ›로 봅니다','지난달에 얼마 썼는지도 날마다 나옵니다.')]}},
  find:{f:[['찾기 칸|~가게, 메모, 금액','#hvC .fnd'],['찾은 기록','#fdBox'],['×|처음으로 돌아감','#fdX']],fc:[0,1,2],
