@@ -502,7 +502,9 @@ p.fwn,.hp p.fwn{margin:12px 0 7px;font-size:12.5px;line-height:1.35;font-weight:
 /* 작은 휴대폰에서 글자를 크게 하면 연간 탭의 '이번 달' 줄 금액 둘이 겹치던 것 */
 #v-annual summary .io{min-width:min-content}#v-annual summary .sub{flex:none}
 /* ── 고르는 버튼의 빈 쪽 (12.20-191) ── 둘(또는 몇 개) 중 하나를 고르는 버튼에서 고른 쪽·권하는 쪽은 진한 색, 나머지는 모두 아주 연한 보라(--alt, 사용자 지정 12.20-198)로 채우고 글자는 검은색(--ink, 사용자 지정 12.20-200). 이미 한 것·켠 것은 연한 초록, 바로 누를 것은 연한 빨강. '최신 버전 받기'만 다른 색 계열(연한 초록, 사용자 지정). 지출 유형·결제 방법 표도 같음. '설명' 버튼은 연한 파랑(--hb, 사용자 지정, 12.20-194) */
-:root{--alt:#33294b;--altp:#2d243f;--tln:#a59eb1;--altl:#5f4f94;--altk:#efe8ff;--hb:#1d3350;--hbl:#3d6391;--hbk:#cfe3ff;--rsf:#4d2438;--tlf:#1c4440}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--alt:#f7f4ff;--altp:#fcfbff;--tln:#73727c;--altl:#dcd3f6;--altk:#46367f;--hb:#e8f2ff;--hbl:#c9dffa;--hbk:#1b4a8a;--rsf:#ffeef1;--tlf:#e3f6f2}}:root[data-mode=light]{--alt:#f7f4ff;--altp:#fcfbff;--tln:#73727c;--altl:#dcd3f6;--altk:#46367f;--hb:#e8f2ff;--hbl:#c9dffa;--hbk:#1b4a8a;--rsf:#ffeef1;--tlf:#e3f6f2}
+:root{--alt:#33294b;--altd:#4a3d70;--altp:#2d243f;--tln:#a59eb1;--altl:#5f4f94;--altk:#efe8ff;--hb:#1d3350;--hbl:#3d6391;--hbk:#cfe3ff;--rsf:#4d2438;--tlf:#1c4440}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--alt:#f7f4ff;--altd:#e6defd;--altp:#fcfbff;--tln:#73727c;--altl:#dcd3f6;--altk:#46367f;--hb:#e8f2ff;--hbl:#c9dffa;--hbk:#1b4a8a;--rsf:#ffeef1;--tlf:#e3f6f2}}:root[data-mode=light]{--alt:#f7f4ff;--altd:#e6defd;--altp:#fcfbff;--tln:#73727c;--altl:#dcd3f6;--altk:#46367f;--hb:#e8f2ff;--hbl:#c9dffa;--hbk:#1b4a8a;--rsf:#ffeef1;--tlf:#e3f6f2}
+/* 고정지출 수정 창의 '이 달 금액만 고치기'는 다른 연보라 버튼보다 조금 더 진하게(12.20-262, 사용자 요청 12-25). --altd */
+#fsMoB #fsMo{background:var(--altd)}
 .ghost,.bfb .ghost,.link.wd,.tuo2 .link,.tuf button:not(:last-child),.tuf button.soft:last-child,.mvn .link{border:1px solid var(--altl);background:var(--alt);color:var(--ink)}
 .link.wd{min-height:40px;border-radius:12px;font-weight:600}:is(#popB,#crBox) .link.wd{min-height:40px;margin-top:8px}
 .tuo2 .link{padding:0 14px;border-radius:12px;text-decoration:none}.mvn .link{position:relative;flex:none;min-width:0;min-height:22px;height:22px;padding:0 4px;border-radius:7px;font-size:10.5px;font-weight:600;line-height:1;white-space:nowrap}/* 안내와 한 줄, 버튼은 예전(77×32)의 70%(사용자 지정, 12.20-217). 누르는 자리는 44px */.mvn .link::after{content:"";position:absolute;inset:-11px -8px}
@@ -4297,7 +4299,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-261';
+const VER='12.20-262';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
