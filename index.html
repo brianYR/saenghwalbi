@@ -667,9 +667,12 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
 /* 맨 위 상자('더 쓸 수 있는 돈', '연간목돈계좌 잔액'), 시스템 탭의 '처음 사용 시 반드시 초기화 클릭!', 처음 안내의 요약 칸: 검은바탕에서 더 밝은 분홍(--h1·--h3·--h2, 12.20-282, 사용자 지정). 그 위의 글자는 --z* 로 한 단계 밝게. 흰바탕은 그대로 */
 :root{--zmt:#f1e7f5;--zog:#ffc684;--zbt:#ecd2ff;--zin:#ffc6d1;--ztl:var(--tek)}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--zmt:var(--mut);--zog:var(--orgk);--zbt:var(--btk);--zin:var(--inc);--ztl:var(--teal)}}:root[data-mode=light]{--zmt:var(--mut);--zog:var(--orgk);--zbt:var(--btk);--zin:var(--inc);--ztl:var(--teal)}
 .hero,.rst,.tusm,.tun{--mut:var(--zmt);--org:var(--zog);--btt:var(--zbt);--inc:var(--zin)}:is(.rst,.tusm,.tun){--teal:var(--ztl)}
-/* 연간 탭의 '다 냈음': 검은바탕에서는 버튼의 보라로 가득 채우고, 누른 뒤의 '이번에는 안 냄'·'덜 냄' 글자와 '취소'는 밝은 보라 글자와 테두리(12.20-282, 사용자 지정). 흰바탕은 그대로 */
-:root{--dnb:var(--btn);--dnk:var(--onbtn);--dnx:var(--btk);--dnl:var(--btk)}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--dnb:var(--alt);--dnk:var(--ink);--dnx:var(--mut);--dnl:transparent}}:root[data-mode=light]{--dnb:var(--alt);--dnk:var(--ink);--dnx:var(--mut);--dnl:transparent}
-.adr [data-adn]{background:var(--dnb);color:var(--dnk);font-weight:700}.adr [data-adx]{border-color:var(--dnl)}.adr:has([data-adx]) .sub{color:var(--dnx)}
+/* 연간 탭의 '다 냈음'·'취소': 두 바탕 모두 밝은 색으로 채움. '다 냈음'은 밝은 보라, 되돌리는 '취소'는 밝은 회보라(12.20-283, 사용자 지정). --dnx 는 누른 뒤의 '이번에는 안 냄'·'덜 냄' 글자 */
+:root{--dnb:#cf9bff;--dnk:#240540;--dcb:#e8e0f5;--dck:#241a35;--dnx:var(--btk)}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--dnb:#d2a6ff;--dnk:#35075c;--dcb:#dcd7ea;--dck:#24203a;--dnx:var(--mut)}}:root[data-mode=light]{--dnb:#d2a6ff;--dnk:#35075c;--dcb:#dcd7ea;--dck:#24203a;--dnx:var(--mut)}
+.adr [data-adn]{background:var(--dnb);color:var(--dnk);font-weight:700}.adr [data-adx]{background:var(--dcb);color:var(--dck);font-weight:700}.adr:has([data-adx]) .sub{color:var(--dnx)}
+/* 고정지출 탭 '일정'의 '다른 신용카드 결제일 정하기'(다 정했으면 '신용카드 결제일 고치기'): '다 냈음'과 같은 밝은 보라(12.20-283, 사용자 지정) */#crGo.wd{background:var(--dnb);color:var(--dnk);font-weight:700}
+/* '○월 항목 고치기·추가': 붉은색으로 채운 버튼(12.20-283, 사용자 지정). 글자만 붉으면 바로 위의 수입 금액과 섞여 보여 채움 */
+.alnk [data-agm]{position:relative;min-height:36px;margin:4px 0;padding:0 14px;border-radius:12px;background:var(--inb);color:var(--ino);font-weight:700;text-decoration:none}.alnk [data-agm]::after{content:"";position:absolute;inset:-5px 0}
 /* 설명서 그림의 파란 칸: 검은바탕에서만 더 밝게(12.20-282) */
 :root{--bp:34%;--bq:42%}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--bp:14%;--bq:24%}}:root[data-mode=light]{--bp:14%;--bq:24%}.gb.cF{background:color-mix(in srgb,var(--c) var(--bp),var(--s1))}.gs i.cF{background:color-mix(in srgb,var(--c) var(--bq),transparent)}
 /* 초기설정의 '○월 수입 총합': 수입의 붉은색으로 가득 채움(12.20-282, 사용자 지정. 그 전에는 옅은 보라) */
@@ -4593,7 +4596,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-282';
+const VER='12.20-283';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
