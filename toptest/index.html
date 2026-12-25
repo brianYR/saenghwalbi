@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<!-- 아이폰에서 맨 위 시계 자리를 눌렀을 때 화면이 올라가는지 보는 시험 페이지. 앱과 따로이며 아무것도 저장하지 않습니다. 확인이 끝나면 지웁니다. -->
+<title>위쪽 누르기 시험</title>
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="위쪽 시험">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#eef1f8;color:#1c2333;font:500 17px/1.55 "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overscroll-behavior-y:none}
+#top{height:env(safe-area-inset-top,0px);background:#33415f;position:fixed;top:0;left:0;right:0;z-index:2}
+#list{padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px}
+#list div{background:#fff;border-radius:12px;padding:12px 16px;margin-bottom:8px}
+#list .first{background:#1e7d4f;color:#fff;font-weight:700}
+#bar{background:#fff;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px #1c275a1a}
+#bar h1{font-size:19px;margin:0 0 4px}
+#bar p{margin:0 0 12px}
+#bar button{display:block;width:100%;min-height:50px;margin-top:8px;border:0;border-radius:12px;font:inherit;font-weight:700;background:#33415f;color:#fff}
+#bar button.sub{background:#e3e8f4;color:#1c2333}
+#log{font-size:13px;color:#5a6378;margin:10px 0 0!important}
+/* 시험 1: 지금 앱처럼 가운데만 움직이고, 문서에는 보이지 않는 여유(PAD)를 조금 둠 */
+.m1{height:calc(100% + 8px);height:calc(max(100%,100lvh) + 8px)}
+.m1 #app{position:fixed;inset:0;display:flex;flex-direction:column}
+.m1 #list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain}
+.m1 #bar{touch-action:none}
+/* 시험 2: 화면 전체(문서)가 움직이고 아래 칸만 붙어 있음 */
+.m2 #bar{position:fixed;left:0;right:0;bottom:0}
+.m2 #list{padding-bottom:var(--b,260px)}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="app"><div id="list"></div><div id="bar"></div></div>
+<script>
+const $=k=>document.getElementById(k),R=document.documentElement,PAD=8;
+const solo=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+$('list').innerHTML='<div class="first">여기가 맨 위입니다</div>'+Array.from({length:80},(_,i)=>`<div>${i+1}번째 줄</div>`).join('');
+let mode=0,armed=false,touched=false,felt=0;const res={};
+const pos=()=>mode===1?$('list').scrollTop:scrollY;
+const wait=ms=>new Promise(f=>setTimeout(f,ms));
+function bar(h,p,bs){
+  $('bar').innerHTML=`<h1>${h}</h1><p>${p}</p>`;
+  for(const [t,f,sub] of bs){const b=document.createElement('button');b.textContent=t;if(sub)b.className='sub';b.onclick=f;$('bar').append(b)}
+  const l=document.createElement('p');l.id='log';$('bar').append(l);log();
+  R.style.setProperty('--b',$('bar').offsetHeight+16+'px');
+}
+function log(){const l=$('log');if(l)l.textContent=`${solo?'홈 화면 앱':'사파리'} · 시험 1 ${res[1]||'-'} · 시험 2 ${res[2]||'-'} · 위쪽 닿음 ${felt}`}
+/* 시험 자리를 만들고 목록을 가운데로 내려 둠. 그 뒤 손가락이 화면에 닿지 않았는데 맨 위로 가면 시계 자리를 누른 것 */
+async function start(m){
+  armed=false;mode=m;R.className='m'+m;
+  bar(`시험 ${m}`,'화면을 밀지 말고, <b>맨 위 시계가 있는 자리</b>를 한 번 톡 눌러 주세요.',[['눌러도 안 올라갑니다',()=>fail(m)],['목록을 다시 내리기',()=>start(m),1]]);
+  $('list').scrollTop=0;scrollTo(0,0);await wait(60);
+  if(m===1){$('list').scrollTop=1800;scrollTo(0,PAD)}else scrollTo(0,1800);
+  await wait(400);if(mode===m){touched=false;armed=true}
+}
+function fail(m){armed=false;res[m]='안 됨';m===1?start(2):done()}
+function ok(){
+  const m=mode;armed=false;res[m]='됨';
+  bar(`시험 ${m}: 올라갔습니다`,'이제 목록을 손가락으로 위아래로 여러 번 밀어 보세요. 평소처럼 부드럽게 움직이나요?',[['네, 부드럽습니다',()=>{res[m]='됨, 부드러움';done()}],['아니요, 멈추거나 걸립니다',()=>{res[m]='됨, 걸림';m===1?start(2):done()},1]]);
+}
+function done(){armed=false;bar('끝났습니다. 고맙습니다','이 화면을 찍어서 대화에 올려 주세요.',[['처음부터 다시',()=>{delete res[1];delete res[2];felt=0;start(1)},1]])}
+addEventListener('scroll',()=>{
+  if(mode===1&&scrollY<=0){
+    if(armed&&!touched)$('list').scrollTo({top:0,behavior:'smooth'});
+    setTimeout(()=>{if(mode===1&&scrollY<PAD)scrollTo(0,PAD)},500);
+  }
+  if(mode===2&&armed&&!touched&&scrollY<=0)ok();
+});
+$('list').addEventListener('scroll',()=>{if(mode===1&&armed&&!touched&&pos()<=0)ok()});
+addEventListener('touchstart',e=>{
+  const y=e.touches[0].clientY;if(y<=$('top').offsetHeight+4){felt++;log();return}
+  touched=true;
+  if(armed&&!$('bar').contains(e.target)){armed=false;bar(`시험 ${mode}`,'목록이 손가락에 닿아서 다시 해야 합니다. 아래 버튼을 눌러 주세요.',[['목록을 다시 내리기',()=>start(mode)]])}
+},{passive:true});
+if(solo)start(1);
+else{R.className='m2';bar('먼저 홈 화면에 추가해 주세요','사파리 아래쪽의 <b>공유</b> 버튼(안 보이면 <b>⋯</b>을 먼저)을 누르고 <b>홈 화면에 추가</b>를 고르신 뒤, 새로 생긴 <b>위쪽 시험</b> 아이콘으로 열어 주세요.',[['추가하지 않고 여기서 해 보기',()=>start(1),1]])}
+</script>
+</body>
+</html>
