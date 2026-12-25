@@ -565,6 +565,12 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 .sw2:not(.hvs){padding:0;gap:4px;background:none}.sw2:not(.hvs) button{border-radius:11px}
 .hvs button{border-color:transparent;border-radius:13px;background:color-mix(in srgb,var(--c) 9%,var(--s1));color:color-mix(in srgb,var(--c) 86%,var(--ink))}.hvs [data-hv=k][aria-pressed=false]{background:var(--alt);color:var(--ink)}.hvs [data-hv=k][aria-pressed=false]::before{background:var(--c)}.hvs button[aria-pressed=true]{background:var(--c);color:var(--von)}
 .qbt{background:#ffd24a;box-shadow:none}
+/* 고르기 칸(12.20-267, 사용자 확정): 지출의 결제 방법과 돈이 빠져나가는 계좌. 칸을 누르면 목록(#pkL)이 움직임 없이 바로 나옴. 휴대폰의 기본 목록(select)은 펴지는 움직임을 끌 수 없어서 앱이 직접 그림. 여기에 transition·animation을 넣지 말 것 */
+.pkw select{display:none!important}.pkw[hidden],.pkl[hidden]{display:none}.pkb{display:flex;align-items:center;gap:0 8px;width:100%;min-height:42px;padding:6px 38px 6px 14px;border:0;border-radius:14px;color:var(--ink);font:inherit;font-size:15px;font-weight:600;text-align:left;background:var(--s2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 4.3 6 8.1l3.8-3.8' fill='none' stroke='%23858394' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/14px}.pkb[aria-expanded=true]{box-shadow:0 0 0 1.5px var(--dusk)}
+.pkb,.pkl button{flex-wrap:wrap}.pkb span,.pkl span{word-break:keep-all;overflow-wrap:anywhere}.pkb small,.pkl small{flex:none;font-size:.82em;font-weight:500;color:var(--mut)}
+.pkl{position:absolute;inset:0;z-index:6;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);touch-action:none}.pkl>div{position:absolute;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border-radius:16px;background:var(--s1);box-shadow:0 0 0 1px var(--line),0 10px 34px var(--shade);font-size:calc(15px*var(--z,1))}
+.pkl button{display:flex;align-items:center;gap:0 .55em;width:100%;min-height:calc(44px*var(--z,1));padding:.5em 1em;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);font:inherit;font-weight:500;text-align:left}.pkl button:first-child{border-top:0}.pkl [aria-selected=true]{background:var(--rose);color:var(--onrose);font-weight:700}.pkl [aria-selected=true] small{color:inherit}.pkl button:focus-visible{outline:2px solid var(--dusk);outline-offset:-3px}
+/* 왼쪽·오른쪽은 고정지출 탭의 결제 방법 표에서만 쓰므로 지출에서 연 편집에서는 숨김 */:is(#spEdHost,#edEdHost) :is([data-ps],.pyl){display:none}
 /* 지출 유형·결제 방법 표 */
 .chips.split.ct .cgb,.chips.pgrid{border-radius:16px;border-color:var(--altl)}
 /* 고르는 표(12.20-202, 사용자 지정): 고르지 않은 칸은 다른 버튼보다 훨씬 더 연하게(--altp), 선은 가운데까지 모두 1px(사용자 지정 12.20-210). 바깥 테두리와 칸 사이 선은 연한 검은색(--tln, 사용자 지정 12.20-204) */
@@ -667,10 +673,10 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
     </div>
     <div class="lbe lbr lbp"><span class="hbx"><span class="sub">결제 방법</span><button type="button" class="essb hb" data-hb="pm" aria-expanded="false">설명</button></span><button type="button" class="link" id="spPyBtn" aria-expanded="false">결제 방법 편집</button></div><div class="hp" data-hp="pm" hidden></div>
     <div id="spEdHost" class="edhost"></div>
-    <select id="spPay" data-chips aria-label="결제 방법"></select>
+    <div class="pkw" id="spPayW"><select id="spPay" data-pk aria-label="결제 방법"></select></div>
     <div class="acb" id="spAcB" hidden><div class="lbe lbr"><span class="hbx"><span class="sub">돈이 빠져나가는 계좌</span><button type="button" class="essb hb" data-hb="ac" aria-expanded="false">설명</button></span><button type="button" class="link" id="spEvBtn" aria-expanded="false">계좌 목록 편집</button></div><div class="hp" data-hp="ac" hidden></div>
     <div id="spEvHost" class="edhost"></div>
-    <select class="memo" id="spAc" data-chips aria-label="돈이 빠져나가는 계좌"></select><p class="note" id="spAcN" aria-live="polite"></p><button type="button" class="link acd" id="spAcD" hidden></button></div>
+    <div class="pkw" id="spAcW"><select id="spAc" data-pk aria-label="돈이 빠져나가는 계좌"></select></div><p class="note" id="spAcN" aria-live="polite"></p><button type="button" class="link acd" id="spAcD" hidden></button></div>
     <div class="obn" id="spOb" hidden><span></span><button type="button" class="essb" id="spObG">갚았음</button></div>
     <div class="apb" id="spApB" hidden><span class="hbx"><span class="sub">연간 탭에 적을 곳</span><button type="button" class="essb hb" data-hb="ap" aria-expanded="false">설명</button></span><div class="hp" data-hp="ap" hidden></div><select class="memo" id="spAp" aria-label="연간 탭에 적을 곳"></select><p class="note" id="spApN"></p></div>
     </div>
@@ -780,7 +786,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
       <p class="note tip">이체되는 계좌별로 표시하면 구분이 쉽고, 카드도 회사나 종류별로 표시하면 구분이 쉬워집니다. (예: 이체 (급여), 카드 (지역사랑))</p>
       <div id="pyRows"></div>
       <div class="er"><input class="memo" id="pyNew" placeholder="새 결제 방법 (예: 카드 (신한))" autocomplete="off" maxlength="16" style="margin:0"><button type="button" class="addc" id="pyAdd">추가</button></div>
-      <p class="note" style="margin-top:6px">왼쪽·오른쪽 버튼으로 표에서 놓일 줄을 고르고, ≡ 를 끌어 순서를 바꿉니다. 이름을 고치면 지난 기록도 함께 바뀝니다. 돈이 빠져나가는 계좌는 지출을 적을 때 결제 방법 표 밑에서 고릅니다.</p>
+      <p class="note" style="margin-top:6px"><span class="pyl">왼쪽·오른쪽 버튼으로 표에서 놓일 줄을 고릅니다. </span>≡ 를 끌어 순서를 바꿉니다. 이름을 고치면 지난 기록도 함께 바뀝니다. 돈이 빠져나가는 계좌는 지출을 적을 때 결제 방법 바로 밑에서 고릅니다.</p>
     </div>
     <div class="w" id="ftEdit" hidden>
       <div id="ftRows"></div>
@@ -948,7 +954,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
       <li><b>준비금 계좌로 30만 원을 옮기면</b>: 매달 36,000원이 그 계좌에 남아 모으는 돈이 됩니다. 남기지 않으려면 264,000원만 옮깁니다.</li></ul></details>
       <h4>4. 결제 방법과 돈이 빠져나가는 계좌</h4>
       <div class="gf" role="group" aria-label="결제 방법에 연결한 계좌마다 어느 잔액에서 빠지는지 나타낸 그림"><p class="gt c">지출을 적을 때 고른 결제 방법의 계좌에 따라</p><div class="gr"><span class="gb cC">충전해 쓰는 계좌</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cC">충전해 쓸 돈 중 남은 돈에서 빠짐</span></div><div class="gr"><span class="gb cA">연간목돈계좌</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cA">연간 탭에서 빠짐<small>더 쓸 수 있는 돈은 그대로</small></span></div><div class="gr"><span class="gb cV">그 밖의 계좌</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cV">더 쓸 수 있는 돈에서 빠짐</span></div><div class="gr"><span class="gb cN">지출 예정</span><svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg><span class="gb cN">아직 빠지지 않음</span></div></div>
-      <details class="gm"><summary>순서, 따라 하기, 자세한 설명</summary><div data-g="pm ac ap nt"></div><ul><li>지출 탭에 적은 수시지출은 그 결제 방법에 이어 둔 계좌에서 빠집니다. 계좌는 결제 방법 표 바로 밑의 '돈이 빠져나가는 계좌'에서 고릅니다. 새로 만든 결제 방법은 처음 적을 때 고른 계좌를 기억하고, 고르지 않으면 수시지출계좌에서 빠집니다.</li><li>한 번만 다른 계좌에서 냈으면 결제 방법 표 밑의 '돈이 빠져나가는 계좌'에서 그 계좌를 누릅니다. 그 지출 하나만 고른 계좌에서 빠지고, '늘 이 계좌에서 나가게 하기'를 누르면 그 결제 방법의 계좌가 바뀝니다. 목록에는 결제 방법 밑에 '○○에서 나감'으로 나옵니다. 계좌를 더하거나 이름을 고칠 때는 제목 오른쪽의 '계좌 목록 편집'을 누릅니다.</li>
+      <details class="gm"><summary>순서, 따라 하기, 자세한 설명</summary><div data-g="pm ac ap nt"></div><ul><li>지출 탭에 적은 수시지출은 그 결제 방법에 이어 둔 계좌에서 빠집니다. 계좌는 결제 방법 바로 밑의 '돈이 빠져나가는 계좌'에서 고릅니다. 두 칸 모두 누르면 목록이 나옵니다. 새로 만든 결제 방법은 처음 적을 때 고른 계좌를 기억하고, 고르지 않으면 수시지출계좌에서 빠집니다.</li><li>한 번만 다른 계좌에서 냈으면 결제 방법 밑의 '돈이 빠져나가는 계좌'에서 그 계좌를 고릅니다. 그 지출 하나만 고른 계좌에서 빠지고, '늘 이 계좌에서 나가게 하기'를 누르면 그 결제 방법의 계좌가 바뀝니다. 목록에는 결제 방법 밑에 '○○에서 나감'으로 나옵니다. 계좌를 더하거나 이름을 고칠 때는 제목 오른쪽의 '계좌 목록 편집'을 누릅니다.</li>
       <li>앞으로의 날짜를 고르면 '지출 예정'으로 적히고, 목록과 달력에 파란색으로 나옵니다. 아직 쓴 돈이 아니라 합계에서 빠지고, 그날이 되면 지출 탭 맨 위의 알림에서 '썼음'을 눌러 쓴 돈으로 바꿉니다.</li>
       <li>연간목돈계좌로 결제한 돈은 연간 수입으로 내는 돈이라 이번 달 쓸 돈에서 빼지 않습니다.</li>
       <li>연간목돈계좌로 결제한 기록은 연간 탭의 그 달 별도지출이 됩니다. 계획해 둔 연간 항목을 낸 것이면 기록할 때 그 항목을 골라 주세요. 고르지 않으면 계획과 별도가 둘 다 빠집니다.</li></ul></details>
@@ -1079,10 +1085,10 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
     <select class="memo" id="edCat" data-chips aria-label="지출 유형"></select>
     <div class="lbe lbr lbp"><span class="hbx"><span class="sub">결제 방법</span><button type="button" class="essb hb" data-hb="pm.s" aria-expanded="false">설명</button></span><button type="button" class="link" id="edPyBtn" aria-expanded="false">결제 방법 편집</button></div><div class="hp" data-hp="pm.s" hidden></div>
     <div id="edEdHost" class="edhost"></div>
-    <select class="memo" id="edPay" data-chips aria-label="결제 방법"></select>
+    <div class="pkw" id="edPayW"><select id="edPay" data-pk aria-label="결제 방법"></select></div>
     <div class="acb" id="edAcB" hidden><div class="lbe lbr"><span class="hbx"><span class="sub">돈이 빠져나가는 계좌</span><button type="button" class="essb hb" data-hb="ac.s" aria-expanded="false">설명</button></span><button type="button" class="link" id="edEvBtn" aria-expanded="false">계좌 목록 편집</button></div><div class="hp" data-hp="ac.s" hidden></div>
     <div id="edEvHost" class="edhost"></div>
-    <select class="memo" id="edAc" data-chips aria-label="돈이 빠져나가는 계좌"></select><p class="note" id="edAcN" aria-live="polite"></p><button type="button" class="link acd" id="edAcD" hidden></button></div>
+    <div class="pkw" id="edAcW"><select id="edAc" data-pk aria-label="돈이 빠져나가는 계좌"></select></div><p class="note" id="edAcN" aria-live="polite"></p><button type="button" class="link acd" id="edAcD" hidden></button></div>
     <div class="apb" id="edApB" hidden><span class="hbx"><span class="sub">연간 탭에 적을 곳</span><button type="button" class="essb hb" data-hb="ap.s" aria-expanded="false">설명</button></span><div class="hp" data-hp="ap.s" hidden></div><select class="memo" id="edAp" aria-label="연간 탭에 적을 곳"></select><p class="note" id="edApN"></p></div>
     </div>
     <label class="sub" for="edMemo">메모</label><input class="memo" id="edMemo" autocomplete="off" style="margin-top:4px">
@@ -1157,6 +1163,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
   <div class="tum" id="tuM"><div class="tup" id="tuP" hidden></div><div class="tux" id="tuTx" aria-live="polite"><h2 id="tuQ" tabindex="-1"></h2><p id="tuT"></p></div><div id="tuA"></div></div>
   <div class="tuf"><button type="button" id="tuB">이전</button><button type="button" id="tuG">다음</button></div>
 </div></div>
+<div class="pkl" id="pkL" hidden><div id="pkB" role="listbox"></div></div>
 <div class="tuc" id="coach" hidden><i></i><i></i><i></i><i></i><i></i><div class="tuo" id="coO"></div><svg class="tuar" id="coA" aria-hidden="true"><path/></svg>
   <div class="tubb" id="coB" role="dialog" aria-labelledby="coQ"><div class="tubi">
     <div class="tuh"><b id="coN"></b><button type="button" class="tusd" aria-pressed="false"></button><button type="button" id="coX">그만하기</button></div>
@@ -1524,7 +1531,7 @@ const saveSp=()=>{PC={};save('sb-spend-v2',spends)};saveSp();
 /* 지출 탭 아래쪽에서 보고 있는 기간: 시작 달 번호. null이면 늘 이번 기간 */
 let vp=null;const VP=()=>vp===null?CP():perAt(vp),goP=(y,m,d)=>{const t=perOf(y,m,d).t;vp=t===CP().t?null:t};
 /* 결제 방법 → 나가는 계좌(통장). 정하지 않았거나 '없음'이면 개인 용돈 계좌 */
-/* 결제 방법 표에서 왼쪽(0)/오른쪽(1). 정하지 않았으면 이름에 카드·페이가 있으면 오른쪽 */
+/* 고정지출 탭의 결제 방법 표에서 왼쪽(0)/오른쪽(1). 정하지 않았으면 이름에 카드·페이가 있으면 오른쪽 */
 const paySide=c=>{const v=(S.paySide||{})[c];return v===0||v===1?v:/카드|페이/.test(c)?1:0};
 const pmEnv=pm=>{const id=(S.payEnv||{})[pm||''];if(id&&envById(id))return id;const a=kindEnv('allow')||S.envs.find(e=>e.k==='sal'||e.k==='rest');return a?a.id:''};
 /* 지출 기록이 나가는 계좌 (12.20-247): 보통은 결제 방법에 이어 둔 계좌. 그 지출만 다른 계좌에서 냈으면 x.ac(계좌 id)에 적혀 있음.
@@ -3221,7 +3228,7 @@ let lsAll=false;
    켜거나 다른 탭에서 오면 늘 적기(route). 달력과 유형별은 보는 기간(vp)과 고른 지출 유형(sel)을 함께 씀. hvD = 달력에서 '기록 추가'로 적기에 온 날: 적으면 그날로 돌아가고, 적지 않고 떠나면 날짜를 오늘로 되돌림 */
 let hv='w',hvD=0;
 const hvOut=()=>{if(hvD){hvD=0;if(!amtVal())resetDate()}};
-function homeGo(k){hvOut();hv=k;fq='';$('fdQ').value='';spendView();if(k==='w')document.querySelectorAll('#hvW .chips.pgrid').forEach(alignPg);$('main').scrollTop=0}
+function homeGo(k){hvOut();hv=k;fq='';$('fdQ').value='';spendView();$('main').scrollTop=0}
 const mainTop=()=>$('main').scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 $('hvSw').addEventListener('click',e=>{const k=e.target.dataset.hv;if(k)k===hv&&!fq?mainTop():homeGo(k)});
 /* 화면에 맞는 제목. 찾는 동안에는 모든 달에서 찾으므로 달 넘기기를 감춤 */
@@ -3362,7 +3369,7 @@ function fillView(){if(!flOk(flSt))flSt=flDef();
  $('flList').innerHTML=L.map(x=>flRow(x)).join('')}
 /* 채움 한 줄. nd면 날짜 칸을 뺌(그날 것만 보이는 창) */
 const flRow=(x,nd)=>`<button type="button" class="li${nwR&&nwR.id===x.id?' nw':''}" data-r="${esc(x.id)}" data-fl="${esc(x.id)}">${nd===1?'':`<div class="d">${x.m}월<b>${x.d}</b></div>`}<div class="t"><b>${esc(envName(flEnv(x.from)))} → ${esc(envName(flEnv(x.to)))}</b>${bnL(x)?`<small>할인·덤 ${won(x.bn)}을 더해 ${won(x.a+x.bn)} 들어옴</small>`:''}${x.t?`<small>${esc(x.t)}</small>`:''}</div><div class="a num">${won(x.a)}</div></button>`;
-$('spSw').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b)return;smode=b.dataset.sm;fillView();if(smode==='spend')document.querySelectorAll('.chips.pgrid').forEach(alignPg)});
+$('spSw').addEventListener('click',e=>{const b=e.target.closest('[data-sm]');if(!b)return;smode=b.dataset.sm;fillView()});
 $('flPick').addEventListener('click',e=>{if(flTap(flSt,e))flDraw(flSt,'flPick','flNote')});
 $('flPick2').addEventListener('click',e=>{if(flTap(flSt2,e))flDraw(flSt2,'flPick2','flNote2')});
 const ymd=v=>{const[y,m,d]=v.split('-').map(Number);return{y,m,d}};
@@ -3545,14 +3552,14 @@ document.addEventListener('change',e=>{if(/^(sp|ed)(Pay|Date|Ap|Ac)$/.test(e.tar
 /* 돈이 빠져나가는 계좌 (12.20-247): 결제 방법을 고르면 그 방법에 이어 둔 계좌가 골라져 나오고, 다른 계좌를 고르면 그 지출 하나만 그 계좌에서 나감(결제 방법의 계좌는 그대로).
    결제 방법의 계좌(S.payEnv)도 여기서 정함(12.20-249, 결제 방법 편집의 계좌 칸을 없앰, 사용자 지정): 새 방법은 처음 적을 때 고른 계좌를 기억하고(payNew·payLearn), 있던 방법은 '늘 이 계좌에서 나가게 하기'(AcD)로 바꿈. 결제일을 정한 신용카드는 결제일 창에서.
    acPm = 지금 고른 계좌가 어느 결제 방법일 때 고른 것인지. 결제 방법이 바뀌면(눌러서든 지출 유형을 따라서든) 그 방법의 계좌로 되돌림.
-   계좌 표는 늘 펴 두고, 제목 옆에는 '계좌 목록 편집'(EvBtn)을 둠(12.20-252, 사용자 지정) */
+   제목 옆에는 '계좌 목록 편집'(EvBtn)을 둠(12.20-252, 사용자 지정). 결제 방법과 계좌는 고르기 칸(select[data-pk], 12.20-267)이라 값을 코드로 바꾼 뒤에는 syncChips()를 부를 것 */
 /* 외상으로 정한 결제 방법을 고르면 지금까지 안 갚은 돈과 '갚았음' */
 function obLine(){const n=$('spPay').value,a=obOf(n)?sumOf(obU(n).filter(u=>!u.pp)):0;$('spOb').hidden=!a;if(!a)return;$('spOb').firstChild.innerHTML=`갚을 ${esc(obT(n))} <b class="num">${won(a)}</b>`;$('spObG').dataset.obp=n}
 function acSync(k){if(k==='sp')obLine();const el=$(k+'Ac'),pm=$(k+'Pay').value,d=pmEnv(pm),c=crOf(pm),B=$(k+'AcB');B.hidden=S.envs.length<2&&$('evEdit').parentNode!==$(k+'EvHost');if(B.hidden){el.innerHTML='';delete el.dataset.h;return}
- const h=S.envs.map(e=>`<option value="${esc(e.id)}">${esc(e.n)}</option>`).join('');if(el.dataset.h!==h){const v=el.value;el.innerHTML=h;el.dataset.h=h;el.value=v}
+ const h=S.envs.map(e=>`<option value="${esc(e.id)}" data-r="${esc(roleX(e))}">${esc(e.n)}</option>`).join('');if(el.dataset.h!==h){const v=el.value;el.innerHTML=h;el.dataset.h=h;el.value=v}
  if(acPm[k]!==pm||c||el.selectedIndex<0){acPm[k]=pm;el.value=d}else if(el.value===el.dataset.d)el.value=d;/* 편집에서 이 방법의 계좌를 바꾸면, 직접 고른 계좌가 아닌 한 따라감 */el.dataset.d=d;
- const v=el.value,own=v!==d;el.dataset.lock=c?1:'';
- $(k+'AcN').textContent=c?`결제일을 정한 신용카드는 카드값이 빠지는 ${envName(d)}에서만 나갑니다.`:payNew(pm)?`'${pm}' 결제 방법으로 처음 적는 지출입니다. 여기서 고른 계좌를 이 방법의 계좌로 기억합니다.`:obOf(pm)?`외상이라 지금은 빠지지 않습니다. '갚았음'을 누른 날 빠지고, ${own?`이 지출만 ${ro(envName(v))} 갚을 것으로 적습니다`:`갚을 때 다른 계좌를 고르셔도 됩니다`}.`:own?`이 지출만 ${envName(v)}에서 나간 것으로 적습니다. ${pm?`'${pm}'에 이어 둔 계좌는 그대로 ${envName(d)}입니다.`:''}`:pm?`'${pm}'에 이어 둔 계좌입니다. 다른 계좌를 누르면 이 지출만 그 계좌에서 나갑니다.`:'결제 방법을 고르지 않으면 이 계좌에서 나간 것으로 봅니다. 다른 계좌를 누르면 이 지출만 그 계좌에서 나갑니다.';
+ const v=el.value,own=v!==d;$(k+'AcW').hidden=!!c;
+ $(k+'AcN').textContent=c?`결제일을 정한 신용카드는 카드값이 빠지는 ${envName(d)}에서만 나갑니다.`:payNew(pm)?`'${pm}' 결제 방법으로 처음 적는 지출입니다. 여기서 고른 계좌를 이 방법의 계좌로 기억합니다.`:obOf(pm)?`외상이라 지금은 빠지지 않습니다. '갚았음'을 누른 날 빠지고, ${own?`이 지출만 ${ro(envName(v))} 갚을 것으로 적습니다`:`갚을 때 다른 계좌를 고르셔도 됩니다`}.`:own?`이 지출만 ${envName(v)}에서 나간 것으로 적습니다. ${pm?`'${pm}'에 이어 둔 계좌는 그대로 ${envName(d)}입니다.`:''}`:pm?`'${pm}'에 이어 둔 계좌입니다. 다른 계좌를 고르면 이 지출만 그 계좌에서 나갑니다.`:'결제 방법을 고르지 않으면 이 계좌에서 나간 것으로 봅니다. 다른 계좌를 고르면 이 지출만 그 계좌에서 나갑니다.';
  const D=$(k+'AcD');D.hidden=!(c||own&&pm&&!payNew(pm));D.textContent=c?'카드값이 빠지는 계좌 바꾸기':'늘 이 계좌에서 나가게 하기'}
 ['sp','ed'].forEach(k=>$(k+'AcD').addEventListener('click',()=>{const pm=$(k+'Pay').value,v=$(k+'Ac').value;if(crOf(pm)){crSet(pm,k+'AcD');return}
  const u=snap();(S.payEnv=S.payEnv||{})[pm]=v;persist();renderAll();toast(`'${pm}' 결제 방법은 이제 늘 ${envName(v)}에서 나갑니다`,k==='sp'?undoTo(u):undefined)}));
@@ -4114,7 +4121,7 @@ $('fsMo').addEventListener('click',()=>{const x=S.fixed.find(x=>x.id===fsId);if(
 /* 수정 창 안에서 분류·결제 방법 편집: 편집 칸을 창 안으로 옮겨 와서 보여 줌 */
 const homes={};['ftEdit','pyEdit','evEdit','catEdit'].forEach(id=>{const m=document.createComment(id);$(id).before(m);homes[id]=m});
 function fsPark(){['ftEdit','pyEdit','evEdit','catEdit'].forEach(id=>{const el=$(id);if(el.parentNode.classList.contains('edhost')){homes[id].after(el);el.hidden=true}});
- ['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn','fxFrBtn','fsFrBtn','spEvBtn','edEvBtn'].forEach(id=>{const b=$(id);b.setAttribute('aria-expanded',false);if(b.dataset.l)b.textContent=b.dataset.l});document.querySelectorAll('.acb .chips.pgrid').forEach(alignPg)}
+ ['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn','fxFrBtn','fsFrBtn','spEvBtn','edEvBtn'].forEach(id=>{const b=$(id);b.setAttribute('aria-expanded',false);if(b.dataset.l)b.textContent=b.dataset.l})}
 function fsOpenEd(id,btn,rows,host){const open=$(id).parentNode===$(host);fsPark();if(open)return;$(host).append($(id));$(id).hidden=false;btn.setAttribute('aria-expanded',true);btn.dataset.l=btn.dataset.l||btn.textContent;btn.textContent=btn.dataset.l+' 닫기';rows()}
 $('fsFtBtn').addEventListener('click',e=>fsOpenEd('ftEdit',e.target,ftRows,'fsFtHost'));
 $('fsPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'fsPyHost'));
@@ -4203,17 +4210,36 @@ $('pyNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault()
 /* 선택 칸을 아이폰 기본 목록 대신 버튼으로 보여 줌 (번쩍임 없음). 실제 값은 숨긴 select에 그대로 둠 */
 /* 지출 유형 버튼을 왼쪽 필수 · 오른쪽 줄일 수 있는으로 나눔 */
 function splitCats(L,btn){const G=[1,0].map(g=>L.filter(c=>S.ess.includes(c)===!!g)),ln=G[0].length>=G[1].length?0:1;return'<div class="cghs"><span class="cgh">필수</span><span class="cgh">줄일 수 있는</span></div><div class="cgb">'+['필수','줄일 수 있는'].map((nm,k)=>`<div class="cgx${k===ln?' ln'+k:''}" role="group" aria-label="${nm}">${G[k].map(btn).join('')}</div>`).join('')+'</div>'}
-function syncChips(){acSync('sp');if(edId)acSync('ed');document.querySelectorAll('select[data-chips]').forEach(sel=>{let box=sel.nextElementSibling;
+/* ── 고르기 칸(12.20-267) ── select[data-pk]는 값만 담고 보이지 않으며, 같은 .pkw 안의 버튼(.pkb)이 고른 것을 보여 줌. 누르면 목록(#pkL)이 그 칸 바로 밑(자리가 모자라면 위)에 움직임 없이 바로 나옴.
+   목록은 화면 전체를 덮는 투명한 판 안에 있어 밖을 누르면 닫히기만 함. 고르면 select에 input·change를 보내므로 나머지 코드는 보통 select처럼 다루면 됨. option의 data-r = 이름 옆에 작게 적을 역할 */
+let pkS=null;
+const pkIn=o=>`<span>${esc(o.textContent)}</span>${o.dataset.r?`<small>${esc(o.dataset.r)}</small>`:''}`,pkBt=()=>pkS&&pkS.parentNode.querySelector('.pkb'),
+ pkOpt=v=>$('pkL').hidden?null:[...$('pkB').children].find(b=>b.dataset.v===v);
+function pkDraw(){document.querySelectorAll('select[data-pk]').forEach(s=>{let b=s.parentNode.querySelector('.pkb');if(!b){b=document.createElement('button');b.type='button';b.className='pkb';b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded',false);b.addEventListener('click',e=>pkOpen(s,!e.detail));s.after(b)}
+ const o=s.options[s.selectedIndex],h=o?pkIn(o):'<span>고르기</span>';if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h;b.setAttribute('aria-label',s.getAttribute('aria-label')+': '+b.textContent)}})}
+function pkOpen(s,kb){pkS=s;const B=$('pkB'),b=pkBt();B.setAttribute('aria-label',s.getAttribute('aria-label'));B.innerHTML=[...s.options].map(o=>`<button type="button" role="option" aria-selected="${o.selected}" data-v="${esc(o.value)}">${pkIn(o)}</button>`).join('');
+ b.setAttribute('aria-expanded',true);$('pkL').hidden=false;pkPos();const on=B.querySelector('[aria-selected=true]')||B.firstChild;if(!on)return pkOff();B.scrollTop=on.offsetTop-(B.clientHeight-on.offsetHeight)/2;if(kb)on.focus({preventScroll:true})}
+/* 칸 밑에 다 들어가면 밑에, 아니면 더 넓은 쪽에. 다 안 들어가면 마지막 줄이 반쯤 보이게 잘라 더 있음을 알림. 글자판이 올라와 있으면 보이는 만큼만 씀 */
+function pkPos(){const b=pkBt();if(!b||$('pkL').hidden)return;const B=$('pkB'),p=seat(b),A=document.querySelector('.app').getBoundingClientRect(),c=getComputedStyle($('pkL')),v=window.visualViewport,
+  t=Math.max(parseFloat(c.paddingTop)||0,v?v.offsetTop-A.top:0)+8,e=Math.min(p.H-(parseFloat(c.paddingBottom)||0),v?v.offsetTop+v.height-A.top:p.H)-8,dn=e-p.y-p.h-5,up=p.y-5-t;
+ B.style.cssText=`left:${p.x}px;width:${p.w}px;top:0`;const h=B.offsetHeight,r=B.firstChild?B.firstChild.offsetHeight:44,d=h<=dn||dn>=up,m=Math.max(r*1.5,d?dn:up),H=h<=m?h:(Math.floor(m/r-.5)+.5)*r;
+ B.style.top=(d?p.y+p.h+5:p.y-5-H)+'px';B.style.height=H+'px'}
+function pkOff(){if($('pkL').hidden)return;const b=pkBt(),kb=$('pkB').contains(document.activeElement);$('pkL').hidden=true;pkS=null;if(b){b.setAttribute('aria-expanded',false);if(kb)b.focus({preventScroll:true})}}
+$('pkL').addEventListener('click',e=>{const o=e.target.closest('[data-v]'),s=pkS;if(!o){pkOff();return}pkOff();s.value=o.dataset.v;['input','change'].forEach(n=>s.dispatchEvent(new Event(n,{bubbles:true})));syncChips()});
+/* 글자판이 있는 컴퓨터·태블릿: 위아래로 옮기고 Esc로 닫음 */
+addEventListener('keydown',e=>{if($('pkL').hidden)return;const L=[...$('pkB').children],i=L.indexOf(document.activeElement),n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:L.length-1}[e.key];
+ if(n!==undefined){e.preventDefault();const b=L[Math.max(0,Math.min(L.length-1,n))];b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}else if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();pkOff()}},true);
+addEventListener('resize',pkPos);addEventListener('hashchange',pkOff);
+function syncChips(){acSync('sp');if(edId)acSync('ed');pkDraw();document.querySelectorAll('select[data-chips]').forEach(sel=>{let box=sel.nextElementSibling;
  if(!box||!box.classList.contains('sc')){box=document.createElement('div');box.className='chips sc'+(sel.classList.contains('w')?' w':'');box.setAttribute('role','group');box.setAttribute('aria-label',sel.getAttribute('aria-label')||'');sel.after(box);
   box.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;sel.selectedIndex=+b.dataset.i;sel.dispatchEvent(new Event('change',{bubbles:true}));syncChips()})}
  const O=[...sel.options],bt=(o,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===sel.selectedIndex}">${esc(o.textContent.replace(/^(계좌|결제): /,''))}</button>`,
-  sp=(t,s='')=>t.replace(/>([^<]*)<\/button>$/,(_,n)=>`><span>${n}${s}</span></button>`),ev=/^(f[xs](Env|Fr)|(sp|ed)Ac)$/.test(sel.id),
-  /* 고정지출의 고르기 표도 지출 탭과 같은 모양: 결제 방법은 왼쪽·오른쪽 줄, 계좌·지출 유형은 순서대로 두 칸씩, 돈의 종류는 세 칸 */
-  py=/^(sp|ed|fx|fs)Pay$/.test(sel.id),two=/^(f[xs](Env|Type|Fr)|(sp|ed)Ac)$/.test(sel.id),ty=/^f[xs]Type$/.test(sel.id),mv=/^f[xs]Mv$/.test(sel.id),pg=py||two||mv,
+  sp=(t,s='')=>t.replace(/>([^<]*)<\/button>$/,(_,n)=>`><span>${n}${s}</span></button>`),ev=/^f[xs](Env|Fr)$/.test(sel.id),
+  /* 고정지출의 고르기 표: 결제 방법은 왼쪽·오른쪽 줄, 계좌·지출 유형은 순서대로 두 칸씩, 돈의 종류는 세 칸 */
+  py=/^f[xs]Pay$/.test(sel.id),two=/^f[xs](Env|Type|Fr)$/.test(sel.id),ty=/^f[xs]Type$/.test(sel.id),mv=/^f[xs]Mv$/.test(sel.id),pg=py||two||mv,
   html=sel.id==='edCat'?splitCats(O.map(o=>o.value),v=>{const i=O.findIndex(o=>o.value===v);return bt(O[i],i)}):
    mv?O.map((o,i)=>{const[,n,m]=o.textContent.match(/^(.*?) \((.*)\)$/);return`<button type="button" data-i="${i}" aria-pressed="${i===sel.selectedIndex}">${n.replace(/^(내 계좌로|남에게) /,'$1<br>')}<small>${m}</small></button>`}).join(''):
    pg?[0,1].map(c=>`<div class="pcol">${O.map((o,i)=>o.value&&(py?paySide(o.value):i%2)===c?sp(bt(o,i),ev?rl(o.value):''):'').join('')}</div>`).join('')+O.map((o,i)=>o.value?'':bt(o,i).replace('<button ','<button class="pnone" ')).join(''):O.map(bt).join('');
- if(ev&&/Ac$/.test(sel.id))box.hidden=!!sel.dataset.lock;
  box.classList.toggle('split',sel.id==='edCat');box.classList.toggle('ct',sel.id==='edCat');box.classList.toggle('pgrid',pg);box.classList.toggle('pty',ty);box.classList.toggle('pmv',mv);
  if(box.innerHTML!==html)box.innerHTML=html;if(pg&&!ty&&!mv)alignPg(box)});fitLbr();apSync('sp');if(edId)apSync('ed');goSync()}
 /* 제목과 편집 단추가 한 줄에 다 들어가지 않으면(화면 크기 확대) 그 줄 글자만 들어갈 만큼 줄임. 설명 단추(h)는 그대로 둠 */
@@ -4325,7 +4351,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-266';
+const VER='12.20-267';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4363,11 +4389,11 @@ if(AND){
   if(now==='home')return;e.preventDefault();
   if(v==='home'){if(dep>0)history.go(-dep);else location.replace('#home');return}
   history.replaceState({d:dep},'','#'+v);route()});
- const SH=['sheet','fxSheet','intro','ask','pop','tut','coach','help'].map($),shOn=()=>SH.some(x=>!x.hidden),open=()=>shOn()||hv!=='w';
+ const SH=['sheet','fxSheet','intro','ask','pop','tut','coach','help','pkL'].map($),shOn=()=>SH.some(x=>!x.hidden),open=()=>shOn()||hv!=='w';
  /* 창을 닫으면 창 때문에 넣은 칸을 한 번만 뺌. 빠지는 동안(bk) 또 부르면 두 칸이 빠져 앱까지 닫힐 수 있어 막음(12.20-168). 그 사이 다른 창이 열렸으면 칸을 다시 넣음 */
  let bk=0;const shIn=()=>history.pushState({d:dep,sh:1},'');
  new MutationObserver(()=>{if(bk)return;if(open()){if(!st().sh)shIn()}else if(st().sh){bk=setTimeout(()=>{bk=0},1000);history.back()}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
- addEventListener('popstate',()=>{const me=bk;clearTimeout(bk);bk=0;if(st().sh)return;if(me){if(open())shIn();return}if(!$('help').hidden){FQ.pop();if(open())shIn();return}if(tuPop()){shIn();return}if(!$('pop').hidden&&!($('sheet').hidden&&$('fxSheet').hidden)){closePop();shIn();return}const w=shOn();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs();closeIntro();closeAsk();closePop();if(hv!=='w'){if(w)shIn();else homeGo('w')}})}
+ addEventListener('popstate',()=>{const me=bk;clearTimeout(bk);bk=0;if(st().sh)return;if(me){if(open())shIn();return}if(!$('pkL').hidden){pkOff();if(open())shIn();return}if(!$('help').hidden){FQ.pop();if(open())shIn();return}if(tuPop()){shIn();return}if(!$('pop').hidden&&!($('sheet').hidden&&$('fxSheet').hidden)){closePop();shIn();return}const w=shOn();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs();closeIntro();closeAsk();closePop();if(hv!=='w'){if(w)shIn();else homeGo('w')}})}
 /* ── 처음 안내 창 ── 설치 전(브라우저)에는 설치 방법, 설치한 앱에서는 따라 하기 버튼을 보여 줌. 컴퓨터에서는 따라 하기만.
    카카오톡 안에서 열렸으면 설치가 안 되므로 휴대폰의 기본 브라우저로 자동으로 넘기고(goOut), 안 넘어가면 여는 방법을 보여 줌 */
 const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,
@@ -4649,7 +4675,7 @@ function coPos(){const s=co.L[co.i],e=coEl(),[a,b,c,d,v]=$('coach').children,O=$
  /* 말풍선: 동그라미 아래(자리가 없으면 위)에 화살표가 들어갈 만큼 띄움. 어디에도 안 들어가면 맨 아래나 맨 위에 붙이고, 동그라미와 겹칠 때만 화살표를 뺌 */
  const lo=T-sb-m,hi=t-st0,fit=g=>lo>=bh+g+8?[m+g,1]:hi>=bh+g+8?[t-g-bh,-1]:null,F=fit(46)||fit(CG);let[top,dir]=F||[lo>=hi?T-sb-bh-8:st0+8,0],inn=0;/* 붙여 놓았어도 사이가 26px 넘게 남으면 짧은 화살표를 그림(글자를 크게 했을 때). 그보다 좁아도 겹치지 않고 두른 곳이 크면 화살촉을 테두리 안으로 조금 넣어 그림(inn) */if(!F){const g=lo>=hi?top-m:t-top-bh;if(g>=26)dir=lo>=hi?1:-1;else if(g>=8&&m-t>=100){dir=lo>=hi?1:-1;inn=1}}B.style.cssText=`top:${top}px`;
  if(dir){const x=Math.max(26,Math.min(W-26,(l+r)/2));AR.setAttribute('class','tuar'+(s.nx?' lk':''));AR.firstChild.setAttribute('d',dir>0?arwD(x,top-4,x,inn?m-14:m+5):arwD(x,top+bh+4,x,inn?t+14:t-5));AR.style.display=''}else AR.style.display='none'}
-function coOff(){cancelAnimationFrame(co.raf);hush();$('coach').hidden=true;document.querySelector('.app').classList.remove('con');$('main').style.removeProperty('--cosp')}
+function coOff(){cancelAnimationFrame(co.raf);hush();pkOff();$('coach').hidden=true;document.querySelector('.app').classList.remove('con');$('main').style.removeProperty('--cosp')}
 function coQuit(){co.ask=1;coText()}
 $('coX').addEventListener('click',coQuit);$('tuB2').addEventListener('click',()=>{coOff();co.end(0)});$('tuG2').addEventListener('click',()=>{if(co.ask){co.ask=0;coText()}else coNext()});
 /* 동그라미 안만 눌리게 함. 다른 곳을 누르면 말풍선에 한 줄로 다시 알려 줌(coMiss) */
@@ -4682,6 +4708,8 @@ function tuPrac(){tuShut();if(tu.real)pracIn();tabTo('home');$('main').scrollTop
 Object.assign(TIC,{trash:'<path d="M5 7h14M9.5 7V4.3h5V7M7 7l.8 12.7h8.4L17 7M10.4 10.6v5.6M13.6 10.6v5.6"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 21h4"/>',find:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',swap:'<path d="M4 8.5h14M14.5 5 18 8.5 14.5 12M20 15.5H6M9.5 12 6 15.5 9.5 19"/>',list:'<path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4.2 6.5h.01M4.2 12h.01M4.2 17.5h.01"/>'});
 const qa=(q,i)=>{const L=document.querySelectorAll(q);return L[i<0?L.length+i:i]},elF=e=>typeof e==='string'?()=>qs(e):e,
  look=(tab,el,q,t,o)=>({tab,el:elF(el),nx:'다음',q,t,...o}),tap=(tab,el,q,t,o)=>({tab,el:elF(el),q,t,...o}),
+ /* 지출 탭의 고르기 칸(id)에서 값이 v인 것을 고르는 두 단계: 칸을 누르고, 나온 목록에서 고름. 목록이 닫혔으면 다시 칸을 두름 */
+ tapPk=(id,v,q,t,t2,til)=>[tap('home','#'+id+'W',q,t,{til:()=>!!pkOpt(v)}),tap('home',()=>pkOpt(v)||$(id+'W'),'목록이 나왔습니다',t2,{til,pre(){const o=pkOpt(v);if(o)o.scrollIntoView({block:'nearest'})}})],
  /* 이름에 맞는 조사: '지출'을 · '통계'를 */qE=(n,f)=>`<b>'${n}'</b>`+f(n).slice(String(n).length),
  TABN={home:['지출','쓴 돈을 적고 남은 돈을 보는 곳입니다.'],month:['통계','들어온 돈이 어디로 갔는지 보는 곳입니다.'],fixed:['고정지출','정해진 날 나가는 돈을 넣는 곳입니다.'],annual:['연간','명절, 세금, 생일처럼 가끔 크게 나가는 돈을 보는 곳입니다.'],edit:['초기설정','들어오는 돈과 계좌를 정하는 곳입니다.'],set:['시스템','기록 저장과 사용 설명서가 있는 곳입니다.']},
  HVN={w:['적기','쓴 돈을 적는 화면입니다.'],c:['달력','날마다 쓴 돈과 적은 기록을 보는 화면입니다.'],k:['유형별','어디에 얼마 썼는지 보는 화면입니다.']},
@@ -4693,8 +4721,6 @@ const qa=(q,i)=>{const L=document.querySelectorAll(q);return L[i<0?L.length+i:i]
  /* 고정지출 추가 칸이 접혀 있으면 먼저 펼치는 단계 */
  fxO=()=>$('fixForm').hidden?[tap('fixed','#fxHead',`<b>'고정지출 추가할 때'</b> 버튼을 눌러 보세요`,'적는 칸이 펼쳐집니다.',{til:()=>!$('fixForm').hidden,c:0})]:[],
  egO=(i,n,t)=>tap('edit',()=>{const d=qa('#edit>details.eg',i);return d&&d.querySelector('summary')},`${qE(n,eul)} 눌러 보세요`,t,{f:'.m',til:()=>qa('#edit>details.eg',i).open}),
- /* 고르기 칸(q)의 단추 가운데 이름이 n인 것 */
- chT=(q,n)=>[...document.querySelectorAll(q+'+.chips [data-i]')].find(b=>b.textContent.trim()===n),
  newNm=(L,A,z)=>A.find(n=>!L.includes(n))||z+(L.length+1),
  /* 예시: k달 전에 적은 기록. f 금액 배수 */
  exPv=(sp,k,f=1)=>[[1,'식비',180],[3,'생활용품',90],[6,'교통',70],[8,'식비',210],[11,'경조사',100],[13,'의료',45],[16,'식비',190],[19,'취미',150],[22,'식비',205],[26,'생활용품',120],[28,'식비',280]].forEach(([d,c,a])=>{const t=ymI(Y,M)-k;sp.push({id:nid('u'),y:yI(t),m:mI(t),d,c,a:Math.round(a*f)*1e3,t:'',pm:'카드 (생활비 계좌)',o:d})}),
@@ -4729,7 +4755,7 @@ const fwP=e=>{let s=e,q='',nd='',no='';if(Array.isArray(e))[s,q,nd='',no='']=e;i
    f:[FXH,FXN('상품권 구입'),FXD('1일'),FXA('264,000원'),FXM,FXEE('상품권 계좌가 없을 때'),FXE('상품권 계좌'),FXF('결제하는 계좌'),FXB('36,000원'),FXG,FXL]}};
 Object.assign(HX,{
  /* ── 지출 탭 ── */
- amt:{f:[['금액|~1만 원',AMW],['?날짜|오늘이 아닐 때','#spForm .drow'],['지출 유형','#chips'],['결제 방법','#spPay+.chips'],['?돈이 빠져나가는 계좌|이번만 다를 때','#spAcB','',NOAC],['?메모|적지 않아도 됨','#spMemo'],['!기록하기','#spGo'],['더 쓸 수 있는 돈 확인',HRO]],fc:[0,0,2,6,7],
+ amt:{f:[['금액|~1만 원',AMW],['?날짜|오늘이 아닐 때','#spForm .drow'],['지출 유형','#chips'],['결제 방법','#spPayW'],['?돈이 빠져나가는 계좌|이번만 다를 때','#spAcB','',NOAC],['?메모|적지 않아도 됨','#spMemo'],['!기록하기','#spGo'],['더 쓸 수 있는 돈 확인',HRO]],fc:[0,0,2,6,7],
   h:'쓴 돈 적는 칸',g:'home',v:'w',n:'쓴 돈 적기',s:'금액을 넣고 기록하기',i:'pen',m:1,
   d:`<p>쓴 금액을 넣고 '기록하기'를 누르면 끝입니다.</p><ul><li><b>+1만</b> 같은 버튼은 누를 때마다 더해집니다. 금액 칸을 눌러 바로 적어도 됩니다.</li><li>금액을 넣으면 쓰고 나서 얼마가 남는지 먼저 보여 줍니다.</li><li>날짜는 오늘로 되어 있습니다. 앞으로의 날짜를 고르면 '지출 예정'으로 적습니다.</li><li>메모는 적지 않아도 됩니다. 적어 두면 나중에 찾기 쉽습니다.</li></ul>`,t:()=>stAdd},
  ps:{f:[['결제 문자·알림 복사|문자나 카드 앱에서'],['문자·알림 붙여넣기','#psBtn'],['읽은 내용 확인|가게, 금액, 날짜','#popB .psr'],['!기록하기','#psGo'],['적힌 것 확인','#tdLine']],fc:[[0,1],2,3,4],
@@ -4785,24 +4811,24 @@ Object.assign(HX,{
   t:()=>{const n=newNm(cats,['커피','간식','배달','택시'],'새 유형 ');return[tap('home','#catEditBtn',`${qE('지출 유형 편집',eul)} 눌러 보세요`,'유형을 더하거나 이름을 바꾸는 곳입니다.',{til:()=>!$('catEdit').hidden}),look('home','#catRows .er','이름을 누르면 고칠 수 있습니다',"오른쪽의 <b>'필수'</b>를 누르면 <b>'줄일 수 있는'</b>으로 바뀌고, 표에서 놓이는 칸도 바뀝니다."),
    tap('home',()=>$('catAdd').closest('.er'),'새 유형을 더해 보겠습니다',`제가 <b>'${n}'</b> 이름을 적었습니다. <b>'추가'</b>를 눌러 보세요.`,{ok:'#catAdd',pre:()=>typeIn('catNew',n),til:()=>cats.includes(n)}),
    look('home',()=>qs(`#chips [data-ci="${cats.indexOf(n)}"]`),'고르는 칸에 새 유형이 생겼습니다','이제 지출을 적을 때 고를 수 있습니다.')]}},
- pm:{f:[['결제 방법 편집','#spPyBtn'],['새 이름 적기|~카드 (신한)','#pyNew'],['!추가','#pyAdd'],['고르는 칸에서 확인','#spPay+.chips'],['돈이 빠져나가는 계좌|바로 밑에서 고름','#spAcB','',NOAC]],fc:[0,[1,2],3,4],
+ pm:{f:[['결제 방법 편집','#spPyBtn'],['새 이름 적기|~카드 (신한)','#pyNew'],['!추가','#pyAdd'],['고르는 칸에서 확인','#spPayW'],['돈이 빠져나가는 계좌|바로 밑에서 고름','#spAcB','',NOAC]],fc:[0,[1,2],3,4],
   h:'결제 방법',g:'home',v:'w',n:'결제 방법 더하기',s:'새 카드나 페이 넣기',i:'card',m:1,
-  d:()=>`<p>무엇으로 냈는지 고릅니다. 그 방법에 이어 둔 계좌에서 돈이 빠진 것으로 셉니다.</p><ul><li>'결제 방법 편집'에서 더하고, 이름과 자리를 바꿉니다.</li><li>돈이 빠져나가는 계좌는 결제 방법 표 바로 밑에서 고릅니다. 새로 만든 방법은 처음 적을 때 고른 계좌를 기억합니다.</li><li>카드가 여러 장이면 '카드 (신한)', '카드 (국민)'처럼 따로 만들어 두면 카드마다 얼마 썼는지 볼 수 있습니다.</li><li>연간목돈계좌에 이은 방법으로 내면 ${tNow()} 쓸 돈은 그대로이고 연간 탭에서 빠집니다.</li></ul>`,
+  d:()=>`<p>무엇으로 냈는지 고릅니다. 그 방법에 이어 둔 계좌에서 돈이 빠진 것으로 셉니다.</p><ul><li>칸을 누르면 목록이 나옵니다. 지출 유형을 고르면 지난번에 그 유형에 쓴 방법이 저절로 골라지니, 다를 때만 바꾸시면 됩니다.</li><li>'결제 방법 편집'에서 더하고, 이름과 순서를 바꿉니다.</li><li>돈이 빠져나가는 계좌는 결제 방법 바로 밑에서 고릅니다. 새로 만든 방법은 처음 적을 때 고른 계좌를 기억합니다.</li><li>카드가 여러 장이면 '카드 (신한)', '카드 (국민)'처럼 따로 만들어 두면 카드마다 얼마 썼는지 볼 수 있습니다.</li><li>연간목돈계좌에 이은 방법으로 내면 ${tNow()} 쓸 돈은 그대로이고 연간 탭에서 빠집니다.</li></ul>`,
   t:()=>{const n=newNm(S.pays,['카드 (신한)','카드 (국민)','카드 (우리)'],'새 카드 ');return[tap('home','#spPyBtn',`${qE('결제 방법 편집',eul)} 눌러 보세요`,'카드나 페이를 더하고, 이름과 순서를 바꾸는 곳입니다.',{til:()=>!$('pyEdit').hidden}),
    tap('home',()=>$('pyAdd').closest('.er'),'새 카드를 더해 보겠습니다',`제가 <b>'${n}'</b> 이름을 적었습니다. <b>'추가'</b>를 눌러 보세요.`,{ok:'#pyAdd',pre:()=>typeIn('pyNew',n),til:()=>S.pays.includes(n)}),
-   look('home',()=>chT('#spPay',n),'고르는 칸에 새 카드가 생겼습니다','바로 쓸 수 있게 골라 두었습니다.'),...(S.envs.length>1?[look('home','#spAcB',"바로 밑에서 <b>'돈이 빠져나가는 계좌'</b>를 고릅니다",'새 카드로 처음 적을 때 고른 계좌를 기억해서, 다음부터는 저절로 골라 드립니다.',{max:260})]:[])]}},
- ac:{f:[['금액|~1만 원',AMW],['돈이 빠져나가는 계좌|칠해진 것이 결제 방법의 계좌','#spAcB','',NOAC],['다른 계좌 누르기|이 지출만 바뀜','#spAc+.chips,#spAcN','#spAcB'],['?늘 이 계좌에서 나가게 하기|앞으로도 이 계좌일 때만','#spAcD','#spAc+.chips,#spAcN'],['!기록하기','#spGo'],['적힌 것 확인|눌러 보면 ○○에서 나감','#tdLine']],fc:[0,1,2,2,4,5],
+   look('home','#spPayW','고르는 칸에 새 카드가 생겼습니다','바로 쓸 수 있게 골라 두었습니다. 칸을 누르면 다른 방법도 고를 수 있습니다.'),...(S.envs.length>1?[look('home','#spAcB',"바로 밑에서 <b>'돈이 빠져나가는 계좌'</b>를 고릅니다",'새 카드로 처음 적을 때 고른 계좌를 기억해서, 다음부터는 저절로 골라 드립니다.',{max:260})]:[])]}},
+ ac:{f:[['금액|~1만 원',AMW],['돈이 빠져나가는 계좌|결제 방법의 계좌가 나와 있음','#spAcB','',NOAC],['다른 계좌 고르기|이 지출만 바뀜','#spAcW,#spAcN','#spAcB'],['?늘 이 계좌에서 나가게 하기|앞으로도 이 계좌일 때만','#spAcD','#spAcW,#spAcN'],['!기록하기','#spGo'],['적힌 것 확인|눌러 보면 ○○에서 나감','#tdLine']],fc:[0,1,2,2,2,4,5],
   h:'돈이 빠져나가는 계좌',g:'home',v:'w',n:'이 지출만 다른 계좌에서 내기',s:'결제 방법은 같고 계좌만 다를 때',i:'bank',m:()=>S.envs.length>1&&S.pays.some(p=>!crOf(p)),
-  d:`<p>이 지출이 어느 계좌에서 나갔는지 고릅니다. 결제 방법을 고르면 그 방법에 이어 둔 계좌가 골라져 나옵니다.</p><ul><li>표에서 색이 칠해진 것이 지금 고른 계좌입니다. 다른 계좌를 누르면 이 지출 하나만 그 계좌에서 나간 것으로 적습니다.</li><li>결제 방법에 이어 둔 계좌는 바뀌지 않습니다. 앞으로 늘 그 계좌에서 나가면, 계좌를 고른 뒤 밑에 나오는 '늘 이 계좌에서 나가게 하기'를 누릅니다. 이 방법으로 적은 지난 기록도 함께 바뀝니다.</li><li>새로 만든 결제 방법은 처음 적을 때 고른 계좌를 기억합니다.</li><li>연간목돈계좌를 고르면 연간 탭에 적히고 더 쓸 수 있는 돈은 줄지 않습니다.</li><li>결제일을 정한 신용카드는 카드값이 빠지는 계좌 하나로 정해져 있습니다. 바꾸려면 '카드값이 빠지는 계좌 바꾸기'를 누릅니다.</li><li>목록에는 결제 방법 밑에 '○○에서 나감'으로 나옵니다. 이 지출만 다른 계좌에서 냈으면 주황색입니다.</li><li>계좌를 더하거나 이름을 고치려면 오른쪽의 '계좌 목록 편집'을 누릅니다.</li></ul>`,
+  d:`<p>이 지출이 어느 계좌에서 나갔는지 고릅니다. 결제 방법을 고르면 그 방법에 이어 둔 계좌가 골라져 나옵니다.</p><ul><li>칸을 누르면 계좌 목록이 나옵니다. 다른 계좌를 고르면 이 지출 하나만 그 계좌에서 나간 것으로 적습니다.</li><li>결제 방법에 이어 둔 계좌는 바뀌지 않습니다. 앞으로 늘 그 계좌에서 나가면, 계좌를 고른 뒤 밑에 나오는 '늘 이 계좌에서 나가게 하기'를 누릅니다. 이 방법으로 적은 지난 기록도 함께 바뀝니다.</li><li>새로 만든 결제 방법은 처음 적을 때 고른 계좌를 기억합니다.</li><li>연간목돈계좌를 고르면 연간 탭에 적히고 더 쓸 수 있는 돈은 줄지 않습니다.</li><li>결제일을 정한 신용카드는 카드값이 빠지는 계좌 하나로 정해져 있습니다. 바꾸려면 '카드값이 빠지는 계좌 바꾸기'를 누릅니다.</li><li>목록에는 결제 방법 밑에 '○○에서 나감'으로 나옵니다. 이 지출만 다른 계좌에서 냈으면 주황색입니다.</li><li>계좌를 더하거나 이름을 고치려면 오른쪽의 '계좌 목록 편집'을 누릅니다.</li></ul>`,
   t:()=>{const pm0=crOf($('spPay').value)?S.pays.find(p=>!crOf(p)):$('spPay').value,d=pmEnv(pm0),e=S.envs.find(e=>e.id!==d&&e.k!=='annual')||S.envs.find(e=>e.id!==d),pre=()=>{if($('spPay').value!==pm0){$('spPay').value=pm0;pmHand=true;syncChips()}},own=()=>$('spAc').value===e.id;
    return[tap('home','#quick [data-q="10000"]','만 원을 썼다고 해 보겠습니다',"<b>'+1만'</b>을 눌러 보세요.",{pre,til:()=>amtVal()>0}),look('home','#spAcB','결제 방법에 이어 둔 계좌가 나와 있습니다','결제 방법을 바꾸면 이 계좌도 따라 바뀝니다. 보통은 그대로 두시면 됩니다.'),
-   tap('home','#spAc+.chips','이번만 다른 계좌에서 냈다고 해 보겠습니다',`${qE(esc(e.n),eul)} 눌러 보세요.`,{ok:`[data-i="${S.envs.indexOf(e)}"]`,til:own,max:250}),
+   ...tapPk('spAc',e.id,'이번만 다른 계좌에서 냈다고 해 보겠습니다','지금 계좌가 적힌 칸을 눌러 보세요.',`목록에서 ${qE(esc(e.n),eul)} 눌러 보세요.`,own),
    look('home','#spAcN','이 지출만 고른 계좌에서 나갑니다','결제 방법에 이어 둔 계좌는 그대로입니다.'),tap('home','#spGo',"<b>'기록하기'</b>를 눌러 보세요",'고른 계좌에서 빠진 것으로 적힙니다.',{til:()=>!amtVal()}),
    look('home','#tdLine','적혔습니다',"기록을 눌러 보면 결제 방법 밑에 <b>'○○에서 나감'</b>이 나옵니다. 다음에 적을 때는 다시 결제 방법의 계좌로 돌아와 있습니다.")]}},
- ap:{f:[['금액|~10만 원',AMW],['결제 방법|연간목돈계좌에 이은 것','#spPay+.chips'],['연간 탭에 적을 곳|~가족 생일','#spApB'],['!기록하기','#spGo'],['더 쓸 수 있는 돈 확인|줄지 않음',HRO]],fc:[0,1,2,3,4],
+ ap:{f:[['금액|~10만 원',AMW],['결제 방법|연간목돈계좌에 이은 것','#spPayW'],['연간 탭에 적을 곳|~가족 생일','#spApB'],['!기록하기','#spGo'],['더 쓸 수 있는 돈 확인|줄지 않음',HRO]],fc:[0,1,1,2,3,4],
   h:'연간 탭에 적을 곳',g:'home',v:'w',n:'모아 둔 큰돈으로 냈을 때',s:'연간목돈계좌로 낸 돈 적기',i:'gift',x:(s,sp)=>{const p='카드 (연간목돈계좌)';s.pays.push(p);s.payEnv[p]='save';s.annual.push({id:nid('a'),m:M,n:'가족 생일',a:100000,in:0})},
   d:()=>`<p>연간목돈계좌로 냈을 때만 나오는 칸입니다. 이 돈은 ${tNow()} 쓸 돈이 아니라 연간 탭에서 빠집니다.</p><ul><li>미리 계획해 둔 돈(자동차세, 생일 선물 등)을 냈으면 그 항목을 골라 주세요.</li><li>계획에 없던 돈이면 '별도지출' 그대로 두시면 됩니다.</li><li>계획한 돈인데 고르지 않으면 계획과 이 기록이 둘 다 빠져 두 번 나간 것이 됩니다.</li></ul>`,
-  t:()=>[tap('home','#quick [data-q="100000"]','가족 생일에 10만 원을 썼다고 해 보겠습니다',"<b>'+10만'</b>을 눌러 보세요.",{til:()=>amtVal()>0}),tap('home',()=>chT('#spPay','카드 (연간목돈계좌)'),'큰돈을 모아 둔 계좌의 카드로 냈습니다',"<b>'카드 (연간목돈계좌)'</b>를 눌러 보세요.",{til:()=>!$('spApB').hidden}),
+  t:()=>[tap('home','#quick [data-q="100000"]','가족 생일에 10만 원을 썼다고 해 보겠습니다',"<b>'+10만'</b>을 눌러 보세요.",{til:()=>amtVal()>0}),...tapPk('spPay','카드 (연간목돈계좌)','큰돈을 모아 둔 계좌의 카드로 냈습니다','결제 방법이 적힌 칸을 눌러 보세요.',"목록에서 <b>'카드 (연간목돈계좌)'</b>를 눌러 보세요.",()=>!$('spApB').hidden),
    look('home','#spApB','연간 탭에 적을 곳을 고르는 칸이 나왔습니다',"제가 <b>'가족 생일'</b>을 골랐습니다. 미리 계획해 둔 돈이면 이렇게 고릅니다.",{pre(){const e=$('spAp'),o=[...e.options].find(o=>/가족 생일/.test(o.textContent));if(o){e.value=o.value;e.dispatchEvent(new Event('change',{bubbles:true}))}}}),
    tap('home','#spGo',"<b>'기록하기'</b>를 눌러 보세요",'더 쓸 수 있는 돈은 그대로입니다.',{til:()=>!amtVal()}),look('home','#v-home .hrow','이 숫자는 줄지 않았습니다','연간목돈계좌에서 빠지고, 연간 탭의 계획에서도 뺍니다.',{el2:()=>qs('#v-home .hbg')})]},
  nt:{f:[['알림','#ntBtn'],['썼음|쓰기로 한 돈을 썼을 때','#popB .duer'],['쓴 돈으로 바뀐 것 확인','#tdLine']],fc:[0,1,2],
@@ -5188,7 +5214,7 @@ $('gdC').addEventListener('click',e=>{const b=e.target.closest('[data-fi]');if(b
 $('gdNx').addEventListener('click',()=>{const x=fwX(gd.k);if(x&&x.nx)gdPin(x.nx)});$('gdRe').addEventListener('click',()=>{const F=gdF();gd.seen.clear();gd.cur=-1;gdHere(F);gdBar();const i=gdNext(F);if(i>=0)gdMark(i,1)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(b){e.preventDefault();gdPin(b.dataset.pin)}});
 /* 누를 때마다: 자리 표시는 지우고, 누른 칸에 ✓. 화면이 바뀐 뒤에 줄을 다시 그림(펼쳐진 칸이 달라졌을 수 있음) */
-document.addEventListener('click',e=>{if(mkS.L&&!e.target.closest('#gd'))mkOff();if(!gd.k)return;gdTouch(e.target);setTimeout(()=>{if(gd.k&&!TUT)gdBar()})},true);document.addEventListener('input',e=>{if(gd.k){gdTouch(e.target);gdBar()}},true);
+document.addEventListener('click',e=>{if(mkS.L&&!e.target.closest('#gd'))mkOff();if(!gd.k)return;/* 고르기 칸은 누른 때가 아니라 고른 때(input) ✓ */if(!e.target.closest('.pkb'))gdTouch(e.target);setTimeout(()=>{if(gd.k&&!TUT)gdBar()})},true);document.addEventListener('input',e=>{if(gd.k){gdTouch(e.target);gdBar()}},true);
 if(window.ResizeObserver)new ResizeObserver(gdH).observe($('gd'));
 /* ── 자리 표시 ── 화면의 한 곳(L의 요소들을 합친 자리)에 동그라미, 화살표, 꼬리표(t, 그 밑에 작은 글 s)를 잠깐 그림. 아무것도 막지 않고, 다른 곳을 누르거나 15초가 지나면 사라짐. 화면을 밀면 따라감 */
 const mkS={L:null,raf:0,h:0,k:''};
