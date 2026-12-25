@@ -684,7 +684,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
     <div class="w edhost" id="fxFtHost"></div>
     <select class="w" id="fxType" data-chips aria-label="지출 유형"></select>
     <div class="w lbe"><span class="hbx"><span class="sub">돈의 종류</span><button type="button" class="essb hb" data-hb="mv" aria-expanded="false">설명</button></span></div><div class="hp w" data-hp="mv" hidden></div><select class="w" id="fxMv" data-chips aria-label="돈의 종류"><option value="0">쓴 돈 (지출)</option><option value="1">내 계좌로 옮기는 돈 (충전·이체)</option><option value="2">남에게 보내는 돈 (가족 생활비 등)</option></select>
-    <div class="w bnb" id="fxFrB" hidden><div class="lbe"><span class="hbx"><span class="sub">보내는 계좌</span><button type="button" class="essb hb" data-hb="fr" aria-expanded="false">설명</button></span></div><div class="hp" data-hp="fr" hidden></div><select class="memo" id="fxFr" data-chips aria-label="보내는 계좌"></select><p class="note" id="fxFrN" aria-live="polite" hidden></p></div>
+    <div class="w bnb" id="fxFrB" hidden><div class="lbe lbr"><span class="hbx"><span class="sub">보내는 계좌</span><button type="button" class="essb hb" data-hb="fr" aria-expanded="false">설명</button></span><button type="button" class="link" id="fxFrBtn" aria-expanded="false">보내는 계좌 편집</button></div><div class="hp" data-hp="fr" hidden></div><div class="edhost" id="fxFrHost"></div><select class="memo" id="fxFr" data-chips aria-label="보내는 계좌"></select><p class="note" id="fxFrN" aria-live="polite" hidden></p></div>
     <div class="w bnb" id="fxBnB" hidden><div class="lbe"><span class="hbx"><label class="sub" for="fxBn">할인·덤 (선택)</label><button type="button" class="essb hb" data-hb="bnx" aria-expanded="false">설명</button></span></div><div class="hp" data-hp="bnx" hidden></div><div class="unit"><input class="memo num money" id="fxBn" type="text" inputmode="numeric" autocomplete="off" placeholder="더 들어온 돈"><span>원</span></div><p class="note" id="fxBnN" aria-live="polite"></p></div>
     <button class="go w" type="submit" id="fxGo">고정지출 항목으로 등록</button>
     <div class="w" id="evEdit" hidden>
@@ -1019,7 +1019,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
     <div class="edhost" id="fsFtHost"></div>
     <select class="memo" id="fsType" data-chips aria-label="지출 유형"></select>
     <div class="lbe"><span class="hbx"><span class="sub">돈의 종류</span><button type="button" class="essb hb" data-hb="mv.s" aria-expanded="false">설명</button></span></div><div class="hp" data-hp="mv.s" hidden></div><select class="memo" id="fsMv" data-chips aria-label="돈의 종류"><option value="0">쓴 돈 (지출)</option><option value="1">내 계좌로 옮기는 돈 (충전·이체)</option><option value="2">남에게 보내는 돈 (가족 생활비 등)</option></select>
-    <div class="bnb" id="fsFrB" hidden><div class="lbe"><span class="hbx"><span class="sub">보내는 계좌</span><button type="button" class="essb hb" data-hb="fr.s" aria-expanded="false">설명</button></span></div><div class="hp" data-hp="fr.s" hidden></div><select class="memo" id="fsFr" data-chips aria-label="보내는 계좌"></select><p class="note" id="fsFrN" aria-live="polite" hidden></p></div>
+    <div class="bnb" id="fsFrB" hidden><div class="lbe lbr"><span class="hbx"><span class="sub">보내는 계좌</span><button type="button" class="essb hb" data-hb="fr.s" aria-expanded="false">설명</button></span><button type="button" class="link" id="fsFrBtn" aria-expanded="false">보내는 계좌 편집</button></div><div class="hp" data-hp="fr.s" hidden></div><div class="edhost" id="fsFrHost"></div><select class="memo" id="fsFr" data-chips aria-label="보내는 계좌"></select><p class="note" id="fsFrN" aria-live="polite" hidden></p></div>
     <div class="bnb" id="fsBnB" hidden><div class="lbe"><span class="hbx"><label class="sub" for="fsBn">할인·덤 (선택)</label><button type="button" class="essb hb" data-hb="bnx.s" aria-expanded="false">설명</button></span></div><div class="hp" data-hp="bnx.s" hidden></div><div class="unit"><input class="memo num money" id="fsBn" type="text" inputmode="numeric" autocomplete="off" placeholder="더 들어온 돈"><span>원</span></div><p class="note" id="fsBnN" aria-live="polite"></p></div>
     <button class="go" type="submit">저장</button>
     <button type="button" class="ghost" id="fsStop" hidden>오늘부터 그만 넣기</button>
@@ -3690,7 +3690,7 @@ $('fxMv').addEventListener('change',envLab);$('fsMv').addEventListener('change',
 ['fx','fs'].forEach(k=>{$(k+'Env').addEventListener('change',()=>{frDraw(k);bnDraw(k);frNote(k)});['Amt','Bn'].forEach(i=>$(k+i).addEventListener('input',()=>{bnDraw(k);frNote(k)}));$(k+'Fr').addEventListener('change',()=>frNote(k))});
 /* 보내는 계좌 칸: 내 계좌로 옮기는 돈이고 급여 계좌 말고도 고를 계좌가 있을 때만. 급여 계좌가 기본이고, 그때는 x.fr을 적지 않음 */
 function frDraw(k,v){const s=$(k+'Fr'),sal=salEnv(),to=envById($(k+'Env').value),L=sal?S.envs.filter(e=>e===sal||frOk(e)&&e!==to):[],h=L.map(e=>`<option value="${esc(e.id)}">${esc(e.n)}</option>`).join('');v=v||s.value;
- if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h}s.value=L.some(e=>e.id===v)?v:sal?sal.id:'';$(k+'FrB').hidden=$(k+'Mv').value!=='1'||L.length<2||!frOk(to);frNote(k)}
+ if(s.dataset.h!==h){s.innerHTML=h;s.dataset.h=h}s.value=L.some(e=>e.id===v)?v:sal?sal.id:'';$(k+'FrB').hidden=$(k+'Mv').value!=='1'||!frOk(to)||L.length<2&&$('evEdit').parentNode!==$(k+'FrHost');frNote(k)}
 /* 고른 계좌에 이미 돈이 있는지(방법 2), 따로 입금해야 하는지(방법 1) 알려 주는 글 */
 function frNote(k){const n=$(k+'FrN'),e=envById($(k+'Fr').value);let t='';
  if(!$(k+'FrB').hidden&&e){if(isSalE(e))t=bnVal(k)>0?'급여 계좌에 있는 돈으로 바로 삽니다. 살 돈을 다른 계좌에 따로 옮겨 두었다가 사시면 그 계좌를 고르세요.':'';
@@ -3723,13 +3723,15 @@ $('fsClose').addEventListener('click',closeFs);
 /* 수정 창 안에서 분류·결제 방법 편집: 편집 칸을 창 안으로 옮겨 와서 보여 줌 */
 const homes={};['ftEdit','pyEdit','evEdit','catEdit'].forEach(id=>{const m=document.createComment(id);$(id).before(m);homes[id]=m});
 function fsPark(){{const b=$('pyEvBtn');b.setAttribute('aria-expanded',false);b.textContent='계좌 목록 편집'}['ftEdit','pyEdit','evEdit','catEdit'].forEach(id=>{const el=$(id);if(el.parentNode.classList.contains('edhost')){homes[id].after(el);el.hidden=true}});
- ['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn'].forEach(id=>{const b=$(id);b.setAttribute('aria-expanded',false);if(b.dataset.l)b.textContent=b.dataset.l})}
+ ['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn','fxFrBtn','fsFrBtn'].forEach(id=>{const b=$(id);b.setAttribute('aria-expanded',false);if(b.dataset.l)b.textContent=b.dataset.l})}
 $('pyEvBtn').addEventListener('click',e=>{const ev=$('evEdit');if(ev.parentNode===$('pyEvHost')){homes.evEdit.after(ev);ev.hidden=true;e.target.setAttribute('aria-expanded',false);e.target.textContent='계좌 목록 편집';return}
  $('pyEvHost').append(ev);ev.hidden=false;e.target.setAttribute('aria-expanded',true);e.target.textContent='계좌 목록 편집 닫기';evRows()});
 function fsOpenEd(id,btn,rows,host){const open=$(id).parentNode===$(host);fsPark();if(open)return;$(host).append($(id));$(id).hidden=false;btn.setAttribute('aria-expanded',true);btn.dataset.l=btn.dataset.l||btn.textContent;btn.textContent=btn.dataset.l+' 닫기';rows()}
 $('fsFtBtn').addEventListener('click',e=>fsOpenEd('ftEdit',e.target,ftRows,'fsFtHost'));
 $('fsPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'fsPyHost'));
 $('fsEvBtn').addEventListener('click',e=>fsOpenEd('evEdit',e.target,evRows,'fsEvHost'));
+/* 보내는 계좌 칸에서도 같은 계좌 편집을 엶(12.20-242) */
+['fx','fs'].forEach(k=>$(k+'FrBtn').addEventListener('click',e=>fsOpenEd('evEdit',e.target,evRows,k+'FrHost')));
 /* 계좌 편집 (고정지출 화면용) */
 function evRows(){const L=S.envs;if(!$('evNewN').value&&!$('evNewA').value)$('evNewD').value=envDay();$('evRows').innerHTML=L.map((e,i)=>`<div class="er"><input class="memo cin" data-vr="${e.id}" value="${esc(e.n)}" maxlength="14" aria-label="계좌 이름" style="margin:0"><button type="button" class="del" data-vd="${e.id}" aria-label="${esc(e.n)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 dragSort($('evRows'),(f,t)=>{if(f!==t){const[x]=S.envs.splice(f,1);S.envs.splice(t,0,x);persist();renderAll();toast('순서를 바꿨습니다')}evRows()});
@@ -3909,7 +3911,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-241';
+const VER='12.20-242';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4391,11 +4393,12 @@ Object.assign(HX,{
   d:`<p>이 돈을 무엇으로 내는지 고릅니다.</p><ul><li>계좌에서 바로 나가면 '이체'를 고릅니다.</li><li>내 계좌로 옮기는 돈처럼 고를 것이 없으면 맨 아래 '고르지 않음'을 누르셔도 됩니다.</li><li>신용카드로 내는 돈이면 그 카드를 골라 주세요. 결제일을 정해 두면 카드값에 함께 들어갑니다.</li><li>통계 탭의 '결제 방법별 지출'에서 방법마다 합계를 봅니다.</li></ul>`,
   t:()=>[...fxO(),tap('fixed','#fxPay+.chips','결제 방법을 하나 눌러 보세요','계좌에서 바로 나가면 이체, 카드로 내면 그 카드를 고릅니다.',{ok:'[data-i]'}),look('fixed','#pyEditBtn','고를 방법이 없으면 여기서 만듭니다','지출 탭의 결제 방법과 같은 목록입니다.')]},
  fr:{h:'보내는 계좌',g:'fixed',n:'보내는 계좌 고르기',s:'급여 계좌가 아닌 곳에서 옮길 때',i:'swap',
-  d:()=>`<p>옮기는 돈이 어느 계좌에서 나가는지 고릅니다. 보통은 급여 계좌입니다.</p><ul><li>모아 둔 계좌에서 매달 상품권을 사거나 다른 계좌로 보내면 그 계좌를 고릅니다. 그러면 급여 계좌에서는 빼지 않고, 그날 고른 계좌에서 저절로 뺍니다.</li><li>예: 20일에 급여 계좌에서 준비금 계좌로 264,000원, 1일에 준비금 계좌에서 상품권 계좌로 264,000원과 할인·덤 36,000원. 두 항목을 모두 고정지출에 넣고, 둘째 항목의 보내는 계좌만 준비금 계좌로 고릅니다.</li><li>급여 계좌나 수시지출계좌처럼 이미 돈이 있는 계좌에서 바로 사면 한 항목만 넣습니다. 보내는 계좌에 살 돈을 따로 입금하면 그 이체도 한 항목으로 넣어야 합니다. 고른 계좌에 돈을 넣는 항목이 있는지는 칸 바로 밑에 나옵니다.</li><li>같은 돈을 '채움'에 또 적으면 두 번 옮긴 것이 됩니다.</li><li>연간목돈계좌는 보내는 계좌로 고를 수 없고, 받는 계좌가 급여 계좌나 연간목돈계좌이면 이 칸이 나오지 않습니다. 그럴 때는 '채움'으로 적습니다.</li></ul>`,y:['bnx'],
+  d:()=>`<p>옮기는 돈이 어느 계좌에서 나가는지 고릅니다. 보통은 급여 계좌입니다.</p><ul><li>모아 둔 계좌에서 매달 상품권을 사거나 다른 계좌로 보내면 그 계좌를 고릅니다. 그러면 급여 계좌에서는 빼지 않고, 그날 고른 계좌에서 저절로 뺍니다.</li><li>예: 20일에 급여 계좌에서 준비금 계좌로 264,000원, 1일에 준비금 계좌에서 상품권 계좌로 264,000원과 할인·덤 36,000원. 두 항목을 모두 고정지출에 넣고, 둘째 항목의 보내는 계좌만 준비금 계좌로 고릅니다.</li><li>급여 계좌나 수시지출계좌처럼 이미 돈이 있는 계좌에서 바로 사면 한 항목만 넣습니다. 보내는 계좌에 살 돈을 따로 입금하면 그 이체도 한 항목으로 넣어야 합니다. 고른 계좌에 돈을 넣는 항목이 있는지는 칸 바로 밑에 나옵니다.</li><li>같은 돈을 '채움'에 또 적으면 두 번 옮긴 것이 됩니다.</li><li>고를 계좌를 더하거나 이름을 고치려면 '보내는 계좌 편집'을 누릅니다. 돈을 받는 계좌는 이 목록에 나오지 않습니다.</li><li>연간목돈계좌는 보내는 계좌로 고를 수 없고, 받는 계좌가 급여 계좌나 연간목돈계좌이면 이 칸이 나오지 않습니다. 그럴 때는 '채움'으로 적습니다.</li></ul>`,y:['bnx'],
   t:()=>{const s=S.envs.find(e=>e.k==='allow');return[...fxO(),look('fixed','#fixForm','이름, 날짜, 옮길 금액을 적습니다',`${esc(s.n)}에서 지역화폐를 매달 5만 원 충전한다고 해 보겠습니다. 지금은 제가 적습니다.`,{max:190,pre(){cyNew('fx');typeIn('fxName','지역화폐 충전');setTimeout(()=>TUT&&typeIn('fxDay','5'),450);setTimeout(()=>TUT&&typeIn('fxAmt','50000'),800)}}),
    tap('fixed','#fxMv+.chips',"<b>'내 계좌로 옮기는 돈'</b>을 눌러 보세요",'그러면 밑에 보내는 계좌를 고르는 칸이 나옵니다.',{ok:'[data-i="1"]',til:()=>$('fxMv').value==='1'}),
    tap('fixed','#fxEnv+.chips','돈을 받을 계좌를 누릅니다',"<b>'지역화폐 계좌'</b>를 눌러 보세요.",{ok:`[data-i="${S.envs.findIndex(x=>x.id==='chg')}"]`,til:()=>$('fxEnv').value==='chg'}),
    tap('fixed','#fxFr+.chips','돈이 나가는 계좌를 누릅니다',`<b>'${esc(s.n)}'</b>를 눌러 보세요. 처음에는 급여 계좌가 골라져 있습니다.`,{ok:`[data-i="${S.envs.filter(e=>isSalE(e)||frOk(e)&&e.id!=='chg').indexOf(s)}"]`,til:()=>$('fxFr').value===s.id}),
+   look('fixed','#fxFrBtn','고를 계좌가 없으면 여기서 만듭니다','계좌를 더하거나 이름을 고칠 수 있습니다. 지금은 보기만 합니다.'),
    tap('fixed','#fxGo',"<b>'고정지출 항목으로 등록'</b>을 눌러 보세요",'매달 그날 저절로 옮긴 것으로 셉니다.',{til:()=>(S.fixed[S.fixed.length-1]||{}).fr===s.id}),
    look('fixed',()=>fxLast()[0],'보내는 계좌가 이름 밑에 나옵니다','급여 계좌에서는 빼지 않고, 고른 계좌에서만 뺍니다.',{el2:()=>fxLast().pop()})]}},
  ft:{h:'고정지출의 지출 유형',g:'fixed',n:'고정지출의 지출 유형 고르기',s:'주거, 통신, 보험처럼 묶기',i:'list',m:()=>S.ftypes.length>1,
@@ -4511,7 +4514,7 @@ const gdDraw=()=>document.querySelectorAll('#guide [data-g]').forEach(d=>{d.inne
 const lsAllDraw=()=>{lsDraw();gdDraw()};lsAllDraw();
 document.querySelectorAll('[data-hb]').forEach(b=>{const x=HX[hxK(b.dataset.hb)];if(x)b.setAttribute('aria-label',x.h+' 설명')});
 /* ── 보던 자리 ── 연습을 시작하기 전의 자리(탭, 화면, 펼친 줄, 적던 칸, 열린 창, 내린 만큼)를 들고 있다가 그대로 되돌리는 함수를 돌려줌 */
-const PLO=['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn'];
+const PLO=['evEditBtn','pyEditBtn','ftEditBtn','catEditBtn','edCatBtn','spPyBtn','edPyBtn','fsFtBtn','fsPyBtn','fsEvBtn','fxFrBtn','fsFrBtn'];
 const plKey=e=>e.id||(Object.keys(e.dataset).length?JSON.stringify(e.dataset):''),plIn=()=>[...document.querySelectorAll('main,#sheet,#fxSheet')].flatMap(r=>[...r.querySelectorAll('input:not([type=file]),select,textarea')]);
 function plTake(){const m=$('main'),u=location.href,y=m.scrollTop,h=[...helpOn],F=new Map(plIn().map(e=>[plKey(e),e.type==='checkbox'?e.checked:e.value])),D=[...m.querySelectorAll('details')].map(d=>d.open),ac=[...document.querySelectorAll('#acctBox .fdet:not([hidden])')].map(d=>d.dataset.acd),ob=PLO.find(i=>$(i).getAttribute('aria-expanded')==='true'),ae=document.activeElement&&document.activeElement.closest('[data-try]'),af=ae&&ae.dataset.try,
   v={vp,sel:new Set(sel),mp,acV,trSel,mode,annPreOn,annFixOn,balFixOn,curOpen,chartSel,apM,apId,incEd,incNew,incArm,balDayOn,am,dsel,cseg,lsAll,hv,hvD,fq,fdAll,smode,flSt,pmHand,fxOpen,ey,em,bgOn,cat},oM=[...openM],cf=JSON.stringify(cy.fx),
