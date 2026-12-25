@@ -352,7 +352,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .ntb{position:relative;display:flex;align-items:center;gap:5px;min-width:0;height:34px;margin:-4px 0 -4px auto;padding:0 12px;border:1px solid var(--btn);border-radius:17px;background:var(--h1);color:var(--btt);font:inherit;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden}.ntb[hidden]{display:none}.ntb::after{content:"";position:absolute;inset:-6px 0}.ntb>*{flex:none}.ntb b{color:var(--ink)}.ntb em{font-style:normal;font-size:13px;font-weight:500;color:var(--mut)}.ntb svg{flex:none;width:11px;height:11px;margin:0 -3px 0 -1px}.ntb.s b{display:none}
 .nth{margin:18px 0 6px;font-size:15px;line-height:1.35}.nth:first-child{margin-top:8px}
 /* 오늘 적은 것 한 줄: 맨 위 상자와 적는 칸 사이. 누르면 그날 기록이 #pop에 나옴 */
-.tdl{position:relative;display:flex;flex:1;align-items:center;gap:8px;min-height:30px;margin:0;padding:0 6px 0 14px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.3;text-align:left;white-space:nowrap}.tdl[hidden]{display:none}.tdl::after{content:"";position:absolute;inset:-4px 0}.tdl>span{flex:none;font-weight:600}.tdl small{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:right;font-size:13px;color:var(--mut)}.tdl svg{flex:none;width:14px;height:14px;color:var(--vc)}.tdl svg path{stroke-width:3}.tdl b{font-weight:800}
+.tdl{position:relative;display:flex;flex:1;align-items:center;gap:8px;min-height:30px;margin:0;padding:0 6px 0 14px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.3;text-align:left;white-space:nowrap}.tdl[hidden]{display:none}.tdl::after{content:"";position:absolute;inset:-4px 0}.tdl>span{flex:none;font-weight:600}.tdl small{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:right;font-size:13px;color:var(--mut)}.tdl svg{flex:none;width:14px;height:14px;color:var(--vc)}.tdl svg path{stroke-width:3}.tdl b{font-weight:800}.tdu{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 /* 방금 적은 것(12.20-175): 오늘 줄은 7초 동안 금색, 목록에 새로 들어간 줄은 금색에서 서서히 옅어짐 */
 .tdl.nw{background:#f6c17755;background:color-mix(in srgb,var(--gold) 26%,transparent)}.tdl.nw>span{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}.tdr.nt .tdl.nw{flex:0 1 auto;padding-right:6px}
 @keyframes nw{from{background:#f6c17788}}.li.nw{border-radius:10px;animation:nw 2.4s ease-out}.tdn{margin:6px 0 0;text-align:center}
@@ -697,8 +697,8 @@ details .items .er.ebd{background:var(--ebb)}#edit .ebd .ebt small,.ebd .ebt sma
 summary>.num.minus{margin-right:-6px}
 .hvs :is([data-hv=c],[data-fv=d],[data-sv=m],[data-sv=a],[data-sv=h],[data-sv=e]){color:var(--vct)}.hvs :is([data-hv=c],[data-fv=d],[data-sv=m],[data-sv=a],[data-sv=h],[data-sv=e])[aria-pressed=true],.seg .cdt[aria-pressed=true]{color:var(--vcn)}
 .hvs button:first-child{color:var(--btt)}.hvs button:first-child[aria-pressed=true]{color:var(--onbtn)}.hvs :is([data-hv=k],[data-fv=g],[data-sv=t],[data-sv=b],[data-sv=y])[aria-pressed=true],.seg .cty[aria-pressed=true]{color:var(--vkn)}
-/* 지출 탭 맨 위: 귤색 이름표는 맨 앞에 작게, 금액 칸은 '원'까지 넉넉하게. 좁으면 이름표가 위로 올라감. 칸은 두 바탕 모두 흰 바탕에 검은 글씨와 검은 테두리(12.20-292, 사용자 지정. 그 전에는 남색). 검은바탕에서는 검은 선이 둘레의 어두운 색에 묻히므로 선 바깥에 흰 가장자리를 2px 남김(--lfe) */
-#spLeft.minus{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:23px;font-size:min(27px,9.2cqw);letter-spacing:.03em}.hbg{container-type:inline-size}#spLeft.minus::before{content:"모자람";flex:none;background:#ffa03a;color:#1b2550;font-size:11.5px;font-weight:700;line-height:1.35;padding:2px 6px;border-radius:6px;letter-spacing:0}
+/* 지출 탭 맨 위: 귤색 이름표는 맨 앞에 작게, 금액 칸은 '원'까지 넉넉하게. 좁으면 이름표가 위로 올라감. 이름표는 12.20-294에서 1.2배(11.5→13.8px, 사용자 지정). 칸은 두 바탕 모두 흰 바탕에 검은 글씨와 검은 테두리(12.20-292, 사용자 지정. 그 전에는 남색). 검은바탕에서는 검은 선이 둘레의 어두운 색에 묻히므로 선 바깥에 흰 가장자리를 2px 남김(--lfe) */
+#spLeft.minus{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:23px;font-size:min(27px,9.2cqw);letter-spacing:.03em}.hbg{container-type:inline-size}#spLeft.minus::before{content:"모자람";flex:none;background:#ffa03a;color:#1b2550;font-size:13.8px;font-weight:700;line-height:1.35;padding:2.4px 7.2px;border-radius:7.2px;letter-spacing:0}
 :root{--lfe:2px}@media(prefers-color-scheme:light){:root:not([data-mode=dark]){--lfe:0px}}:root[data-mode=light]{--lfe:0px}.lfn{position:relative;white-space:nowrap;padding:.24em .55em;border-radius:.5em;background:#fff;color:#111}.lfn::after{content:"";position:absolute;inset:var(--lfe);border:1.5px solid #111;border-radius:calc(.5em - var(--lfe));pointer-events:none}
 /* 큰 금액: 좁은 화면에서 한 줄에 안 들어가면 '모자람'이 금액 위로 올라감 */#annualBox .big.minus{font-size:24px;width:fit-content;max-width:100%;flex-wrap:wrap;row-gap:.1em}
 </style>
@@ -2964,7 +2964,7 @@ function nwOn(k,x,n=1,a=x.a){clearTimeout(nwT);nwR={k,id:x.id,n,a};nwT=setTimeou
 function tdView(){const T=dkS(NOW()),b=$('tdLine'),w=nwGet();tdDay=w?dk(w):spends.reduce((m,x)=>!x.p&&dk(x)<=T?Math.max(m,dk(x)):m,0);b.hidden=!tdDay;b.classList.toggle('nw',!!w);
  if(tdDay){const L=dayList(tdDay).filter(x=>!x.p),n=`${L.length}건 ${won(tdSum(tdDay))}`,ds=dnS(tdDay);
  b.innerHTML=(w?`<span>방금 <b class="num">${nwR.n>1?nwR.n+'건 '+won(nwR.a):nwR.k==='m'?esc(envName(flEnv(w.to)))+' '+won(w.a+bnL(w))+' 채움':esc(w.c)+' '+won(w.a)+(w.p?' 예정':'')}</b></span><small>${dayNm(ds)}${L.length?' '+n:''}</small>`
-  :tdDay===T?`<span>오늘 <span class="num">${n}</span></span><small>${L.map(x=>esc(x.t||x.c)).join(', ')}</small>`:`<span>오늘 기록한 지출 없음</span><small>${ds===addD(NOW(),-1)?`어제 ${n}`:`마지막 ${dayN(ds,NOW())<300?crDay(ds):dayNm(ds)}`}</small>`)+CHR}
+  :tdDay===T?`<span>오늘 <span class="num">${n}</span></span><small>${L.map(x=>esc(x.t||x.c)).join(', ')}</small>`:`<span class="tdu">오늘 기록한 지출 없음</span><small>${ds===addD(NOW(),-1)?`어제 ${n}`:`마지막 ${dayN(ds,NOW())<300?crDay(ds):dayNm(ds)}`}</small>`)+CHR}
  ntFit();if(popK==='td')tdDraw()}
 /* 누르면 그날 적은 것(지출과 채움)이 창에 나옴. 창이 열려 있는 동안에는 같은 날(tdPop)을 보여 줌 */
 function tdDraw(){const k=tdPop,ft=k>dkS(NOW()),L=dayList(k).filter(x=>ft||!x.p),F=(S.fills||[]).filter(x=>dk(x)===k);if(!L.length&&!F.length){closePop();return}
@@ -4617,7 +4617,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-293';
+const VER='12.20-294';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
