@@ -462,23 +462,24 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .tuo{position:absolute;border:3px solid var(--mk);border-radius:18px;box-shadow:0 0 0 2px var(--mkh),inset 0 0 0 2px var(--mkh),0 0 0 9999px var(--veil);pointer-events:none}.tuo.lk{border-color:var(--mk2)}.tuo.non{border:0;box-shadow:0 0 0 9999px var(--veil)}
 .tuar{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}.tuar.lk path{fill:var(--mk2)}
 .tubb{position:absolute;left:10px;right:10px;pointer-events:auto}.nr .tusd span{display:none}.tubi{zoom:var(--z,1);padding:10px 14px 14px;border-radius:20px;background:var(--s1);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 10px 30px #0000004d}.tubi>p{margin:4px 0 0;font-size:19.5px;font-weight:700;line-height:1.35;word-break:keep-all;outline:0}.tubi>p+p{margin-top:5px;font-size:16.5px;font-weight:500;color:var(--mut);line-height:1.45}.tubi>p+p b{color:var(--ink)}.tubi .tuf button{min-height:50px}.tubi .tuf button:last-child{font-size:18px}.tubi .tuf[hidden]{display:none}.tubi .tuh>b{color:var(--mut);font-size:14px}
-.tg{display:inline-block;margin-right:7px;padding:2px 8px;border-radius:8px;background:var(--mk);color:#fff;font-style:normal;font-size:.66em;font-weight:700;line-height:1.5;vertical-align:.22em;white-space:nowrap}.tg.b{background:var(--mk2)}.tubi>p#coM{margin-top:8px;padding:8px 11px;border-radius:11px;background:var(--rsf);color:var(--rosk);font-size:15px;font-weight:700;line-height:1.4}.tubi>p[hidden]{display:none}
+.tg{display:inline-block;margin-right:7px;padding:2px 8px;border-radius:8px;background:var(--mk);color:#fff;font-style:normal;font-size:max(12px,.66em);font-weight:700;line-height:1.5;vertical-align:.22em;white-space:nowrap}.tg.b{background:var(--mk2)}.tubi>p#coM{margin-top:8px;padding:8px 11px;border-radius:11px;background:var(--rsf);color:var(--rosk);font-size:15px;font-weight:700;line-height:1.4}.tubi>p[hidden]{display:none}
 .tubi .fw{margin:2px -4px 6px;padding:4px}
 @media(max-height:700px){.tuc{--z:1}.tubi{padding:6px 12px 10px}.tubi>p{margin-top:2px;font-size:17.5px}.tubi>p+p{margin-top:3px;font-size:15px}.tubi .tuf{margin-top:8px}.tubi .tuf button{min-height:44px}.tubi .tuf button:last-child{font-size:17px}.tubi .fw{margin-bottom:3px}}
-/* ── 순서 줄 (12.20-243) ── '어디를 → 무엇을 → 얼마' 차례를 번호 칸으로. .fs 한 줄로(옆으로 밀어 봄), li.on 지금 할 칸, li.dn 한 칸, li.op 골라서 하는 칸. 칸 안: i 번호, b 이름, small 값(.v는 꼭 그렇게 고르는 값, 없으면 예로 든 값) */
+/* ── 순서 줄 (12.20-243) ── '어디를 → 무엇을 → 얼마' 차례를 번호 칸으로. .fs 한 줄로(옆으로 밀어 봄), li.on 지금 할 칸, li.dn 한 칸, li.op 골라서 하는 칸. 칸 안: i 번호, span 안에 b 이름과 small 값(.v는 꼭 그렇게 고르는 값, 없으면 예로 든 값. 좁으면 한 문장처럼 줄이 바뀜) */
 .fw{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;row-gap:6px;font-size:12.5px;line-height:1.3;color:var(--ink)}.fw li{display:flex;align-items:center;max-width:100%;margin:0}.fw li:not(:last-child)::after{content:"→";flex:none;margin:0 4px;color:var(--mut);font-weight:700}
-.fwc{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:26px;min-width:0;padding:3px 9px 3px 4px;border:0;border-radius:13px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--mid);color:inherit;font:inherit;text-align:left;word-break:keep-all}.fwc>i{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--s2);color:var(--mut);font-style:normal;font-size:11px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.fwc>b{font-weight:700}.fwc>small{font-size:.95em;font-weight:500;color:var(--mut)}.fwc>small.v{color:var(--ink)}
+.fwc{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:26px;min-width:0;padding:3px 9px 3px 4px;border:0;border-radius:13px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--mid);color:inherit;font:inherit;text-align:left;word-break:keep-all}.fwc>i{flex:none;display:grid;place-items:center;box-sizing:border-box;min-width:19px;height:19px;padding:0 4px;border-radius:10px;background:var(--s2);color:var(--mut);font-style:normal;font-size:12px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.fwc>span{min-width:0}.fwc b{font-weight:700}.fwc small{display:inline-block;font-size:1em;font-weight:500;color:var(--mut)}.fwc small.v{color:var(--ink)}
 .fw li.op .fwc{box-shadow:none;outline:1px dashed var(--mid);outline-offset:-1px}.fw li.dn .fwc>i{background:var(--teal);color:var(--bg)}.fw li.on .fwc{box-shadow:inset 0 0 0 2px var(--mk)}.fw li.on .fwc>i{background:var(--mk);color:#fff}
-.fw.fs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;white-space:nowrap;position:relative}.fw.fs::-webkit-scrollbar{display:none}.fw.fs li{flex:none;max-width:none}
+/* 연습에서 누를 곳을 위로 올릴 자리가 없을 때만 생기는 빈 자리(coSee) */.app.con main::after{content:"";display:block;height:var(--cosp,0px)}
+.fw.fs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;white-space:nowrap;position:relative}.fw.fs::-webkit-scrollbar{display:none}.fw.fs li{flex:none;max-width:100%}.fw.fs .fwc>span{white-space:normal}
 :is(.hp,.guide) ol.fw{padding:0;margin:0}:is(.hp,.guide) .fw li{margin:0}
 /* 연습 하나의 묶음: 이름(p.fwn), 순서 줄, 버튼 둘(따라 하기 = 연습, 직접 하기 = 순서를 띄워 두고 실제로 적기). 초기설정의 설명란에 div를 쓸 수 없어 p·ol·button만으로 나란히 놓음 */
-p.fwn,.hp p.fwn{margin:12px 0 7px;font-size:12.5px;line-height:1.35;font-weight:700;color:var(--ink);word-break:keep-all}.fwn b{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:7px;background:var(--hb);color:var(--hbk);font-size:11.5px}.fw~.tryb,[data-g] .fw~.tryb{margin-top:10px}
-.tryb.hlf{display:inline-grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-content:center;align-items:center;width:calc(50% - 4px);min-height:48px;padding:5px 10px;vertical-align:top}.tryb.hlf+.tryb.hlf{margin-left:8px}.tryb.hlf svg{grid-row:1/3}.tryb.hlf b{grid-column:2;line-height:1.25}.tryb.hlf small{grid-column:2;margin:0;text-align:left;font-size:11.5px;line-height:1.25}.tryb.pin svg{color:var(--blu)}
-.lsc{padding:12px;border-radius:14px;background:var(--s2)}.lsc p.fwn{margin-top:0}.lsc .fwc{background:var(--s1)}.lsc .tryb,[data-g] .lsc .tryb{background:var(--s1)}[data-fwk]{display:grid;gap:8px;margin:2px 0 10px}.gth{margin:12px 0 6px;font-weight:700;color:var(--ink)}
+p.fwn,.hp p.fwn{margin:12px 0 7px;font-size:12.5px;line-height:1.35;font-weight:700;color:var(--ink);word-break:keep-all}.fwn b{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:7px;background:var(--hb);color:var(--hbk);font-size:12px}.fw~.tryb,[data-g] .fw~.tryb{margin-top:10px}
+.tryb:is(.hlf,.pin){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-content:center;align-items:center;min-height:48px;padding:5px 10px}.tryb.hlf{display:inline-grid;width:calc(50% - 4px);vertical-align:top}.tryb.hlf+.tryb.hlf{margin-left:8px}.tryb:is(.hlf,.pin) svg{grid-row:1/3}.tryb:is(.hlf,.pin) b{grid-column:2;line-height:1.25}.tryb:is(.hlf,.pin) small{grid-column:2;margin:0;text-align:left;font-size:12px;line-height:1.25}.tryb.pin svg{color:var(--blu)}
+.lsc{padding:12px;border-radius:14px;background:var(--s2)}.lsc p.fwn{margin-top:0}.lsc .fwc{background:var(--s1)}.lsc .tryb,[data-g] .lsc .tryb{background:var(--s1)}[data-fwk]{display:grid;gap:8px;margin:2px 0 10px}.gth{margin:12px 0 6px;font-weight:700;color:var(--ink)}.gdl{margin:2px 0 0;padding:10px 12px;border-radius:12px;background:var(--s2)}.gdl p{margin:0 0 4px}.guide .gdl ul{margin:0}
 /* ── 띄워 둔 순서 (12.20-243) ── 실제로 적는 화면 맨 위에 순서 줄과 설명을 띄워 둠(#gd). 화면을 가리지 않게 main 위에 한 칸을 차지하고, 창(.sheet)은 그 아래에서 열림. .min = 한 줄로 접음. 연습 중에는 숨김 */
 .gd{flex:none;position:relative;z-index:1;background:var(--s1);box-shadow:0 1px 0 var(--line),0 6px 18px var(--shade);padding:env(safe-area-inset-top,0px) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px))}.gd[hidden],.app.con .gd{display:none}.gdi{zoom:var(--z,1);padding:8px 0 9px}
-.gdh{display:flex;align-items:center;gap:6px;min-height:32px}.gdh>b{flex:1;min-width:0;font-size:13.5px;line-height:1.3;word-break:keep-all}.gdh>b em{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:7px;background:var(--hb);color:var(--hbk);font-style:normal;font-size:11.5px}.gdh button,.gdnx{flex:none;min-height:32px;padding:0 10px;border:0;border-radius:10px;background:var(--s2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap}.gdh button[aria-expanded=true]#gdTx{background:var(--hb);color:var(--hbk)}
-.gd .fw{margin-top:7px;max-height:30vh;overflow-y:auto}.gd .fwc{min-height:30px;cursor:pointer}.gd .fwc::after{content:"";position:absolute;inset:-4px 0}.gdt{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:11.5px;line-height:1.4;color:var(--mut);word-break:keep-all}.gdt span{flex:1;min-width:0}.gdt button{flex:none;min-height:30px;padding:0 10px;border:0;border-radius:10px;background:var(--s2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600}.gdt button[hidden]{display:none}
+.gdh{display:flex;align-items:center;gap:6px;min-height:32px}.gdh>b{flex:1;min-width:0;font-size:13.5px;line-height:1.3;word-break:keep-all}.gdh>b em{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:7px;background:var(--hb);color:var(--hbk);font-style:normal;font-size:12px}.gdh button,.gdnx{flex:none;min-height:32px;padding:0 10px;border:0;border-radius:10px;background:var(--s2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;white-space:nowrap}.gdh button[aria-expanded=true]#gdTx{background:var(--hb);color:var(--hbk)}
+.gd .fw{margin-top:7px;max-height:30vh;overflow-y:auto}.gd .fwc{min-height:30px;cursor:pointer}.gd .fwc::after{content:"";position:absolute;inset:-4px 0}.gdt{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:12px;line-height:1.4;color:var(--mut);word-break:keep-all}.gdt span{flex:1;min-width:0}.gdt button{flex:none;min-height:30px;padding:0 10px;border:0;border-radius:10px;background:var(--s2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600}.gdt button[hidden]{display:none}
 .gdd{margin-top:8px;max-height:min(32vh,250px);overflow-y:auto;overscroll-behavior:contain;padding:9px 12px;border-radius:12px;background:var(--s2);font-size:13px;line-height:1.55;color:var(--mut);word-break:keep-all}.gdd[hidden],.gdnx[hidden]{display:none}.gdd p{margin:0}.gdd :is(ul,ol){margin:5px 0 0;padding-left:18px}.gdd li+li{margin-top:3px}.gdd b{color:var(--ink)}.gdnx{display:block;width:100%;margin-top:8px;min-height:38px;background:var(--hb);color:var(--hbk);font-weight:700;white-space:normal}
 .gd.min .gdi{display:flex;align-items:center;gap:6px;padding:6px 0}.gd.min .gdh{order:2;min-height:0}.gd.min :is(.gdh>b,#gdTx,.gdt,.gdd,.gdnx){display:none}.gd.min .fw{order:1;flex:1;min-width:0;margin:0;padding:2px 0}
 .app.gdon:not(.con) main{padding-top:12px}.app.gdon:not(.con) .sheet{top:var(--gdh,0px)}
@@ -859,6 +860,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
     <button type="button" class="go" id="guideBtn" aria-expanded="false">통장 쪼개기와 계산 방식 보기</button>
     <button type="button" class="ghost" id="inBtn">처음 안내 다시 보기</button>
     <div id="guide" class="guide" hidden>
+      <div class="gdl"><p><b>이 설명서를 보는 법</b></p><ul><li>항목마다 있는 '순서, 따라 하기, 자세한 설명'을 펼치면, 누르는 차례를 번호와 화살표로 이은 <b>순서 줄</b>이 나옵니다.</li><li><b>'따라 하기'</b>는 빨간 동그라미와 화살표가 가리키는 곳을 눌러 보는 연습입니다. 내 기록은 바뀌지 않습니다.</li><li><b>'직접 하기'</b>는 그 순서를 화면 맨 위에 띄워 두고 실제로 적는 버튼입니다. 번호를 누르면 어디인지 동그라미와 화살표로 알려 드립니다.</li></ul></div>
       <h4 id="gWhy">통장을 왜 나누나요?</h4>
       <div class="gf" role="group" aria-label="수입 300만 원이 통장 하나에 있으면 모두 쓸 돈으로 보이고, 나눠 두면 낼 돈 90, 모을 돈 40, 쓸 돈 170으로 보이는 그림"><p class="gt c">통장이 하나라면 (수입 300만 원)</p><div class="gs"><i class="cG" style="flex:1 1 0"><b>모두 써도 되는 돈처럼 보입니다</b></i></div><p class="gt c">나눠 두면 (단위: 만 원)</p><div class="gs"><i class="cF" style="flex:90 1 0">낼 돈<b>90</b></i><i class="cA" style="flex:40 1 0">모을 돈<b>40</b></i><i class="cG" style="flex:170 1 0">쓸 돈<b>170</b></i></div></div>
       <ul class="gwl"><li><b>곧 나갈 돈을 모르고 쓰지 않습니다.</b> 쓸 돈만 따로 보이기 때문입니다.</li>
@@ -903,7 +905,7 @@ nav{position:relative;z-index:1;border-top:0;box-shadow:0 -1px 0 var(--line),0 -
       <p class="gt gth">방법 1을 넣는 순서 (고정지출 항목 2개)</p><div data-fwk="v1a v1b"></div>
       <p class="gt gth">방법 2를 넣는 순서 (고정지출 항목 1개)</p><div data-fwk="v2"></div>
       <ul><li><b>순서를 보면서 넣기</b>: 순서 밑의 '순서 띄워 두고 직접 하기'를 누르면 그 순서가 화면 맨 위에 남아, 보면서 실제로 넣을 수 있습니다. 번호를 누르면 어디를 눌러야 하는지 동그라미와 화살표로 알려 드립니다.</li>
-      <li><b>계좌가 먼저입니다</b>: 준비금 계좌와 상품권 계좌가 아직 없으면 초기설정 탭의 계좌 목록 맨 아래에서 먼저 만듭니다. '보내는 계좌' 칸은 '돈의 종류'에서 '내 계좌로 옮기는 돈'을 골라야 나옵니다.</li>
+      <li><b>계좌가 아직 없으면</b>: 준비금 계좌와 상품권 계좌는 적는 칸의 '돈을 받는 계좌 편집'이나 '보내는 계좌 편집'에서 바로 만들 수 있습니다. 이 두 버튼과 '보내는 계좌' 칸은 '돈의 종류'에서 '내 계좌로 옮기는 돈'을 골라야 나옵니다.</li>
       <li><b>연습으로 먼저 해 보기</b>: 아래 두 가지는 예시 금액으로 눌러 보는 연습이고 저장되지 않습니다.</li></ul>
       <div data-g="bnx fr" data-gs></div><ul>
       <li><b>방법 1이 맞는 분</b>: 살 돈을 미리 떼어 두어 그 전에 써 버리지 않게 하고 싶을 때입니다. <b>방법 2가 맞는 분</b>: 입금하는 일을 줄이고 싶을 때입니다. 대신 사는 날까지 결제할 계좌에 264,000원을 남겨 두어야 합니다.</li>
@@ -4051,8 +4053,8 @@ const BOAT='<svg class="tubo" viewBox="0 0 48 32" aria-hidden="true"><path d="M2
 /* 누를 곳을 가리키는 화살표(12.20-243: 움직이는 손가락을 대신함). (x1,y1)에서 (x2,y2)를 가리키는 한 덩어리 모양. 몸통 폭 5, 머리 폭 17·길이 15 */
 const arwD=(x1,y1,x2,y2)=>{const L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L,px=-uy,py=ux,h=Math.min(15,L*.55),bx=x2-ux*h,by=y2-uy*h,p=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
  return`M${p(x1+px*2.5,y1+py*2.5)}L${p(bx+px*2.5,by+py*2.5)}L${p(bx+px*8.5,by+py*8.5)}L${p(x2,y2)}L${p(bx-px*8.5,by-py*8.5)}L${p(bx-px*2.5,by-py*2.5)}L${p(x1-px*2.5,y1-py*2.5)}Z`},
- /* 동그라미 자리: 낮은 것(높이 64 아래)은 양 끝이 둥근 고리로 넉넉히, 큰 것은 모서리만 둥글게. p = {x,y,w,h}(seat), W·T = 그릴 판의 크기 */
- ringOf=(p,W,T)=>{const g=6,sm=p.h<=64,R=p.h/2+g,gx=sm?Math.max(g,Math.ceil(R-Math.sqrt(Math.max(0,R*R-p.h*p.h/4)))+2):5,gy=sm?g:5,l=Math.max(3,p.x-gx),t=Math.max(3,p.y-gy),r=Math.min(W-3,p.x+p.w+gx),m=Math.min(T-3,p.y+p.h+gy);return{l,t,r,m,rad:sm?(m-t)/2:18}};
+ /* 동그라미 자리: 낮은 것(높이 64 아래)은 양 끝이 둥근 고리로 넉넉히(폭이 높이의 1.6배가 안 되는 것은 아래 탭처럼 옆 칸의 글자를 덮지 않게 바짝), 큰 것과 화면 위아래 끝에 걸려 잘리는 것(아래 탭)은 모서리만 둥글게. p = {x,y,w,h}(seat), W·T = 그릴 판의 크기 */
+ ringOf=(p,W,T)=>{const g=6,sm=p.h<=64,R=p.h/2+g,gx=sm&&p.w>=p.h*1.6?Math.max(g,Math.ceil(R-Math.sqrt(Math.max(0,R*R-p.h*p.h/4)))+2):5,gy=sm?g:5,l=Math.max(3,p.x-gx),t=Math.max(3,p.y-gy),r=Math.min(W-3,p.x+p.w+gx),m=Math.min(T-3,p.y+p.h+gy),cut=t>p.y-gy+1||m<p.y+p.h+gy-1;return{l,t,r,m,rad:sm&&!cut?(m-t)/2:18}};
 /* 묻는 항목. k 구분, n 단추 이름, m 항목 이름(없으면 n), i 그림, q 더하는 금액 네 가지, t 지출 유형, mv 돈의 종류, e 새로 만들 모으는 계좌 */
 const Qw=[1e4,1e5,5e5,1e6],Qp=[1e4,5e4,1e5,5e5],Qb=[1e3,1e4,5e4,1e5],Qk=[1e3,5e3,1e4,5e4];
 const TG={
@@ -4120,7 +4122,7 @@ function count(el,to,from=to,f=kr,ms=800){const id=el.c_=(el.c_||0)+1,t0=perform
 const LEG=['낼 돈','모을 돈','쓸 돈'];
 function tuMine(o={}){const s=tu.sub,add=g=>s&&s.g===g?s.a-(s.i>=0?tu.d[g][s.i].a:0):0,I=tuI()+add('inc'),B=tuL()+add('bill'),V=tuV()+add('sav'),P=(tu.d.sp||0)+(o.sp||0),f=I-B-V,L=TP.indexOf(tu.k);
  tank({w:I>0?[B,V,Math.max(0,f)]:[0,0,1],l:I>0?76:0,u:f>0?Math.min(1,P/f):0,fc:tu.k==='inc',leg:[L>4||B?[LEG[0],B]:[],L>5||V?[LEG[1],V]:[],[I>0||L>4?LEG[2]:'',f-P]],...o})}
-/* ── 화면마다 묻는 것 ── q 제목, t 설명, a 답 칸, g 다음 단추 글, no 아직 누를 수 없음, np 그림 없음, pic 그림 그리기, tap 그림을 눌러야 함 [손가락 자리 x%, y%] */
+/* ── 화면마다 묻는 것 ── q 제목, t 설명, a 답 칸, g 다음 단추 글, no 아직 누를 수 없음, np 그림 없음, pic 그림 그리기, tap 그림을 눌러야 함 [동그라미 자리 x, y(, 폭, 높이)] */
 /* 설치한 앱과 기록이 따로인 곳(아이폰 사파리, 카카오톡 안)인지. 실제로 시작하기 전에 먼저 알려 줌 */
 const WEBN=inKey==='web'&&(IOS||INAPP);
 const EX=3e6,EW=[9e5,4e5,17e5];
@@ -4232,11 +4234,18 @@ function coNext(){co.i++;if(co.i>=co.L.length){coOff();co.end(1);return}const s=
 /* 동그라미 칠 자리: 둘을 함께 두르면 합치고, 너무 길면 자름. coRm = 말풍선과 화살표가 들어갈 위아래 자리에서 모자라는 만큼(0이면 넉넉함) */
 const coBox=(s,e)=>{const p=seat2(e,s.el2&&s.el2());if(s.max&&p.h>s.max)p.h=s.max;return p},
  coEnd=()=>{const c=getComputedStyle($('coach'));return[parseFloat(c.paddingTop)||0,parseFloat(c.paddingBottom)||0]},
- coRm=p=>{const[t,b]=coEnd(),n=$('coB').offsetHeight+CG+8;return Math.max(0,n-Math.max(p.H-b-p.y-p.h,p.y-t))};
+ /* 그 자리에 두면 말풍선에 모자라는 높이. 보기만 하는 긴 것은 80px 넘게 보이면 넉넉한 것으로 봄(coPos가 보이는 만큼만 두름) */
+ coRm=(p,s)=>{const[t,b]=coEnd(),n=$('coB').offsetHeight+CG+8,r=p.H-b-n-p.y;return s&&s.nx&&p.h>r&&r>=80?0:Math.max(0,n-Math.max(p.H-b-p.y-p.h,p.y-t))};
 /* 동그라미 칠 곳이 화면 가운데 오게. 말풍선이 그곳을 가리게 되면(작은 화면) 맨 위나 맨 아래로 붙여 자리를 냄 */
-function coSee(){const s=co.L[co.i],e=coEl();if(!e)return;const c=e.closest('main,.sbox');if(!c)return;const p=seat(e),q=seat(c),to=b=>{e.scrollIntoView({block:b});return coRm(coBox(s,e))};let w=0;
- if(p.h>q.h*.5)w=to('start');else if(p.y<q.y+70||p.y+p.h>q.y+q.h-70)w=to('center');else w=coRm(coBox(s,e));
- if(w){const a=to('start');if(a&&to('end')>=a)to('start')}co.k=''}
+function coSee(){const s=co.L[co.i],e=coEl(),M=$('main');M.style.removeProperty('--cosp');if(!e)return;const c=e.closest('main,.sbox');if(!c)return;
+ /* 함께 두르는 자리(el2)가 있으면 위로 붙일 때는 위쪽 것, 아래로 붙일 때는 아래쪽 것을 기준으로. 붙인 뒤 두를 곳의 첫머리가 화면 밖이면 그 자리는 못 쓰는 것으로 봄 */
+ const e2=s.el2&&s.el2(),er=e.getBoundingClientRect(),r2=e2&&e2.offsetWidth?e2.getBoundingClientRect():null,up=r2&&r2.top<er.top?e2:e,dn=r2&&r2.bottom>er.bottom?e2:e,
+  p=seat(e),q=seat(c),to=b=>{(b==='start'?up:b==='end'?dn:e).scrollIntoView({block:b});const p=coBox(s,e),q=seat(c);return p.y<q.y-2||p.y+Math.min(p.h,80)>q.y+q.h+2?1e4:coRm(p,s)};let w=0;
+ if(p.h>q.h*.5)w=to('start');else if(p.y<q.y+70||p.y+p.h>q.y+q.h-70)w=to('center');else w=coRm(coBox(s,e),s);
+ if(w){let a=to('start');
+  /* 아래가 짧아 더 올릴 수 없으면(작은 화면) 이 단계 동안만 아래에 빈 자리를 두고 맨 위로 올림 */
+  if(a&&c===M&&M.scrollTop+M.clientHeight>=M.scrollHeight-2){M.style.setProperty('--cosp',M.clientHeight+'px');const b=to('start');if(b<a)a=b;else M.style.removeProperty('--cosp')}
+  if(a&&to('end')>=a)to('start')}co.k=''}
 function coText(again){const s=co.L[co.i],n=co.L.length,a=co.ask,q=cv(again&&s.q2||s.q),t=cv(again&&s.t2||s.t);$('coN').textContent=a?'':`연습 ${co.i+1} / ${n}${co.m?' · '+co.m:''}`;
  /* 순서 줄: 지금 단계의 칸에 테두리, 지나온 칸에 ✓. 지금 칸이 가운데 오게 옆으로 밀어 둠 */
  const C=$('coC');if(co.F&&!a){const[x,y]=co.R[co.i],sn=new Set();co.R.slice(0,co.i).forEach(([p,r])=>{for(let z=p;z<=r;z++)sn.add(z)});C.innerHTML=fwLi(co.F,{a:x,b:y,sn});C.hidden=false;const on=C.querySelector('.on');if(on)C.scrollLeft=on.offsetLeft-(C.clientWidth-on.offsetWidth)/2}else C.hidden=true;
@@ -4257,10 +4266,10 @@ function coPos(){const s=co.L[co.i],e=coEl(),[a,b,c,d,v]=$('coach').children,O=$
  if(!p||co.ask){st(a,0,0,W,T);[b,c,d,v].forEach(x=>st(x,0,0,0,0));st(O,W/2,T/2,0,0);O.className='tuo non';delete O.dataset.p;AR.style.display='none';B.style.cssText=`top:${Math.max(10,(T-bh)/2)}px`;return}
  O.className='tuo'+(s.nx?' lk':'');st(a,0,0,W,t);st(b,0,m,W,T-m);st(c,0,t,l,m-t);st(d,r,t,W-r,m-t);s.nx?st(v,l,t,r-l,m-t):st(v,0,0,0,0);st(O,l,t,r-l,m-t);O.style.borderRadius=R.rad+'px';
  /* 누를 자리의 한가운데(시험 도구가 읽음) */if(q)O.dataset.p=Math.round(q.x+q.w/2)+','+Math.round(q.y+q.h/2);else delete O.dataset.p;
- /* 말풍선: 동그라미 아래(자리가 없으면 위)에 화살표가 들어갈 만큼 띄움. 어디에도 안 들어가면 맨 아래나 맨 위에 붙이고 화살표는 뺌 */
- const lo=T-sb-m,hi=t-st0,fit=g=>lo>=bh+g+8?[m+g,1]:hi>=bh+g+8?[t-g-bh,-1]:null,[top,dir]=fit(46)||fit(CG)||[lo>=hi?T-sb-bh-8:st0+8,0];B.style.cssText=`top:${top}px`;
+ /* 말풍선: 동그라미 아래(자리가 없으면 위)에 화살표가 들어갈 만큼 띄움. 어디에도 안 들어가면 맨 아래나 맨 위에 붙이고, 동그라미와 겹치거나 바짝 붙을 때만 화살표를 뺌 */
+ const lo=T-sb-m,hi=t-st0,fit=g=>lo>=bh+g+8?[m+g,1]:hi>=bh+g+8?[t-g-bh,-1]:null,F=fit(46)||fit(CG);let[top,dir]=F||[lo>=hi?T-sb-bh-8:st0+8,0];/* 붙여 놓았어도 사이가 26px 넘게 남으면 짧은 화살표를 그림(글자를 크게 했을 때) */if(!F){const g=lo>=hi?top-m:t-top-bh;if(g>=26)dir=lo>=hi?1:-1}B.style.cssText=`top:${top}px`;
  if(dir){const x=Math.max(26,Math.min(W-26,(l+r)/2));AR.setAttribute('class','tuar'+(s.nx?' lk':''));AR.firstChild.setAttribute('d',dir>0?arwD(x,top-4,x,m+5):arwD(x,top+bh+4,x,t-5));AR.style.display=''}else AR.style.display='none'}
-function coOff(){cancelAnimationFrame(co.raf);hush();$('coach').hidden=true;document.querySelector('.app').classList.remove('con')}
+function coOff(){cancelAnimationFrame(co.raf);hush();$('coach').hidden=true;document.querySelector('.app').classList.remove('con');$('main').style.removeProperty('--cosp')}
 function coQuit(){co.ask=1;coText()}
 $('coX').addEventListener('click',coQuit);$('tuB2').addEventListener('click',()=>{coOff();co.end(0)});$('tuG2').addEventListener('click',()=>{if(co.ask){co.ask=0;coText()}else coNext()});
 /* 동그라미 안만 눌리게 함. 다른 곳을 누르면 말풍선에 한 줄로 다시 알려 줌(coMiss) */
@@ -4323,21 +4332,23 @@ const fwP=e=>{let s=e,q='',nd='';if(Array.isArray(e))[s,q,nd='']=e;if(s[0]==='@'
  fwOf=k=>{k=lsK(k);const x=fwX(k);return x&&x.f?FWC[k]||(FWC[k]=[...(x.g?['@'+x.g]:[]),...(x.v&&x.v!=='w'?['@'+x.v]:[]),...x.f].map(fwP)):null},
  /* 칸들을 그림. o: a~b 지금 칸, sn 한 칸들(Set), btn 누를 수 있게(띄워 둔 순서) */
  fwLi=(F,o={})=>F.map((e,i)=>{const on=o.a!=null&&i>=o.a&&i<=o.b,dn=!on&&!!o.sn&&o.sn.has(i),T=o.btn?`button type="button" data-fi="${i}"`:'span';
-  return`<li class="${[e.op&&'op',dn&&'dn',on&&'on'].filter(Boolean).join(' ')}"${on?' aria-current="step"':''}><${T} class="fwc"><i>${dn?'✓':i+1}</i><b>${e.n}</b>${e.v?`<small${e.ex?'':' class="v"'}>${e.ex?'예: ':''}${e.v}</small>`:''}</${o.btn?'button':'span'}></li>`}).join(''),
+  return`<li class="${[e.op&&'op',dn&&'dn',on&&'on'].filter(Boolean).join(' ')}"${on?' aria-current="step"':''}><${T} class="fwc"><i>${dn?'✓':i+1}</i><span><b>${e.n}</b>${e.v?` <small${e.ex?'':' class="v"'}>${e.ex?'예: ':''}${e.v}</small>`:''}</span></${o.btn?'button':'span'}></li>`}).join(''),
  /* 글로만: 고정지출 탭 → 고정지출 추가할 때 → 항목 이름(예: 정수기) → … */
  fwT=k=>{const F=fwOf(k);return F?F.map(e=>e.n+(e.v?`(${e.ex?'예: ':''}${e.v})`:'')).join(' → '):''},
  /* 단계마다 순서 줄의 몇 번째 칸인지 [a,b]: C(줄 전체에서 몇 번째) → c(그 연습의 f에서 몇 번째, b를 더함) → fc에서 차례로 → 없으면 앞 단계와 같음 */
  fwR=(L,b,fc)=>{let p=[0,0],j=0;const R=c=>Array.isArray(c)?c:[c,c];return L.map(s=>{const c=s.C!=null?R(s.C):s.c!=null?R(s.c).map(i=>i+b):fc&&j<fc.length?R(fc[j++]).map(i=>i+b):null;if(c)p=c;return p})},
  /* 고정지출 추가 칸에서 여러 순서가 함께 쓰는 칸들 */
  FXH=['고정지출 추가할 때','#fxHead'],FXN=v=>['항목 이름|~'+v,'#fxName'],FXD=v=>['매달 며칠|'+v,'#fxDayB'],FXA=v=>['금액|'+v,'#fxAmt'],FXM=['돈의 종류|내 계좌로 옮기는 돈','#fxMv+.chips [data-i="1"]'],FXE=v=>['돈을 받는 계좌|'+v,'#fxEnvL,#fxEnv+.chips'],FXF=v=>['보내는 계좌|'+v,'#fxFrB',FXM[1]],FXB=v=>['할인·덤|'+v,'#fxBnB',FXM[1]],FXG=['!고정지출 항목으로 등록','#fxGo'],FXL=['목록에서 확인','#fixList'],
+ /* 계좌가 아직 없을 때 그 자리에서 만드는 버튼(골라서 하는 칸). 받는 계좌 쪽 버튼은 '내 계좌로 옮기는 돈'을 고르면 이름이 '돈을 받는 계좌 편집'으로 바뀜 */
+ FXEE=v=>['?돈을 받는 계좌 편집|'+v,'#evEditBtn'],FXFE=v=>['?보내는 계좌 편집|'+v,'#fxFrBtn',FXM[1]],
  HRO='#v-home .hrow,#v-home .hbg',AMW='#goL,#spForm .amw,#quick',
  /* 연습 없이 순서만 있는 것(사용 설명서의 '할인받아 사는 상품권을 적는 두 가지 방법'). n 이름, g 탭, f 순서, d 설명, nx 이어서 볼 순서 */
- FW={v1a:{n:'방법 1의 첫째 항목: 준비금 옮겨 두기',g:'fixed',nx:'v1b',d:`<p>상품권을 살 돈을 준비금 계좌로 먼저 옮겨 두는 항목입니다.</p><ul><li>날짜는 수입이 들어온 뒤, 사는 날 전의 날로 적습니다. 예시는 20일입니다.</li><li>할인·덤 칸은 비워 둡니다. 할인은 사는 날의 둘째 항목에 적습니다.</li><li>준비금 계좌가 아직 없으면 초기설정 탭의 계좌 목록 맨 아래에서 먼저 만듭니다.</li></ul>`,
-   f:[FXH,FXN('상품권 준비금'),FXD('20일'),FXA('264,000원'),FXM,FXE('준비금 계좌'),FXG,FXL]},
-  v1b:{n:'방법 1의 둘째 항목: 준비금으로 상품권 사기',g:'fixed',d:`<p>사는 날에 준비금 계좌에서 상품권 계좌로 옮기는 항목입니다.</p><ul><li>금액에는 실제로 내는 돈 264,000원을, 할인·덤에는 더 들어오는 36,000원을 적습니다. 상품권 계좌에는 30만 원이 들어갑니다.</li><li>'돈의 종류'를 먼저 고르면 그 밑에 '보내는 계좌'가 나옵니다. 처음에는 급여 계좌가 골라져 있으니 준비금 계좌로 바꿉니다.</li><li>상품권 계좌가 아직 없으면 초기설정 탭의 계좌 목록 맨 아래에서 먼저 만듭니다.</li></ul>`,
-   f:[FXH,FXN('상품권 구입'),FXD('1일'),FXA('264,000원'),FXM,FXE('상품권 계좌'),FXF('준비금 계좌'),FXB('36,000원'),FXG,FXL]},
-  v2:{n:'방법 2: 돈이 있는 계좌에서 바로 사기',g:'fixed',d:`<p>급여 계좌나 수시지출계좌처럼 이미 돈이 있는 계좌에서 바로 결제할 때 넣는 항목 하나입니다.</p><ul><li>금액에는 실제로 내는 돈 264,000원을, 할인·덤에는 더 들어오는 36,000원을 적습니다.</li><li>'보내는 계좌'는 급여 계좌면 그대로 두고, 수시지출계좌에서 결제하면 그 계좌로 바꿉니다.</li><li>사는 날까지 결제할 계좌에 264,000원을 남겨 두어야 합니다.</li></ul>`,
-   f:[FXH,FXN('상품권 구입'),FXD('1일'),FXA('264,000원'),FXM,FXE('상품권 계좌'),FXF('결제하는 계좌 (급여 계좌면 그대로)'),FXB('36,000원'),FXG,FXL]}};
+ FW={v1a:{n:'방법 1의 첫째 항목: 준비금 옮겨 두기',g:'fixed',nx:'v1b',d:`<p>상품권을 살 돈을 준비금 계좌로 먼저 옮겨 두는 항목입니다.</p><ul><li>날짜는 수입이 들어온 뒤, 사는 날 전의 날로 적습니다. 예시는 20일입니다.</li><li>할인·덤 칸은 비워 둡니다. 할인은 사는 날의 둘째 항목에 적습니다.</li><li>준비금 계좌가 아직 없으면 '돈의 종류'를 고른 뒤 '돈을 받는 계좌 편집'을 눌러 그 자리에서 만듭니다.</li></ul>`,
+   f:[FXH,FXN('상품권 준비금'),FXD('20일'),FXA('264,000원'),FXM,FXEE('준비금 계좌가 없을 때'),FXE('준비금 계좌'),FXG,FXL]},
+  v1b:{n:'방법 1의 둘째 항목: 준비금으로 상품권 사기',g:'fixed',d:`<p>사는 날에 준비금 계좌에서 상품권 계좌로 옮기는 항목입니다.</p><ul><li>금액에는 실제로 내는 돈 264,000원을, 할인·덤에는 더 들어오는 36,000원을 적습니다. 상품권 계좌에는 30만 원이 들어갑니다.</li><li>'돈의 종류'를 먼저 고르면 그 밑에 '보내는 계좌'가 나옵니다. 처음에는 급여 계좌가 골라져 있으니 준비금 계좌로 바꿉니다.</li><li>상품권 계좌가 아직 없으면 '돈을 받는 계좌 편집'을 눌러 그 자리에서 만듭니다.</li></ul>`,
+   f:[FXH,FXN('상품권 구입'),FXD('1일'),FXA('264,000원'),FXM,FXEE('상품권 계좌가 없을 때'),FXE('상품권 계좌'),FXF('준비금 계좌'),FXB('36,000원'),FXG,FXL]},
+  v2:{n:'방법 2: 돈이 있는 계좌에서 바로 사기',g:'fixed',d:`<p>급여 계좌나 수시지출계좌처럼 이미 돈이 있는 계좌에서 바로 결제할 때 넣는 항목 하나입니다.</p><ul><li>금액에는 실제로 내는 돈 264,000원을, 할인·덤에는 더 들어오는 36,000원을 적습니다.</li><li>'보내는 계좌'는 급여 계좌면 그대로 두고, 수시지출계좌에서 결제하면 그 계좌로 바꿉니다.</li><li>사는 날까지 결제할 계좌에 264,000원을 남겨 두어야 합니다.</li><li>상품권 계좌가 아직 없으면 '돈을 받는 계좌 편집'을 눌러 그 자리에서 만듭니다.</li></ul>`,
+   f:[FXH,FXN('상품권 구입'),FXD('1일'),FXA('264,000원'),FXM,FXEE('상품권 계좌가 없을 때'),FXE('상품권 계좌'),FXF('결제하는 계좌'),FXB('36,000원'),FXG,FXL]}};
 Object.assign(HX,{
  /* ── 지출 탭 ── */
  amt:{f:[['금액|~1만 원',AMW],['?날짜|오늘이 아닐 때','#spForm .drow'],['지출 유형','#chips'],['결제 방법','#spPay+.chips'],['?메모|적지 않아도 됨','#spMemo'],['!기록하기','#spGo'],['더 쓸 수 있는 돈 확인',HRO]],fc:[0,0,2,5,6],
@@ -4514,7 +4525,7 @@ Object.assign(HX,{
   h:'고정지출의 결제 방법',g:'fixed',n:'고정지출의 결제 방법 고르기',s:'이체인지 카드인지',i:'card',m:()=>S.pays.length>1,
   d:`<p>이 돈을 무엇으로 내는지 고릅니다.</p><ul><li>계좌에서 바로 나가면 '이체'를 고릅니다.</li><li>내 계좌로 옮기는 돈처럼 고를 것이 없으면 맨 아래 '고르지 않음'을 누르셔도 됩니다.</li><li>신용카드로 내는 돈이면 그 카드를 골라 주세요. 결제일을 정해 두면 카드값에 함께 들어갑니다.</li><li>통계 탭의 '결제 방법별 지출'에서 방법마다 합계를 봅니다.</li></ul>`,
   t:()=>[...fxO(),tap('fixed','#fxPay+.chips','결제 방법을 하나 눌러 보세요','계좌에서 바로 나가면 이체, 카드로 내면 그 카드를 고릅니다.',{ok:'[data-i]'}),look('fixed','#pyEditBtn','고를 방법이 없으면 여기서 만듭니다','지출 탭의 결제 방법과 같은 목록입니다.')]},
- fr:{f:[FXH,FXN('지역화폐 충전'),FXD('~5일'),FXA('~5만 원'),FXM,FXE('~지역화폐 계좌'),FXF('~생활비 계좌'),FXG,['목록에서 확인|이름 밑에 보내는 계좌','#fixList']],fc:[[1,3],4,5,6,7,8],
+ fr:{f:[FXH,FXN('지역화폐 충전'),FXD('~5일'),FXA('~5만 원'),FXM,FXE('~지역화폐 계좌'),FXF('~생활비 계좌'),FXFE('고를 계좌가 없을 때'),FXG,['목록에서 확인|이름 밑에 보내는 계좌','#fixList']],fc:[[1,3],4,5,6,7,8,9],
   h:'보내는 계좌',g:'fixed',n:'보내는 계좌 고르기',s:'급여 계좌가 아닌 곳에서 옮길 때',i:'swap',
   d:()=>`<p>옮기는 돈이 어느 계좌에서 나가는지 고릅니다. 보통은 급여 계좌입니다.</p><ul><li>모아 둔 계좌에서 매달 상품권을 사거나 다른 계좌로 보내면 그 계좌를 고릅니다. 그러면 급여 계좌에서는 빼지 않고, 그날 고른 계좌에서 저절로 뺍니다.</li><li>예: 20일에 급여 계좌에서 준비금 계좌로 264,000원, 1일에 준비금 계좌에서 상품권 계좌로 264,000원과 할인·덤 36,000원. 두 항목을 모두 고정지출에 넣고, 둘째 항목의 보내는 계좌만 준비금 계좌로 고릅니다.</li><li>급여 계좌나 수시지출계좌처럼 이미 돈이 있는 계좌에서 바로 사면 한 항목만 넣습니다. 보내는 계좌에 살 돈을 따로 입금하면 그 이체도 한 항목으로 넣어야 합니다. 고른 계좌에 돈을 넣는 항목이 있는지는 칸 바로 밑에 나옵니다.</li><li>같은 돈을 '채움'에 또 적으면 두 번 옮긴 것이 됩니다.</li><li>고를 계좌를 더하거나 이름을 고치려면 '보내는 계좌 편집'을 누릅니다. 돈을 받는 계좌는 이 목록에 나오지 않습니다.</li><li>연간목돈계좌는 보내는 계좌로 고를 수 없고, 받는 계좌가 급여 계좌나 연간목돈계좌이면 이 칸이 나오지 않습니다. 그럴 때는 '채움'으로 적습니다.</li></ul>`,y:['bnx'],
   t:()=>{const s=S.envs.find(e=>e.k==='allow');return[...fxO(),look('fixed','#fixForm','이름, 날짜, 옮길 금액을 적습니다',`${esc(s.n)}에서 지역화폐를 매달 5만 원 충전한다고 해 보겠습니다. 지금은 제가 적습니다.`,{max:190,pre(){cyNew('fx');typeIn('fxName','지역화폐 충전');setTimeout(()=>TUT&&typeIn('fxDay','5'),450);setTimeout(()=>TUT&&typeIn('fxAmt','50000'),800)}}),
@@ -4721,8 +4732,8 @@ function gdBar(){const F=gdF(),G=$('gd'),A=document.querySelector('.app'),C=$('g
  /* 다음에 할 칸이 보이게: 한 줄일 때는 가운데로, 여러 줄일 때는 가려진 만큼만 */
  const on=C.querySelector('.on');if(on&&(neu||mn)){const a=on.getBoundingClientRect(),c=C.getBoundingClientRect();if(mn)C.scrollLeft+=a.left-c.left-(c.width-a.width)/2;else if(a.top<c.top)C.scrollTop-=c.top-a.top;else if(a.bottom>c.bottom)C.scrollTop+=a.bottom-c.bottom}
  gdH();gdFix(M,y0)}
-/* o = 되살릴 때의 값(sb-view). 새로 띄울 때는 다음에 할 칸의 자리를 한 번 알려 줌 */
-function gdPin(k,o){k=lsK(k);const F=fwOf(k);if(!F)return false;mkOff();gd.k=k;gd.cur=o?+o.c:-1;gd.seen=new Set(o?(o.s||[]).filter(i=>F[i]):[]);gd.min=o&&o.m?1:0;gd.tx=o&&o.x?1:0;$('gdC').h_='';
+/* o = 되살릴 때의 값(sb-view). 새로 띄울 때는 다음에 할 칸의 자리를 한 번 알려 줌. 화면이 낮은 휴대폰(높이 620 아래)에서는 처음부터 한 줄로 접어 둠('펴기'로 폄) */
+function gdPin(k,o){k=lsK(k);const F=fwOf(k);if(!F)return false;mkOff();gd.k=k;gd.cur=o?+o.c:-1;gd.seen=new Set(o?(o.s||[]).filter(i=>F[i]):[]);gd.min=o?o.m?1:0:innerHeight<620?1:0;gd.tx=o&&o.x?1:0;$('gdC').h_='';
  if(!o)gdHere(F);gdBar();if(!o){const i=gdNext(F);if(i>=0)setTimeout(()=>{if(gd.k===k)gdMark(i,1)},80);vwKeep()}return true}
 function gdOff(){gd.k='';mkOff();gdBar();vwKeep()}
 /* 그 칸이 가리키는 곳들을 보이게 해서 돌려줌. 다른 탭이나 지출 탭의 다른 화면, 접힌 칸 안이라 안 보이면 먼저 거기를 엶. 그래도 안 보이면(앞 칸을 해야 나오는 것) 빈 배열 */
@@ -4746,12 +4757,13 @@ function gdTouch(t){const F=gdF();if(!F||TUT||!t||!t.closest||t.closest('#gd'))r
  const c=gd.cur,i=C.reduce((a,b)=>Math.abs(b-c)<Math.abs(a-c)||Math.abs(b-c)===Math.abs(a-c)&&b>a?b:a),k=gd.k;if(i===gd.cur&&gd.seen.has(i))return;gd.seen.add(i);gd.cur=i;
  /* 탭이나 화면을 옮긴 뒤에는 다음에 할 칸의 자리를 한 번 알려 줌 */if(F[i].nav||F[i].hv)setTimeout(()=>{if(gd.k!==k||gd.cur!==i)return;const n=gdNext(F);if(n>=0)gdMark(n,1)},350)}
 /* 글자판이 올라오면(아이폰·안드로이드) 화면이 좁아지므로 한 줄로 줄이고, 화면이 밀려 올라가도 보이게 보이는 곳의 맨 위에 맞춤. 글자판이 내려가면 되돌림 */
-function gdKb(){const G=$('gd'),vv=window.visualViewport;if(!vv)return;const a=document.activeElement,ty=!!gd.k&&!G.hidden&&!!a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/^(checkbox|radio|file|button|submit|range|color)$/.test(a.type)&&!a.readOnly,
-  on=ty&&Math.abs(vv.scale-1)<.01&&innerHeight-vv.height>120?1:0;if(on!==gd.kb){gd.kb=on;gdBar()}
+let gdIH=innerHeight,gdIW=innerWidth;
+function gdKb(){const G=$('gd'),vv=window.visualViewport;if(!vv)return;/* 글자판이 올라오면 화면 높이(innerHeight)까지 줄어드는 휴대폰도 있어서, 같은 방향에서 본 가장 큰 높이와 견줌 */if(innerWidth!==gdIW){gdIW=innerWidth;gdIH=innerHeight}else if(innerHeight>gdIH)gdIH=innerHeight;const a=document.activeElement,ty=!!gd.k&&!G.hidden&&!!a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!/^(checkbox|radio|file|button|submit|range|color)$/.test(a.type)&&!a.readOnly,
+  on=ty&&Math.abs(vv.scale-1)<.01&&gdIH-vv.height>120?1:0;if(on!==gd.kb){gd.kb=on;gdBar()}
  const y=on?Math.max(0,Math.round(vv.offsetTop-(G.getBoundingClientRect().top-gd.ky))):0;if(y!==gd.ky){gd.ky=y;G.style.transform=y?`translateY(${y}px)`:''}}
 if(window.visualViewport){visualViewport.addEventListener('resize',gdKb);visualViewport.addEventListener('scroll',gdKb);['focusin','focusout'].forEach(n=>document.addEventListener(n,()=>{if(gd.k)setTimeout(gdKb,80)}))}
 $('gdC').addEventListener('click',e=>{const b=e.target.closest('[data-fi]');if(b)gdMark(+b.dataset.fi)});
-$('gdTx').addEventListener('click',()=>{gd.tx=gd.tx?0:1;gdBar()});$('gdMin').addEventListener('click',()=>{if(gd.kb){gd.kb=0;gd.min=0}else gd.min=gd.min?0:1;gdBar()});$('gdX').addEventListener('click',gdOff);
+/* 줄을 펴거나 설명을 펴서 가리키던 곳이 밀려났으면 다시 보이게 */const gdSee=()=>{gdBar();if(mkS.L){const L=mkS.L.filter(isV);if(L.length)mkSee(L)}};$('gdTx').addEventListener('click',()=>{gd.tx=gd.tx?0:1;gdSee()});$('gdMin').addEventListener('click',()=>{if(gd.kb){gd.kb=0;gd.min=0}else gd.min=gd.min?0:1;gdSee()});$('gdX').addEventListener('click',gdOff);
 $('gdNx').addEventListener('click',()=>{const x=fwX(gd.k);if(x&&x.nx)gdPin(x.nx)});$('gdRe').addEventListener('click',()=>{const F=gdF();gd.seen.clear();gd.cur=-1;gdHere(F);gdBar();const i=gdNext(F);if(i>=0)gdMark(i,1)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(b){e.preventDefault();gdPin(b.dataset.pin)}});
 /* 누를 때마다: 자리 표시는 지우고, 누른 칸에 ✓. 화면이 바뀐 뒤에 줄을 다시 그림(펼쳐진 칸이 달라졌을 수 있음) */
@@ -4760,8 +4772,9 @@ if(window.ResizeObserver)new ResizeObserver(gdH).observe($('gd'));
 /* ── 자리 표시 ── 화면의 한 곳(L의 요소들을 합친 자리)에 동그라미, 화살표, 꼬리표(t, 그 밑에 작은 글 s)를 잠깐 그림. 아무것도 막지 않고, 다른 곳을 누르거나 15초가 지나면 사라짐. 화면을 밀면 따라감 */
 const mkS={L:null,raf:0,h:0,k:''};
 function mkOff(){cancelAnimationFrame(mkS.raf);clearTimeout(mkS.h);mkS.L=null;$('mkL').hidden=true;$('mkL').style.visibility=''}
-function mkOn(L,t='',s=''){mkOff();L=L.filter(isV);if(!L.length||TUT)return false;
- const e=L[0],c=e.closest('main,.sbox');if(c){const r=c.getBoundingClientRect(),B=L.map(x=>x.getBoundingClientRect()),a=Math.min(...B.map(b=>b.top)),z=Math.max(...B.map(b=>b.bottom));/* 화면 밖이거나 꼬리표가 들어갈 자리가 없으면 가운데로 */if(a<r.top+70||z>r.bottom-16)e.scrollIntoView({block:z-a>r.height*.5?'start':'center'})}
+/* 표시할 곳이 화면 밖이거나 꼬리표가 들어갈 자리가 없으면 가운데로 옮김 */
+function mkSee(L){const e=L[0],c=e&&e.closest('main,.sbox');if(!c)return;const r=c.getBoundingClientRect(),B=L.map(x=>x.getBoundingClientRect()),a=Math.min(...B.map(b=>b.top)),z=Math.max(...B.map(b=>b.bottom));if(a<r.top+70||z>r.bottom-16)e.scrollIntoView({block:z-a>r.height*.5?'start':'center'})}
+function mkOn(L,t='',s=''){mkOff();L=L.filter(isV);if(!L.length||TUT)return false;mkSee(L);
  mkS.L=L;mkS.k='';{const G=$('mkT');G.textContent=t;if(s){const m=document.createElement('small');m.textContent=s;G.appendChild(m)}G.hidden=!t}$('mkL').hidden=false;const go=()=>{if(!mkS.L)return;mkPos();if(mkS.L)mkS.raf=requestAnimationFrame(go)};go();mkS.h=setTimeout(mkOff,15000);return true}
 function mkPos(){const L=mkS.L.filter(isV);if(!L.length){mkOff();return}
  const A=$('mkL'),W=A.clientWidth,T=A.clientHeight,O=$('mkO'),G=$('mkT'),AR=$('mkA'),top=$('gd').hidden?0:$('gd').offsetHeight+gd.ky,sc=L[0].closest('main,.sbox'),cut=sc&&seat(sc);
@@ -4818,7 +4831,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 /* ── 궁금한 것 물어보기 ── 묻고 답하는 화면(#help)과 자주 묻는 질문은 faq.js에 있음. 처음 누를 때 불러오고, 기록과 계산 함수(fqB)만 넘겨주므로 답에 나오는 숫자는 늘 화면과 같음.
    ★ 화면의 말이나 기능을 바꾸면 faq.js의 답도 함께 고칠 것. 다른 곳에서 열 때는 fqOpen({q:'물을 말'}), fqOpen({id:'질문 이름표'}), fqOpen({c:'분야'}), fqOpen({k:'설명의 키'}) */
 let FQ=null,fqP=null;
-const fqB=()=>({get S(){return S},get hv(){return hv},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,roleN,roleX,roleWhy,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,balHas,balNow,annNow,proj,lkAll,lkWhen,mvDue,mvOn,planP,NT,cmpPrev,clAsk,clN,TIC,CHR,homeGo,crSet,tuOpen,HX,lesson,lsN,tryB,
+const fqB=()=>({get S(){return S},get hv(){return hv},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,roleN,roleX,roleWhy,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,balHas,balNow,annNow,proj,lkAll,lkWhen,mvDue,mvOn,planP,NT,cmpPrev,clAsk,clN,TIC,CHR,homeGo,crSet,tuOpen,HX,lesson,lsN,tryB,lsB,fwOf,gdPin,mkOn,mkOff,
  clr(){closePop();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs()},
  see(d){homeGo('c');goP(+d.slice(0,4),+d.slice(5,7),+d.slice(8));dsel=dkS(d);spendView()}});
 const fqLoad=()=>fqP||(fqP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='faq.js?v='+VER;s.onload=()=>{try{ok(FQ=fqMake(fqB()))}catch(e){no(e)}};s.onerror=no;document.head.append(s)}).catch(e=>{fqP=null;throw e}));
