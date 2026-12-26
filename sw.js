@@ -1,4 +1,4 @@
-const CACHE='saenghwalbi-v300';
+const CACHE='saenghwalbi-v301';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
 const FAQ='./faq.js';
 // '궁금하면'의 언어 모델(lm/ 폴더, 15MB)은 faq.js가 따로 받아 여기에 넣어 둡니다. 새 버전이 나와도 다시 받지 않게 지우지 않습니다.
