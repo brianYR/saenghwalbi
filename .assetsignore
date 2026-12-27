@@ -1,0 +1,12 @@
+# 앱 주소에 올리지 않을 것
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+package.json
+package-lock.json
+wrangler.jsonc
+README.md
+push

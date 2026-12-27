@@ -1,0 +1,7 @@
+// Cloudflare에 앱 화면을 올리는 설정 (README의 'Cloudflare로 옮기기'). GitHub Pages는 이 파일을 쓰지 않음.
+// 알림 서버(push/worker.js)와는 다른 Worker임. 이름을 바꾸면 주소도 바뀌어 모두 기록을 다시 옮겨야 하므로 바꾸지 말 것.
+{
+  "name": "yudonomi",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}

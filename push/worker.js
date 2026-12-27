@@ -5,6 +5,8 @@
    비밀 열쇠: 처음 한 번 스스로 만들어 D1에 넣어 둠. 이 파일과 저장소에는 비밀이 없음. DB를 지우면 열쇠가 바뀌고, 앱이 다음에 열릴 때 저절로 다시 등록함.
    시각은 모두 한국 시간이고 0시부터 센 분(12:40 = 760)으로 적음. */
 const ORIGIN = 'https://brianyr.github.io';            // 이 주소에서 연 앱의 요청만 받음
+// 앱을 옮긴 새 주소: Worker의 변수 APP_ORIGIN에 적음(예: https://app.example.com, 끝에 /를 붙이지 않음). 옮기는 동안에는 옛 주소와 새 주소를 모두 받음
+const okOri = (o, env) => o === ORIGIN || (!!env.APP_ORIGIN && o === env.APP_ORIGIN);
 const APP = ORIGIN + '/saenghwalbi/';
 const KST = 540, DAY = 1440;                           // 분
 const LATE = 15;                                       // 크론이 거르거나 전송이 실패하면 이만큼(분)까지는 뒤늦게라도 보냄
@@ -118,7 +120,7 @@ async function api(req, env) {
   const path = new URL(req.url).pathname;
   if (req.method === 'GET') return path === '/key' ? [200, { key: (await vapid(env)).pub }] : path === '/' ? [200, { ok: 1, name: '유돈노미 알림 서버' }] : [404, {}];
   if (req.method !== 'POST') return [405, {}];
-  if (req.headers.get('Origin') !== ORIGIN) return [403, {}];
+  if (!okOri(req.headers.get('Origin'), env)) return [403, {}];
   const raw = await req.text(); if (raw.length > 4000) return [413, {}];
   let b; try { b = JSON.parse(raw) } catch { return [400, {}] }
   if (!b || !okEp(b.ep)) return [400, { e: 'ep' }];
@@ -146,7 +148,8 @@ async function api(req, env) {
 }
 export default {
   async fetch(req, env) {
-    const h = { 'Access-Control-Allow-Origin': ORIGIN, 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Max-Age': '86400', 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8' };
+    const o = req.headers.get('Origin');
+    const h = { 'Access-Control-Allow-Origin': okOri(o, env) ? o : ORIGIN, 'Vary': 'Origin', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Max-Age': '86400', 'Cache-Control': 'no-store', 'Content-Type': 'application/json; charset=utf-8' };
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     let r; try { r = await api(req, env) } catch (e) { console.log('api', String(e)); r = [500, {}] }
     return new Response(JSON.stringify(r[1]), { status: r[0], headers: h });

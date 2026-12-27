@@ -1,5 +1,6 @@
-const CACHE='saenghwalbi-v305';
-const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
+const CACHE='saenghwalbi-v306';
+// './index.html'은 넣지 않음: Cloudflare가 './'로 돌려보내므로(리디렉트), 저장해 두었다가 화면으로 내면 브라우저가 거절함
+const FILES=['./','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
 const FAQ='./faq.js';
 // '궁금하면'의 언어 모델(lm/ 폴더, 15MB)은 faq.js가 따로 받아 여기에 넣어 둡니다. 새 버전이 나와도 다시 받지 않게 지우지 않습니다.
 const LM='saenghwalbi-lm';
@@ -9,7 +10,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 // 온라인이면 항상 서버에 새 버전이 있는지 확인하고(브라우저 캐시 무시), 오프라인이면 저장된 버전으로 엽니다.
 // 잠에서 깬 직후처럼 통신이 응답 없이 멈춰 있으면 WAIT만큼만 기다리고 저장된 버전으로 엽니다(빈 화면으로 멈추지 않게). 늦게 온 응답은 다음 번을 위해 저장됩니다.
 const WAIT=3000;
-const saved=q=>caches.match(q,{ignoreSearch:true}).then(r=>r||(q.mode==='navigate'?caches.match('./index.html'):undefined));
+const saved=q=>caches.match(q,{ignoreSearch:true}).then(r=>r||(q.mode==='navigate'?caches.match('./'):undefined));
 function answer(e,go,ok){
   let put;const net=go().then(r=>{if(ok(r)){const c=r.clone();put=caches.open(CACHE).then(x=>x.put(e.request,c))}return r});
   e.waitUntil(net.then(()=>put).catch(()=>{}));
