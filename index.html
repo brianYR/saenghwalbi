@@ -4721,7 +4721,7 @@ $('updBtn').addEventListener('click',async()=>{$('updBtn').textContent='받는 �
    서버로 가는 것은 알림을 보낼 주소와 열쇠, 받을 시각뿐. 기록과 금액은 보내지 말 것.
    sb-push = {on 켰는지, t 받을 시각들(0시부터 센 분, 한국 시간), k 등록한 서버 열쇠, at 마지막으로 맞춘 때, y 아직 서버에 못 보낸 바뀐 시각}. 이 휴대폰만의 설정이라 기록 파일에 넣지 않고 초기화해도 그대로 둠.
    앱을 열 때 하루에 한 번 서버와 맞춤(pnSync): 휴대폰이 알림 주소를 바꾸거나 서버를 새로 만들어도 저절로 이어짐. pnT = 연습용 모습으로 그려 두었는지 */
-const PU='https://yudonomi-push.example.workers.dev';
+const PU='https://yudonomi-push.yudonomi.workers.dev';
 var pnT=0,pnBusy=0,pnH=0;
 const pnS=()=>({on:0,t:[760,1240],...(load('sb-push',null)||{})}),pnSet=o=>{const n={...pnS(),...o};save('sb-push',n);return n},
  pnHM=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),pnTx=t=>`${t<720?'오전':'오후'} ${Math.floor(t/60)%12||12}시${t%60?` ${t%60}분`:''}`,
