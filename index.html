@@ -715,6 +715,10 @@ summary>.num.minus{margin-right:-6px}
 /* 큰 금액: 좁은 화면에서 한 줄에 안 들어가면 '모자람'이 금액 위로 올라감 */#annualBox .big.minus{font-size:24px;width:fit-content;max-width:100%;flex-wrap:wrap;row-gap:.1em}
 /* 알림 받기 */
 .pnc .pnst{margin:0 0 6px;font-size:14px;line-height:1.5;word-break:keep-all}.pnc .pnst b{color:var(--ink)}.pnc .er .memo{flex:1;min-width:0;margin:0}.pnc .er label{flex:none;min-width:56px;font-size:14px;color:var(--mut)}.pnc .er .del:disabled{visibility:hidden}.pnc .er:first-child{border-top:0}
+/* 누르면 바뀌는 버튼의 화살표(TGA). 누름은 언제나 버튼이 받음 */
+/* 좁은 화면이나 큰 글자에서는 이름 칸이 너무 좁아지지 않게 버튼을 아랫줄로 */
+#catRows,#pyRows{container-type:inline-size}@container(max-width:270px){:is(#catRows,#pyRows) .er{flex-wrap:wrap;row-gap:4px}:is(#catRows,#pyRows) .cin{flex:1 1 calc(100% - 90px);min-width:0}:is(#catRows,#pyRows) .tgb{order:1;margin-left:auto}:is(#catRows,#pyRows) .pyc{order:2}}
+.essb.tgb{white-space:nowrap}.tga{width:11px;height:11px;margin-left:4px;vertical-align:-1px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -763,7 +767,7 @@ summary>.num.minus{margin-right:-6px}
     <div id="catEdit" hidden>
       <div id="catRows"></div>
       <div class="er"><input class="memo" id="catNew" placeholder="새 지출 유형 이름 (예: 커피)" autocomplete="off" maxlength="12" style="margin:0"><button type="button" class="addc" id="catAdd">추가</button></div>
-      <p class="note" style="margin-top:6px">≡ 를 끌어 순서를 바꿉니다. 이름을 고치면 지난 기록도 함께 바뀌고, 지우면 그 기록은 기타로 옮겨집니다. 필수/줄일 수 있는 버튼으로 표에서 놓일 칸을 고릅니다.</p>
+      <p class="note" style="margin-top:6px">≡ 를 끌어 순서를 바꿉니다. 이름을 고치면 지난 기록도 함께 바뀌고, 지우면 그 기록은 기타로 옮겨집니다. ⇄가 붙은 버튼을 누르면 '필수'와 '줄일 수 있는'이 서로 바뀌고, 표에서 놓일 칸도 바뀝니다.</p>
     </div>
     <div class="lbe lbr lbp"><span class="hbx"><span class="sub">결제 방법</span><button type="button" class="essb hb" data-hb="pm" aria-expanded="false">설명</button></span><button type="button" class="link" id="spPyBtn" aria-expanded="false">결제 방법 편집</button></div><div class="hp" data-hp="pm" hidden></div>
     <div id="spEdHost" class="edhost"></div>
@@ -885,7 +889,7 @@ summary>.num.minus{margin-right:-6px}
       <p class="note tip">이체되는 계좌별로 표시하면 구분이 쉽고, 카드도 회사나 종류별로 표시하면 구분이 쉬워집니다. (예: 이체 (급여), 카드 (지역사랑))</p>
       <div id="pyRows"></div>
       <div class="er"><input class="memo" id="pyNew" placeholder="새 결제 방법 (예: 카드 (신한))" autocomplete="off" maxlength="16" style="margin:0"><button type="button" class="addc" id="pyAdd">추가</button></div>
-      <p class="note" style="margin-top:6px"><span class="pyl">왼쪽·오른쪽 버튼으로 표에서 놓일 줄을 고릅니다. </span>≡ 를 끌어 순서를 바꿉니다. 이름을 고치면 지난 기록도 함께 바뀝니다. 돈이 빠져나가는 계좌는 지출을 적을 때 결제 방법 바로 밑에서 고릅니다.</p>
+      <p class="note" style="margin-top:6px"><span class="pyl">⇄가 붙은 버튼을 누르면 표에서 놓일 줄이 '왼쪽'과 '오른쪽'으로 바뀝니다. </span>≡ 를 끌어 순서를 바꿉니다. 이름을 고치면 지난 기록도 함께 바뀝니다. 돈이 빠져나가는 계좌는 지출을 적을 때 결제 방법 바로 밑에서 고릅니다.</p>
     </div>
     <div class="w" id="ftEdit" hidden>
       <div id="ftRows"></div>
@@ -1024,7 +1028,7 @@ summary>.num.minus{margin-right:-6px}
     <button type="button" class="go" id="guideBtn" aria-expanded="false">통장 쪼개기와 계산 방식 보기</button>
     <button type="button" class="ghost" id="inBtn">처음 안내 다시 보기</button>
     <div id="guide" class="guide" hidden>
-      <div class="gdl"><p><b>이 설명서를 보는 법</b></p><ul><li>항목마다 있는 '순서, 따라 하기, 자세한 설명'을 펼치면, 누르는 차례를 번호와 화살표로 이은 <b>순서 줄</b>이 나옵니다.</li><li><b>'따라 하기'</b>는 빨간 동그라미와 화살표가 가리키는 곳을 눌러 보는 연습입니다. 내 기록은 바뀌지 않습니다.</li><li><b>'직접 하기'</b>는 그 순서를 화면 맨 위에 띄워 두고 실제로 적는 버튼입니다. 번호를 누르면 어디인지 동그라미와 화살표로 알려 드립니다.</li><li><b>맨 위로 올라가기</b>: 보고 있는 탭의 이름을 화면 아래에서 한 번 더 누릅니다. 아이폰 홈 화면에 설치한 앱에서는 맨 위 시계가 있는 자리를 톡 눌러도 됩니다.</li><li><b>모르는 것이 있을 때</b>: 오른쪽 위의 노란 '궁금하면'을 누릅니다. 화면을 내리거나 창을 열어도 늘 보이고, 보시던 곳에 맞는 질문이 먼저 나옵니다. 적던 금액은 지워지지 않습니다. 쓰는 법뿐 아니라 내 기록의 금액과 그 까닭, 잘못 적은 것이 있는지, 간단한 계산도 물어보실 수 있습니다. 답이 짧으면 <b>'더 자세히'</b>를 누르세요.</li><li><b>색의 뜻</b>: 어느 탭에서나 수입은 붉은색, 지출은 푸른색입니다. 0원 아래로 모자라는 돈은 남색 바탕으로 바뀌고 앞에 '모자람'이 붙습니다. 지출 탭의 '적기'에서는 검은 테두리를 두른 흰 칸입니다. 버튼은 보라색이고, 지출 탭에서 지출을 적을 때는 파란색, 채움을 적을 때는 초록색입니다. 탭 맨 위의 화면 버튼은 왼쪽부터 보라, 주황, 초록입니다. <b>귤색 글씨와 꺾쇠</b>는 누르면 아래로 펼쳐지고, 지출 탭의 <b>분홍 버튼</b>은 챙기실 일을 알려 드립니다.</li></ul></div>
+      <div class="gdl"><p><b>이 설명서를 보는 법</b></p><ul><li>항목마다 있는 '순서, 따라 하기, 자세한 설명'을 펼치면, 누르는 차례를 번호와 화살표로 이은 <b>순서 줄</b>이 나옵니다.</li><li><b>'따라 하기'</b>는 빨간 동그라미와 화살표가 가리키는 곳을 눌러 보는 연습입니다. 내 기록은 바뀌지 않습니다.</li><li><b>'직접 하기'</b>는 그 순서를 화면 맨 위에 띄워 두고 실제로 적는 버튼입니다. 번호를 누르면 어디인지 동그라미와 화살표로 알려 드립니다.</li><li><b>맨 위로 올라가기</b>: 보고 있는 탭의 이름을 화면 아래에서 한 번 더 누릅니다. 아이폰 홈 화면에 설치한 앱에서는 맨 위 시계가 있는 자리를 톡 눌러도 됩니다.</li><li><b>모르는 것이 있을 때</b>: 오른쪽 위의 노란 '궁금하면'을 누릅니다. 화면을 내리거나 창을 열어도 늘 보이고, 보시던 곳에 맞는 질문이 먼저 나옵니다. 적던 금액은 지워지지 않습니다. 쓰는 법뿐 아니라 내 기록의 금액과 그 까닭, 잘못 적은 것이 있는지, 간단한 계산도 물어보실 수 있습니다. 답이 짧으면 <b>'더 자세히'</b>를 누르세요.</li><li><b>색의 뜻</b>: 어느 탭에서나 수입은 붉은색, 지출은 푸른색입니다. 0원 아래로 모자라는 돈은 남색 바탕으로 바뀌고 앞에 '모자람'이 붙습니다. 지출 탭의 '적기'에서는 검은 테두리를 두른 흰 칸입니다. 버튼은 보라색이고, 지출 탭에서 지출을 적을 때는 파란색, 채움을 적을 때는 초록색입니다. 탭 맨 위의 화면 버튼은 왼쪽부터 보라, 주황, 초록입니다. <b>⇄가 붙은 버튼</b>은 누를 때마다 '수입'과 '지출'처럼 다른 말로 바뀝니다. <b>귤색 글씨와 꺾쇠</b>는 누르면 아래로 펼쳐지고, 지출 탭의 <b>분홍 버튼</b>은 챙기실 일을 알려 드립니다.</li></ul></div>
       <h4 id="gWhy">통장을 왜 나누나요?</h4>
       <div class="gf" role="group" aria-label="수입 300만 원이 통장 하나에 있으면 모두 쓸 돈으로 보이고, 나눠 두면 낼 돈 90, 모을 돈 40, 쓸 돈 170으로 보이는 그림"><p class="gt c">통장이 하나라면 (수입 300만 원)</p><div class="gs"><i class="cG" style="flex:1 1 0"><b>모두 써도 되는 돈처럼 보입니다</b></i></div><p class="gt c">나눠 두면 (단위: 만 원)</p><div class="gs"><i class="cF" style="flex:90 1 0">낼 돈<b>90</b></i><i class="cA" style="flex:40 1 0">모을 돈<b>40</b></i><i class="cG" style="flex:170 1 0">쓸 돈<b>170</b></i></div></div>
       <ul class="gwl"><li><b>곧 나갈 돈을 모르고 쓰지 않습니다.</b> 쓸 돈만 따로 보이기 때문입니다.</li>
@@ -2359,8 +2363,8 @@ function annual(){const R0=RM[0],RE=RM[11],ym=r=>r.y+'년 '+r.m+'월';$('annTitl
    inL=(L,on)=>L.length?`<div class="anb">${L.map(x=>`<div class="eln esub"><span>└ ${esc(x.n)}</span><span class="anc">${btn(x,on)}</span><span class="num">${won(x.a)}</span></div>`).join('')}</div>`:'',
    n=annNow(),p=proj(),dec=A().filter(x=>x.m===M&&!x.in),mi=n.got+n.sv+n.fi+n.xiL.reduce((s,x)=>s+x.a,0),mo=n.sp+n.xo+n.fo,xs=x=>`${axDay(x)}일 ${esc(x.n)} <small>${(q=>q?'계획: '+esc(q.n):'별도')(axPlanOf(x))}</small>`,xw=x=>(x.d?axDay(x)+'일 ':'')+esc(x.n)+' <small>별도</small>',Q=n.Q,/* 기준일이 이번 달이면 그 뒤에 드나든 돈만 나오므로 제목에 밝힘 */af=n.has&&!n.past?'기준일 뒤에 ':'',/* 동그라미 번호: 나오는 줄 순서대로 */no=()=>'①②③④⑤'[ni++]+' ',wi=n.waitL.concat(n.xiW).reduce((s,x)=>s+x.a,0)+n.svLeft,wo=n.left+n.xoW.reduce((s,x)=>s+x.a,0),bl=(n.by===Y?'':n.by+'년 ')+n.bm+'월 1일';
   let ni=0;/* 계산 과정: 펼쳤을 때만 그림 */const calc=()=>li(no()+(n.has?`기준일 통장에 있던 돈 <small>(${balDay()})</small>`:`앱 설치 전 잔액 <small>(${bl} 전)</small>`),won(n.base))+
-   (n.has&&Q.L.length?`<div class="lnr"><button type="button" class="link" id="annPreBtn" aria-expanded="${annPreOn}">이미 들어 있는 ${n.bm}월 항목 (${Q.PR.length}개)</button></div>`+(annPreOn?`<p class="sub" style="font-size:12px;margin:0 0 4px">${balDay()}까지 이미 받았거나 낸 항목은 '포함'으로 바꿔 주세요. 기준일 통장에 있던 돈에 들어 있으므로 다시 더하거나 빼지 않습니다.${Q.rec?` 그때까지 이 계좌로 쓴 기록 ${won(Q.rec)}은 자동으로 포함했습니다.`:''}</p>`+
-     `<div class="anb">${Q.L.map(x=>{const on=Q.PR.includes(x);return`<div class="eln esub"><span>└ ${esc(x.n)} <small>${x.in?'수입':'지출'}</small></span><span class="anc"><button type="button" class="essb anr" data-anp="${x.id}" aria-pressed="${on}" aria-label="${esc(x.n)} 기준일 통장에 있던 돈에 포함">${on?'포함':'아님'}</button></span><span class="num">${won(x.a)}</span></div>`}).join('')}</div>`:''):'')+
+   (n.has&&Q.L.length?`<div class="lnr"><button type="button" class="link" id="annPreBtn" aria-expanded="${annPreOn}">이미 들어 있는 ${n.bm}월 항목 (${Q.PR.length}개)</button></div>`+(annPreOn?`<p class="sub" style="font-size:12px;margin:0 0 4px">${balDay()}까지 이미 받았거나 낸 항목은 ⇄가 붙은 버튼을 눌러 '포함'으로 바꿔 주세요. 기준일 통장에 있던 돈에 들어 있으므로 다시 더하거나 빼지 않습니다.${Q.rec?` 그때까지 이 계좌로 쓴 기록 ${won(Q.rec)}은 자동으로 포함했습니다.`:''}</p>`+
+     `<div class="anb">${Q.L.map(x=>{const on=Q.PR.includes(x);return`<div class="eln esub"><span>└ ${esc(x.n)} <small>${x.in?'수입':'지출'}</small></span><span class="anc"><button type="button" class="essb anr tgb" data-anp="${x.id}" aria-pressed="${on}" aria-label="${esc(x.n)} 기준일 통장에 있던 돈에 포함">${on?'포함':'아님'}${TGA}</button></span><span class="num">${won(x.a)}</span></div>`}).join('')}</div>`:''):'')+
    (n.past?li('± 지난달까지 드나든 돈',sg(n.pin-n.pout))+sub('들어온 돈',n.pin)+sub('나간 돈',n.pout):'')+
    li(no()+`+ ${af}${M}월에 들어온 돈`,sg(mi))+inL(n.gotL,true)+n.xiL.map(x=>sub(xs(x),x.a)).join('')+sub('모으는 돈',n.sv)+sub('채움으로 받은 돈',n.fi)+
    li(no()+`− ${af}${M}월에 나간 돈`,sg(-mo))+n.spL.map(x=>{const q=annPlanOf(x);return sub(`${x.d}일 ${esc(x.t||x.c)} <small>${q?'계획: '+esc(q.n):'별도'}</small>`,x.a)}).join('')+n.xoL.map(x=>sub(xs(x),x.a)).join('')+sub('다른 계좌로 채워 보낸 돈',n.fo)+
@@ -2506,8 +2510,8 @@ const incDay=(k,x)=>`<input class="ein day num" type="number" min="1" max="31" i
 /* 기준일 당일 항목: 기준일 통장에 있던 돈에 들어 있는지 직접 고름 */
 let balDayOn=false;
 function balDayHtml(){const L=balDayList();if(!L.length)return'';
- return`<button type="button" class="link" id="balDayBtn" aria-expanded="${balDayOn}">기준일 그날 항목 (${L.length}개)</button>`+(balDayOn?`<p class="note" style="margin:0 0 4px">넣으신 잔액에 이미 들어 있는 돈은 '포함', 그 뒤에 드나든 돈은 '아님'입니다. 지출과 채움은 적은 시각(문자로 넣은 것은 결제한 시각)으로 가르고, 시각이 없는 항목은 '포함'으로 둡니다. 실제와 다르면 눌러서 바꿔 주세요.</p>`+
-  `<div class="anb">${L.map(x=>`<div class="eln esub"><span>${esc(x.n)} <small>${x.s}${x.h?' · '+hmKo(x.h)+' '+x.w:''}</small></span><span class="anc"><button type="button" class="essb anr" data-bdp="${esc(x.key)}" aria-pressed="${x.on}" aria-label="${esc(x.n)} 기준일 통장에 있던 돈에 포함">${x.on?'포함':'아님'}</button></span><span class="num">${won(x.a)}</span></div>`).join('')}</div>`:'')}
+ return`<button type="button" class="link" id="balDayBtn" aria-expanded="${balDayOn}">기준일 그날 항목 (${L.length}개)</button>`+(balDayOn?`<p class="note" style="margin:0 0 4px">넣으신 잔액에 이미 들어 있는 돈은 '포함', 그 뒤에 드나든 돈은 '아님'입니다. 지출과 채움은 적은 시각(문자로 넣은 것은 결제한 시각)으로 가르고, 시각이 없는 항목은 '포함'으로 둡니다. 실제와 다르면 ⇄가 붙은 버튼을 눌러 바꿔 주세요.</p>`+
+  `<div class="anb">${L.map(x=>`<div class="eln esub"><span>${esc(x.n)} <small>${x.s}${x.h?' · '+hmKo(x.h)+' '+x.w:''}</small></span><span class="anc"><button type="button" class="essb anr tgb" data-bdp="${esc(x.key)}" aria-pressed="${x.on}" aria-label="${esc(x.n)} 기준일 통장에 있던 돈에 포함">${x.on?'포함':'아님'}${TGA}</button></span><span class="num">${won(x.a)}</span></div>`).join('')}</div>`:'')}
 /* 기준일·시각이 바뀌면 칸은 그대로 두고(고르는 중일 수 있음) 이름표와 당일 항목만 다시 그림 */
 function balMoved(){persist();balSnap();month();annual();document.querySelectorAll('.balDl').forEach(x=>x.textContent=`(${balDay()})`);$('balDayBox').innerHTML=balDayHtml()}
 /* 시각을 직접 고르지 않았으면(ta) 오늘은 지금 시각, 지난 날짜는 비워서 하루 전체로 봄 */
@@ -2570,15 +2574,15 @@ function annEd(m,hi){const lim=ymI(Y,M)-11,ay=axY(m),yt=x=>x.y===ay?'':x.y+'년 
   /* 별도: 직접 넣은 것과 지출 탭에서 넘어온 기록(최근 12개월과 앞으로) */
   X=S.annX.filter(x=>x.m===m&&ymI(x.y,x.m)>=lim).sort((p,q)=>p.y-q.y||axDay(p)-axDay(q)),XS=spends.filter(x=>x.m===m&&!x.p&&ymI(x.y,x.m)>=lim&&isAnn(x)&&!annPlanOf(x)).sort((p,q)=>p.y-q.y||p.d-q.d),dup=x=>!x.in&&x.a&&!axPlanOf(x)&&XS.some(q=>q.y===x.y&&q.a===x.a);
  return`<div class="axh mh">${m}월 <small>해마다 되풀이</small></div><div class="esort" data-am="${m}">`+
-  A().filter(x=>x.m===m).map(x=>`<div class="epair${cl(x)}" data-r="${x.id}"><div class="er"><input class="memo cin" data-an="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="연간 항목 이름" style="margin:0;flex:1"><button type="button" class="essb ${x.in?'aki':'ako'}" data-ak="${x.id}" aria-label="${esc(x.n)} 수입·지출 바꾸기">${x.in?'수입':'지출'}</button><span class="hdl" aria-hidden="true">≡</span></div>
+  A().filter(x=>x.m===m).map(x=>`<div class="epair${cl(x)}" data-r="${x.id}"><div class="er"><input class="memo cin" data-an="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="연간 항목 이름" style="margin:0;flex:1"><button type="button" class="essb tgb ${x.in?'aki':'ako'}" data-ak="${x.id}" aria-label="${esc(x.n)} 수입·지출 바꾸기">${x.in?'수입':'지출'}${TGA}</button><span class="hdl" aria-hidden="true">≡</span></div>
    <div class="er esub">${pkH(`data-amo="${x.id}"`,x.n+' 월',Array.from({length:12},(_,i)=>[i+1,i+1+'월']),x.m,'sm am')}${inp('annual.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annual.'+x.id,x.n)}</div></div>`).join('')+`</div>`+kindPk('nk',m,'새 항목','수입','지출')+`<div class="er esub"><input class="memo" data-nn="${m}" placeholder="${m}월에 추가할 항목 이름" maxlength="20" autocomplete="off" style="margin:0;flex:1" aria-label="${m}월 새 항목 이름"></div>
    <div class="er esub"><input class="ein num money" data-na="${m}" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="${m}월 새 항목 금액"><span class="won">원</span><button type="button" class="addc" data-nadd="${m}">추가</button></div>`+`<div class="axh">별도 <small>${ay}년 ${m}월에만</small></div>`+
    XS.map(x=>`<button type="button" class="ai" data-asp="${esc(x.id)}" style="font-size:14px"><span>${yt(x)}${x.d}일 ${esc(x.t||x.c)} <span class="pill xt">지출 탭 기록</span></span><span class="num out">−${won(x.a)}</span></button>`).join('')+
-   X.map(x=>`<div class="epair${cl(x)}" data-r="${x.id}"><div class="er"><input class="memo cin" data-axn="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="별도 항목 이름" style="margin:0;flex:1">${yt(x)?`<small class="sub">${x.y}년</small>`:''}<button type="button" class="essb ${x.in?'aki':'ako'}" data-axk="${x.id}" aria-label="${esc(x.n)} 별도수입·별도지출 바꾸기">${x.in?'별도수입':'별도지출'}</button></div>
+   X.map(x=>`<div class="epair${cl(x)}" data-r="${x.id}"><div class="er"><input class="memo cin" data-axn="${x.id}" value="${esc(x.n)}" maxlength="20" aria-label="별도 항목 이름" style="margin:0;flex:1">${yt(x)?`<small class="sub">${x.y}년</small>`:''}<button type="button" class="essb tgb ${x.in?'aki':'ako'}" data-axk="${x.id}" aria-label="${esc(x.n)} 별도수입·별도지출 바꾸기">${x.in?'별도수입':'별도지출'}${TGA}</button></div>
    <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-k="axd.${x.id}" value="${x.d||''}" placeholder="일" aria-label="${esc(x.n)} 날짜"><span class="won">일</span>${inp('annX.'+x.id,x.a,x.n)}<span class="won">원</span>${delB('annX.'+x.id,x.n)}</div>${dup(x)?`<p class="note" style="margin:0 0 6px;color:var(--gold)">지출 탭에도 같은 금액의 별도지출이 있습니다. 같은 돈이면 두 번 빠지므로 여기서 지워 주세요.</p>`:''}${(q=>q?`<p class="note axu"><span>'${esc(q.n)}' 계획으로 낸 돈입니다.</span><button type="button" class="link" data-axu="${x.id}">별도로 되돌리기</button></p>`:'')(axPlanOf(x))}</div>`).join('')+
    kindPk('xk',m,'새 별도 항목','별도수입','별도지출')+`<div class="er esub"><input class="memo" data-xn="${m}" placeholder="${m}월에 추가할 별도 항목 이름" maxlength="20" autocomplete="off" style="margin:0;flex:1" aria-label="${m}월 새 별도 항목 이름"></div>
    <div class="er esub"><input class="ein day num" type="number" min="1" max="31" inputmode="numeric" data-xd="${m}" placeholder="일" aria-label="${m}월 새 별도 항목 날짜"><span class="won">일</span><input class="ein num money" data-xa="${m}" type="text" inputmode="numeric" autocomplete="off" placeholder="금액" aria-label="${m}월 새 별도 항목 금액"><span class="won">원</span><button type="button" class="addc" data-xadd="${m}">추가</button></div>
-   <p class="note" style="margin:6px 0 4px">이름과 금액을 눌러 고치고, 월 칸에서 다른 월로 옮깁니다. ≡ 를 끌어 순서를 바꿉니다. ${m===M?'별도의 날짜를 비우면 오늘로 적습니다.':'별도의 날짜를 비우면 말일로 봅니다.'}</p>`}
+   <p class="note" style="margin:6px 0 4px">이름과 금액을 눌러 고치고, 월 칸에서 다른 월로 옮깁니다. ⇄가 붙은 버튼을 누르면 수입과 지출이 서로 바뀝니다. ≡ 를 끌어 순서를 바꿉니다. ${m===M?'별도의 날짜를 비우면 오늘로 적습니다.':'별도의 날짜를 비우면 말일로 봅니다.'}</p>`}
 function editView(){
  const row=(lab,k,v,extra='',del='')=>`<div class="er"><span class="el">${lab}</span>${extra}${inp(k,v,lab.replace(/<[^>]+>/g,''))}<span class="won">원</span>${del}</div>`;
  const r=incFor(ey,em),X=incX(ey,em),cur=ey===Y?incFor(Y,M):null,T=ymI(ey,em);
@@ -3469,6 +3473,8 @@ function oneSet(w,c,two,fast){const[l,b,,t]=w.children,z=two?c.la:c.all,a=w.v===
 function oneView(av){const c=oneCut(av),p=av.pl>0;for(const i of['plBtn','spNetB','spIn'])$(i).hidden=!p;leftPut(av.la);(p?$('spNetB'):$('spLeft').parentNode).append($('spPer'));
  if(p){$('plBtn').innerHTML=`지출 예정 <b class="num">${won(av.pl)}</b>${CHR}`;leftPut(av.lu,$('spNet'))}
  $('oneBtn').hidden=!c;if(c)$('oneBtn').innerHTML=`쓸 곳이 정해진 돈 <b class="num">${won(c.all-c.la)}</b>은 뺐습니다${CHR}`}
+/* 하나를 누르면 다른 말로 바뀌는 버튼(수입 ⇄ 지출)의 바뀜 화살표(12.20-306, 사용자 결정). 버튼에는 .tgb를 함께 붙임. 눌러서 한 가지 일만 하는 버튼(받음, 고치기)에는 쓰지 않음 */
+const TGA='<svg class="tga" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4h9L8 1.5M10.5 8h-9L4 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHR='<svg class="chr" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.3 2.2 8.1 6 4.3 9.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $('plBtn').addEventListener('click',()=>bdOpen('pl','plBtn'));
 $('oneBtn').addEventListener('click',()=>{const c=oneCut(),cy=carry();if(!c)return;const g=c.all-c.la,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -3736,7 +3742,7 @@ $('spPay').addEventListener('change',()=>{pmHand=true});
 $('spAmt').addEventListener('input',()=>setAmt(amtVal()));
 $('quick').addEventListener('click',e=>{const q=e.target.dataset.q;if(q===undefined)return;setAmt(q==='0'?0:amtVal()+ +q)});
 $('chips').addEventListener('click',e=>{const i=e.target.dataset.ci;if(i!==undefined){cat=cats[+i];if(!pmHand)$('spPay').value=pmFor(cat);spendView()}});
-function catRows(){$('catRows').innerHTML=cats.map((c,i)=>`<div class="er"><input class="memo cin" data-ri="${i}" value="${esc(c)}" maxlength="12" aria-label="지출 유형 이름" style="margin:0"><button type="button" class="essb" data-es="${i}" aria-pressed="${S.ess.includes(c)}" aria-label="${esc(c)} 필수·줄일 수 있는 바꾸기">${S.ess.includes(c)?'필수':'줄일 수 있는'}</button><button type="button" class="del" data-ci2="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
+function catRows(){$('catRows').innerHTML=cats.map((c,i)=>`<div class="er"><input class="memo cin" data-ri="${i}" value="${esc(c)}" maxlength="12" aria-label="지출 유형 이름" style="margin:0"><button type="button" class="essb tgb" data-es="${i}" aria-pressed="${S.ess.includes(c)}" aria-label="${esc(c)} 필수·줄일 수 있는 바꾸기">${S.ess.includes(c)?'필수':'줄일 수 있는'}${TGA}</button><button type="button" class="del" data-ci2="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span></div>`).join('')}
 /* 손잡이(≡)를 눌러 끌어서 순서 바꾸기: 잡은 줄은 손가락을 그대로 따라오고, 나머지 줄은 미끄러지며 자리를 비켜 줌.
    끄는 동안에는 화면 위치(transform)만 옮기고, 놓은 줄이 제자리에 앉은 뒤에 실제 순서를 바꿈.
    줄 위치는 offsetTop(화면 크기 설정과 무관한 값)으로 재고, 손가락 이동량은 화면 크기(--z)로 나눠 맞춤 */
@@ -4505,7 +4511,7 @@ const addFt=()=>{const n=$('ftNew').value.trim();if(!n)return;if(S.ftypes.includ
  S.ftypes.push(n);persist();$('ftNew').value='';ftRows();renderAll();if(fsId)$('fsType').value=n;else $('fxType').value=n;toast(n+' 지출 유형을 추가했습니다')};
 $('ftAdd').addEventListener('click',addFt);
 $('ftNew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addFt()}});
-function pyRows(){$('pyRows').innerHTML=S.pays.map((c,i)=>`<div class="er"><input class="memo cin" data-pr="${i}" value="${esc(c)}" maxlength="16" aria-label="결제 방법 이름" style="margin:0"><button type="button" class="essb" data-ps="${i}" aria-label="${esc(c)} 표에서 왼쪽·오른쪽 바꾸기">${paySide(c)?'오른쪽':'왼쪽'}</button><button type="button" class="del" data-pd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span>${(S.payCr||{})[c]||crLike(c)||obLike(c)?`<button type="button" class="link pyc" id="pyc${i}" data-cset="${esc(c)}">${crOf(c)?`신용카드 · 매달 ${crOf(c).d}일에 카드값 빠짐`:obOf(c)?'외상 · 갚은 날 계좌에서 빠짐':obLike(c)?'갚는 날이 일정하지 않은 외상이면 정하기':'신용카드라면 결제일 정하기'}</button>`:''}</div>`).join('')}
+function pyRows(){$('pyRows').innerHTML=S.pays.map((c,i)=>`<div class="er"><input class="memo cin" data-pr="${i}" value="${esc(c)}" maxlength="16" aria-label="결제 방법 이름" style="margin:0"><button type="button" class="essb tgb" data-ps="${i}" aria-label="${esc(c)} 표에서 왼쪽·오른쪽 바꾸기">${paySide(c)?'오른쪽':'왼쪽'}${TGA}</button><button type="button" class="del" data-pd="${i}" aria-label="${esc(c)} 삭제">×</button><span class="hdl" aria-hidden="true">≡</span>${(S.payCr||{})[c]||crLike(c)||obLike(c)?`<button type="button" class="link pyc" id="pyc${i}" data-cset="${esc(c)}">${crOf(c)?`신용카드 · 매달 ${crOf(c).d}일에 카드값 빠짐`:obOf(c)?'외상 · 갚은 날 계좌에서 빠짐':obLike(c)?'갚는 날이 일정하지 않은 외상이면 정하기':'신용카드라면 결제일 정하기'}</button>`:''}</div>`).join('')}
 dragSort($('pyRows'),(f,t)=>{if(f!==t){const T=S.pays,[c]=T.splice(f,1);T.splice(t,0,c);persist();renderAll();toast('순서를 바꿨습니다')}pyRows()});
 $('spPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'spEdHost'));
 $('edPyBtn').addEventListener('click',e=>fsOpenEd('pyEdit',e.target,pyRows,'edEdHost'));
@@ -4698,7 +4704,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-305';
+const VER='12.20-306';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -5209,7 +5215,7 @@ Object.assign(HX,{
  cat:{f:[['지출 유형 편집','#catEditBtn'],['?이름과 필수 고치기|바꿀 때만','#catRows'],['새 이름 적기|~커피','#catNew'],['!추가','#catAdd'],['고르는 칸에서 확인','#chips']],fc:[0,1,[2,3],4],
   h:'지출 유형',g:'home',v:'w',n:'지출 유형 더하기',s:'식비, 교통처럼 묶는 이름',i:'shop',m:1,
   d:`<p>무엇에 썼는지 고릅니다. 고른 대로 유형별 합계와 통계가 나옵니다.</p><ul><li>왼쪽은 꼭 써야 하는 돈(필수), 오른쪽은 줄일 수 있는 돈입니다.</li><li>유형을 고르면 지난번에 그 유형에 쓴 결제 방법도 함께 골라집니다.</li><li>'지출 유형 편집'에서 더하고, 이름과 자리를 바꿉니다. 지운 유형의 기록은 '기타'로 옮겨집니다.</li></ul>`,
-  t:()=>{const n=newNm(cats,['커피','간식','배달','택시'],'새 유형 ');return[tap('home','#catEditBtn',`${qE('지출 유형 편집',eul)} 눌러 보세요`,'유형을 더하거나 이름을 바꾸는 곳입니다.',{til:()=>!$('catEdit').hidden}),look('home','#catRows .er','이름을 누르면 고칠 수 있습니다',"오른쪽의 <b>'필수'</b>를 누르면 <b>'줄일 수 있는'</b>으로 바뀌고, 표에서 놓이는 칸도 바뀝니다."),
+  t:()=>{const n=newNm(cats,['커피','간식','배달','택시'],'새 유형 ');return[tap('home','#catEditBtn',`${qE('지출 유형 편집',eul)} 눌러 보세요`,'유형을 더하거나 이름을 바꾸는 곳입니다.',{til:()=>!$('catEdit').hidden}),look('home','#catRows .er','이름을 누르면 고칠 수 있습니다',"⇄가 붙은 <b>'필수'</b>를 누르면 <b>'줄일 수 있는'</b>으로 바뀌고, 표에서 놓이는 칸도 바뀝니다."),
    tap('home',()=>$('catAdd').closest('.er'),'새 유형을 더해 보겠습니다',`제가 <b>'${n}'</b> 이름을 적었습니다. <b>'추가'</b>를 눌러 보세요.`,{ok:'#catAdd',pre:()=>typeIn('catNew',n),til:()=>cats.includes(n)}),
    look('home',()=>qs(`#chips [data-ci="${cats.indexOf(n)}"]`),'고르는 칸에 새 유형이 생겼습니다','이제 지출을 적을 때 고를 수 있습니다.')]}},
  pm:{f:[['결제 방법 편집','#spPyBtn'],['새 이름 적기|~카드 (신한)','#pyNew'],['!추가','#pyAdd'],['고르는 칸에서 확인','#spPayW'],['돈이 빠져나가는 계좌|바로 밑에서 고름','#spAcB','',NOAC]],fc:[0,[1,2],3,4],
