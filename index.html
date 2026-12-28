@@ -4708,7 +4708,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-307';
+const VER='12.20-308';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -5727,8 +5727,9 @@ function qbK(a){const S=[...document.querySelectorAll('.sheet:not([hidden])')].p
 /* 줄 가운데 문구의 크기: 탭 이름과 '궁금하면' 사이에 한 줄로 들어가면 12.5px에서 10.5px까지 맞추고, 그보다 작아져야 하면 두 줄로 나눔. 내리기 전에도 같은 셈을 써서 내릴 때 문구가 움직이지 않음 */
 function ybFit(){const y=$('ybr'),d=y.parentNode,t=$('qbT'),c=getComputedStyle(d),W=d.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);if(!(W>0))return;
  d.style.gridTemplateColumns='';y.classList.remove('two');y.style.fontSize='';t.style.width='max-content';const n=t.offsetWidth;t.style.width='';
- const room=W-n-72-16,w=y.offsetWidth+1;let f=12.5*Math.min(1,room/w);if(f<10.5){y.classList.add('two');f=11}y.style.fontSize=Math.floor(f*10)/10+'px';
- const w2=y.offsetWidth;if((W-w2)/2-8<n)d.style.gridTemplateColumns=`minmax(0,${n+1}px) auto minmax(72px,1fr)`}
+ const w=y.offsetWidth+1,fit=g=>12.5*Math.min(1,(W-n-g-76)/w);let f=fit(20);if(f<10.5)f=Math.min(10.5,fit(8));if(f<10.5){y.classList.add('two');y.style.fontSize='11px';f=Math.max(9,11*Math.min(1,(W-n-84)/(y.offsetWidth+1)))}y.style.fontSize=Math.floor(f*10)/10+'px';
+ /* 자리: 가운데에서 오른쪽으로 글자 한 칸(12px, 사용자 지정 12.20-308). 이름과 8px, '궁금하면'과 6px은 띄움 */
+ const w2=y.offsetWidth+1,L=Math.min(Math.max(n+8,(W-w2)/2+12),W-76-w2);d.style.gridTemplateColumns=`${L-8}px auto minmax(0,1fr)`}
 let ybK='';
 /* 제목 줄 버튼의 가운데가 줄에 가려지는 때부터 줄의 버튼이 대신 나옴 */const qm=e=>{const r=e.getBoundingClientRect();return(r.top+r.bottom)/2};
 function qbUp(){const A=document.querySelector('.app'),B=$('qbar'),W=[...document.querySelectorAll('.sheet:not([hidden])')].pop(),vv=window.visualViewport,a=document.activeElement;
