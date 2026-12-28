@@ -214,7 +214,7 @@ p,.note,.hp,.rsl li,.guide li,.fslinks{word-break:keep-all;overflow-wrap:anywher
 .apb{margin:8px 0 0}.apb .pkw{margin-top:4px}.apb .note{margin:4px 2px 0}
 :is(#edit,#popB) .eg .axh{display:block;border:0;border-top:2px solid var(--line);margin-top:6px;padding:8px 0 2px;font-size:13px;font-weight:700;color:var(--mut)}
 :is(.ir,#edit summary .m,.axh) small{font-size:12px}:is(.olt,#olt) .ir.sm{border-top:0;color:var(--mut);font-size:12px;padding:0 0 3px 22px;display:block;line-height:1.45}:is(.olt,#olt) .ir.st{font-weight:700}
-/* 합계 밑의 '별도 빼고 ○원'(12.20-310) */:is(.olt,#olt,#flowBox,#popB) .ir.xs{border-top:0;padding:0 0 4px;color:var(--mut);font-size:12.5px;font-weight:500;line-height:1.4}:is(.olt,#olt) .ir.xs>.num,#flowBox .ir.xs>.num{color:var(--mut);font-weight:500}#outBox .ir.xs>.num{padding-right:var(--bx)}#flowBox .ir.xs{margin:-7px 0 8px;padding:0 var(--bx) 0 0}#ivI .xsn{color:var(--mut);font-size:12.5px;font-weight:500;line-height:1.4;text-align:right;white-space:nowrap}#ivI .xsn[hidden]{display:none}#incHero{flex-wrap:wrap}#incHero .hvx{text-align:right;margin-left:auto}#ivI #incHero .xsn{white-space:normal}.xsn>span{white-space:nowrap}.figs .v small{font-weight:500}#incHero .hvx .big{display:block}#months .io .xsn{display:block;color:var(--mut);font-size:12px}#chartDet .xsn{flex:1 0 100%;color:var(--mut);font-size:12px}
+/* 합계 밑의 '별도 빼고 ○원'(12.20-310) */:is(.olt,#olt,#flowBox,#popB) .ir.xs{border-top:0;padding:0 0 4px;color:var(--mut);font-size:12.5px;font-weight:500;line-height:1.4}:is(.olt,#olt) .ir.xs>.num,#flowBox .ir.xs>.num{color:var(--mut);font-weight:500}#outBox .ir.xs>.num{padding-right:var(--bx)}#flowBox .ir.xs{margin:-7px 0 8px;padding:0 var(--bx) 0 0}#ivI .xsn{color:var(--mut);font-size:12.5px;font-weight:500;line-height:1.4;text-align:right;white-space:nowrap}#ivI .xsn[hidden]{display:none}#incHero{flex-wrap:wrap}#incHero .hvx{text-align:right;margin-left:auto}#ivI #incHero .xsn{white-space:normal}.xsn>span{white-space:nowrap}.figs .v small{display:block;font-size:12px;font-weight:500}.figs .v small>span{white-space:nowrap}/* 별도를 뺀 금액은 진하게(12.20-311, 사용자 지정) */.figs .v small.fxn{margin-top:2px;font-size:min(13px,.85em);font-weight:700;color:var(--ink)}#incHero .hvx .big{display:block}#months .io .xsn{display:block;color:var(--mut);font-size:12px}#chartDet .xsn{flex:1 0 100%;color:var(--mut);font-size:12px}
 .li .t>.pill.plan{display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1;height:17px;padding:1px 5px 0;border-radius:4px;vertical-align:middle;position:relative;top:-1px;margin-left:4px}
 .seg3{grid-template-columns:repeat(3,1fr)}.seg3 button{font-size:14px;padding:8px 4px}
 .fslinks{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}
@@ -2392,9 +2392,9 @@ function annual(){const R0=RM[0],RE=RM[11],ym=r=>r.y+'년 '+r.m+'월';$('annTitl
    (n.has?'':`<p class="sub" style="font-size:12px;margin:6px 0 10px">${esc(AN())}에도 '기준일 통장에 있던 돈'을 넣어 주세요. <button type="button" class="link" data-anb="${esc((kindEnv('annual')||{}).id||'')}" style="padding:0">넣으러 가기</button></p>`)+
    (abOn?`<div id="annCalc">${calc()}</div>`:n.waitL.length?li(`아직 받지 않은 ${M}월 연간 수입`,won(sumOf(n.waitL)))+inL(n.waitL,false):'')}
  const inc=A().filter(x=>x.in).reduce((s,x)=>s+x.a,0),out=A().filter(x=>!x.in).reduce((s,x)=>s+x.a,0);
- /* 큰 금액은 별도까지 모두 더한 금액, 바로 밑은 별도를 뺀 금액(12.20-310) */
- {const X=RM.flatMap(({y,m})=>axL(y,m)),xi=sumOf(X.filter(x=>x.in)),xo=sumOf(X.filter(x=>!x.in)),I=inc+xi,O=out+xo,sm=h=>h?`<small class="sub" style="display:block;font-size:12px">${h}</small>`:'';
- $('aIn').innerHTML='+'+won(I)+sm(xsT(I,xi,won,'+'));$('aOut').innerHTML='−'+won(O)+sm(xsT(O,xo,won,'−'))+(O>0?sm(`한 달에 약 ${won(Math.ceil(O/12e3)*1e3)}`):'');fitBox('.figs .v')}
+ /* 큰 금액은 별도까지 모두 더한 금액, 그 밑은 별도 금액, 맨 밑은 별도를 뺀 금액(진하게, 12.20-311) */
+ {const X=RM.flatMap(({y,m})=>axL(y,m)),xi=sumOf(X.filter(x=>x.in)),xo=sumOf(X.filter(x=>!x.in)),I=inc+xi,O=out+xo,sm=(v,x,g)=>x?`<small class="sub">별도 <span>${g}${won(x)}</span></small><small class="fxn">별도 빼고 <span>${v-x?g:''}${won(v-x)}</span></small>`:'';
+ $('aIn').innerHTML='+'+won(I)+sm(I,xi,'+');$('aOut').innerHTML='−'+won(O)+sm(O,xo,'−');fitBox('.figs .v')}
  const p=proj();$('aEnd').textContent=won(p.end);$('aEnd').classList.toggle('minus',p.end<0);annNeed(p.bal);
  chartData=RM.map(({y,m},i)=>{const X=axL(y,m),it=A().filter(x=>x.m===m).concat(X),sv=annSave(undefined,ymI(y,m));return{m,y,xi:sumOf(X.filter(x=>x.in)),xo:sumOf(X.filter(x=>!x.in)),inc:sumOf(it.filter(x=>x.in))+Math.max(0,sv),out:sumOf(it.filter(x=>!x.in))+Math.max(0,-sv),bal:p.bal[i]}});
  drawChart();
@@ -4717,7 +4717,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-310';
+const VER='12.20-311';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -5465,7 +5465,7 @@ Object.assign(HX,{
    look('annual','#annualBox .big','지금 잔액이 그만큼 늘었습니다',"잘못 눌렀으면 '계산 과정'에서 <b>'받음 취소'</b>를 누르면 됩니다.")]},
  plan:{f:[['그래프에서 달 누르기','#chart'],['그달에 들어오고 나갈 돈','#chartDet'],['?○월 항목 보기|월별 화면으로','#chartGo']],fc:[0,1],
   h:'앞으로 12개월 계획',g:'annual',v:'y',n:'앞으로 12개월 미리 보기',s:'달마다 들어오고 나갈 돈',i:'chart',m:()=>!!kindEnv('annual')&&A().length>0,
-  d:`<p>앞으로 12개월 동안 이 계좌에 들어오고 나갈 돈을 미리 보는 그래프입니다.</p><ul><li>위로 솟은 붉은 막대는 들어올 돈(모으는 돈 포함), 아래로 내려간 푸른 막대는 나갈 돈입니다.</li><li>점을 이은 선은 그달 말 잔액입니다. 0 아래로 내려가면 그때 돈이 모자라고, 금액 앞에 '모자람'이 붙습니다.</li><li>달을 누르면 금액이 그래프 아래에 나옵니다. '○월 항목 보기'를 누르면 '월별'에서 그달 항목이 펼쳐집니다.</li><li>위의 두 칸은 12개월 동안의 비정기적 수입과 연간 지출입니다.</li><li>별도가 있으면 큰 금액은 <b>별도까지 모두 더한 금액</b>이고, 그 밑의 작은 '별도 빼고'는 별도를 뺀 금액입니다.</li></ul>`,
+  d:`<p>앞으로 12개월 동안 이 계좌에 들어오고 나갈 돈을 미리 보는 그래프입니다.</p><ul><li>위로 솟은 붉은 막대는 들어올 돈(모으는 돈 포함), 아래로 내려간 푸른 막대는 나갈 돈입니다.</li><li>점을 이은 선은 그달 말 잔액입니다. 0 아래로 내려가면 그때 돈이 모자라고, 금액 앞에 '모자람'이 붙습니다.</li><li>달을 누르면 금액이 그래프 아래에 나옵니다. '○월 항목 보기'를 누르면 '월별'에서 그달 항목이 펼쳐집니다.</li><li>위의 두 칸은 12개월 동안의 비정기적 수입과 연간 지출입니다. 별도가 있으면 큰 금액은 <b>별도까지 모두 더한 금액</b>이고, 그 밑에 별도가 얼마인지와 별도를 뺀 금액(진한 글씨)이 나옵니다.</li><li>그래프 아래 작은 '별도 빼고'도 별도를 뺀 금액입니다.</li></ul>`,
   t:()=>[tap('annual',()=>$('chart').closest('.card'),'그래프에서 달을 하나 눌러 보세요','위는 들어올 돈, 아래는 나갈 돈, 선은 그달 말 잔액입니다.',{ok:'[data-cm]',max:330}),look('annual','#chartDet','그달에 들어오고 나갈 돈이 나옵니다','그달이 끝날 때 얼마가 남는지도 미리 보입니다.')]},
  mon:{f:[['달 누르기','#months'],['항목 누르기','#months [data-ago]'],['이름과 금액 고치기|바로 저장됨','#popB .epair.hi']],fc:[0,1,2],
   h:'월별 수입·지출',g:'annual',v:'e',n:'달마다 항목 보고 고치기',s:'설 선물, 자동차세',i:'cal',m:()=>!!qs('#months details[data-m] [data-ago]'),
