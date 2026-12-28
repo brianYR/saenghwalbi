@@ -46,7 +46,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Pretendard
 .num{font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .app{position:relative;width:100%;max-width:430px;flex:1;display:flex;flex-direction:column;background:var(--bg);min-height:0}
 @media(min-width:560px){.app{flex:none;height:min(880px,calc(100vh - 90px));border:1px solid var(--line);border-radius:34px;overflow:hidden;box-shadow:0 30px 80px #0008;margin-bottom:24px;background:var(--nav)}}
-main{flex:1;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch}
+main{flex:1;overflow-y:auto;margin-top:calc(30px + env(safe-area-inset-top,0px)/var(--z,1));padding:6px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));-webkit-overflow-scrolling:touch}
 nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--nav);padding-bottom:env(safe-area-inset-bottom,0)}
 nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 10px;color:var(--mut);text-decoration:none;font-size:13px;min-height:56px}
 nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -259,7 +259,7 @@ details .items .alnk{justify-content:flex-end;border-top:0;padding:2px 0 0}
 .guide{font-size:13.5px;line-height:1.55;margin-top:8px}.guide ul{margin:0 0 6px;padding-left:18px}.guide li{margin:2px 0}
 .ink{color:var(--ink)}.brand{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line);text-align:center;word-break:keep-all}.brand>*{display:block}.brand b{font-size:20px;line-height:1.3}.brand span{font-size:12.5px;color:var(--mut);margin:2px 0 4px}.brand em{font-style:normal;font-weight:600;font-size:14.5px;color:var(--btt)}.rsl{margin:8px 0 12px;padding-left:18px;font-size:13px;line-height:1.5;color:var(--mut)}.rsl li{margin:4px 0}.rew{margin:2px 0 8px;padding:10px 12px;border:1.5px solid var(--btn);border-radius:12px;font-size:13px;line-height:1.5}.rew b{color:var(--btt);font-size:14px}ol.rsl{margin:0;padding-left:20px}.rsl b{color:var(--ink);font-weight:700}
 /* 사용 설명서 그림: 글자와 상자로 짜서 화면 크기·흰바탕·검은바탕을 그대로 따라감. 색은 cS 급여 cV 수시 cC 충전 cF 고정 cA 연간 cG 잔액 cN 그 밖 */
-.guide h4{margin:18px 0 6px;font-size:14.5px;line-height:1.35}.gwl{margin:10px 0 4px;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--mut);word-break:keep-all}.gwl li{margin:5px 0}.gwl b{color:var(--ink)}#gWhy{scroll-margin-top:calc(8px + env(safe-area-inset-top,0px));font-size:15.5px}.guide h4 small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+.guide h4{margin:18px 0 6px;font-size:14.5px;line-height:1.35}.gwl{margin:10px 0 4px;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--mut);word-break:keep-all}.gwl li{margin:5px 0}.gwl b{color:var(--ink)}#gWhy{scroll-margin-top:2px;font-size:15.5px}.guide h4 small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
 .gf{padding:12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);word-break:keep-all}.gf>*+*{margin-top:8px}
 .cS{--c:var(--inc)}.cG{--c:var(--teal)}.cV{--c:var(--vs)}.cC{--c:var(--gold)}.cF{--c:var(--vf)}.cA{--c:var(--dusk)}.cN{--c:var(--mut)}
 .gb{display:flex;flex-direction:column;justify-content:center;border:1.5px solid var(--c);border-radius:10px;background:var(--s1);background:color-mix(in srgb,var(--c) 13%,transparent);padding:6px 4px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.3}.gb small{font-size:11.5px;font-weight:500;color:var(--mut)}
@@ -331,15 +331,19 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 #abBtn{flex:none;white-space:nowrap}#annualBox .hbx{min-width:0}#annualBox .hbx .sub{word-break:keep-all}
 /* 연간 탭: 역할 글씨가 아랫줄로 가도 '궁금하면'은 제목 줄 오른쪽 끝에 그대로 둠. 계좌 이름이 길면 이름이 두 줄이 됨 */
 #v-annual .tth{position:relative;padding-right:90px}#v-annual .tth .qbt{position:absolute;right:0;top:0}#v-annual .tth .hbx{min-width:0;max-width:100%}#v-annual .tth h2{flex:0 1 auto;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
-/* 늘 붙어 있는 '궁금하면' (12.20-266) ── 제목 줄의 버튼이 화면 위로 밀려 올라갔거나 창(.sheet)이 열려 있으면, 화면 맨 위의 얇은 줄(#qbar, 높이 30px)과 작은 버튼(#qb)이 대신 나옴(.app.qon, 맨 아래 qbUp).
+/* 늘 붙어 있는 '궁금하면' (12.20-266) ── 제목 줄의 버튼이 화면 위로 밀려 올라갔거나 창(.sheet)이 열려 있으면, 화면 맨 위의 얇은 줄(#qbar, 높이 30px)에 탭 이름과 작은 버튼(#qb)이 대신 나옴(.app.qon, 맨 아래 qbUp).
+   줄 가운데에는 '유돈노미 (아이콘) 흐르는 돈으로 나를 알다'(.ybr)가 늘 있음(사용자 지정, 12.20-306). main은 줄 아래에서 시작하므로 줄이 내용을 가리지 않음. 글자 크기와 줄 나눔은 ybFit.
    줄은 창 밑(z 4), 버튼은 창 위(z 5, 알림 6보다는 밑)라서 창이 열려도 눌림. 그래서 창은 이 줄 아래까지만 커짐. 글자판이 화면을 밀어 올리면(.qky) 줄도 창 위로 올라와 보이는 곳의 맨 위를 따라감.
    --qt 줄이 시작하는 높이(시계 자리, 순서를 띄워 두었으면 그 아래), --qs 창 위에 남는 시계 자리 */
 .app{--qt:env(safe-area-inset-top,0px);--qs:env(safe-area-inset-top,0px)}.app.gdon:not(.con){--qt:var(--gdh,0px);--qs:0px}
-.qbar{position:absolute;left:0;right:0;top:0;z-index:4;padding-top:env(safe-area-inset-top,0px);background:var(--bg);box-shadow:0 1px 0 var(--line),0 4px 14px var(--shade);visibility:hidden;pointer-events:none}.app.gdon:not(.con) .qbar{top:var(--gdh,0px);padding-top:0}.app.qon .qbar{visibility:visible;pointer-events:auto}.app.qky .qbar{z-index:5}
-.qbar>div{zoom:var(--z,1);display:flex;align-items:center;height:30px;padding:0 104px 0 max(16px,env(safe-area-inset-left,0px))}.qbar b{min-width:0;font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qbar{position:absolute;left:0;right:0;top:0;z-index:4;padding-top:env(safe-area-inset-top,0px);background:var(--bg);}.app.gdon:not(.con) .qbar{top:var(--gdh,0px);padding-top:0}.app:is(.qon,.qsc) .qbar{box-shadow:0 1px 0 var(--line),0 4px 14px var(--shade)}.app:not(.qon) #qbT{visibility:hidden}.app.qky .qbar{z-index:5}
+.qbar>div{zoom:var(--z,1);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(72px,1fr);column-gap:8px;align-items:center;height:30px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+/* 이름이 길어 가운데에 두면 겹칠 때는 이름 칸을 먼저 지키고(ybFit의 --yn) 문구를 오른쪽으로 조금 밀어 둠. .two는 '유돈노미 (아이콘)' 아래에 문구 */
+.ybr{display:flex;align-items:center;gap:.4em;font-size:12.5px;line-height:1.2;white-space:nowrap;letter-spacing:-.03em;color:var(--mut)}.ybr strong{display:flex;align-items:center;gap:.4em;font-weight:700;color:var(--ink)}.ybr svg{display:block;width:1.5em;height:1.5em}.ybr.two{flex-direction:column;gap:0}.ybr.two strong{line-height:13px}.ybr.two svg{width:13px;height:13px}
+#qbT{min-width:0;font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qb{position:absolute;right:0;top:var(--qt);z-index:5;pointer-events:none}.qb[hidden]{display:none}.qb .qbt{display:block;zoom:var(--z,1);height:24px;margin:2px max(16px,env(safe-area-inset-right,0px)) 0 0;padding:0 10px;font-size:12.5px;line-height:24px;pointer-events:auto}.qb .qbt::after{inset:-4px -10px -9px}.app.qon main .qbt{visibility:hidden}
 .sheet:not(#intro,#ask) .sbox{max-height:min(92%,calc(100% - 32px - (var(--qs) + 1px)/var(--z,1)))}
-#main{scroll-padding-top:calc(36px + env(safe-area-inset-top,0px)/var(--z,1))}.app.gdon #main{scroll-padding-top:36px}.app:not(.con) :is(#spForm,#gWhy,#tuH){scroll-margin-top:2px}
+#main{scroll-padding-top:6px}.app:not(.con) :is(#spForm,#gWhy,#tuH){scroll-margin-top:2px}
 .hq{display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;margin:4px 0 -6px auto;padding:4px 2px;border:0;background:none;color:var(--btt);font:inherit;font-size:13px;font-weight:700;line-height:1.3}.hq svg{flex:none;width:16px;height:16px}
 /* 지출 탭의 세 화면(12.20-175): 제목 아랫줄의 적기·달력·유형별(.hvs). 버튼마다 색이 다르고(12.20-185), 보고 있는 화면은 색을 가득 채움.
    고정지출(#fvSw)·통계(#svSw)·초기설정(#ivSw)·시스템(#sySw) 탭의 버튼도 같은 자리, 같은 크기, 같은 색 차례(보라, 주황, 초록. 12.20-281, 사용자 지정) */
@@ -380,7 +384,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .duer{display:flex;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line)}.duer:first-child,.nth+.duer,p+.duer{border-top:0}.duer>span{flex:1;font-size:14px;line-height:1.35;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.duer>span b{display:block}.duer .essb{height:34px;font-size:13px;padding:0 10px}.duer .essb.y{border-color:var(--btn);color:var(--btt);font-weight:700}
 #bkAskT{font-size:14px;font-weight:500;line-height:1.45;white-space:normal;word-break:keep-all}
 /* 기록하기: 금액을 넣으면 화면 아래에 따라옴. 고른 내용을 한 줄로 함께 보여 줌. 날짜 줄 아래만 감싼 상자 안에서 움직이므로 금액·빠른 금액·날짜는 가리지 않음 */
-#spForm{padding-top:12px;scroll-margin-top:calc(10px + env(safe-area-inset-top,0px))}#spForm>.quick{margin-top:10px}#spForm>.drow{margin-top:9px}.gow{margin-top:12px}.gow .go{margin:0}.gos{margin:0 0 6px;font-size:13px;line-height:18px;color:var(--mut);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gos:empty{display:none}.gow.on{position:sticky;bottom:0;z-index:3;margin:4px -16px -16px;padding:6px 16px 14px;background:var(--s1);border-radius:0 0 20px 20px;box-shadow:0 -1px 0 var(--line)}
+#spForm{padding-top:12px;scroll-margin-top:4px}#spForm>.quick{margin-top:10px}#spForm>.drow{margin-top:9px}.gow{margin-top:12px}.gow .go{margin:0}.gos{margin:0 0 6px;font-size:13px;line-height:18px;color:var(--mut);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gos:empty{display:none}.gow.on{position:sticky;bottom:0;z-index:3;margin:4px -16px -16px;padding:6px 16px 14px;background:var(--s1);border-radius:0 0 20px 20px;box-shadow:0 -1px 0 var(--line)}
 .drow{gap:8px}.drow .tbtn{padding-inline:12px}
 /* 지출 유형별 합계: 필수·줄일 수 있는 두 색 */
 .ctb{display:flex;gap:2px;height:10px;margin-top:10px}.ctb i{border-radius:3px;min-width:3px}.ctl{display:flex;justify-content:space-between;gap:8px;margin:4px 0 8px;font-size:12.5px;color:var(--mut)}.ctl b{color:var(--ink);font-weight:700}
@@ -506,7 +510,7 @@ details.gm{background:none;border-radius:0;margin:0}.bfb{margin:12px 0 4px;paddi
 .tue{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}.tue li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:13px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--s1);box-shadow:0 0 0 1px var(--line);font-size:17px;font-weight:700;line-height:1.35;word-break:keep-all}.tue i{grid-row:span 2;display:grid;place-items:center;height:46px;border-radius:13px;background:var(--s2);color:var(--c,var(--blu))}.tue svg{width:26px;height:26px}.tue .w{grid-column:2/-1}.tue small{grid-column:2/-1;font-size:14.5px;font-weight:500;color:var(--mut);margin-top:1px}.tue b{white-space:nowrap;font-weight:800;color:var(--c)}.nr .tue b{grid-column:2/-1}.nr .tue i{grid-row:span 3}
 .tust{position:relative;margin:36px auto 0;width:min(270px,84%);padding-bottom:62px}.tust button{width:100%;min-height:64px;border:0;border-radius:16px;background:var(--btn);color:var(--onbtn);font:inherit;font-size:20px;font-weight:700}.tust::before{content:"";position:absolute;inset:-10px -13px 52px;border:3px solid var(--mk);border-radius:42px;box-shadow:0 0 0 2px var(--mkh),inset 0 0 0 2px var(--mkh);pointer-events:none}.tust svg{position:absolute;left:50%;bottom:0;width:24px;height:46px;margin-left:-12px;overflow:visible}
 /* 연습: 화면은 그대로 두고 누를 곳에 동그라미와 화살표 (12.20-255. 전에는 그곳만 밝히고 손가락이 움직였음). 말풍선 안: 순서 줄(#coC), 할 일(#coQ, 앞에 누르기·보기 꼬리표 .tg), 설명(#coT), 다른 곳을 눌렀을 때의 안내(#coM) */
-.tuc{position:absolute;inset:0;z-index:8;overflow:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}.app.con :is(main,.sbox,form){overflow:hidden!important;scroll-padding-top:calc(10px + env(safe-area-inset-top,0px))}.tuc>i{position:absolute;pointer-events:auto;touch-action:none;cursor:pointer}
+.tuc{position:absolute;inset:0;z-index:8;overflow:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}.app.con :is(main,.sbox,form){overflow:hidden!important;scroll-padding-top:calc(10px + env(safe-area-inset-top,0px))}.app.con #main{scroll-padding-top:10px}.tuc>i{position:absolute;pointer-events:auto;touch-action:none;cursor:pointer}
 .tuo{position:absolute;border:3px solid var(--mk);border-radius:18px;box-shadow:0 0 0 2px var(--mkh),inset 0 0 0 2px var(--mkh),0 0 0 9999px var(--veil);pointer-events:none}.tuo.lk{border-color:var(--mk2)}.tuo.non{border:0;box-shadow:0 0 0 9999px var(--veil)}
 .tuar{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}.tuar.lk path{fill:var(--mk2)}
 .tubb{position:absolute;left:10px;right:10px;pointer-events:auto}.nr .tusd span{display:none}.tubi{zoom:var(--z,1);padding:10px 14px 14px;border-radius:20px;background:var(--s1);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 10px 30px #0000004d}.tubi>p{margin:4px 0 0;font-size:19.5px;font-weight:700;line-height:1.35;word-break:keep-all;outline:0}.tubi>p+p{margin-top:5px;font-size:16.5px;font-weight:500;color:var(--ink);line-height:1.45}.tubi>p+p b{color:var(--ink)}.tubi .tuf button{min-height:50px}.tubi .tuf button:last-child{font-size:18px}.tubi .tuf[hidden]{display:none}.tubi .tuh>b{color:var(--mut);font-size:14px}
@@ -533,10 +537,10 @@ p.fwn,.hp p.fwn{margin:12px 0 7px;font-size:12.5px;line-height:1.35;font-weight:
 .gd .fw{margin-top:7px;max-height:30vh;overflow-y:auto}.gd .fwc{min-height:30px;cursor:pointer}.gd .fwc::after{content:"";position:absolute;inset:-4px 0}.gdt{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-size:12px;line-height:1.4;color:var(--mut);word-break:keep-all}.gdt span{flex:1;min-width:0}.gdt button{flex:none;min-height:30px;padding:0 10px;border:0;border-radius:10px;background:var(--s2);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600}.gdt button[hidden]{display:none}
 .gdd{margin-top:8px;max-height:min(32vh,250px);overflow-y:auto;overscroll-behavior:contain;padding:9px 12px;border-radius:12px;background:var(--s2);font-size:13px;line-height:1.55;color:var(--mut);word-break:keep-all}.gdd[hidden],.gdnx[hidden]{display:none}.gdd p{margin:0}.gdd :is(ul,ol){margin:5px 0 0;padding-left:18px}.gdd li+li{margin-top:3px}.gdd b{color:var(--ink)}.gdnx{display:block;width:100%;margin-top:8px;min-height:38px;background:var(--hb);color:var(--hbk);font-weight:700;white-space:normal}
 .gd.min .gdi{display:flex;align-items:center;gap:6px;padding:6px 0}.gd.min .gdh{order:2;min-height:0}.gd.min :is(.gdh>b,#gdTx,.gdt,.gdd,.gdnx){display:none}.gd.min .fw{order:1;flex:1;min-width:0;margin:0;padding:2px 0}
-.app.gdon:not(.con) main{padding-top:12px}.app.gdon:not(.con) .sheet{top:var(--gdh,0px)}
+.app.gdon:not(.con) main{margin-top:30px}.app.gdon:not(.con) .sheet{top:var(--gdh,0px)}
 /* 띄워 둔 순서에서 번호를 눌렀을 때(와 묻고 답하기에서 '보러 가기'를 눌렀을 때) 그 자리에 잠깐 그리는 동그라미·화살표·꼬리표. 아무것도 막지 않음 */
 .mkl{position:absolute;inset:0;z-index:7;overflow:hidden;pointer-events:none}.mkl[hidden]{display:none}.mkl .tuo{box-shadow:0 0 0 2px var(--mkh),inset 0 0 0 2px var(--mkh)}.mkt{position:absolute;margin:0;width:max-content;max-width:min(290px,calc(100% - 16px));padding:5px 11px;border-radius:13px;background:var(--mk);color:#fff;font-size:13px;font-weight:700;line-height:1.3;text-align:center;word-break:keep-all;box-shadow:0 0 0 2px var(--mkh)}.mkt small{display:block;margin-top:1px;font-size:12px;font-weight:500}.mkt[hidden]{display:none}
-#tuH{scroll-margin-top:calc(14px + env(safe-area-inset-top,0px))}.tlt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}.tlt button{min-height:40px;padding:4px 2px;border:1px solid var(--line);border-radius:10px;background:var(--s2);color:var(--ink);font:inherit;font-size:14px}.tlt button[aria-pressed=true]{border-color:var(--btn);background:var(--btn);color:var(--onbtn);font-weight:700}#tlN{margin:10px 2px 2px}.tule{display:grid}.tule em{font-style:normal;font-weight:700;color:var(--teal)}.tule button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;line-height:1.3;text-align:left}.tule button:first-child{border-top:0}.tule svg{flex:none;width:24px;height:24px;color:var(--blu)}.tule span{flex:1}.tule small{display:block;font-size:13px;font-weight:500;color:var(--mut)}.tule svg:last-child{width:13px;height:13px}
+#tuH{scroll-margin-top:8px}.tlt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}.tlt button{min-height:40px;padding:4px 2px;border:1px solid var(--line);border-radius:10px;background:var(--s2);color:var(--ink);font:inherit;font-size:14px}.tlt button[aria-pressed=true]{border-color:var(--btn);background:var(--btn);color:var(--onbtn);font-weight:700}#tlN{margin:10px 2px 2px}.tule{display:grid}.tule em{font-style:normal;font-weight:700;color:var(--teal)}.tule button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:600;line-height:1.3;text-align:left}.tule button:first-child{border-top:0}.tule svg{flex:none;width:24px;height:24px;color:var(--blu)}.tule span{flex:1}.tule small{display:block;font-size:13px;font-weight:500;color:var(--mut)}.tule svg:last-child{width:13px;height:13px}
 .tum .tunt{font-size:14.5px;line-height:1.5;margin:12px 4px 0;word-break:keep-all}
 #inTxt .go.tugo{min-height:64px;font-size:19px;line-height:1.3;margin:2px 0 8px}#inTxt .ghost{margin:0 0 12px}.tugo small{display:block;font-size:13.5px;font-weight:500;opacity:.92}
 .tut.kb .tup,.tup.off{display:none}@media(max-height:760px){.tut.dt .tup{display:none}}@media(max-height:700px){.tum h2{margin-top:9px;font-size:21px}.tux>p{font-size:15.5px;margin-top:3px}.tug{margin-top:10px;gap:7px}.tug button{min-height:74px}.tud button{min-height:41px}.tug .on svg{display:none}.tup{flex-basis:216px}.tup.big{--k:1.15}}
@@ -1309,7 +1313,7 @@ summary>.num.minus{margin-right:-6px}
     <div id="popB"></div>
   </div>
 </div>
-<div class="qbar" id="qbar" aria-hidden="true"><div><b id="qbT"></b></div></div>
+<div class="qbar" id="qbar" aria-hidden="true"><div><b id="qbT"></b><span class="ybr" id="ybr"><strong>유돈노미<svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#f3651c"/><path d="M254 268L388 764L512 324L636 764L770 268" fill="none" stroke="#fff" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 528C212 446 322 452 418 502S612 578 706 510S866 452 912 486" fill="none" stroke="#2a1238" stroke-width="116" stroke-linecap="round"/><path d="M112 528C212 446 322 452 418 502S612 578 706 510S866 452 912 486" fill="none" stroke="#52e0cd" stroke-width="72" stroke-linecap="round"/></svg></strong><span>흐르는 돈으로 나를 알다</span></span></div></div>
 <div class="qb" id="qb" hidden></div>
 <div class="tut" id="tut" role="dialog" aria-modal="true" aria-labelledby="tuQ" hidden><div class="tui">
   <div class="tuh"><b id="tuN"></b><button type="button" class="tusd" aria-pressed="false"></button><button type="button" id="tuX">나중에 하기</button></div>
@@ -3762,7 +3766,7 @@ function dragRun(row,L,h,pid,y0,onMove){
    mvY(row,`translateY(${dy}px)`);
    L.forEach((r,i)=>{if(i===from)return;const mid=top[i]+ht[i]/2,up=i>from&&b>mid,dn=i<from&&a<mid;if(up)t++;if(dn)t--;mvY(r,up?`translateY(${-gap}px)`:dn?`translateY(${gap}px)`:'')});to=t};
   /* 화면 위아래 끝에 가까울수록 빠르게 자동 스크롤 */
-  const step=()=>{const b=sc.getBoundingClientRect(),f=sc.offsetHeight?z*sc.offsetHeight/b.height:1,u=b.top*f+60+(sc.id==='main'?qbH():0)-y,d=y-b.bottom*f+60,v=u>0?-Math.min(12,u/5):d>0?Math.min(12,d/5):0;
+  const step=()=>{const b=sc.getBoundingClientRect(),f=sc.offsetHeight?z*sc.offsetHeight/b.height:1,u=b.top*f+60-y,d=y-b.bottom*f+60,v=u>0?-Math.min(12,u/5):d>0?Math.min(12,d/5):0;
    /* 목록의 처음·끝에 닿으면 더 스크롤하지 않음 */
    const q=(y-y0)/z+sc.scrollTop-s0;if(v<0?q>lo:v>0&&q<hi)sc.scrollTop+=v;place();raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
   const mv=ev=>{if(ev.pointerId!==pid)return;ev.preventDefault();y=ev.clientY};
@@ -4698,7 +4702,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-305';
+const VER='12.20-306';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -5638,14 +5642,14 @@ if(window.ResizeObserver)new ResizeObserver(gdH).observe($('gd'));
 const mkS={L:null,raf:0,h:0,k:''};
 function mkOff(){cancelAnimationFrame(mkS.raf);clearTimeout(mkS.h);mkS.L=null;$('mkL').hidden=true;$('mkL').style.visibility=''}
 /* 표시할 곳이 화면 밖이거나 꼬리표가 들어갈 자리가 없으면 가운데로 옮김 */
-function mkSee(L){const e=L[0],c=e&&e.closest('main,.sbox');if(!c)return;const r=c.getBoundingClientRect(),B=L.map(x=>x.getBoundingClientRect()),a=Math.min(...B.map(b=>b.top)),z=Math.max(...B.map(b=>b.bottom));if(a<r.top+(c.id==='main'?Math.max(70,$('qbar').offsetHeight+10):70)||z>r.bottom-16)e.scrollIntoView({block:z-a>r.height*.5?'start':'center'})}
+function mkSee(L){const e=L[0],c=e&&e.closest('main,.sbox');if(!c)return;const r=c.getBoundingClientRect(),B=L.map(x=>x.getBoundingClientRect()),a=Math.min(...B.map(b=>b.top)),z=Math.max(...B.map(b=>b.bottom));if(a<r.top+70||z>r.bottom-16)e.scrollIntoView({block:z-a>r.height*.5?'start':'center'})}
 function mkOn(L,t='',s=''){mkOff();L=L.filter(isV);if(!L.length||TUT)return false;mkSee(L);
  mkS.L=L;mkS.k='';{const G=$('mkT');G.textContent=t;if(s){const m=document.createElement('small');m.textContent=s;G.appendChild(m)}G.hidden=!t}$('mkL').hidden=false;const go=()=>{if(!mkS.L)return;mkPos();if(mkS.L)mkS.raf=requestAnimationFrame(go)};go();mkS.h=setTimeout(mkOff,15000);return true}
 function mkPos(){const L=mkS.L.filter(isV);if(!L.length){mkOff();return}
- const A=$('mkL'),W=A.clientWidth,T=A.clientHeight,O=$('mkO'),G=$('mkT'),AR=$('mkA'),top=($('gd').hidden?0:$('gd').offsetHeight+gd.ky)+qbH(),sc=L[0].closest('main,.sbox'),cut=sc&&seat(sc),qh=sc&&sc.id==='main'?qbH():0;
+ const A=$('mkL'),W=A.clientWidth,T=A.clientHeight,O=$('mkO'),G=$('mkT'),AR=$('mkA'),top=($('gd').hidden?0:$('gd').offsetHeight+gd.ky)+$('qbar').offsetHeight,sc=L[0].closest('main,.sbox'),cut=sc&&seat(sc);
  let p=L.map(seat).reduce((a,b)=>{const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);return{x,y,w:Math.max(a.x+a.w,b.x+b.w)-x,h:Math.max(a.y+a.h,b.y+b.h)-y}});
  /* 화면을 밀어서 그 칸(main이나 창) 밖으로 나간 만큼은 자르고, 다 나가면 잠깐 숨김 */
- if(cut){const y=Math.max(p.y,cut.y+qh),m=Math.min(p.y+p.h,cut.y+cut.h);p={...p,y,h:m-y}}const out=p.h<12;A.style.visibility=out?'hidden':'';if(out){mkS.k='';return}
+ if(cut){const y=Math.max(p.y,cut.y),m=Math.min(p.y+p.h,cut.y+cut.h);p={...p,y,h:m-y}}const out=p.h<12;A.style.visibility=out?'hidden':'';if(out){mkS.k='';return}
  const R=ringOf(p,W,T),k=[R.l,R.t,R.r,R.m,W,T,top].map(Math.round).join();if(k===mkS.k)return;mkS.k=k;
  O.style.cssText=`left:${R.l}px;top:${R.t}px;width:${R.r-R.l}px;height:${R.m-R.t}px;border-radius:${R.rad}px`;
  /* 꼬리표와 화살표: 위에 자리가 있으면 위에서, 없으면 아래에서 가리킴. 둘 다 없으면 동그라미 안쪽 위에 꼬리표만 */
@@ -5713,19 +5717,25 @@ function qbK(a){const S=[...document.querySelectorAll('.sheet:not([hidden])')].p
  const sc=S?S.querySelector('.sbox'):$('main');if(sc.scrollTop<40)return S?k(L[0]):'';
  const r=sc.getBoundingClientRect(),y=r.top+r.height*.42;return k(L.filter(b=>b.getBoundingClientRect().top<=y).pop()||L[0])}
 {let act=null;const b=qbMk(()=>{const k=qbK(act);act=null;fqOpen(k?{k}:{})});b.addEventListener('pointerdown',()=>{act=document.activeElement});$('qb').append(b)}
-/* 줄이 나와 있을 때 가리는 높이 */const qbH=()=>$('qb').hidden?0:$('qbar').offsetHeight;
 /* 줄과 버튼을 내거나 감춤. 처음 안내, 따라 하기, 물어보는 화면이 떠 있을 때는 내지 않음 */
+/* 줄 가운데 문구의 크기: 탭 이름과 '궁금하면' 사이에 한 줄로 들어가면 12.5px에서 10.5px까지 맞추고, 그보다 작아져야 하면 두 줄로 나눔. 내리기 전에도 같은 셈을 써서 내릴 때 문구가 움직이지 않음 */
+function ybFit(){const y=$('ybr'),d=y.parentNode,t=$('qbT'),c=getComputedStyle(d),W=d.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);if(!(W>0))return;
+ d.style.gridTemplateColumns='';y.classList.remove('two');y.style.fontSize='';t.style.width='max-content';const n=t.offsetWidth;t.style.width='';
+ const room=W-n-72-16,w=y.offsetWidth+1;let f=12.5*Math.min(1,room/w);if(f<10.5){y.classList.add('two');f=11}y.style.fontSize=Math.floor(f*10)/10+'px';
+ const w2=y.offsetWidth;if((W-w2)/2-8<n)d.style.gridTemplateColumns=`minmax(0,${n+1}px) auto minmax(72px,1fr)`}
+let ybK='';
+/* 제목 줄 버튼의 가운데가 줄에 가려지는 때부터 줄의 버튼이 대신 나옴 */const qm=e=>{const r=e.getBoundingClientRect();return(r.top+r.bottom)/2};
 function qbUp(){const A=document.querySelector('.app'),B=$('qbar'),W=[...document.querySelectorAll('.sheet:not([hidden])')].pop(),vv=window.visualViewport,a=document.activeElement;
  /* 글자를 적는 동안 화면이 밀려 올라간 만큼(gdKb와 같은 셈) */
  const ty=!!vv&&!!a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&Math.abs(vv.scale-1)<.01&&gdIH-vv.height>120,y=ty?Math.max(0,Math.round(vv.offsetTop-A.getBoundingClientRect().top)):0,m=y?`translateY(${y}px)`:'';
  if(B.style.transform!==m)B.style.transform=$('qb').style.transform=m;
- const q=[...document.querySelectorAll('main>section:not([hidden]) .qbt')].pop(),on=!['intro','tut','coach','help'].some(i=>!$(i).hidden)&&(!!W||!!q&&q.getBoundingClientRect().top<B.getBoundingClientRect().bottom-B.firstElementChild.getBoundingClientRect().height*.9);
- A.classList.toggle('qon',on);A.classList.toggle('qky',on&&y>0);$('qb').hidden=!on;
- if(on){const h=y&&W&&W.querySelector('h3')||document.querySelector('main>section:not([hidden]) h2'),x=h?h.textContent:'';if($('qbT').textContent!==x)$('qbT').textContent=x}}
+ const q=[...document.querySelectorAll('main>section:not([hidden]) .qbt')].pop(),on=!['intro','tut','coach','help'].some(i=>!$(i).hidden)&&(!!W||!!q&&qm(q)<B.getBoundingClientRect().bottom+1);
+ A.classList.toggle('qon',on);A.classList.toggle('qsc',$('main').scrollTop>2);A.classList.toggle('qky',on&&y>0);$('qb').hidden=!on;
+ const h=y&&W&&W.querySelector('h3')||document.querySelector('main>section:not([hidden]) h2'),x=h?h.textContent:'',k=x+'|'+B.offsetWidth+'|'+getComputedStyle(document.documentElement).getPropertyValue('--z');if(ybK!==k){ybK=k;$('qbT').textContent=x;ybFit()}}
 $('main').addEventListener('scroll',qbUp,{passive:true});addEventListener('hashchange',qbUp);
 {const o=new MutationObserver(qbUp);[...document.querySelectorAll('.sheet,main>section'),...['tut','coach','help','gd'].map($)].forEach(e=>o.observe(e,{attributes:true,attributeFilter:['hidden']}));if(window.ResizeObserver)new ResizeObserver(qbUp).observe($('main'));
  if(window.visualViewport)['resize','scroll'].forEach(n=>visualViewport.addEventListener(n,qbUp));['focusin','focusout'].forEach(n=>document.addEventListener(n,()=>setTimeout(qbUp,90)))}
-qbUp();
+qbUp();document.fonts?.ready.then(()=>{ybK='';qbUp()});
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));</script>
