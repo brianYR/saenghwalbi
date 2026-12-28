@@ -1874,12 +1874,12 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > n=low go=calc les=hero re=a-calc,c-fixed,a-minus
 ? a-minus|더 쓸 수 있는 돈이 마이너스입니다
 ~ 쓸 돈을 넘었습니다|빨간 숫자가 나와|마이너스로 나와|0원 아래로 내려갔어|쓸 돈이 모자란대|돈이 마이너스야|쓸 수 있는 돈이 마이너스야|마이너스 떴어|금액 앞에 마이너스|이미 다 썼대|쓸 돈을 넘었대|금액 앞에 빼기가 붙어 있어요|빨간색으로 마이너스가 떠요|돈이 모자란다고 빨갛게 나와요|마이너스면 어떻게 해야 해요|마이너스로 나오는데 왜 이래요|마이너스가 나왔어요 뭐가 잘못됐어요|모자람이라고 나와요|금액 앞에 모자람이라고 붙었어요|모자람이라는 글씨는 뭐예요|모자람이라고 붙은 건 뭐예요|남색 바탕 금액은 뭐예요|검은 테두리 금액은 뭐예요|남색 바탕에 숫자가 나와요|남은 돈이 빨간색인데 큰일 난 건가요|남은 돈이 빨갛게 나와요|쓸 돈이 빨간 글씨예요|숫자 앞에 빼기 표시가 붙었어요|빨간 숫자가 떴어요|마이너스로 나와요|빨간색 마이너스 떴는데 어떡해|금액앞에 - 가 붙어있어요|빨간색으로 -120,000이라고 뜸|마이나스 나오는대 왜이래요|앞에 빼기 표시가 붙었어요 남은 돈에|맨 위에 모자람이라고 나와요|쓸 돈이 0 밑으로 내려갔어요|검은 테두리 칸으로 바뀌었어요 남은 돈이|이번 달 돈을 초과했대요|월 중순인데 벌써 다 쓰고 넘쳤어요|한도를 넘었다는 뜻인가요 마이너스는|빵꾸 났는데 이제 어떡해요
-이번 달 쓸 돈보다 **그만큼 더 쓰셨다**는 뜻입니다. 그래서 금액이 검은 테두리를 두른 흰 칸으로 바뀌고 앞에 **'모자람'** 이 붙습니다. 앱이 막지는 않으니 계속 적으시면 됩니다.
+이번 달 쓸 돈보다 **그만큼 더 쓰셨다**는 뜻입니다. 그래서 금액이 검은 테두리를 두른 흰 칸으로 바뀌고 앞에 **'모자람'** 이 붙습니다. 이름 옆에는 **비상**이라고 나옵니다. 아직 넘지는 않았지만 적어 둔 지출 예정까지 쓰면 모자랄 때는 **주의**입니다. 앱이 막지는 않으니 계속 적으시면 됩니다.
 - 남은 날 동안 '줄일 수 있는' 지출을 줄입니다.
 - 모으는 돈에서 채우려면 지출 탭의 '채움'으로 모으는 계좌에서 옮겨 적습니다.
 - 달이 바뀌면 넘겨 쓴 돈을 어떻게 메울지 여쭤봅니다.
 많이 쓰지 않으셨는데 마이너스면 큰 금액을 눌러 계산 과정에서 고정지출이 두 번 들어갔는지 봐 주세요.
-> n=low go=calc re=a-low,e-out,d-over
+> n=low go=calc re=a-state,a-low,e-out,d-over
 ? a-none|'더 쓸 수 있는 돈'이 0원이거나 나오지 않습니다
 ~ 쓸 돈이 안 나와|계산이 안 돼|0원으로 나와|금액이 안 보여|초기설정 탭에 수입을 넣으라고 나와|아무 숫자도 안 나와|쓸 수 있는 돈이 0원이야|금액이 안 나와|더 쓸 수 있는 돈이 안 보여|숫자가 안 떠|0원으로 표시돼|금액이 하나도 안 나와요|초기설정하라고만 나와요|맨 위에 숫자가 없어요|계산이 안 되고 글만 나와요|이번 달 쓸 돈이 0원이래요|쓸 돈이 영 원으로 나와요|쓸 돈이 하나도 없다고 나와요|0원으로 나오는데요|금액이 하나도 안나오고 초기설정하라고만 나와요|맨 위 금액이 0원으로만 나와요|남은 돈이 안 떠요|월급을 넣었는데도 0원이에요|큰 숫자 자리가 비어 있어요|쓸 수 있는 돈이 계산이 안 돼요|아무리 봐도 0이에요 돈이 있는데|금액이 안 나오고 줄만 나와요
 **월 수입**이 들어 있지 않으면 계산할 수 없습니다. 초기설정 탭의 '월 수입'에 금액을 넣어 주세요.
@@ -1890,12 +1890,23 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 더 쓸 수 있는 돈을 **남은 날로 나눈 금액**입니다. 남은 날에는 오늘도 들어갑니다. 오늘 덜 쓰면 내일의 하루 금액이 조금 늘고, 더 쓰면 줄어듭니다.
 꼭 지켜야 하는 금액이 아니라 지금 속도를 가늠하시라고 넣은 것입니다.
 > n=day go=hero les=hero re=a-calc,a-bar,a-week
-? a-bar|맨 위의 막대와 세로선은 무엇인가요?
-~ 막대 그래프 의미|게이지가 뭐야|쓴 돈 퍼센트|막대가 빨개졌어|세로줄이 뭐야|오늘 퍼센트|맨 위 막대가 뭐야|막대 색|막대 안에 줄|막대기 의미|상단 막대에 세로로 그어진 선이 뭐예요|막대가 거의 다 찼어요|위에 있는 줄 그래프 뭐예요|색칠된 막대가 뭐예요|위에 막대 그래프랑 세로줄 뭐예요|상단 막대에 세로로 그어진 선이 뭐지|맨 위에 색칠된 막대가 있어요|막대가 세로선을 넘었어요|긴 줄처럼 생긴 그림 뜻|막대 안에 세로로 그어진 선|막대가 다 차면 돈을 다 쓴 거예요?|막대 그래프에서 선보다 앞이면 많이 쓴 건가요|게이지 같은 거 설명해 줘요
-막대는 이번 달 쓸 돈 중에서 **지금까지 쓴 비율**이고, 세로선은 **오늘**입니다.
-막대가 세로선보다 짧으면 날짜보다 천천히 쓰고 있는 것이고, 세로선을 넘으면 빨리 쓰고 있는 것입니다.
-쓸 돈을 넘으면 넘은 만큼이 막대 끝에 **진한 푸른색**으로 나옵니다.
-> go=hero les=hero re=a-day,a-calc
+? a-bar|맨 위의 막대와 색은 무엇인가요?
+~ 막대 그래프 의미|게이지가 뭐야|쓴 돈 퍼센트|막대가 빨개졌어|세로줄이 뭐야|오늘 퍼센트|맨 위 막대가 뭐야|막대 색|막대 안에 줄|막대기 의미|상단 막대에 세로로 그어진 선이 뭐예요|막대가 거의 다 찼어요|위에 있는 줄 그래프 뭐예요|색칠된 막대가 뭐예요|위에 막대 그래프랑 세로줄 뭐예요|상단 막대에 세로로 그어진 선이 뭐지|맨 위에 색칠된 막대가 있어요|막대가 세로선을 넘었어요|긴 줄처럼 생긴 그림 뜻|막대 안에 세로로 그어진 선|막대가 다 차면 돈을 다 쓴 거예요?|막대 그래프에서 선보다 앞이면 많이 쓴 건가요|게이지 같은 거 설명해 줘요|막대에 빨간 부분이 뭐예요|막대가 하얀 건 뭐예요|막대 연파랑은 뭐예요|막대 밑에 색깔 설명|막대 옆에 쓸 돈 쓴 돈 금액|세로선이 없어졌어요
+막대는 이번 달 쓸 돈 가운데 **지금까지 얼마를 썼는지** 보여 줍니다.
+- **흰색**: 전체 쓸 돈
+- **연파랑**: 오늘까지 쓴 돈
+- **빨강**: 쓸 돈을 넘은 돈. 넘었을 때만 막대 끝에 나옵니다.
+왼쪽에는 '쓸 돈', 오른쪽에는 '쓴 돈'이 만 원까지만 적혀 있습니다. 날짜에 견주어 빨리 쓰고 있는지는 이름 옆의 **여유, 적정, 주의, 비상** 표시로 보시면 됩니다.
+> go=hero les=hero re=a-state,a-day,a-calc
+? a-state|여유, 적정, 주의, 비상은 무슨 뜻인가요?
+~ 여유라고 나와요|적정이라고 나와요|주의라고 나와요|비상이라고 나와요|비상 표시가 떴어요|주의 표시는 언제 나와|노란색으로 주의라고 떠요|빨간색으로 비상이라고 떠요|초록색 여유는 뭐예요|파란색 적정은 뭐예요|더 쓸 수 있는 돈 옆에 글자|지금 상태 표시|여유 적정 주의 비상 기준|네 단계 기준|상태가 왜 주의예요|왜 비상이에요|여유에서 주의로 바뀌었어요|너무 빨리 쓰고 있는지 알 수 있어|날짜보다 많이 쓰고 있는지 보는 법|돈 쓰는 속도가 괜찮은지|주의가 떴어요|주의라고 떴는데 어떻게 해요|비상이라고 빨갛게 떴어요|비상이 떴는데 무슨 뜻이에요|적정은 어떻게 정해져요|돈을 빨리 쓰면 알려 주나요
+지금처럼 쓰면 괜찮은지를 한 낱말로 알려 드리는 표시입니다. **앞으로 하루에 쓸 수 있는 돈**을 처음의 하루 금액(이번 달 쓸 돈을 날 수로 나눈 금액)과 견줍니다.
+- **여유**: 처음보다 20% 넘게 늘었을 때
+- **적정**: 처음과 20% 안쪽으로 비슷할 때
+- **주의**: 처음보다 20% 넘게 줄었거나, 적어 둔 지출 예정까지 쓰면 모자랄 때
+- **비상**: 쓸 돈을 이미 넘었을 때
+표시를 누르시면 지금 왜 그렇게 나왔는지 금액으로 보여 드립니다.
+> n=day go=hero les=hero re=a-day,a-bar,a-minus
 ? a-show|계산 과정은 어디서 보나요?
 ~ 계산식 보기|어떻게 계산했는지 보여줘|계산 과정 펼치기|계산 과정이 안 보여|계산 과정 접기|계산 과정 어디서 봐|어떻게 나온 금액인지 보기|계산 내역 보기|자세한 계산|어떻게 계산했는지 자세히 보고 싶어요|더하고 뺀 거 보여 주세요|이 금액 근거 보여 줘|계산을 하나하나 보고 싶어요|계산 과정 펼쳐 보려면|계산 과정 보는 법|쓸 돈 계산한 거 자세히 보기|계산 과정 보기|숫자가 어떻게 나왔는지 내역을 펼쳐 보고 싶어요|계산 과정 누르는 데가 어디예요|빼고 더한 내역 전부 보기|맨 위 금액 밑에 자세한 식을 보려면|수식을 펼치는 버튼|계산한 순서를 화면에서 보고 싶어요|내역을 접었다 폈다 하는 곳
 지출 탭 맨 위의 **큰 금액**을 누르시면 수입부터 한 줄씩 나옵니다. 금액 옆의 귤색 꺾쇠가 그 표시입니다. 다시 누르면 접힙니다.
@@ -2869,7 +2880,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 내 계좌끼리 옮긴 돈은 쓴 돈이 아니라서 빠져 있습니다. 줄을 누르면 그 안에 든 항목이 있는 화면으로 갑니다.
 > go=sout les=out re=q-in,q-what,f-sum
 ? q-month|달마다 얼마 벌고 썼는지 비교할 수 있나요?
-~ 올해 달마다 얼마 벌고 얼마 썼는지 한눈에 보고 싶어요|올해 달마다 얼마 벌고 얼마 썼는지 한눈에 보고 싶어요|달마다 얼마 벌고 얼마 썼나 한눈에|월별 비교|달마다 수입 지출 비교|몇 달치 추이|매달 지출 그래프|3개월 6개월 비교|달별 비교|월별 수입 지출|몇 달 동안 비교|달마다 얼마 썼는지 표|매달 얼마 썼는지 비교|몇 달 치를 나란히 비교해서 보기|달마다 얼마 썼는지 줄 세워 보기|작년이랑 비교할 수 있나요|월별 비교표 있어요?|몇달치를 나란히 비교해서 볼수있나요|월별 추이 그래프|몇 달 치를 나란히 비교하기|월별 수입 지출 표|최근 6개월 추이|달마다 번 돈이랑 쓴 돈 한눈에|매달 얼마 남겼는지 보는 표|월별로 흑자인지 적자인지|지난 몇 달 동안의 흐름 보기|1년 치를 달마다 번 돈 쓴 돈으로 한눈에|매월 수입하고 지출을 줄줄이 보고 싶어요|월마다 얼마 벌고 얼마 나갔는지 표
+~ 올해 달마다 얼마 벌고 얼마 썼는지 한눈에 보고 싶어요|올해 달마다 얼마 벌고 얼마 썼는지 한눈에 보고 싶어요|달마다 얼마 벌고 얼마 썼나 한눈에|월별 비교|달마다 수입 지출 비교|몇 달치 추이|매달 지출 그래프|3개월 6개월 비교|달별 비교|월별 수입 지출|몇 달 동안 비교|달마다 얼마 썼는지 표|매달 얼마 썼는지 비교|몇 달 치를 나란히 비교해서 보기|달마다 얼마 썼는지 줄 세워 보기|작년이랑 비교할 수 있나요|월별 비교표 있어요?|몇달치를 나란히 비교해서 볼수있나요|월별 추이 그래프|몇 달 치를 나란히 비교하기|월별 수입 지출 표|최근 6개월 추이|달마다 번 돈이랑 쓴 돈 한눈에|매달 얼마 남겼는지 보는 표|월별로 흑자인지 적자인지|지난 몇 달 동안의 흐름 보기|1년 치를 달마다 번 돈 쓴 돈으로 한눈에|매월 수입하고 지출을 줄줄이 보고 싶어요|월마다 얼마 벌고 얼마 나갔는지 표|달마다 얼마 벌고 얼마 썼나 한눈에|달마다 번 돈 쓴 돈 한눈에
 네. 통계 탭 → '비교'의 **달마다 수입·지출 비교** 에서 3개월, 6개월, 9개월, 1년을 고르시면 됩니다.
 > go=tr les=tr re=q-gray,l-year,l-cmp
 ? q-gray|비교 표의 회색 숫자는 무엇인가요?
@@ -3164,6 +3175,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 - **푸른색**: 지출. 진한 하늘색 테두리를 두른 칸에는 지출의 합계가 나옵니다. 통계 그래프에서는 고정지출이 푸른색, 수시지출이 노란색입니다.
 - **'모자람'이 붙은 금액**: 0원 아래로 내려간 돈. 지출 탭의 '적기'에서는 검은 테두리의 흰 칸, 다른 탭에서는 남색 바탕입니다.
 - **금액을 두른 얇은 선**: 통계 탭에 있습니다. 붉은 선은 수입, 푸른 선은 지출입니다.
+- **지출 탭 맨 위의 막대**: 흰색은 전체 쓸 돈, 연파랑은 오늘까지 쓴 돈, 빨강은 넘은 돈입니다.
 - **노란색으로 채운 금액**: 통계 탭의 '계좌·결제'에서 '지금 잔액'의 합계입니다.
 - **초록 글씨**: 남은 돈, 내 계좌로 옮기는 돈
 - **초록 버튼**: 지출 탭에서 채움을 적을 때. 지출을 적을 때는 파란 버튼입니다.
@@ -3201,7 +3213,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 도움말 화면은 없어지고, 설명과 연습은 모두 오른쪽 위의 '궁금하면' 안에 있습니다.
 > go=set les=sys re=k-save,s-learn,x-size
 ? x-push|가계부 적을 시간을 휴대폰 알림으로 받으려면?
-~ 휴대폰 알림이 오나요|푸시 알림 보내줘|알림 설정|적으라고 알려줘|매일 알림 받고 싶어|리마인더|휴대폰 알림 울려|알림 울리게|매일 알려줘|적으라고 알림 줘|폰으로 알림 와|알람 설정|저녁마다 가계부 쓰라고 알림 오게 해 주세요|안 적으면 알려 주는 기능|휴대폰이 울리게 할 수 있어요|매일 밤 알림 받기|카톡처럼 알림 울리나요|휴대폰에 알림이 오나요|앱을 안 켜도 알려 주나요|진동이나 소리로 알려 줘요|적으라고 알림 보내 주나요|알림 울리게 할 수 있어요?|돈 나가는 날 미리 폰으로 알려 줘요?|푸시 알림 켜는 법|앱 안 켜도 알림 오게|카드 결제일에 알람 울리게|매일 저녁에 적으라고 알려 주면 좋겠어요|가계부 쓸 시간 알려 주는 기능|알림 받기|알림 받기 버튼|알림 켜는 법|알림 어떻게 켜|앱에서 직접 알림 보내 줘|점심이랑 저녁에 알림 받기|휴대폰 알림 켜기
+~ 휴대폰 알림이 오나요|푸시 알림 보내줘|알림 설정|적으라고 알려줘|매일 알림 받고 싶어|리마인더|휴대폰 알림 울려|알림 울리게|매일 알려줘|적으라고 알림 줘|폰으로 알림 와|알람 설정|저녁마다 가계부 쓰라고 알림 오게 해 주세요|안 적으면 알려 주는 기능|휴대폰이 울리게 할 수 있어요|매일 밤 알림 받기|카톡처럼 알림 울리나요|휴대폰에 알림이 오나요|앱을 안 켜도 알려 주나요|진동이나 소리로 알려 줘요|적으라고 알림 보내 주나요|알림 울리게 할 수 있어요?|돈 나가는 날 미리 폰으로 알려 줘요?|푸시 알림 켜는 법|앱 안 켜도 알림 오게|카드 결제일에 알람 울리게|매일 저녁에 적으라고 알려 주면 좋겠어요|가계부 쓸 시간 알려 주는 기능|알림 받기|알림 받기 버튼|알림 켜는 법|알림 어떻게 켜|앱에서 직접 알림 보내 줘|점심이랑 저녁에 알림 받기|휴대폰 알림 켜기|앱에서 알림 오게 하고 싶어요|알림 켜려면 어디로 가요
 받으실 수 있습니다. 앱을 닫아 두셔도 매일 정한 시각에 알려 드립니다.
 1) 시스템 탭의 '알림 받기'에서 시각을 고릅니다. 처음에는 낮 12시 40분과 저녁 8시 40분입니다.
 2) **'알림 받기'** 버튼을 누르고, 휴대폰이 물으면 **'허용'** 을 누릅니다.
@@ -3210,7 +3222,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 옮길 돈, 카드값, 모자랄 계좌는 휴대폰으로 알리지 않고, **앱을 여시면** 지출 탭 맨 위 상자 아래에 나옵니다.
 > go=pn les=pn re=x-pushset,x-pushno,x-pushsrv
 ? x-pushset|알림 받을 시각을 바꾸거나 알림을 끄려면?
-~ 알림 시간 바꾸기|알림 시각 바꾸기|알림 시간 변경|휴대폰 알림 끄기|가계부 적을 시간 알림 끄기|알림을 하루에 세 번 받고 싶어|알림 시각 추가|알림 받을 시각 지우기|알림을 한 번만 받고 싶어|저녁 알림만 받고 싶어|푸시 알림 끄는 법|휴대폰으로 오는 알림 그만 받기|매일 오는 알림 끄고 싶어요|알림 오는 시간을 9시로 바꾸고 싶어요|알림 시간을 더 늦게|휴대폰 알림 몇 시에 와
+~ 알림 시간 바꾸기|알림 시각 바꾸기|알림 시간 변경|휴대폰 알림 끄기|가계부 적을 시간 알림 끄기|알림을 하루에 세 번 받고 싶어|알림 시각 추가|알림 받을 시각 지우기|알림을 한 번만 받고 싶어|저녁 알림만 받고 싶어|푸시 알림 끄는 법|휴대폰으로 오는 알림 그만 받기|매일 오는 알림 끄고 싶어요|알림 오는 시간을 9시로 바꾸고 싶어요|알림 시간을 더 늦게|휴대폰 알림 몇 시에 와|하루에 한 번만 알림 오게 하고 싶어요|알림을 하루에 한 번만
 시스템 탭의 '알림 받기'에서 바꿉니다.
 - **시각 바꾸기**: 시각을 눌러 새로 고르면 저절로 저장됩니다.
 - **더하기, 지우기**: '시각 추가'로 네 개까지 넣고, 옆의 ×로 지웁니다.
@@ -3527,7 +3539,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ? @card|다음 카드값이 얼마인가요?
 ~ 카드값 얼마야|다음 카드값|다음달 카드값 얼마 나와|카드값 언제 나가|이번달 카드값 얼마 나올까|신용카드 얼마 나와|카드 대금 얼마|카드값 며칠에 빠져|다음 결제일에 얼마 빠져|신한카드 얼마 나와|현대카드 카드값 얼마|카드값 총 얼마|지금까지 쌓인 카드값|카드값 얼마 쌓였어|담달 카드 얼마 나가지|청구 금액 얼마야|카드 결제 언제 돼|카드값 미리 알려줘|이번에 카드값 얼마 빠져나가|카드값 얼마나 나왔지|이번 카드값 얼마 나와|카드값 언제 얼마 빠져|다음 카드 결제 금액 얼마야|14일에 카드값 얼마 나가|지금까지 카드값 얼마 쌓였어|카드 대금 얼마 준비해야 돼
 ? @up|앞으로 나갈 돈이 무엇인가요?
-~ 이번달에 나갈 돈 뭐 남았어|앞으로 나갈 고정지출 얼마 남았어|내일 뭐 나가|이번주에 빠질 돈 있어|앞으로 나갈 돈|이번 달 남은 자동이체|뭐 빠져나갈 거 있어|이번 달에 뭐가 더 나가|다음주에 나갈 거 있나|곧 빠져나갈 돈 얼마야|남은 고정지출|내일 빠져나가는 거 있어|이번달 안 나간 거 뭐야|아직 안 빠진 고정지출|월말까지 얼마 더 빠져|다음 달에 나갈 돈 뭐 있어|25일에 뭐 빠져|이번주 자동이체 뭐 있지|앞으로 얼마 더 나가|오늘 빠져나갈 돈 있어|나갈 돈 뭐 있지|며칠 안에 나갈 돈|이번달 아직 안 나간 돈 얼마야|이번 달에 앞으로 뭐 나가|곧 빠질 돈 뭐 있어|내일 나갈 거 있어?|다음 주에 빠져나갈 돈 얼마야|아직 안 나간 고정지출 뭐 남았어|며칠 안에 나갈 돈 알려 줘
+~ 이번달에 나갈 돈 뭐 남았어|앞으로 나갈 고정지출 얼마 남았어|내일 뭐 나가|이번주에 빠질 돈 있어|앞으로 나갈 돈|이번 달 남은 자동이체|뭐 빠져나갈 거 있어|이번 달에 뭐가 더 나가|다음주에 나갈 거 있나|곧 빠져나갈 돈 얼마야|남은 고정지출|내일 빠져나가는 거 있어|이번달 안 나간 거 뭐야|아직 안 빠진 고정지출|월말까지 얼마 더 빠져|다음 달에 나갈 돈 뭐 있어|25일에 뭐 빠져|이번주 자동이체 뭐 있지|앞으로 얼마 더 나가|오늘 빠져나갈 돈 있어|나갈 돈 뭐 있지|며칠 안에 나갈 돈|이번달 아직 안 나간 돈 얼마야|이번 달에 앞으로 뭐 나가|곧 빠질 돈 뭐 있어|내일 나갈 거 있어?|다음 주에 빠져나갈 돈 얼마야|아직 안 나간 고정지출 뭐 남았어|며칠 안에 나갈 돈 알려 줘|연말까지 나갈 돈|연말까지 나갈 돈 뭐 있어
 ? @fix|고정지출은 모두 얼마인가요?
 ~ 고정지출 다 합치면 얼마야|한달 고정비 얼마|고정지출 총 얼마야|내 고정비 얼마지|매달 나가는 돈 총 얼마|공과금 다 합쳐서 얼마|숨만 쉬어도 나가는 돈 얼마야|매달 얼마씩 나가|고정지출 합계 알려줘|한 달에 고정으로 얼마 나가|자동이체 총액|고정적으로 나가는 돈 얼마|고정비 한 달에 총 얼마야|매달 고정으로 나가는 돈 얼마지|숨만 쉬어도 나가는 돈 얼마야|자동이체 다 합치면 얼마야|고정지출 합계 얼마
 ? @item|이 고정지출은 언제, 얼마 나가나요?
@@ -4393,7 +4405,7 @@ const hmB=on=>{const L=B.hmL();if(on&&!L.includes(on))L.unshift(on);return on&&L
 const hub=(h,f)=>{const z=qs('#fqL').lastElementChild;if(f){qs('#fqL').innerHTML=h;qs('#fqC').scrollTop=0}else{if(z&&z.matches('.fqab'))z.remove();top(add(h))}},none1=()=>!MS.length&&!qs('#fqL .me');
 function hello(){const f=none1();if(f){MS.length=0;last=null}asked=null;hub(`<div class="fqm fqab">${f?HELLO():'<p>더 궁금한 것을 적어 주세요.</p>'}${hmB()}${rows(L0(),'이런 것을 물어보실 수 있습니다')}<div class="fqg">${ALLQ}</div></div>`,f)}
 /* 누른 자리에 맞는 항목(HX의 키)에서 물어볼 만한 것. KX는 '설명의 키|찾을 때 앞에 붙일 말|질문들'. last에 넣어 두어 '언제 해?'처럼 짧게 물어도 그 항목으로 알아들음 */
-const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-diff a-low a-payday/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-view q-in q-past q-most/flow|수입이 간 곳|q-flow a-saveout m-howmuch/out|지출 총합|q-out q-in l-type f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-view f-split f-twice f-done/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-month f-order f-vary/mo|이 달 금액만 고치기|f-month f-dollar f-vary c-nostmt/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-month f-del f-stop/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-nostmt c-prepay c-install/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-past f-high f-sum/amo|이번 달 연간 지출|y-month y-done y-edit y-extra/dn|다 냈음|y-done y-pay w-ap y-edit/yr|연간 탭|y-view y-add y-short y-pay/ann|연간목돈계좌|y-calc y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-setview s-must s-forget e-role/incs|월 수입|n-month n-total n-extra n-net/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|x-sysview k-save x-size s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/pn|휴대폰 알림|x-push x-pushset x-pushno x-pushsrv/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
+const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-state a-low a-diff/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-view q-in q-past q-most/flow|수입이 간 곳|q-flow a-saveout m-howmuch/out|지출 총합|q-out q-in l-type f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-view f-split f-twice f-done/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-month f-order f-vary/mo|이 달 금액만 고치기|f-month f-dollar f-vary c-nostmt/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-month f-del f-stop/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-nostmt c-prepay c-install/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-past f-high f-sum/amo|이번 달 연간 지출|y-month y-done y-edit y-extra/dn|다 냈음|y-done y-pay w-ap y-edit/yr|연간 탭|y-view y-add y-short y-pay/ann|연간목돈계좌|y-calc y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-setview s-must s-forget e-role/incs|월 수입|n-month n-total n-extra n-net/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|x-sysview k-save x-size s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/pn|휴대폰 알림|x-push x-pushset x-pushno x-pushsrv/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
 /* 항목의 설명: 고르는 버튼들, 설명(B.fwD), 순서와 연습, 이어 볼 질문. 옮기는 돈을 넣는 중이면 '돈이 빠져나가는 계좌' 자리에 '보내는 계좌'의 연습을 보여 줌 */
 function about(k){const x=B.HX[k];if(!x)return;const f=none1(),{t,L}=KX[k]||{t:x.h,L:[]},m=$('fsMv')&&$('fsMv').offsetParent?$('fsMv'):$('fxMv'),lk=k==='fe'&&m&&m.value==='1'?'fr':k,y=(typeof x.y==='function'?x.y():x.y)||[];
  last={k:'about',q:ID[L[0]],tp:t,L,...(k==='hero'?{o:{k:'left',t:''}}:{})};asked=null;
