@@ -1318,7 +1318,7 @@ summary>.num.minus{margin-right:-6px}
     <div id="popB"></div>
   </div>
 </div>
-<div class="qbar" id="qbar" aria-hidden="true"><div><b id="qbT"></b><span class="ybr" id="ybr"><strong>유돈노미<svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#f3651c"/><path d="M254 268L388 764L512 324L636 764L770 268" fill="none" stroke="#fff" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 528C212 446 322 452 418 502S612 578 706 510S866 452 912 486" fill="none" stroke="#2a1238" stroke-width="116" stroke-linecap="round"/><path d="M112 528C212 446 322 452 418 502S612 578 706 510S866 452 912 486" fill="none" stroke="#52e0cd" stroke-width="72" stroke-linecap="round"/></svg></strong><span>돈의 흐름으로 나를 알다</span></span></div></div>
+<div class="qbar" id="qbar" aria-hidden="true"><div><b id="qbT"></b><span class="ybr" id="ybr"><strong><span>유돈노미</span><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="#f3651c"/><path d="M254 268L388 764L512 324L636 764L770 268" fill="none" stroke="#fff" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 528C212 446 322 452 418 502S612 578 706 510S866 452 912 486" fill="none" stroke="#2a1238" stroke-width="116" stroke-linecap="round"/><path d="M112 528C212 446 322 452 418 502S612 578 706 510S866 452 912 486" fill="none" stroke="#52e0cd" stroke-width="72" stroke-linecap="round"/></svg></strong><span>돈의 흐름으로 나를 알다</span></span></div></div>
 <div class="qb" id="qb" hidden></div>
 <div class="tut" id="tut" role="dialog" aria-modal="true" aria-labelledby="tuQ" hidden><div class="tui">
   <div class="tuh"><b id="tuN"></b><button type="button" class="tusd" aria-pressed="false"></button><button type="button" id="tuX">나중에 하기</button></div>
@@ -4717,7 +4717,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-313';
+const VER='12.20-314';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -5739,6 +5739,11 @@ function ybFit(){const y=$('ybr'),d=y.parentNode,t=$('qbT'),c=getComputedStyle(d
  d.style.gridTemplateColumns='';y.style.fontSize='';t.style.width='max-content';const n=t.offsetWidth;t.style.width='';
  const f=11*Math.min(1,(W-n-84)/(y.offsetWidth+1));if(f<11)y.style.fontSize=Math.max(9,Math.floor(f*10)/10)+'px';
  const w=y.offsetWidth+1,L=Math.min(Math.max(n+8,(W-w)/2),W-76-w);d.style.gridTemplateColumns=`${L-8}px auto minmax(0,1fr)`}
+/* 아이콘의 높이를 '유돈노미' 글자에 맞춤(사용자 지정, 12.20-314). 글꼴마다 한글이 줄 안에서 놓이는 높이가 달라, 그 휴대폰의 글꼴로 글자가 실제로 그려지는 위아래 가운데를 재어 옮김 */
+function ybIc(){const t=$('ybr').querySelector('strong span'),v=$('ybr').querySelector('svg'),c=getComputedStyle(t),x=document.createElement('canvas').getContext('2d');v.style.transform='';
+ const p=document.createElement('i');p.style.cssText='display:inline-block;width:0;height:0';t.append(p);const b=v.getBoundingClientRect(),y=p.getBoundingClientRect().bottom;p.remove();
+ x.font=`${c.fontWeight} 100px ${c.fontFamily}`;const m=x.measureText(t.textContent),e=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/200*parseFloat(c.fontSize),k=b.height/parseFloat(getComputedStyle(v).height),d=(y-(b.top+b.bottom)/2)/k-e;
+ if(k>0&&Math.abs(d)<4)v.style.transform=`translateY(${d.toFixed(2)}px)`}
 let ybK='';
 /* 제목 줄 버튼의 가운데가 줄에 가려지는 때부터 줄의 버튼이 대신 나옴 */const qm=e=>{const r=e.getBoundingClientRect();return(r.top+r.bottom)/2};
 function qbUp(){const A=document.querySelector('.app'),B=$('qbar'),W=[...document.querySelectorAll('.sheet:not([hidden])')].pop(),vv=window.visualViewport,a=document.activeElement;
@@ -5747,7 +5752,7 @@ function qbUp(){const A=document.querySelector('.app'),B=$('qbar'),W=[...documen
  if(B.style.transform!==m)B.style.transform=$('qb').style.transform=m;
  const q=[...document.querySelectorAll('main>section:not([hidden]) .qbt')].pop(),on=!['intro','tut','coach','help'].some(i=>!$(i).hidden)&&(!!W||!!q&&qm(q)<B.getBoundingClientRect().bottom+1);
  A.classList.toggle('qon',on);A.classList.toggle('qsc',$('main').scrollTop>2);A.classList.toggle('qky',on&&y>0);$('qb').hidden=!on;
- const h=y&&W&&W.querySelector('h3')||document.querySelector('main>section:not([hidden]) h2'),x=h?h.textContent:'',k=x+'|'+B.offsetWidth+'|'+getComputedStyle(document.documentElement).getPropertyValue('--z');if(ybK!==k){ybK=k;$('qbT').textContent=x;ybFit()}}
+ const h=y&&W&&W.querySelector('h3')||document.querySelector('main>section:not([hidden]) h2'),x=h?h.textContent:'',k=x+'|'+B.offsetWidth+'|'+getComputedStyle(document.documentElement).getPropertyValue('--z');if(ybK!==k){ybK=k;$('qbT').textContent=x;ybFit();ybIc()}}
 $('main').addEventListener('scroll',qbUp,{passive:true});addEventListener('hashchange',qbUp);
 {const o=new MutationObserver(qbUp);[...document.querySelectorAll('.sheet,main>section'),...['tut','coach','help','gd'].map($)].forEach(e=>o.observe(e,{attributes:true,attributeFilter:['hidden']}));if(window.ResizeObserver)new ResizeObserver(qbUp).observe($('main'));
  if(window.visualViewport)['resize','scroll'].forEach(n=>visualViewport.addEventListener(n,qbUp));['focusin','focusout'].forEach(n=>document.addEventListener(n,()=>setTimeout(qbUp,90)))}
