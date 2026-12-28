@@ -2257,8 +2257,9 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 카드사마다 하루 이틀 다르니 명세서나 카드 앱에서 확인해 주세요. 앱의 '이번 달'과 달라도 괜찮습니다.
 > go=crset les=cr re=c-set,c-next
 ? c-next|다음 카드값이 얼마인지 볼 수 있나요?
-~ 카드값 얼마 나와|이번 달 카드 대금|다음 달 카드값 예상|카드 청구 금액|지금까지 카드 쓴 돈|카드값 언제 나가|카드값 보는 곳|다음 카드값 어디서 봐|이번에 나갈 카드값|카드값 미리 보기|다음 달에 카드값 얼마 나올지 미리 보기|이번 카드값 얼마인지 어디 나와요|카드값이 얼마 쌓였는지 보기|카드값을 보고 싶어요|이번에 카드값 얼마 나와요|다음달에 카드값 얼마 나올지 미리 볼 수 있어요?|담달 카드값 미리 계산|1월 14일에 빠져나갈 카드 대금이 얼마인지 알고 싶습니다|카드값 확인은 어디서 해요|다음 달 카드값 미리 보는 화면|지금까지 긁은 게 얼마나 청구될지|카드값 예상 금액 확인하는 데|결제일에 얼마 준비해 둬야 하는지 보는 곳|카드값 쌓이고 있는 거 보기|이번에 나갈 카드 대금 확인 위치|카드별 예정 금액은 어디 떠요
-네. 결제일을 정해 두시면 고정지출 탭 → '일정'의 **'카드값'** 에 언제 얼마가 빠질지 미리 나옵니다. 그 줄을 누르면 무엇에 쓴 돈인지도 보입니다. 빠지는 날이 가까워지면 지출 탭 알림에도 나옵니다.
+~ 카드값 얼마 나와|이번 달 카드 대금|다음 달 카드값 예상|카드 청구 금액|지금까지 카드 쓴 돈|카드값 언제 나가|카드값 보는 곳|다음 카드값 어디서 봐|이번에 나갈 카드값|카드값 미리 보기|다음 달에 카드값 얼마 나올지 미리 보기|이번 카드값 얼마인지 어디 나와요|카드값이 얼마 쌓였는지 보기|카드값을 보고 싶어요|이번에 카드값 얼마 나와요|다음달에 카드값 얼마 나올지 미리 볼 수 있어요?|담달 카드값 미리 계산|1월 14일에 빠져나갈 카드 대금이 얼마인지 알고 싶습니다|카드값 확인은 어디서 해요|다음 달 카드값 미리 보는 화면|지금까지 긁은 게 얼마나 청구될지|카드값 예상 금액 확인하는 데|결제일에 얼마 준비해 둬야 하는지 보는 곳|카드값 쌓이고 있는 거 보기|이번에 나갈 카드 대금 확인 위치|카드별 예정 금액은 어디 떠요|카드값 아래 지금까지 결제가 뭐예요|카드값 예정 포함이 뭐예요|아직 안 나간 고정지출도 카드값에 넣어요
+네. 결제일을 정해 두시면 고정지출 탭 → '일정'의 **'카드값'** 에 언제 얼마가 빠질지 미리 나옵니다. 큰 금액은 이용 기간이 끝날 때까지 나갈 **예정까지 더한 것**이고, 그 아래 작은 금액이 지금까지 결제한 것입니다.
+예정은 이 카드로 내는 고정지출과 이 카드로 적은 지출 예정입니다. 그 줄을 누르면 무엇에 쓴 돈인지 보이고, 아직 안 나간 것에는 '예정'이 붙어 있습니다. 빠지는 날이 가까워지면 지출 탭 알림에도 나옵니다.
 > n=cards go=cr les=cbs re=c-set,c-statement
 ? c-statement|명세서 금액이 앱의 카드값과 다릅니다
 ~ 카드값이 안 맞아|청구서랑 금액이 달라|카드 명세서와 차이|카드값이 더 많이 나왔어|카드값 고치기|명세서랑 달라|카드값이 틀려|카드 앱 금액이랑 달라|실제 카드값하고 차이|청구 금액이 안 맞아|카드사 앱이랑 카드값이 달라요|명세서에는 53만원인데 여기는 51만원이에요|카드값이 카드사랑 안 맞아요|청구서보다 적게 나와요|카드 청구 금액이 앱이랑 차이 나요|명세서랑 금액이 안 맞아|카드사 앱에는 53만원인데 여기는 51만원이래요|카드값 앱이랑 틀림|삼성카드 청구금액이 앱이랑 4만원 차이 나요|현대카드 앱에서는 청구 예정 금액이 71만원인데 여기는 68만원입니다|카드사 앱에는 52만원인데 여기는 48만원이에요|청구서랑 안 맞아요|명세서가 더 많이 나왔어요|카드값이 만원 정도 차이 나요|실제 청구액으로 맞추고 싶어요|카드 명세서 금액 직접 넣기|빠뜨린 게 있는지 카드값이 달라요
@@ -2731,7 +2732,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 지출 탭에서 연간목돈계좌로 결제한 기록은 저절로 별도지출이 되므로 여기에 또 적지 않으셔도 됩니다.
 > go=annmon les=ann2 re=y-xsum,y-annkind,y-add,y-pay
 ? y-xsum|합계 밑의 작은 '별도 빼고'는 무엇인가요?
-~ 별도 빼고가 뭐야|별도 빼고 뜻|합계 밑에 작은 금액|합계에 별도도 들어가|합계에 별도 지출이 포함돼|연간 지출에 별도까지 더한 거야|별도를 뺀 금액은 어디서 봐|합계 금액이 두 개 나와|별도 수입도 합계에 들어가나요|큰 금액이랑 작은 금액 차이|연간 지출 합계에 별도가 들어 있나요|별도 포함한 합계
+~ 별도 빼고가 뭐야|별도 빼고 뜻|합계 밑에 작은 금액|합계에 별도도 들어가|합계에 별도 지출이 포함돼|연간 지출에 별도까지 더한 거야|별도를 뺀 금액은 어디서 봐|합계 금액이 두 개 나와|별도 수입도 합계에 들어가나요|큰 금액이랑 작은 금액 차이|연간 지출 합계에 별도가 들어 있나요|별도 포함한 합계|연간 지출 합계에 별도지출도 들어간 건가요
 큰 금액은 **별도까지 모두 더한 금액**이고, 그 밑의 작은 '별도 빼고'는 거기서 별도수입이나 별도지출을 뺀 금액입니다.
 별도가 있는 달에만 나옵니다. 연간 탭의 세 화면, 통계 탭의 '요약', 초기설정 탭의 월 수입에 같은 방식으로 나옵니다.
 '다 냈음'에서 계획 항목으로 낸 돈이라고 고른 기록은 별도가 아니라 계획으로 셉니다.
@@ -3908,12 +3909,12 @@ const SAY={
   const L=B.obDue();if(!L.length)return{h:p(`갚을 ${B.esc(B.obT())}이 없습니다.`),go:'ob',re:['c-obpay','c-ob']};
   return{h:p(`갚을 ${B.esc(B.obT())}은 ${W(B.sumOf(L))}입니다. (${L.length}건)`,N.length>1?li(N.map(n=>[B.esc(n),B.won(B.sumOf(L.filter(u=>u.o.pm===n)))])):'',"산 날 이미 지출로 셌으니, 갚으신 날에는 '갚았음'만 눌러 주세요."),go:'ob',re:['c-obpay','c-obpart']}},
  card(o){const N=B.crN();if(!N.length)return{h:p('결제일을 정해 두신 신용카드가 없습니다. 결제일을 정하시면 다음 카드값과 빠지는 날을 알려 드립니다.'),go:'cr',re:['c-set','c-next']};
-  let L=B.crList(B.NOW()).filter(x=>!(o.L||[]).length||o.L.includes(x.n));const f=[];L.forEach(x=>{if(!f.some(y=>y.n===x.n&&f.filter(z=>z.n===x.n).length>1))f.push(x)});
+  let L=B.crList(B.NOW(),undefined,1).filter(x=>x.fa>0).filter(x=>!(o.L||[]).length||o.L.includes(x.n));const f=[];L.forEach(x=>{if(!f.some(y=>y.n===x.n&&f.filter(z=>z.n===x.n).length>1))f.push(x)});
   if(!f.length)return{h:p('지금까지 쌓인 카드값이 없습니다.'),go:'cr',re:['c-next','c-when']};
-  const x=f[0];return{h:p(`다음 카드값은 ${b(B.esc(x.n))} ${W(x.a)}이고, ${db(x.w)} 빠집니다.`,!x.end?`이용 기간이 ${B.md2(x.e)}까지라 그때까지 쓰시면 더 늘어납니다.`:'',x.pre?`선결제하신 ${W(x.pre)}은 뺀 금액입니다.`:'',f.length>1?li(f.slice(1,5).map(x=>[`${B.md2(x.w)} ${B.esc(x.n)}`,B.won(x.a),x.end?'':'쓰는 중'])):''),go:'cr',re:['c-next','c-period']}},
+  const x=f[0];return{h:p(`다음 카드값은 ${b(B.esc(x.n))} ${W(x.fa)}이고, ${db(x.w)} 빠집니다.`,x.pl?`지금까지 결제한 ${B.won(x.a)}에 예정 ${B.won(x.pl)}을 더한 금액입니다.`:'',!x.end?`이용 기간이 ${B.md2(x.e)}까지라 그때까지 쓰시면 더 늘어납니다.`:'',x.pre?`선결제하신 ${W(x.pre)}은 뺀 금액입니다.`:'',f.length>1?li(f.slice(1,5).map(x=>[`${B.md2(x.w)} ${B.esc(x.n)}`,B.won(x.fa),x.end?'':x.pl?'예정 포함':'쓰는 중'])):''),go:'cr',re:['c-next','c-period']}},
  up(o){const T=B.NOW(),C=B.CP(),f=o.f||{a:B.addD(T,1),b:C.e,n:B.tNow()},a=f.a<T?T:f.a,z=f.b,NX=[];for(let k=1;k<13&&B.perAt(C.t+k*C.n).s<=z;k++)NX.push(B.perAt(C.t+k*C.n));const F=[...B.perFix(),...NX.flatMap(p=>B.fxOcc(p))].filter(x=>!B.isTr(x)&&x.dt>=a&&x.dt<=z).sort((p,q)=>(p.dt>q.dt)-(p.dt<q.dt)),K=B.crN().length?B.crList(a,z):[],P=B.spends.filter(x=>x.p&&isD(x)>=a&&isD(x)<=z);
   const s=B.sumOf(F),nm=o.f?at(f):f.n+'에 앞으로';if(!F.length&&!K.length&&!P.length)return{h:p(`${nm} 나갈 돈은 없습니다.`),go:'up',re:['f-up']};
-  return{h:p(F.length?`${nm} 나갈 고정지출은 ${F.length}건, ${W(s)}입니다.`:`${nm} 나갈 고정지출은 없습니다.`,li(F.slice(0,6).map(x=>[`${B.md2(x.dt)} ${B.esc(x.n)}`,B.won(x.a)])),F.length>6?`그 밖에 ${F.length-6}건이 더 있습니다.`:'',K.length?`카드값 ${K.map(x=>`${B.md2(x.w)} ${B.esc(x.n)} ${B.won(x.a)}`).join(', ')}도 빠집니다.`:'',P.length?`지출 예정 ${P.length}건 ${B.won(B.sumOf(P))}도 적혀 있습니다.`:''),go:'up',re:['f-up','a-fxday']}},
+  return{h:p(F.length?`${nm} 나갈 고정지출은 ${F.length}건, ${W(s)}입니다.`:`${nm} 나갈 고정지출은 없습니다.`,li(F.slice(0,6).map(x=>[`${B.md2(x.dt)} ${B.esc(x.n)}`,B.won(x.a)])),F.length>6?`그 밖에 ${F.length-6}건이 더 있습니다.`:'',K.length?`카드값 ${K.map(x=>`${B.md2(x.w)} ${B.esc(x.n)} ${B.won(x.fa)}`).join(', ')}도 빠집니다.`:'',P.length?`지출 예정 ${P.length}건 ${B.won(B.sumOf(P))}도 적혀 있습니다.`:''),go:'up',re:['f-up','a-fxday']}},
  fix(){const L=B.perFix().filter(x=>!B.isTr(x)),s=B.pFx(),on=B.sumOf(L.filter(x=>x.on)),mv=B.pMv(),n=new Set(L.map(x=>x.id)).size;if(!L.length)return{h:p('넣어 두신 고정지출이 없습니다.'),go:'fxadd',re:['f-add','f-what']};
   const g={};L.forEach(x=>g[x.n]=(g[x.n]||0)+x.a);return{h:p(`${B.tNow()} 고정지출은 ${n}가지, 모두 ${W(s)}입니다.`,`오늘까지 ${B.won(on)}이 나갔고 ${B.won(s-on)}이 남았습니다.`,li(Object.entries(g).sort((p,q)=>q[1]-p[1]).slice(0,4).map(([n,a])=>[B.esc(n),B.won(a)])),mv?`내 계좌로 옮기는 돈 ${B.won(mv)}은 쓴 돈이 아니라서 넣지 않았습니다.`:''),go:'fx',re:['f-sum','f-high']}},
  item(o){if(!(o.F||[]).length){const n=o.nm?`'${B.esc(o.nm)}'`:'';return{h:p(n?`고정지출에 ${n}${B.eun(o.nm).slice(o.nm.length)} 넣어 두지 않으셨습니다.`:'고정지출에서 그 이름을 찾지 못했습니다.','매달 같은 날 나가는 돈은 고정지출에 한 번만 넣으시면, 나가는 날과 금액을 여기에서도 알려 드립니다.'),go:'fxadd',re:['f-add','f-up']}}const T=B.NOW(),C=B.CP(),nx=x=>{for(let k=0;k<13;k++){const r=(k?B.fxOcc(B.perAt(C.t+k*C.n)):B.perFix()).filter(y=>y.id===x.id&&y.dt>=T).sort((p,q)=>(p.dt>q.dt)-(p.dt<q.dt))[0];if(r)return r}},L=o.F.slice(0,5);
@@ -3993,7 +3994,7 @@ const SNO={
  week:()=>{const v=B.availNow();return v.lu>0?SAY.week().h.replace(/^<p>|<\/p>.*$/g,''):''},
  upcoming:()=>{const F=B.perFix().filter(x=>!B.isTr(x)&&!x.on);return F.length?`${B.tNow()}에 앞으로 나갈 고정지출은 ${F.length}건, ${W(B.sumOf(F))}입니다.`:''},
  fixsum:()=>B.pFx()?`${B.tNow()} 고정지출은 모두 ${W(B.pFx())}입니다.`:'',
- cards:()=>{const L=B.crN().length?B.crList(B.NOW()):[];return L.length?`다음 카드값은 ${B.esc(L[0].n)} ${W(L[0].a)}, ${dn(L[0].w)} 빠집니다.`:''},
+ cards:()=>{const L=B.crN().length?B.crList(B.NOW(),undefined,1).filter(x=>x.fa>0):[];return L.length?`다음 카드값은 ${B.esc(L[0].n)} ${W(L[0].fa)}, ${dn(L[0].w)} 빠집니다.${L[0].pl?` 지금까지 결제한 것은 ${B.won(L[0].a)}입니다.`:''}`:''},
  move:()=>{const L=B.mvDue().filter(g=>!B.mvOn(g));return L.length?`지금 옮길 돈은 ${W(B.sumOf(L))}입니다.`:'지금 옮길 돈은 없습니다.'},
  bal:()=>{if(!B.S.bal||!B.salEnv())return'아직 기준일 통장에 있던 돈을 넣지 않으셨습니다.';const L=B.S.envs.filter(e=>B.balHas(e.id)).map(e=>`${B.esc(e.n)} ${sg((e.k==='annual'?B.annNow():B.balNow(e.id)).now)}`);return L.length?`지금 잔액은 ${L.join(', ')}입니다.`:''},
  role:()=>{const L=B.S.envs.filter(e=>/^(sal|allow|annual)$/.test(e.k)),X=L.filter(rE);return X.length?`${X.map(e=>`${B.roleN(e)}는 ${b(B.esc(e.n))}`).join(', ')}입니다.`:L.length?'지금은 계좌 이름이 역할과 같습니다.':''},
