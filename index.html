@@ -3477,7 +3477,7 @@ function oneSet(w,c,two,fast){const[l,b,,t]=w.children,z=two?c.la:c.all,a=w.v===
 function oneView(av){const c=oneCut(av),p=av.pl>0;for(const i of['plBtn','spNetB','spIn'])$(i).hidden=!p;leftPut(av.la);(p?$('spNetB'):$('spLeft').parentNode).append($('spPer'));
  if(p){$('plBtn').innerHTML=`지출 예정 <b class="num">${won(av.pl)}</b>${CHR}`;leftPut(av.lu,$('spNet'))}
  $('oneBtn').hidden=!c;if(c)$('oneBtn').innerHTML=`쓸 곳이 정해진 돈 <b class="num">${won(c.all-c.la)}</b>은 뺐습니다${CHR}`}
-/* 하나를 누르면 다른 말로 바뀌는 버튼(수입 ⇄ 지출)의 바뀜 화살표(12.20-306, 사용자 결정). 버튼에는 .tgb를 함께 붙임. 눌러서 한 가지 일만 하는 버튼(받음, 고치기)에는 쓰지 않음 */
+/* 하나를 누르면 다른 말로 바뀌는 버튼(수입 ⇄ 지출)의 바뀜 화살표(12.20-307, 사용자 결정). 버튼에는 .tgb를 함께 붙임. 눌러서 한 가지 일만 하는 버튼(받음, 고치기)에는 쓰지 않음 */
 const TGA='<svg class="tga" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4h9L8 1.5M10.5 8h-9L4 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHR='<svg class="chr" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.3 2.2 8.1 6 4.3 9.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $('plBtn').addEventListener('click',()=>bdOpen('pl','plBtn'));
