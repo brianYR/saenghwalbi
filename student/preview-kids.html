@@ -177,12 +177,12 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .kid .kcard .ac small{flex:1;font-size:15px;color:var(--ink);font-weight:700}
 .kid .kcard .ac i{font-size:24px}
 /* 2.6 어린이: 네 탭이 한 화면에 들어가게 (12-30 Brian 요청). 기능은 그대로, 여백·크기·배치만 줄임. 청소년판은 .kid가 없어 그대로 */
-.kid main{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:12px}
+.kid main{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:10px}
 .kid nav button{min-height:56px;padding:6px 0 7px}.kid nav i{font-size:22px}
-.kid h2{font-size:22px;margin:2px 0 10px}
+.kid h2{font-size:22px;margin:0 0 8px}
 .kid h3{margin:14px 0 8px}
 .kid .card{padding:14px}
-.kid .lbl{margin:10px 2px 0;font-size:15px}
+.kid .lbl{margin:8px 2px 0;font-size:15px}
 #moLine:empty{display:none}
 /* 내 돈 */
 .kid .ktop{padding:0 0 2px}
@@ -191,7 +191,7 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .kid .kcard .acs{margin-top:8px}
 .kid .kcard .ac{padding:8px 14px;min-height:46px}
 .kid .ksep{margin:12px 0 8px}
-.kid .kseg{margin:8px 0 2px;padding:3px}.kid .kseg button{min-height:42px}
+.kid .kseg{margin:8px 0 2px;padding:3px}.kid .kseg button{min-height:42px;font-size:14.5px;white-space:nowrap;padding:0 4px}
 .kid .kbars{margin-top:4px}
 .kid .kb{grid-template-columns:28px auto minmax(40px,1fr) auto;gap:0 8px;padding:4px 0}
 .kid .kb i{grid-row:auto;font-size:21px}
@@ -202,28 +202,29 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .kmore{display:block;width:100%;border:0;background:none;color:var(--btt);font-weight:700;font-size:14.5px;min-height:36px;margin-top:2px}
 .kid .li{padding:7px 0}
 .kid .li .ic{font-size:24px;width:34px}
+.kid .li .a{font-size:15.5px}.kid .li .x{width:34px}
 .kall{margin-top:8px;min-height:44px}
 .ksl{margin:6px 0 4px;box-shadow:none;background:var(--s2)}
 /* 적기 */
 .kid .seg{margin-bottom:8px}
-.kid .seg button{min-height:48px;font-size:18px}
-.kid .amt{font-size:32px;padding:6px 8px}
+.kid .seg button{min-height:44px;font-size:17.5px}
+.kid .amt{font-size:32px;padding:4px 8px}
 .kid .qk{gap:6px;margin-top:8px}
-.kid .qk button{min-height:42px;font-size:16.5px}
+.kid .qk button{min-height:40px;font-size:16.5px}
 .kid .cats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:6px}
-.kid .cats button{min-height:58px;font-size:14px;padding:4px 2px;overflow-wrap:anywhere}
-.kid .cats button i{font-size:24px}
+.kid .cats button{min-height:52px;font-size:14px;padding:3px 2px;overflow-wrap:anywhere;line-height:1.2}
+.kid .cats button i{font-size:22px}
 .kid #acChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
-.kid #acChips .chip{padding:4px 4px;font-size:14.5px;min-height:44px;word-break:keep-all;overflow-wrap:anywhere}
-.kid .split{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:8px;padding:6px 10px;font-size:14px}
-.kid .split .row{white-space:nowrap}
-.kid .memo{margin-top:10px;min-height:44px}
+.kid #acChips .chip{padding:2px 4px;font-size:14px;min-height:42px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.kid .split{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin-top:6px;padding:5px 8px;font-size:13px;line-height:1.35}
+.kid .split .row{gap:4px;flex-wrap:wrap;justify-content:space-between}
+.kid .memo{margin-top:8px;min-height:42px;padding:6px 10px}
 .kid .warn{margin:8px 2px 0}
-.kdr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px;align-items:stretch}
+.kdr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:8px;margin-top:8px;align-items:stretch}
 .kdl{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;border:1px solid var(--line);border-radius:12px;background:var(--s2);padding:0 0 0 10px}
 .kdl span{flex:none}
-.kdl .inp{margin:0;border:0;background:none;padding:6px 6px 6px 0;min-height:48px;flex:1}
-.kid .kdr .go{margin:0;min-height:52px}
+.kdl .inp{margin:0;border:0;background:none;padding:4px 6px 4px 0;min-height:46px;flex:1}
+.kid .kdr .go{margin:0;min-height:50px}
 /* 저금통 */
 .kid #saveHead .row.sub{font-size:13.5px}
 .kid #goals{margin-top:10px!important}
