@@ -1,14 +1,17 @@
-// 유돈노미 어린이: 이 폴더(kids/)만 맡는 서비스 워커. 유돈노미 원본(맨 위 sw.js)과 따로 움직입니다.
+// 유돈노미 어린이: 이 폴더(kids/)만 맡는 서비스 워커. 유돈노미 원본(맨 위 sw.js)과 따로 움직입니다. student/build.py가 만듭니다.
 // 온라인이면 늘 새 버전을 받고, 인터넷이 없거나 3초 넘게 응답이 없으면 저장해 둔 것으로 엽니다.
-const CACHE='ydn-kids-kids-1.0';
-const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
+const CACHE='ydn-kids-student-2.0';
+const SHARED=['../student/app.js','../student/app.css'];
+const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'].concat(SHARED);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 // 이 앱의 옛 캐시만 지웁니다(원본·다른 학생판 캐시는 건드리지 않음).
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('ydn-kids-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const WAIT=3000;
+const shared=new Set(SHARED.map(f=>new URL(f,self.registration.scope).href));
 const saved=q=>caches.match(q,{ignoreSearch:true}).then(r=>r||(q.mode==='navigate'?caches.match('./index.html'):undefined));
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
+  const u=e.request.url.split('?')[0];
+  if(e.request.method!=='GET'||!(u.startsWith(self.registration.scope)||shared.has(u)))return;
   let put;
   const net=fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok&&r.type==='basic'){const c=r.clone();put=caches.open(CACHE).then(x=>x.put(e.request,c))}return r});
   e.waitUntil(net.then(()=>put).catch(()=>{}));
