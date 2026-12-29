@@ -888,7 +888,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ? s-late|며칠 동안 못 적었는데 어떻게 하나요?
 ~ 가계부가 밀렸어|며칠 빼먹었어|일주일치를 안 적었어|한동안 못 적었어|밀린 지출 한꺼번에|까먹고 안 적었어|못 적은 게 많아|며칠 까먹었어|한참 안 썼어 어떻게 해|밀린 거 어떻게 적어|일주일 동안 안 적었어|바빠서 2주나 못 썼어요|몇 주 동안 안 적었는데 어떡하죠|오랜만에 켰어요 밀렸어요|한 달 동안 안 썼는데 다시 쓰고 싶어요|한동안 바빠서 못 들어왔는데 어디서부터 다시 해요|오래 안 들어왔어요 다시 시작하려면|한 달 넘게 안 썼는데 다시 시작하려면|오래 안 쓰다가 다시 쓰려고요|일주일치를 못적었어 어떡하지|며칠 까먹고 안 적었어요|바빠서 2주나 못썼는데 어떡해요|한동안 바빠서 못 들어왔는데 어디서부터 다시 하죠|한 5일 가계부를 안 썼는데 어떡하죠|바빠서 일주일을 통째로 빼먹었어요|며칠 비었는데 다 기억이 안 나요|한동안 손 놓고 있었는데 다시 시작하려면|밀린 거 한꺼번에 적는 요령 있어요?|사흘 치가 밀렸는데 뭐부터 하죠|여행 다녀오느라 하나도 못 적었어요|안 적은 날이 많아서 엄두가 안 나요|그동안 쓴 걸 다 까먹었는데 어떻게 맞춰요|열흘 넘게 방치했는데 그냥 새로 시작할까요|며칠 안 적었더니 어디서부터 손대야 할지 모르겠어요|일이 바빠서 나흘을 못 적었어요 뭐부터 하죠
 세 가지 방법이 있습니다. 편하신 것으로 하시면 됩니다.
-- 카드 결제 문자를 한꺼번에 복사해 지출 탭의 '문자·알림 붙이기'를 누릅니다. 날짜까지 저절로 들어갑니다.
+- 카드 결제 문자를 한꺼번에 복사해 지출 탭의 '문자·알림 붙여넣기'를 누릅니다. 날짜까지 저절로 들어갑니다.
 - 날짜 칸에서 지난 날짜를 골라 한 건씩 적습니다.
 - 하나하나 기억나지 않으면 합친 금액으로 **한 건만** 적습니다. 더 쓸 수 있는 돈은 똑같이 맞습니다.
 > go=ps les=ps re=p-many,w-late,s-habit
@@ -1121,7 +1121,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ~ 애플워치에서도 되나요|시리로 지출을 적을 수 있나요|갤럭시 워치에서 돼요|말로 적을 수 있어요|음성으로 입력하고 싶어요|시리한테 말하면 적혀요|빅스비로 되나요|워치에서 잔액 보고 싶어요|손목시계에서 볼 수 있어요|음성 입력 되나요|목소리로 지출 넣기|말하면 자동으로 적어 주나요
 시계나 시리, 빅스비와는 이어지지 않습니다. 휴대폰의 앱에서만 쓰실 수 있습니다.
 메모나 여기 질문 칸처럼 글을 적는 곳에서는 **휴대폰 자판의 마이크**를 눌러 말로 적으실 수 있습니다. 금액은 숫자 버튼을 누르시는 편이 빠릅니다.
-결제 문자나 앱 알림이 오면 복사해서 '문자·알림 붙이기'를 눌러 가게와 금액을 한 번에 넣으실 수 있습니다.
+결제 문자나 앱 알림이 오면 복사해서 '문자·알림 붙여넣기'를 눌러 가게와 금액을 한 번에 넣으실 수 있습니다.
 > go=ps les=ps re=p-how,i-widget,i-tablet
 ? i-url|이 앱의 인터넷 주소는 무엇인가요?
 ~ 앱 주소 알려줘|링크 주소|웹사이트 주소|url이 뭐야|주소 복사하는 법|주소가 뭐야|접속 주소|사이트 주소 알려줘|인터넷 주소|들어가는 주소 좀 알려 주세요|인터넷에서 어떻게 들어가요|앱 주소 다시 알려 주세요|앱 주소 좀 알려줘|주소를 잊어버렸어요 어디서 봐요|친구한테 불러 줄 주소가 뭐예요|링크 다시 알려 주세요|접속 주소 확인하는 곳|컴퓨터에서 치고 들어가려면 뭐라고 쳐요|이 앱 링크 좀|주소창에 뭐라고 넣어야 열려요
@@ -1144,8 +1144,9 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 잘못 눌렀으면 금액 칸을 눌러 숫자를 지우고 다시 넣으세요.
 > go=amt les=amt re=w-add,p-how
 ? w-nogo|'기록하기'가 눌리지 않습니다
-~ 기록하기 버튼이 안 눌려|기록하기가 회색이야|저장이 안 눌려|버튼이 비활성화|적으려는데 안 돼|기록하기가 안 돼|기록하기 버튼 안 눌림|기록하기 회색|적기 버튼이 안 돼|기록이 안 돼|금액 넣었는데 기록하기가 안 눌려요|기록하기가 흐리게 보여요|저장하려는데 안 눌러져요|기록하기 단추가 죽어 있어요|기록하기 버튼이 회색이고 안눌려요|금액 넣었는데 기록하기가 안눌러져요|금액 썼는데 기록하기가 회색이에요|저장하려는데 버튼이 회색이에요|금액 넣었는데도 기록이 안 돼요|기록하기 눌러도 가만히 있어요|다 썼는데 저장이 안 되네요|버튼이 흐려서 안 눌려요 적기 화면|지출 등록이 안 먹혀요|입력했는데 추가가 안 됩니다|왜 기록하기가 안 되는지 모르겠어요
+~ 기록하기 버튼이 안 따라와요|기록하기 버튼이 안 보여요|기록하기 버튼이 안 눌려|기록하기가 회색이야|저장이 안 눌려|버튼이 비활성화|적으려는데 안 돼|기록하기가 안 돼|기록하기 버튼 안 눌림|기록하기 회색|적기 버튼이 안 돼|기록이 안 돼|금액 넣었는데 기록하기가 안 눌려요|기록하기가 흐리게 보여요|저장하려는데 안 눌러져요|기록하기 단추가 죽어 있어요|기록하기 버튼이 회색이고 안눌려요|금액 넣었는데 기록하기가 안눌러져요|금액 썼는데 기록하기가 회색이에요|저장하려는데 버튼이 회색이에요|금액 넣었는데도 기록이 안 돼요|기록하기 눌러도 가만히 있어요|다 썼는데 저장이 안 되네요|버튼이 흐려서 안 눌려요 적기 화면|지출 등록이 안 먹혀요|입력했는데 추가가 안 됩니다|왜 기록하기가 안 되는지 모르겠어요
 **금액을 먼저** 넣으셔야 눌립니다. 금액이 0원이면 눌리지 않습니다.
+버튼은 결제 방법 바로 아래, 적는 칸의 맨 끝에 있습니다. 안 보이면 화면을 내려 주세요.
 금액을 넣었는데도 안 되면 앱을 닫았다가 다시 열어 주세요.
 > go=amt re=w-add,z-button
 ? w-late|지난 날짜로 적으려면 어떻게 하나요?
@@ -1460,7 +1461,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 전에 적은 기록을 찾아 고치시면 됩니다.
 - 모두 돌려받았으면: 그 기록을 눌러 '이 기록 삭제'를 누릅니다.
 - 일부만 돌려받았으면: 금액을 실제로 쓴 만큼으로 줄입니다.
-카드 취소 문자를 복사해 '문자·알림 붙이기'를 누르시면 그 기록을 저절로 찾아 지워 드립니다.
+카드 취소 문자를 복사해 '문자·알림 붙여넣기'를 누르시면 그 기록을 저절로 찾아 지워 드립니다.
 > go=find les=ed re=p-cancel,w-edit,c-cancel
 ? h-dutch|더치페이한 돈은 어떻게 적나요?
 ~ 같이 밥 먹고 내가 다 냈어|나중에 나눠 받기로 했어|엔빵|n빵|회식비 나눠 내기|친구가 돈을 보내줬어|정산받은 돈|내가 먼저 내고 나눠 받았어|친구들한테 돈 받았어|각자 내기로 한 거|나눠 낸 밥값|1/n|정산한 돈 적기|회식비 내가 긁고 동료들이 보내 줬어요|셋이서 먹고 내가 내고 받았어요|친구 몫까지 내가 냈어요|반반 하기로 했어요|각자 낸 돈 정산|친구들이랑 밥먹고 내가 다 계산하고 나눠 받았어|엔빵한거 어떻게 기록해|회식비 내가 카드로 긁고 동료들이 보내줬어|셋이서 6만원 나왔는데 내가 내고 4만원 받음|넷이서 고기 먹고 제가 12만원 결제한 다음 3만원씩 받았어요|엔빵한거 어케 함|친구들이랑 밥 먹고 내가 다 냈는데 나중에 받았어요|n분의 1로 나눴어요|총무라서 먼저 결제하고 걷었어요|제 몫만 적으면 되나요 다 같이 먹은 거|밥값을 카톡으로 송금받았어요|넷이서 나눠 낸 돈 적기|제가 카드로 긁고 현금으로 받았어요|내 돈은 4분의 1뿐인데
@@ -1572,11 +1573,11 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 - **지출 유형**: 마지막에 고르셨거나 골라져 있는 유형으로 적힙니다. 다르면 나중에 기록을 눌러 고치세요. '유형별' 합계가 그 유형으로 모입니다.
 - **결제 방법**: 적을 때는 전에 쓰시던 것이 미리 골라져 있습니다. 기록을 고치면서 '고르지 않음'으로 두시면 수시지출계좌에서 나간 것으로 셉니다. 다른 계좌에서 나갔으면 골라 주셔야 계좌별 잔액이 맞습니다.
 > go=w les=amt re=h-type,t-payacct,w-edit
-== paste|문자·알림 붙이기|msg|결제 문자와 카드 앱 알림을 복사해 한 번에 적기
+== paste|문자·알림 붙여넣기|msg|결제 문자와 카드 앱 알림을 복사해 한 번에 적기
 ? p-how|결제 문자로 지출을 적으려면 어떻게 하나요?
-~ 문자·알림 붙이기는 뭐예요|문자·알림 붙이기 누르면 뭐가 돼요|문자·알림 버튼은 뭐예요|문자·알림 버튼 누르면 뭐가 돼요|문자·알림 버튼은 어떻게 써요|문자 붙여넣기 사용법|카드 문자로 자동 입력|문자 복사해서 넣기|카드 내역 자동으로|문자로 가계부 쓰기|결제 문자 넣는 법|결제 문자 붙여넣기|문자로 적는 법|카드 문자 넣는 방법|문자 복사 붙여넣기 방법|결제 문자로 적기|문자 붙여넣는 법|카드 문자로 가계부 쓰기|카드사 문자 복사했는데 이제 뭐 해요|결제 문자 복붙하면 되나요|문자 긁어서 넣으면 적히나요|문자로 온 결제 내역 적기|카드 쓴 문자 그대로 넣기|문자 복사해서 넣는 거 어떻게 하는 거예요|문자를 복사해서 넣는 방법|복사한 문자를 어디에 넣어요|카드 문자 붙여넣는 방법|문자로 지출 자동입력하는거 어떻게 해|카드사에서 온 문자 복사했는데 이제 뭐해요|결제문자복붙하면됨?|문자 붙혀넣기 어떻게 하는거에여|카드 결제하면 오는 문자 그대로 넣을 수 있어요?|문자 복사해서 넣는 버튼이 어디예요|문자 내용을 붙이면 금액이 채워지나요|손으로 안 치고 문자로 적기|승인 문자 활용해서 기록|복사는 했는데 그다음에 어떻게 해요|문자 붙여넣기 순서 알려 주세요|결제하면 문자가 오는데 그걸로 편하게 적고 싶어요
+~ 문자·알림 붙이기는 뭐예요|문자·알림 붙여넣기는 뭐예요|문자·알림 붙여넣기 누르면 뭐가 돼요|문자·알림 버튼은 뭐예요|문자·알림 버튼 누르면 뭐가 돼요|문자·알림 버튼은 어떻게 써요|문자 붙여넣기 사용법|카드 문자로 자동 입력|문자 복사해서 넣기|카드 내역 자동으로|문자로 가계부 쓰기|결제 문자 넣는 법|결제 문자 붙여넣기|문자로 적는 법|카드 문자 넣는 방법|문자 복사 붙여넣기 방법|결제 문자로 적기|문자 붙여넣는 법|카드 문자로 가계부 쓰기|카드사 문자 복사했는데 이제 뭐 해요|결제 문자 복붙하면 되나요|문자 긁어서 넣으면 적히나요|문자로 온 결제 내역 적기|카드 쓴 문자 그대로 넣기|문자 복사해서 넣는 거 어떻게 하는 거예요|문자를 복사해서 넣는 방법|복사한 문자를 어디에 넣어요|카드 문자 붙여넣는 방법|문자로 지출 자동입력하는거 어떻게 해|카드사에서 온 문자 복사했는데 이제 뭐해요|결제문자복붙하면됨?|문자 붙혀넣기 어떻게 하는거에여|카드 결제하면 오는 문자 그대로 넣을 수 있어요?|문자 복사해서 넣는 버튼이 어디예요|문자 내용을 붙이면 금액이 채워지나요|손으로 안 치고 문자로 적기|승인 문자 활용해서 기록|복사는 했는데 그다음에 어떻게 해요|문자 붙여넣기 순서 알려 주세요|결제하면 문자가 오는데 그걸로 편하게 적고 싶어요
 1) 문자 앱에서 결제 문자를 길게 눌러 **복사**합니다.
-2) 이 앱의 지출 탭에서 금액 칸 왼쪽의 **'문자·알림 붙이기'** 를 누릅니다.
+2) 이 앱의 지출 탭에서 금액 칸 왼쪽의 **'문자·알림 붙여넣기'** 를 누릅니다.
 @i 3) 작게 뜨는 '붙여넣기'를 한 번 더 누릅니다.
 @a 3) 처음 한 번은 휴대폰이 묻는 창에서 '허용'을 누릅니다.
 4) 찾은 내용이 맞는지 보고 '기록하기'를 누릅니다.
@@ -1596,7 +1597,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 @i 2) 사진 앱에서 그 사진을 열고, 글자를 길게 눌러 '전체 선택' → '복사하기'를 누릅니다.
 @a 1) 화면 맨 위를 쓸어내려 알림이 보이면 캡처합니다.
 @a 2) 갤러리에서 그 사진을 열고, 글자를 길게 눌러 '전체 선택' → '복사'를 누릅니다. 안 되면 구글 포토에서 열고 '렌즈'를 누릅니다.
-3) 이 앱의 지출 탭에서 '문자·알림 붙이기'를 누릅니다.
+3) 이 앱의 지출 탭에서 '문자·알림 붙여넣기'를 누릅니다.
 알림이 여러 개여도 한 번에 읽고, 광고처럼 결제가 아닌 알림은 저절로 뺍니다.
 > go=pshow les=ps re=p-back,p-photo,p-twice
 ? p-back|알림을 더 빨리 복사하는 방법이 있나요?
@@ -1608,12 +1609,12 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > go=pshow re=p-push,p-many
 ? p-kakao|카카오톡으로 온 결제 알림도 되나요?
 ~ 카톡 알림|알림톡으로 온 결제 내역|카카오페이 결제 알림|카톡으로 온 카드 승인|카카오톡 결제 알림 넣기|카톡으로 온 결제 문자|알림톡 붙여넣기|카카오톡 알림 복사|카드 승인이 카톡으로 와요|카톡으로 결제 알림 받아요|카카오톡 채널로 오는 결제 내역|카톡 알림톡으로 온 것도 되나|카드 승인이 카톡으로 오는데요|카드 결제 알림이 알림톡으로 와요|카톡으로 온 승인 내역|카카오뱅크 알림은 카톡으로 오는데 붙여넣어도 되나|카톡 메시지 복사해서 넣으면 읽어요?|현대카드 알림톡 넣기|카카오페이 결제 알림 붙이기|알림톡 형식도 인식하나
-네. 카카오톡의 결제 알림도 길게 눌러 복사한 뒤 지출 탭의 '문자·알림 붙이기'를 누르시면 됩니다.
+네. 카카오톡의 결제 알림도 길게 눌러 복사한 뒤 지출 탭의 '문자·알림 붙여넣기'를 누르시면 됩니다.
 > go=ps les=ps re=p-how,p-push,p-which
 ? p-allow|문자를 붙여넣었는데 아무것도 안 나옵니다
 ~ 문자 붙여넣기 버튼이 없어졌어요|문자 버튼이 없어졌어요|문자·알림 버튼이 안 보여요|문자·알림 붙여넣기 버튼은 어디 갔나요|붙여넣기 버튼이 안 보여요|금액 칸에 붙여넣기가 안 떠요|금액 칸을 눌러도 붙여넣기가 안 나와요
 ~ 붙여넣기가 안 돼|문자가 안 붙어|복사한 게 안 들어가|허용을 안 눌렀어|붙여넣기 눌러도 반응이 없어|복사한 글이 없다고 나와|붙여넣기 눌러도 안 돼|문자 붙여넣기 반응 없음|붙여넣기가 안 먹혀|붙여넣기 허용|복사했는데 안 들어가|붙여넣기 버튼 눌러도 아무 반응이 없어요|복사했는데 비어 있대요|붙여넣기 창이 안 떠요|허용 안 함을 눌러 버렸어요|붙여넣기 단추가 반응이 없어요|붙여넣기 눌러도 빈 화면이에요|붙여넣기를 눌렀는데 글이 안 들어와요|붙여넣기가 비어 있어요|문자 붙여넣기 눌러도 반응이 없어요|붙여넣기 버튼 눌렀는데 아무 반응도 없습니다|붙여넣기 단추가 반응이 없네요|복사하고 버튼 눌렀는데 붙여넣기 허용하겠냐고 물어서 안 한다고 했더니 이젠 안 돼요|붙여넣기 눌러도 반응이 없어요|허용하겠냐고 물었는데 안 함을 눌렀어요|붙여넣기 허용 창이 떴어요|복사한 게 안 들어와요|눌렀는데 빈 칸만 나와요|붙여넣기 권한을 거절했나 봐요|클립보드 접근이 안 되나 봐요|버튼 눌러도 문자가 안 불러와져요
-지출 탭의 금액 칸 왼쪽에 있는 **'문자·알림 붙이기'** 를 누르셔야 합니다. 금액을 넣기 시작하면 버튼이 숨으니, 넣은 금액을 먼저 지워 주세요.
+지출 탭의 금액 칸 왼쪽에 있는 **'문자·알림 붙여넣기'** 를 누르셔야 합니다. 금액을 넣기 시작하면 버튼이 숨으니, 넣은 금액을 먼저 지워 주세요.
 @i 아이폰은 누른 자리에 작게 **'붙여넣기'** 가 뜹니다. 그것을 한 번 더 눌러 주셔야 합니다.
 @a 처음에 휴대폰이 묻는 창에서 **'허용'** 을 누르셔야 합니다.
 - 위쪽에서 '채움'이 골라져 있으면 버튼이 나오지 않습니다. '지출'로 바꿔 주세요.
@@ -1641,7 +1642,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > re=p-twice,c-bill
 ? p-cancel|결제 취소 문자는 어떻게 하나요?
 ~ 취소 문자 넣기|승인취소 문자|결제 취소된 거 지우기|취소했는데 기록이 남아 있어|결제 취소 문자 넣으면|취소된 결제 문자|취소 알림도 읽어|승인 취소 문자 어떻게|취소된 결제도 같이 들어왔어요|취소 문자까지 복사했어요|결제하고 취소한 문자 둘 다 넣었어요|취소 문자도 읽나요|승인취소 문자가 왔어요|취소 문자를 붙이면 원래 기록이 없어지나|결제했다가 바로 취소했더니 문자가 두 개예요|취소된 문자까지 같이 넣었어요|취소 문자 넣으면 마이너스로 적혀요?|승인 문자랑 취소 문자 둘 다 있어요
-취소 문자도 복사해 '문자·알림 붙이기'를 누르세요. 전에 적은 그 결제를 찾아 **지워 드립니다.** 찾지 못하면 달력에서 그 기록을 눌러 직접 지우시면 됩니다.
+취소 문자도 복사해 '문자·알림 붙여넣기'를 누르세요. 전에 적은 그 결제를 찾아 **지워 드립니다.** 찾지 못하면 달력에서 그 기록을 눌러 직접 지우시면 됩니다.
 > go=ps re=h-refund,w-del
 ? p-in|돈이 들어온 문자나 알림도 읽나요?
 ~ 입금 문자|월급 들어온 문자|입금 알림으로 수입 적기|들어온 돈 문자|입금 알림도 읽어|월급 문자 넣으면|돈 들어온 알림 넣기|입금된 문자 붙여넣기|월급 입금 문자 복사해서 넣어도 되나요|입금 문자는 수입으로 잡혀요|돈 받은 문자도 되나요|입금 문자는?|월급 입금문자 복사해서 넣어도 됨?|월급 입금 문자 넣으면 수입으로 잡히나요|입금 알림도 적혀요?|누가 돈 보내 준 문자|입금 문자를 붙였는데 지출로 되나요|들어온 돈 문자는 무시되나|계좌에 입금됐다는 문자 붙이기|환급 입금 문자
@@ -1670,7 +1671,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 사진을 바로 넣을 수는 없지만, **사진 속 글자를 복사**해 넣으시면 됩니다.
 1) 카드 앱의 이용 내역이나 알림이 보이는 화면을 캡처합니다.
 2) 사진 앱(갤러리)에서 그 사진을 열고 글자를 길게 눌러 모두 선택한 뒤 복사합니다.
-3) 이 앱의 지출 탭에서 '문자·알림 붙이기'를 누릅니다.
+3) 이 앱의 지출 탭에서 '문자·알림 붙여넣기'를 누릅니다.
 > go=ps re=p-push,p-many
 ? p-fake|'가짜 결제 문자일 수 있습니다'라고 나옵니다
 ~ 스미싱|사기 문자|피싱 문자|모르는 결제 문자가 왔어|결제한 적 없는 문자|가짜 문자라고 나와|가짜 결제 문자|수상한 문자|모르는 결제 문자|결제 안 했는데 문자 왔어|결제한 적 없는데 문자가 왔어요|모르는 데서 결제됐대요|이상한 결제 문자예요|사기 문자 같아요|가짜 결제문자라고 뜨는데 뭐죠|결제한적없는데 문자왔음|가짜 문자일 수 있다고 경고가 떠요|스미싱 같다고 나오는데 진짜 문자예요|모르는 결제 문자를 받았어요|결제한 적 없는 문자가 왔는데|링크 들어 있는 결제 문자 붙였더니 경고|해외에서 결제됐다는 이상한 문자
@@ -1954,7 +1955,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 충전한 돈보다 먼저 쓴 돈이 있으면 '충전 계좌에서 전에 먼저 쓴 돈'으로 나오고 그만큼 뺍니다.
 > go=calc les=cc re=e-charge,h-local
 ? a-one|낼 돈, 모을 돈까지 포함하면 얼마인가요?
-~ 충전해 쓸 돈 포함은 무슨 뜻이에요|충전해 쓸 돈 포함 금액이 뭐예요|지출 예정 포함 금액이 뭐예요|쓸 곳이 정해진 돈이 뭐야|쓸 곳이 정해진 돈은 뺐습니다|쓸 곳이 정해진 돈은 왜 빼요|통장이 하나라면은 무엇인가요|통장이 하나라면으로 보입니다|통장 하나일 때 비교|그림이 뭐야|한 통장에 있으면|통장이 하나라면이 뭐야|통장 그림 뭐야|통장이 하나라면 그림|비교 그림|통장이 하나라면 그림은 왜 나와요|통장 그림이 뭘 뜻해요|하나로 합쳐 보여 주는 그림|통장이 하나라면 이거 뭔데|쓸 곳이 정해진 돈이 뭐예요|통장 하나로 쓰면 나오는 그 줄|정해진 돈이라고 빠져 있는 금액|통장에 있어도 쓰면 안 되는 돈|쓸 곳이 정해진 돈에는 뭐가 들어가요|남은 잔액 중에 정해진 돈이 따로 표시돼요|통장 하나인데 정해진 돈이라고 나와요|낼 돈까지 포함하면 얼마야|모을 돈까지 다 합치면 얼마예요|지출 예정까지 포함하면 얼마예요|미리 뺀 돈을 다시 더하면 얼마인가요|큰 금액 밑에 포함이라고 적힌 금액은 뭐예요|포함 옆의 금액이 뭐예요|포함 100만이 무슨 뜻이에요|포함 200만이 뭔가요|낼 돈이랑 모을 돈까지 넣으면 얼마예요|낼 돈, 모을 돈, 충전해 쓸 돈, 지출 예정 포함이 무슨 뜻이에요|안 뺐으면 얼마 남은 거예요|정해진 돈 빼기 전에는 얼마예요|지출 예정까지 포함한 금액이 궁금해요|모을 돈까지 다 합치면 얼마야|큰 금액 밑에 포함이라고 적힌 건 뭐예요
+~ 충전해 쓸 돈 포함은 무슨 뜻이에요|낼 돈과 모을 돈을 다 넣은 금액|충전해 쓸 돈 포함 금액이 뭐예요|지출 예정 포함 금액이 뭐예요|쓸 곳이 정해진 돈이 뭐야|쓸 곳이 정해진 돈은 뺐습니다|쓸 곳이 정해진 돈은 왜 빼요|통장이 하나라면은 무엇인가요|통장이 하나라면으로 보입니다|통장 하나일 때 비교|그림이 뭐야|한 통장에 있으면|통장이 하나라면이 뭐야|통장 그림 뭐야|통장이 하나라면 그림|비교 그림|통장이 하나라면 그림은 왜 나와요|통장 그림이 뭘 뜻해요|하나로 합쳐 보여 주는 그림|통장이 하나라면 이거 뭔데|쓸 곳이 정해진 돈이 뭐예요|통장 하나로 쓰면 나오는 그 줄|정해진 돈이라고 빠져 있는 금액|통장에 있어도 쓰면 안 되는 돈|쓸 곳이 정해진 돈에는 뭐가 들어가요|남은 잔액 중에 정해진 돈이 따로 표시돼요|통장 하나인데 정해진 돈이라고 나와요|낼 돈까지 포함하면 얼마야|모을 돈까지 다 합치면 얼마예요|지출 예정까지 포함하면 얼마예요|미리 뺀 돈을 다시 더하면 얼마인가요|큰 금액 밑에 포함이라고 적힌 금액은 뭐예요|포함 옆의 금액이 뭐예요|포함 100만이 무슨 뜻이에요|포함 200만이 뭔가요|낼 돈이랑 모을 돈까지 넣으면 얼마예요|낼 돈, 모을 돈, 충전해 쓸 돈, 지출 예정 포함이 무슨 뜻이에요|안 뺐으면 얼마 남은 거예요|정해진 돈 빼기 전에는 얼마예요|지출 예정까지 포함한 금액이 궁금해요|모을 돈까지 다 합치면 얼마야|큰 금액 밑에 포함이라고 적힌 건 뭐예요
 지출 탭 맨 위 큰 금액의 **바로 밑 한 줄**에 나옵니다. '더 쓸 수 있는 돈'에서 미리 뺀 **낼 돈, 모을 돈, 충전해 쓸 돈, 지출 예정**을 다시 포함한 금액입니다. 누르시면 하나씩 얼마인지 나옵니다.
 이미 나간 고정지출과 이미 옮긴 모을 돈은 넣지 않습니다. 앞으로 들어올 수입은 들어 있어서 통장에 있는 돈과 다를 수 있습니다. 모두 **쓸 곳이 정해진 돈**이라, 그만큼 더 쓰셔도 된다는 뜻은 아닙니다.
 아래 버튼을 누르시면, 한 통장에 두었을 때 모두 쓸 돈처럼 보이는 금액과 실제로 써도 되는 금액을 **내 금액으로** 견줘 볼 수 있습니다.
@@ -2367,7 +2368,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > go=w re=c-statement,h-fee
 ? c-cancel|카드 결제를 취소했습니다
 ~ 카드 승인 취소|결제 취소 기록|카드 취소하면 카드값은|부분 취소|카드 결제 취소한 거|카드 취소했어|결제 취소 어떻게 적어|승인 취소된 거|카드로 산 거 다음 날 취소했어요|결제했다가 취소한 건 지워요|카드 취소하면 카드값에서 빠져요|카드 승인취소 했는데|카드로 산거 다음날 취소함|어제 카드로 산 옷 매장 가서 취소했어요|결제 취소됐는데 카드값에 남아 있어요|카드 승인 취소한 거 지우기|카드로 산 물건 반품|부분 취소돼서 금액이 줄었어요|취소가 다음 달에 반영된대요|카드 취소하면 앱에서는 뭘 해요
-적어 두신 기록을 지우시면 카드값에서도 저절로 빠집니다. 취소 문자나 알림을 복사해 '문자·알림 붙이기'를 누르시면 그 기록을 찾아 지워 드립니다. 일부만 취소됐으면 기록의 금액을 줄이세요.
+적어 두신 기록을 지우시면 카드값에서도 저절로 빠집니다. 취소 문자나 알림을 복사해 '문자·알림 붙여넣기'를 누르시면 그 기록을 찾아 지워 드립니다. 일부만 취소됐으면 기록의 금액을 줄이세요.
 > go=find re=p-cancel,h-refund
 ? c-none|신용카드를 쓰지 않습니다. 카드값 안내를 끌 수 있나요?
 ~ 신용카드 없어|카드값 안내 끄기|카드값 칸 없애기|신용카드 안 써|신용카드 안 쓰는데 카드값이 나와|카드값 표시 없애기|카드값 안 보이게|신용카드 안 쓰는 사람|신용카드 없는데 카드값 안 보이게 해 주세요|체크카드만 써서 카드값 필요 없어요|카드값 칸이 왜 있어요 카드 안 쓰는데|신용카드 없는데 자꾸 카드값 얘기가 나와|신용카드 없는데 카드값 표시 안보이게 해주세요|저는 체크카드만 써요 카드값 얘기가 필요 없어요|신용카드 없는데 카드값 안내가 떠요|카드값 줄을 안 보이게|신용카드 관련 칸 없애기|카드값 알림이 귀찮아요 신용카드가 없는데|현금만 쓰는 사람인데 카드 설정 꺼도 돼요?|카드 안 쓰는데 결제일 정하라고 해요
@@ -2541,6 +2542,12 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 3) '채움 기록하기'를 누릅니다.
 적지 않으시면 앱의 계좌별 금액이 실제와 달라집니다. 매달 같은 날 옮기는 돈은 채움이 아니라 고정지출에 넣으세요.
 > go=fill les=fill re=e-fillvs,w-fillvs,e-out
+? e-quick|'즉시 지출 이체'는 무엇인가요?
+~ 즉시 지출 이체가 뭐예요|즉시 지출 이체는 언제 켜요|즉시 지출 이체 표시|즉시 지출 이체 켜는 법|즉시 지출 이체 끄기|바로 쓰려고 잠깐 옮긴 돈|바로 쓰려고 통장에서 옮겼어요|잠깐 옮긴 돈 표시하기|채움 기록하기 위의 체크 칸
+**바로 쓰려고 잠깐 옮긴 돈**이라는 표시입니다. '채움'으로 적을 때 '채움 기록하기' 바로 위에서 켭니다.
+켜고 적으면 '달력' 화면 맨 아래의 '별도 채움 내역'에 '즉시 지출 이체'라고 나옵니다. 이미 적은 채움도 누르면 켜고 끌 수 있습니다.
+표시만 하는 것이라 금액 계산은 다른 채움과 같습니다. 옮긴 돈으로 쓴 금액은 '지출'로 따로 적어 주세요.
+> go=fill les=qs re=e-fill,l-fill
 ? e-fillvs|'채움'과 '내 계좌로 옮기는 돈'은 어떻게 다른가요?
 ~ 채움이랑 고정지출 옮기는 돈 차이|둘 다 적어야 해|매달 충전하는데 채움으로 적어|옮기는 돈 두 번|채움 내 계좌로 옮기는 돈 차이|채움이랑 옮기는 돈이랑 같은 거야|매달 옮기는 돈도 채움으로|채움 고정지출 차이|매달 자동으로 옮기는 돈도 채움으로 적어요|고정지출에 넣은 이체를 채움으로 또 적어요|어떤 건 채움이고 어떤 건 고정지출이에요|채움이랑 이체랑 헷갈려요|채움이랑 내계좌로 옮기는 돈이랑 같은거 아냐?|고정지출의 채움도 지출 탭의 채움에서 작성해야 하지 않나요|고정지출에 있는 옮기는 돈도 지출 탭 채움에 적어야 하나요|채움으로 적을지 고정지출로 옮길지|매달 옮기는데 채움으로 적고 있어요|채움이랑 이체 항목이랑 같은 거 아니에요?|정기적으로 옮기는 건 채움이 아니에요?|고정지출의 옮기는 돈과 채움 차이|둘 다 적으면 두 번 되나요 채움이랑 옮기는 돈|한 번 옮긴 건 채움 매달이면 뭐예요
 - **내 계좌로 옮기는 돈**: 매달 같은 날 옮기는 돈입니다. 고정지출에 한 번만 넣어 둡니다.
@@ -3475,6 +3482,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 # 충전해 쓰는 계좌 | 지역화폐나 페이처럼 돈을 미리 옮겨 두고 쓰는 계좌입니다. 이름은 고르지 않고, 그 계좌로 옮기는 돈과 연결한 결제 방법이 있으면 저절로 붙습니다. | 충전 계좌,선불 계좌 | env | e-charge
 # 모으는 계좌 | 비상금이나 적금처럼 옮겨 모으기만 하는 계좌입니다. 이름은 고르지 않고, 옮겨 받는 돈만 있고 연결한 결제 방법이 없으면 저절로 붙습니다. | 저축 계좌,적립 계좌 | env | e-save
 # 고정지출 계좌 | 자동이체로 고정지출만 나가는 계좌입니다. 그 계좌에서 나갈 만큼만 급여 계좌에서 옮깁니다. 이름은 고르지 않고, 그 계좌로 '내 계좌로 옮기는 돈'을 넣지 않았으면 저절로 붙습니다. | 자동이체 통장,공과금 통장 | env | e-rolelist
+# 즉시 지출 이체 | 바로 쓰려고 잠깐 옮긴 채움에 붙이는 표시입니다. 계산은 다른 채움과 같습니다. |  | fill | e-quick
 # 할인·덤 | 상품권을 싸게 샀거나 충전할 때 덤을 받아, 낸 돈보다 더 들어온 돈입니다. 받는 계좌에만 더하고 수입에는 넣지 않습니다. | 선할인,인센티브 | fill | h-bonus10
 # 전부터 남아 있던 충전 돈 | 지역화폐나 페이에 충전해 두고 지난달까지 다 쓰지 못한 돈입니다. '계산 과정'에 나옵니다. | 충전 이월금,남은 충전 돈 | calc | a-charge
 # 옮겨 받는 돈 | 급여 계좌에서 그 계좌로 옮기는 금액입니다. 초기설정 탭 → '기본 설정'의 계좌 목록에서 금액 밑에 나옵니다. | 이체받는 돈 | env | e-amount
@@ -3640,7 +3648,7 @@ function parse(T){let c=null,q=null;for(const l of T.split('\n')){const h=l[0];i
 /* 찾아보기 표: 조각 → [[말 번호, 무게]…] */
 let IX=null,KW=null,WH=null,EX=new Map(),KY=new Map();/* KW 아는 조각 → 무게, WH 아는 낱말의 첫 두 글자(오타 고치기에 씀), EX 말투 그대로 → 답, KY 뜻과 묻는 갈래가 같은 말투 → 답 */
 const hs=s=>{let h=7;for(let i=0;i<s.length;i++)h=h*31+s.charCodeAt(i)|0;return h},kh=x=>{const k=[...x.F.keys()].filter(k=>k[0]==='c'||k[0]==='w').sort();return k.length>1?hs(k.join()+'|'+kinds(x.f)):0},one=(M,h,i)=>M.set(h,M.has(h)&&M.get(h)!==i?-1:i);
-const plain=b=>b.replace(/\{#\w+\}/g,'문자·알림 붙이기').replace(/\*\*/g,'').replace(/^@[ia] /gm,'');
+const plain=b=>b.replace(/\{#\w+\}/g,'문자·알림 붙여넣기').replace(/\*\*/g,'').replace(/^@[ia] /gm,'');
 function*buildG(){if(IX)return;let y=0;const P=[],df=new Map(),bf=new Map(),WD=new Map();
  for(let i=0;i<Q.length;i++){const q=Q[i],s=new Set();q.U=new Map();const T=[q.t,...q.a];if(q.g){const j=(q.t.charCodeAt(q.t.length-1)-44032)%28>0;T.push(q.t+' 뜻',q.t+(j?'이':'가')+' 뭐야',q.t+(j?'은':'는')+' 뭐예요',...q.a.map(a=>a+' 뜻'))}for(const t of T){const x=feat(t),h=kh(x);one(EX,hs(x.f),i);if(h)one(KY,h,i);P.push({i,t,F:x.F,k:kinds(x.f),f:x.f});for(const w of x.s.split(' '))WD.set(w.slice(0,2),(WD.get(w.slice(0,2))||0)+1);for(const[k,w]of x.F){s.add(k);if((q.U.get(k)||0)<w)q.U.set(k,w)}if(!(++y&15))yield}
   q.B=new Set(feat(plain(q.b)).F.keys());for(const k of s)df.set(k,(df.get(k)||0)+1);for(const k of q.B)if(!s.has(k))bf.set(k,(bf.get(k)||0)+1)}yield;
@@ -4220,7 +4228,7 @@ const FIG={
  'b-now':'<div class="gf" role="group" aria-label="기준일 통장에 있던 돈에 들어온 돈을 더하고 나간 돈을 빼면 지금 잔액이 되고, 지금 잔액에 2주 안에 들어올 돈을 더하고 나갈 돈을 빼서 모자라면 미리 알려 주는 그림"><div class="g6"><span class="gb cN">통장에<br>있던 돈<small>기준일</small></span><b>+</b><span class="gb cS">들어온 돈<small>그 뒤</small></span><b>−</b><span class="gb cF">나간 돈<small>그 뒤</small></span><b>=</b><span class="gb cG">지금 잔액<small>자동</small></span></div><p class="gt">2주 안에 모자랄 계좌를 미리 알려 드립니다</p><div class="g6"><span class="gb cG">지금 잔액</span><b>+</b><span class="gb cS">들어올 돈<small>2주 안에</small></span><b>−</b><span class="gb cF">나갈 돈<small>2주 안에</small></span><b>=</b><span class="gb cC">모자람<small>알림</small></span></div></div>',
  'd-new':'<div class="gf" role="group" aria-label="달이 바뀔 때 이어지는 것과 새로 시작하는 것을 나타낸 그림"><div class="gr gh2"><span>이번 달</span><i></i><span>다음 달</span></div><div class="gr"><span class="gb cS">수입</span>~><span class="gb cS">같은 금액으로 이어짐</span></div><div class="gr"><span class="gb cF">고정지출</span>~><span class="gb cF">같은 날 다시 나감</span></div><div class="gr"><span class="gb cG">계좌 잔액</span>~><span class="gb cG">남은 돈이 이어짐</span></div><div class="gr"><span class="gb cV">수시지출</span>~><span class="gb cV">0원부터 새로</span></div><div class="gr"><span class="gb cC">쓰고 남은 돈</span>~><span class="gb cC">한 달 마감에서 고름</span></div><div class="gr"><span class="gb cN">별도 수입·지출</span>~><span class="gb cN">그달에만</span></div></div>',
  'd-set':'<div class="gf" role="group" aria-label="월급날이 20일이라 시작일을 20일로 고르면 12월 20일부터 1월 19일까지가 이번 기간이 되고, 그 안의 수입과 고정지출과 수시지출을 함께 계산하는 그림"><p class="gt c">예: 월급날이 20일이라 시작일을 20일로 고르면</p><div class="gs"><i class="cN" style="flex:72 1 0">앞 기간<b>~12/19</b></i><i class="cG" style="flex:156 1 0">이번 기간<b>12/20 ~ 1/19</b></i><i class="cN" style="flex:72 1 0">다음 기간<b>1/20~</b></i></div><p class="gt c">이번 기간에 들어가는 돈</p><div class="gs"><i class="cS" style="flex:1 1 0">월급<b>12/20</b></i><i class="cF" style="flex:1.3 1 0">고정지출<b>12/25 · 1/10</b></i><i class="cV" style="flex:1 1 0">수시지출<b>날마다</b></i></div></div>',
- 'p-how':'<div class="gf" role="group" aria-label="결제 문자는 길게 눌러 복사하고 앱 알림은 화면을 캡처해 글자를 복사한 뒤, 지출 탭의 문자·알림 붙이기를 누르고 확인해 기록하는 그림"><div class="g3"><span class="g1c"><span class="gb cG">결제 문자<small>길게 눌러 복사</small></span><span class="gb cG">앱 알림<small>캡처해 글자 복사</small></span></span>~><span class="gb cC">문자·알림 붙이기<small>지출 탭에서 누르기</small></span>~><span class="gb cG">확인<small>기록하기</small></span></div><p class="gt c">가게, 금액, 날짜, 카드를 저절로 읽습니다</p></div>'},figOf=q=>FIG[q.id]?FIG[q.id].replace(/~>/g,'<svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg>'):'';
+ 'p-how':'<div class="gf" role="group" aria-label="결제 문자는 길게 눌러 복사하고 앱 알림은 화면을 캡처해 글자를 복사한 뒤, 지출 탭의 문자·알림 붙여넣기를 누르고 확인해 기록하는 그림"><div class="g3"><span class="g1c"><span class="gb cG">결제 문자<small>길게 눌러 복사</small></span><span class="gb cG">앱 알림<small>캡처해 글자 복사</small></span></span>~><span class="gb cC">문자·알림 붙여넣기<small>지출 탭에서 누르기</small></span>~><span class="gb cG">확인<small>기록하기</small></span></div><p class="gt c">가게, 금액, 날짜, 카드를 저절로 읽습니다</p></div>'},figOf=q=>FIG[q.id]?FIG[q.id].replace(/~>/g,'<svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg>'):'';
 const fmt=t=>B.esc(t).replace(/\*\*(.+?)\*\*( (?=(을|를|으로|로|에서|에|의|가|은|는|과|와|도|이라는|이라고)([\s.,]|$)))?/g,'<b>$1</b>');
 function body(q){let h='',on='',dv='';const me=B.IOS?'i':B.AND?'a':'',set=k=>{if(on===k)return;if(on)h+=`</${on}>`;on=k;if(k)h+=k==='ol'?'<ol class="fqo">':'<ul class="fqu">'};
  for(let l of q.b.split('\n')){let d='';if(/^@[ia] /.test(l)){d=l[1];l=l.slice(3);if(me&&d!==me)continue}if(!me&&d!==dv){set('');dv=d;if(d)h+=`<p class="fqs">${d==='i'?'아이폰':'안드로이드'}</p>`}
@@ -4369,7 +4377,7 @@ const UP=ic('<path d="M12 19V5.5M6 11.5l6-6 6 6"/>'),NX=B.CHR;
 /* 답 아래 버튼으로 가는 곳: 이름 → [버튼 글, 탭, 동그라미와 화살표로 알려 줄 자리, 먼저 할 일] */
 const hit=s=>{const e=qs(s);if(e)e.click()},hm=k=>()=>{if(B.hv!==k)B.homeGo(k)},/* 고정지출 탭의 화면: l 목록, d 일정, g 그래프 */fm=(k,f)=>()=>{if(B.fxv!==k)B.fixGo(k);if(f)f()},opn=s=>()=>{const e=qs(s),d=e&&e.closest('details');if(d)d.open=true},sp=()=>{hm('w')();const b=qs('#spSw [data-sm=spend]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()};
 const PL={hero:['더 쓸 수 있는 돈 보기','home','#hvW .hero',hm('w')],calc:['계산 과정 보기','home','#spBudget',()=>{hm('w')();if($('bgBtn').getAttribute('aria-expanded')!=='true')hit('#bgBtn')}],one:['통장이 하나일 때와 견줘 보기','home','',()=>{hm('w')();B.oneOpen()}],nt:['알림 보기','home','#ntBtn',hm('w')],
- w:['쓴 돈 적으러 가기','home','#spForm',sp],amt:['금액 넣으러 가기','home','#spForm .amw',sp],date:['날짜 고르러 가기','home','#spDate',hm('w')],memo:['메모 칸으로 가기','home','#spMemo',sp],ps:['문자·알림 붙이기로 가기','home','#psBtn',sp],pshow:['복사하는 방법 보기','home','',()=>{sp();B.psHelp()}],fill:['채움 적으러 가기','home','#spSw',()=>{hm('w')();hit('#spSw [data-sm=fill]')}],cats:['지출 유형 고치러 가기','edit','#lsCat',opn('#catEdit')],pays:['결제 방법 고치러 가기','edit','#lsPy',opn('#pyEdit')],fcats:['고정지출 유형 고치러 가기','edit','#lsFt',opn('#ftEdit')],
+ w:['쓴 돈 적으러 가기','home','#spForm',sp],amt:['금액 넣으러 가기','home','#spForm .amw',sp],date:['날짜 고르러 가기','home','#spDate',hm('w')],memo:['메모 칸으로 가기','home','#spMemo',sp],ps:['문자·알림 붙여넣기로 가기','home','#psBtn',sp],pshow:['복사하는 방법 보기','home','',()=>{sp();B.psHelp()}],fill:['채움 적으러 가기','home','#spSw',()=>{hm('w')();hit('#spSw [data-sm=fill]')}],cats:['지출 유형 고치러 가기','edit','#lsCat',opn('#catEdit')],pays:['결제 방법 고치러 가기','edit','#lsPy',opn('#pyEdit')],fcats:['고정지출 유형 고치러 가기','edit','#lsFt',opn('#ftEdit')],
  c:['달력 보기','home','#dcal',x=>x.day?B.see(x.day):hm('c')()],find:['기록 찾으러 가기','home','#hvC .fnd',x=>{hm('c')();if(x.qs){const i=$('fdQ');i.value=x.qs;i.dispatchEvent(new Event('input',{bubbles:true}))}}],k:['유형별 합계 보기','home','#catSums',hm('k')],
  stat:['통계 탭으로 가기','home#month','#stNav'],flow:['돈 흐름 보기','month','#flowW'],sout:['지출 총합 보기','month','#outHead'],acct:['계좌별 돈 흐름 보기','month','#acctHead',()=>hit('#acSeg [data-av="0"]')],bal:['지금 잔액 보기','month','#acctHead',()=>hit('#acSeg [data-av="1"]')],payst:['결제 방법별 지출 보기','month','#payHead'],tr:['달마다 비교 보기','month','#trHead'],
  fx:['고정지출 목록 보기','fixed','#fixList',fm('l')],fxadd:['고정지출 넣으러 가기','fixed','#fixForm',fm('l',()=>{if($('fixForm').hidden)hit('#fxHead')})],mv:['옮기는 날 보기','fixed','#mvAuto',fm('d')],cr:['신용카드 결제일 보기','fixed','#crBox',fm('d')],crset:['결제일 정하러 가기','fixed','',fm('d',()=>B.crSet(''))],ob:['갚을 외상값 보기','fixed','#obBox',fm('d',()=>{if(!B.$('obBox').firstChild)B.crSet('')})],obset:['외상 정하러 가기','fixed','',fm('d',()=>B.crSet(B.S.pays.find(n=>/장부|외상/.test(n))||''))],up:['앞으로 나갈 돈 보기','fixed','#upHead',fm('d')],fxg:['고정지출 그래프 보기','fixed','#fxSw',fm('g')],
@@ -4411,7 +4419,7 @@ const hmB=on=>{const L=B.hmL();if(on&&!L.includes(on))L.unshift(on);return on&&L
 const hub=(h,f)=>{const z=qs('#fqL').lastElementChild;if(f){qs('#fqL').innerHTML=h;qs('#fqC').scrollTop=0}else{if(z&&z.matches('.fqab'))z.remove();top(add(h))}},none1=()=>!MS.length&&!qs('#fqL .me');
 function hello(){const f=none1();if(f){MS.length=0;last=null}asked=null;hub(`<div class="fqm fqab">${f?HELLO():'<p>더 궁금한 것을 적어 주세요.</p>'}${hmB()}${rows(L0(),'이런 것을 물어보실 수 있습니다')}<div class="fqg">${ALLQ}</div></div>`,f)}
 /* 누른 자리에 맞는 항목(HX의 키)에서 물어볼 만한 것. KX는 '설명의 키|찾을 때 앞에 붙일 말|질문들'. last에 넣어 두어 '언제 해?'처럼 짧게 물어도 그 항목으로 알아들음 */
-const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-state a-low a-diff/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-view q-in q-past q-most/flow|수입이 간 곳|q-flow a-saveout m-howmuch/out|지출 총합|q-out q-in l-type f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-view f-split f-twice f-done/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-month f-order f-vary/mo|이 달 금액만 고치기|f-month f-dollar f-vary c-nostmt/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-month f-del f-stop/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-nostmt c-prepay c-install/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-past f-high f-sum/amo|이번 달 연간 지출|y-month y-done y-edit y-extra/dn|다 냈음|y-done y-pay w-ap y-edit/yr|연간 탭|y-view y-add y-short y-pay/ann|연간목돈계좌|y-calc y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-setview s-must s-forget e-role/incs|월 수입|n-month n-total n-extra n-net/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|x-sysview k-save x-size s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/pn|휴대폰 알림|x-push x-pushset x-pushno x-pushsrv/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
+const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-state a-low a-diff/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/fill|채움|w-fillvs e-fillvs h-local e-out/qs|즉시 지출 이체|e-quick e-fill l-fill/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-view q-in q-past q-most/flow|수입이 간 곳|q-flow a-saveout m-howmuch/out|지출 총합|q-out q-in l-type f-sum/acct|계좌별 잔액|q-noann b-start b-diff b-fix/pay|결제 방법별 지출|l-pay c-next t-payadd/tr|달마다 비교|q-gray l-cmp l-year/fix|고정지출|f-view f-split f-twice f-done/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|고정지출|f-change f-month f-order f-vary/mo|이 달 금액만 고치기|f-month f-dollar f-vary c-nostmt/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-month f-del f-stop/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-nostmt c-prepay c-install/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/up|앞으로 나갈 돈|f-up f-done f-holiday/gr|고정지출 그래프|f-graph f-past f-high f-sum/amo|이번 달 연간 지출|y-month y-done y-edit y-extra/dn|다 냈음|y-done y-pay w-ap y-edit/yr|연간 탭|y-view y-add y-short y-pay/ann|연간목돈계좌|y-calc y-fix y-got y-short/plan|연간 계획|y-chart y-end y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|초기설정|s-setview s-must s-forget e-role/incs|월 수입|n-month n-total n-extra n-net/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/fx|고정지출|f-change f-add f-del/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/sys|시스템 탭|x-sysview k-save x-size s-learn/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/pn|휴대폰 알림|x-push x-pushset x-pushno x-pushsrv/zm|화면 크기|x-size x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
 /* 항목의 설명: 고르는 버튼들, 설명(B.fwD), 순서와 연습, 이어 볼 질문. 옮기는 돈을 넣는 중이면 '돈이 빠져나가는 계좌' 자리에 '보내는 계좌'의 연습을 보여 줌 */
 function about(k){const x=B.HX[k];if(!x)return;const f=none1(),{t,L}=KX[k]||{t:x.h,L:[]},m=$('fsMv')&&$('fsMv').offsetParent?$('fsMv'):$('fxMv'),lk=k==='fe'&&m&&m.value==='1'?'fr':k,y=(typeof x.y==='function'?x.y():x.y)||[];
  last={k:'about',q:ID[L[0]],tp:t,L,...(k==='hero'?{o:{k:'left',t:''}}:{})};asked=null;
