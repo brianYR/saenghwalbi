@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>어린이판 화면 높이 확인 (개발용)</title>
+<!-- 개발용 확인 페이지: 어린이 앱(../kids/)을 아이폰 크기 틀에 띄워 탭마다 내용이 한 화면에 들어가는지 잽니다.
+     이 페이지를 열면 이 브라우저의 어린이 앱 기록(ydn-kids-v1)을 시험용 기록으로 바꾸고, 원래 기록은 ydn-kids-v1-check-bak에 둡니다.
+     실제 아이의 휴대폰에서는 열지 마세요. ?restore=1 로 열면 원래 기록을 되돌립니다. -->
+<style>body{font:14px system-ui;margin:8px;background:#ddd}.row{display:flex;gap:10px;align-items:flex-start}
+.box{background:#fff;padding:4px;border-radius:8px}.box p{margin:2px 4px;font-weight:700}.ok{color:#070}.bad{color:#b00}
+iframe{border:0;display:block;background:#fff;transform-origin:0 0}</style></head><body>
+<div id="head"></div><div class="row" id="row"></div>
+<script>
+var P=new URLSearchParams(location.search),KEY='ydn-kids-v1',BAK=KEY+'-check-bak';
+if(P.get('restore')){var b=localStorage.getItem(BAK);if(b!=null){localStorage.setItem(KEY,b);localStorage.removeItem(BAK)}document.body.textContent='되돌렸어요';throw 0}
+var DEV={'se-safari':[375,548],'se-app':[375,647],'15-safari':[393,659],'13-safari':[390,664],'mini-app':[375,728],'15-app':[393,759],'13-app':[390,763],'max-safari':[430,746],'max-app':[430,839]};
+var dev=P.get('dev')||'se-app',W=DEV[dev][0],H=DEV[dev][1],data=P.get('data')||'few',tabs=(P.get('tabs')||'home,add,add-out,goal,set').split(','),sc=+(P.get('scale')||0.75);
+if(localStorage.getItem(BAK)==null)localStorage.setItem(BAK,localStorage.getItem(KEY)||'');
+function day(n){var d=new Date(2026,11,29-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var D={v:2,mode:'kids',recs:[],goals:[],acs:{},split:{spend:70,save:30},fixed:[],posted:{},allow:{a:0,day:0},plans:{},seq:1};
+function id(){return D.seq++}
+if(data!=='none'){
+  var nr=data==='many'?80:4,ng=data==='many'?6:1,outs=['snack','school','play','gift','etc'],ins=['allow','present','help','etc'],memo=['떡볶이','공책','문구점 스티커 아주 긴 이름의 물건','','친구 생일']
+  for(var i=0;i<nr;i++){var d=day(Math.floor(i*1.1));if(i%4===0){var a=[10000,5000,3000,1000][i%4===0?(i/4)%4:0];D.recs.push({id:id(),t:'in',a:a,m:memo[i%5],d:d,c:ins[(i/4)%4|0],sp:{spend:a*0.7,save:a*0.3}})}
+    else D.recs.push({id:id(),t:'out',a:[500,1200,3000,800][i%4],m:memo[i%5],d:d,c:outs[i%5],ac:'spend'})}
+  var names=['새 운동화','레고 우주선 세트를 사고 싶어요','엄마 생일 선물','자전거','책','강아지 장난감'],emo=['👟','🧸','🎁','🚲','📚','🐶'];
+  for(var g=0;g<ng;g++){var gid=id();D.goals.push({id:gid,name:names[g],emo:emo[g],target:[50000,120000,20000,200000,15000,8000][g],monthly:0});D.recs.push({id:id(),t:'tag',g:gid,a:[3000,1500,20000,1000,500,0][g]||100,d:day(1)})}
+}
+localStorage.setItem(KEY,JSON.stringify(D));
+document.getElementById('head').textContent=dev+' '+W+'×'+H+' (안전 영역 뺀 높이) · 기록 '+data+' · 탭 아래 숫자: 내용 높이 / 보이는 높이';
+tabs.forEach(function(t){
+  var box=document.createElement('div');box.className='box';box.innerHTML='<p>'+t+' …</p>';
+  var wrap=document.createElement('div');wrap.style.width=W*sc+'px';wrap.style.height=H*sc+'px';wrap.style.overflow='hidden';
+  var f=document.createElement('iframe');f.width=W;f.height=H;f.style.transform='scale('+sc+')';f.src='../kids/index.html?check='+Date.now();
+  wrap.appendChild(f);box.appendChild(wrap);document.getElementById('row').appendChild(box);
+  f.onload=function(){setTimeout(function(){var doc=f.contentDocument,v=t.split('-')[0],nav=doc.querySelector('nav [data-v="'+v+'"]');if(nav)nav.click();
+    if(t==='add-out'){var k=doc.querySelector('#kind [data-k="out"]');if(k)k.click()}
+    setTimeout(function(){var m=doc.getElementById('main'),s=m.scrollHeight,c=m.clientHeight;box.firstChild.className=s>c?'bad':'ok';box.firstChild.textContent=t+': '+s+' / '+c+(s>c?' 넘침 '+(s-c):' 들어감');window['r_'+t.replace('-','_')]=[s,c]},400)},600)};
+});
+</script></body></html>
