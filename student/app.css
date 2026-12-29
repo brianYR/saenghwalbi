@@ -122,3 +122,22 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .kid .ac i{font-size:28px}.kid .ac b{font-size:19px}
 .kid .li .ic{font-size:26px;width:40px}
 .kid .chip{min-height:46px;font-size:16px}
+/* 통계 그래프 (2.2). 색은 화면 밝기에 따라 바뀌는 변수만 씀 */
+.kbars{margin-top:10px}
+.kb{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:6px 0}
+.kb i{font-style:normal;font-size:24px;grid-row:1/3;text-align:center}
+.kb .kn{font-weight:700;word-break:keep-all}
+.kb .kbar{height:14px;border-radius:7px;background:var(--s2);overflow:hidden}
+.kb .kbar b{display:block;height:100%;border-radius:7px;background:var(--out)}
+.kb small{color:var(--mut);font-size:13px;text-align:right}
+.tl{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.di,.bi{background:var(--inc)}.do,.bo{background:var(--out)}
+.tr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.tl+.tr{border-top:0}
+.tr.cur .tm{color:var(--btt);font-weight:700}
+.tm{font-size:14px;line-height:1.2}.tm small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.tn{font-size:13px}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center;font-size:13px}
+.tbar{height:8px;border-radius:4px;background:var(--s2);overflow:hidden}
+.tbar b{display:block;height:100%;border-radius:4px}
