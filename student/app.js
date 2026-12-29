@@ -1,4 +1,4 @@
-/* 유돈노미 학생판 공통 코드 (student-2.5)
+/* 유돈노미 학생판 공통 코드 (student-2.6)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-2.5',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-2.6',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -163,18 +163,21 @@ var ST=[null,['여유','--st1'],['적정','--st2'],['주의','--st3'],['비상',
 /* ── 통계: 한 달의 들어온 돈·나간 돈·분류별 나간 돈. 통끼리 옮긴 돈(move)과 목표 이름표(tag)는 쓴 돈이 아니라 넣지 않음 ── */
 function monthStat(mo){var s={inn:0,out:0,cats:{},icats:{},n:0};D.recs.forEach(function(r){if(ym(r.d)!==mo)return;if(r.t==='in'){s.inn+=r.a;s.icats[r.c]=(s.icats[r.c]||0)+r.a;s.n++}else if(r.t==='out'){s.out+=r.a;s.cats[r.c]=(s.cats[r.c]||0)+r.a;s.n++}});return s}
 /* 어린이: 이번 달 통계 카드(첫 화면, 최근 기록 위). '쓴 돈'·'받은 돈' 버튼으로 바꿔 봄(카드 길이는 그대로) */
-var kidView='out';
+var kidView='out',kidMore=false,goalsAll=false;
 function kidChartHtml(){
   var t0=now(),mo=ym(today()),st=monthStat(mo),m=t0.getMonth()+1,isOut=kidView==='out';
   if(!D.recs.length)return '<div class="khd"><b>📊 '+m+'월에 있었던 일</b></div><div class="empty" style="padding:10px 4px 4px">아직 기록이 없어요.<br>✏️ 적기에서 처음 받은 용돈을 적어 보세요.</div>';
   var h='<div class="khd"><b>📊 '+m+'월에 있었던 일</b><small>'+m+'월에 적은 기록만 세요</small></div>'+
     '<div class="seg kseg" id="kidSeg"><button type="button" data-kv="out" aria-pressed="'+isOut+'">쓴 돈 '+won(st.out)+'</button><button type="button" data-kv="in" aria-pressed="'+!isOut+'">받은 돈 '+won(st.inn)+'</button></div>';
   var arr=isOut?OUT:IN,cats=isOut?st.cats:st.icats,tot=isOut?st.out:st.inn;
-  h+='<div class="sub" style="margin:2px 2px 0;font-weight:700">'+(isOut?'어디에 썼을까?':'어디서 받았을까?')+'</div>';
-  if(!tot)return h+'<div class="empty" style="padding:10px 4px 4px">'+m+'월에는 아직 '+(isOut?'쓴':'받은')+' 돈이 없어요.<br>'+(isOut?'쓰면':'받으면')+' 여기에 막대로 보여요.</div>';
+  var lbl='<span class="sub" style="font-weight:700">'+(isOut?'어디에 썼을까?':'어디서 받았을까?')+'</span>';
+  if(!tot)return h+'<div class="krow">'+lbl+'</div><div class="empty" style="padding:10px 4px 4px">'+m+'월에는 아직 '+(isOut?'쓴':'받은')+' 돈이 없어요.<br>'+(isOut?'쓰면':'받으면')+' 여기에 막대로 보여요.</div>';
   var mx=0;arr.forEach(function(c){if((cats[c[0]]||0)>mx)mx=cats[c[0]]});
-  return h+'<div class="kbars">'+arr.filter(function(c){return cats[c[0]]}).sort(function(a,b){return cats[b[0]]-cats[a[0]]}).map(function(c){var v=cats[c[0]];
-    return '<div class="kb"><i>'+c[1]+'</i><span class="kn">'+c[2]+'</span><b class="num">'+won(v)+'</b><div class="kbar"><b class="'+(isOut?'bo':'bi')+'" style="width:'+Math.max(4,Math.round(v/mx*100))+'%"></b></div><small>'+Math.round(v/tot*100)+'%</small></div>'}).join('')+'</div>';
+  /* 2.6: 한 화면에 들어가게 많은 순 3개만 먼저 보이고, 나머지는 '더 보기'로 펼침 */
+  var list=arr.filter(function(c){return cats[c[0]]}).sort(function(a,b){return cats[b[0]]-cats[a[0]]}),more=list.length>3?list.length-3:0;
+  h+='<div class="krow">'+lbl+(more?'<button type="button" class="kmore" data-kmore="1">'+(kidMore?'접기 ▴':'나머지 '+more+'개 더 보기 ▾')+'</button>':'')+'</div>';
+  return h+'<div class="kbars">'+list.slice(0,more&&!kidMore?3:list.length).map(function(c){var v=cats[c[0]];
+    return '<div class="kb"><i>'+c[1]+'</i><span class="kn">'+c[2]+'</span><div class="kbar"><b class="'+(isOut?'bo':'bi')+'" style="width:'+Math.max(4,Math.round(v/mx*100))+'%"></b></div><b class="num">'+won(v)+'<small>'+Math.round(v/tot*100)+'%</small></b></div>'}).join('')+'</div>';
 }
 /* 청소년: 고른 달까지 최근 6개월의 들어온 돈과 나간 돈 */
 function trendHtml(end){
@@ -196,7 +199,7 @@ function build(){
     /* 2.4: 남은 돈과 이번 달 기록(쓴 돈·받은 돈 유형별)을 카드 하나에. 2.5: 맨 위에 '지금 쓸 수 있는 돈'(쓸 돈 통) 큰 숫자를 되살리고 쓸 돈 칸은 그 숫자로 합침. 같은 금액은 한 번만 */
     '<div class="card hero kcard"><button type="button" class="ktop" id="kTop" data-ac="spend"></button><div class="acs" id="acs"></div>'+
     '<div class="ksep"></div><div id="kidChart"></div></div><div id="alerts"></div>'+
-    '<h3>최근 기록</h3><div class="list" id="recent"></div><p class="note" id="moLine"></p>'
+    '<div class="kh3"><h3>최근 기록</h3><button class="kmore" id="recAll" type="button" hidden></button></div><div class="list" id="recent"></div><p class="note" id="moLine"></p>'
    :'<div class="card hero"><div class="row"><span style="font-weight:700">더 쓸 수 있는 돈</span><span class="st" id="stTag"></span></div><div class="big" id="spend">0원</div><div class="sub" id="daily"></div><div class="calc" id="calc"></div></div>'+
     '<button class="go" id="allowBtn" type="button" hidden></button><div id="alerts"></div>'+
     '<h3>내 통장</h3><div class="acs" id="acs"></div>'+
@@ -207,20 +210,22 @@ function build(){
     '<div class="qk" id="quick">'+M.quick.map(function(v){return '<button type="button" data-v="'+v+'">+'+(v>=10000&&!KID?(v/10000)+'만':v>=1000&&!KID?(v/1000)+'천':v.toLocaleString('ko-KR'))+'</button>'}).join('')+'<button type="button" data-v="0">지우기</button></div>'+
     '<div id="catBox"><span class="lbl" id="catLbl"></span><div class="cats" id="cats"></div></div>'+
     '<div id="acBox"><span class="lbl" id="acLbl"></span><div class="chips" id="acChips"></div><div id="acBox2"><span class="lbl" id="acLbl2"></span><div class="chips" id="acChips2"></div></div><div class="split" id="split" hidden></div></div>'+
-    '<input class="memo" id="memo" maxlength="40" placeholder="'+(KID?'무엇을? (안 적어도 돼요)':'메모 (선택)')+'">'+
-    (KID?'<span class="lbl">언제?</span>':'')+'<input class="inp" id="day" type="date" aria-label="날짜">'+
-    '<p class="warn" id="addWarn" hidden></p><button class="go" id="save" type="button" disabled>'+(KID?'적기':'기록하기')+'</button>';
+    '<input class="memo" id="memo" maxlength="40" enterkeyhint="done" placeholder="'+(KID?'무엇을? (안 적어도 돼요)':'메모 (선택)')+'">'+
+    (KID?/* 2.6: 한 화면에 들어가게 '언제?'와 날짜, 적기 버튼을 한 줄에 */
+      '<p class="warn" id="addWarn" hidden></p><div class="kdr"><label class="kdl"><span>언제?</span><input class="inp" id="day" type="date" aria-label="날짜"></label><button class="go" id="save" type="button" disabled>적기</button></div>'
+     :'<input class="inp" id="day" type="date" aria-label="날짜"><p class="warn" id="addWarn" hidden></p><button class="go" id="save" type="button" disabled>기록하기</button>');
   sec.look='<div class="mnav"><button type="button" id="mPrev" aria-label="이전 달">‹</button><h2 id="mTitle"></h2><button type="button" id="mNext" aria-label="다음 달">›</button></div>'+
     '<div class="card"><div class="row"><span>들어온 돈</span><b class="num plus" id="lkIn"></b></div><div class="row"><span>나간 돈</span><b class="num minus" id="lkOut"></b></div><div class="row"><span>목표에 모은 돈</span><b class="num" id="lkSave"></b></div></div>'+
     '<h3>최근 6개월 흐름</h3><div class="card" id="lkTrend"></div><h3>분류별 들어온 돈 <small class="sub" style="font-weight:500">(괄호는 지난달과 차이)</small></h3><div class="card" id="lkInCats"></div><h3>분류별 나간 돈 <small class="sub" style="font-weight:500">(괄호는 지난달과 차이)</small></h3><div class="card" id="lkCats"></div><h3>이 달의 기록</h3><div class="list" id="lkList"></div>';
   sec.goal='<h2>'+(KID?'저금통':'모으기 목표')+'</h2><div class="card" id="saveHead"></div><div id="goals" style="margin-top:12px"></div>'+
     '<button class="ghost" id="newGoal" type="button">+ '+(KID?'새 저금통 만들기':'새 목표 만들기')+'</button>'+
-    '<p class="note">'+(KID?'저금통에 넣은 돈은 🐷 모을 돈 안에 이름표를 붙여 두는 거예요. 꺼내면 모을 돈이나 쓸 돈으로 돌아와요.<br>🎁 선물을 사고 싶으면 \'친구 생일 선물\' 같은 저금통을 만들어 모은 뒤, 꺼내기로 쓸 돈에 옮겨서 쓰면 돼요.':'목표에 \'매달 모을 돈\'을 정하면, 용돈 날 옮길 돈에 들어가고, 이번 달에 아직 못 모은 만큼은 더 쓸 수 있는 돈에서 미리 빼고 보여 드려요.')+'</p>';
+    (KID?'<details class="kdet"><summary>ⓘ 저금통은 이렇게 써요</summary>':'')+'<p class="note">'+(KID?'저금통에 넣은 돈은 🐷 모을 돈 안에 이름표를 붙여 두는 거예요. 꺼내면 모을 돈이나 쓸 돈으로 돌아와요.<br>🎁 선물을 사고 싶으면 \'친구 생일 선물\' 같은 저금통을 만들어 모은 뒤, 꺼내기로 쓸 돈에 옮겨서 쓰면 돼요.':'목표에 \'매달 모을 돈\'을 정하면, 용돈 날 옮길 돈에 들어가고, 이번 달에 아직 못 모은 만큼은 더 쓸 수 있는 돈에서 미리 빼고 보여 드려요.')+'</p>'+(KID?'</details>':'');
   sec.set=KID?
     '<h2>부모님과 함께</h2><div class="card"><b>용돈 나누는 비율</b><p class="note" style="margin-top:4px">용돈을 받으면 이 비율대로 두 통에 나눠 넣어요. 더해서 100이 되게 정해 주세요.</p>'+
-    '<div class="f3">'+M.acs.map(function(a){return '<div><label for="sp_'+a.id+'">'+a.ic+' '+a.name+' %</label><input class="inp" id="sp_'+a.id+'" inputmode="numeric"></div>'}).join('')+'</div><button class="ghost" id="spS" type="button">비율 저장</button></div>'+
-    '<div class="card"><b>기록 지키기</b><p class="note" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸거나 앱을 지우기 전에 파일로 저장해 두세요.</p><button class="ghost" id="bk" type="button">기록 파일로 저장하기</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button></div>'+
-    '<div class="card"><b>처음부터 다시</b><p class="note" style="margin-top:4px">기록과 저금통을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p><button class="ghost" id="wipe" type="button">모두 지우기</button></div>'
+    /* 2.6: 한 화면에 들어가게 비율 칸과 저장 버튼, 파일 버튼 두 개를 한 줄로 */
+    '<div class="f3 ksp">'+M.acs.map(function(a){return '<div><label for="sp_'+a.id+'">'+a.ic+' '+a.name+' %</label><input class="inp" id="sp_'+a.id+'" inputmode="numeric"></div>'}).join('')+'<button class="ghost" id="spS" type="button">비율 저장</button></div></div>'+
+    '<div class="card"><b>기록 지키기</b><p class="note" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸거나 앱을 지우기 전에 파일로 저장해 두세요.</p><div class="rowb"><button class="ghost" id="bk" type="button">기록 파일로 저장하기</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button></div></div>'+
+    '<div class="card"><div class="khr"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모두 지우기</button></div><p class="note" style="margin-top:4px">기록과 저금통을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p></div>'
    :'<h2>설정</h2><div class="card"><b>매달 받는 용돈</b><div class="f2"><input class="inp" id="alA" inputmode="numeric" placeholder="금액 (예: 100,000)"><input class="inp" id="alD" inputmode="numeric" placeholder="받는 날 (1~31)"></div><button class="ghost" id="alS" type="button">저장</button>'+
     '<p class="note">용돈은 📥 받는 통장으로 들어와요. 받는 날을 정하면 그날 옮길 돈을 알려 드리고, \'다음 용돈까지 하루 얼마\'로 보여 드려요.</p></div>'+
     '<div class="card"><b>내 통장</b><p class="note" style="margin-top:4px">통장이 실제로 따로 없어도 돼요. 앱 안에서 돈을 나눠 두는 칸으로 써도 됩니다. 이름을 실제 통장 이름으로 바꿔도 좋아요.</p><div id="acSet" style="margin-top:6px"></div></div>'+
@@ -294,8 +299,23 @@ function renderHome(){
   al+=lowAlerts(b);
   $('alerts').innerHTML=al;
   if($('plDo')){$('plDo').onclick=function(){doPlan(pc)};$('plSkip').onclick=function(){D.plans[pc]='skip';store();render();toast('이번 옮길 돈은 넘어갔어요')}}
+  if(KID){fitRecent();return}
   var r=sorted(D.recs).slice(0,KID?15:12);
   $('recent').innerHTML=r.length?r.map(recLine).join(''):'<div class="empty">'+(KID?'아직 기록이 없어요.<br>용돈을 받거나 쓰면 ✏️ 적기에서 적어요.':'아직 기록이 없어요. 설정에서 용돈을 정하고, 적기에서 첫 기록을 남겨 보세요.')+'</div>';
+}
+/* 2.6 어린이: 최근 기록은 화면에 들어가는 만큼만(최대 15개) 보이고, 나머지는 '기록 모두 보기'로 봄. 1개도 안 들어가는 작은 화면에서는 밀어서 봄 */
+function overflows(){var m=$('main');return m.clientHeight>0&&m.scrollHeight>m.clientHeight+1}
+function fitRecent(){
+  var all=sorted(D.recs),n=all.length,k=Math.min(n,15),btn=$('recAll');
+  if(!n){$('recent').innerHTML='<div class="empty">아직 기록이 없어요.<br>용돈을 받거나 쓰면 ✏️ 적기에서 적어요.</div>';btn.hidden=true;return}
+  function draw(){$('recent').innerHTML=all.slice(0,k).map(recLine).join('');btn.hidden=k>=n;btn.textContent='모두 보기 ('+n+'개) ›'}
+  draw();while(k>1&&overflows()){k--;draw()}
+}
+function allRecSheet(){
+  var all=sorted(D.recs);
+  sheet('<h3>모든 기록 ('+all.length+'개)</h3><div class="list ksl">'+all.map(recLine).join('')+'</div><button class="ghost" type="button" id="arC">닫기</button>');
+  $('arC').onclick=closeSheet;
+  $('sbox').onclick=function(e){var x=e.target.closest('button');if(!x||!x.dataset.del)return;var id=+x.dataset.del;$('sbox').onclick=null;confirmSheet('이 기록을 지울까요?','지우기',function(){D.recs=D.recs.filter(function(r){return r.id!==id});store();render();toast('지웠어요')})};
 }
 function doPlan(cs){
   var t=today();planRows().forEach(function(r){if(r.a>0){var x={id:nid(),t:'move',from:'inbox',to:r.to,a:r.a,d:t,pl:cs};if(r.g!=null)x.g=r.g;D.recs.push(x)}});
@@ -382,6 +402,7 @@ function renderGoals(){
   var b=bals(),fs=freeSave(b),tg=tagged(),cm=ym(today());
   $('saveHead').innerHTML='<div class="row"><b>'+acDef('save').ic+' '+esc(acName('save'))+'</b><b class="num">'+won(b.save)+'</b></div><div class="row sub"><span>'+(KID?'저금통에 넣은 돈':'목표에 넣은 돈')+'</span><span class="num">'+won(tg)+'</span></div><div class="row sub"><span>아직 정하지 않은 돈</span><span class="num">'+won(fs)+'</span></div>';
   if(!D.goals.length){$('goals').innerHTML='<div class="card empty">'+(KID?'갖고 싶은 것이 있나요?<br>저금통을 만들고 조금씩 모아 보세요.':'사고 싶은 것, 모으고 싶은 돈이 있나요?<br>목표를 만들고 매달 조금씩 떼어 두세요.')+'</div>';return}
+  if(KID){fitGoals(cm);return}
   $('goals').innerHTML=D.goals.map(function(g){
     var s=goalSaved(g.id),p=g.target?Math.max(0,Math.min(100,Math.round(s/g.target*100))):0,left=Math.max(0,g.target-s),sm=goalSaved(g.id,cm);
     var line=left?(KID?won(left)+' 더 모으면 돼요 ('+p+'%)':(g.monthly>0?'이번 달 '+won(Math.min(g.monthly,left+Math.max(0,sm)))+' 중 '+won(Math.max(0,sm))+' 모음 · 이대로면 약 '+Math.ceil(left/g.monthly)+'달 뒤 완성':won(left)+' 남았어요 ('+p+'%)')):'';
@@ -390,6 +411,20 @@ function renderGoals(){
       (left?'<div class="note" style="margin-top:4px">'+line+'</div>':'<div class="done">🎉 다 모았어요!</div>')+
       '<div class="gbt"><button class="y" type="button" data-gin="'+g.id+'">'+(KID?'넣기':'모으기')+'</button><button type="button" data-gout="'+g.id+'">'+(KID?'꺼내기':'꺼내 쓰기')+'</button></div></div>';
   }).join('');
+}
+
+/* 2.6 어린이: 저금통 칸을 낮게(넣기·꺼내기 버튼을 오른쪽에). 화면에 들어가는 만큼만 보이고 나머지는 'n개 더 보기'로 펼침 */
+function kidGoal(g){
+  var s=goalSaved(g.id),p=g.target?Math.max(0,Math.min(100,Math.round(s/g.target*100))):0,left=Math.max(0,g.target-s);
+  return '<div class="card goal kg"><div class="kgm"><div class="hd"><i>'+g.emo+'</i><b>'+esc(g.name)+'</b><button class="x" type="button" data-gedit="'+g.id+'" aria-label="고치기">✎</button></div>'+
+    '<div class="pbar"><i style="width:'+p+'%"></i></div><div class="row sub"><span>모은 돈 <b class="num" style="color:var(--ink)">'+won(s)+'</b></span><span>목표 <b class="num" style="color:var(--ink)">'+won(g.target)+'</b></span></div>'+
+    (left?'<div class="note" style="margin-top:2px">'+won(left)+' 더 모으면 돼요 ('+p+'%)</div>':'<div class="done">🎉 다 모았어요!</div>')+'</div>'+
+    '<div class="gbt"><button class="y" type="button" data-gin="'+g.id+'">넣기</button><button type="button" data-gout="'+g.id+'">꺼내기</button></div></div>';
+}
+function fitGoals(){
+  var n=D.goals.length,k=n;
+  function draw(){$('goals').innerHTML=D.goals.slice(0,k).map(kidGoal).join('')+(k<n?'<button type="button" class="ghost kall" data-gall="1">저금통 '+(n-k)+'개 더 보기 ▾</button>':(goalsAll&&n>1?'<button type="button" class="ghost kall" data-gall="0">접기 ▴</button>':''))}
+  draw();if(goalsAll)return;while(k>1&&overflows()){k--;draw()}
 }
 
 /* ── 설정 ── */
@@ -405,8 +440,8 @@ function renderSet(){
 function planRowsPreview(){var fx=fixedAc()==='fixed'?D.fixed.reduce(function(s,f){return s+f.a},0):0,rows=[];if(fx)rows.push({to:'fixed',want:fx});var gs=0;D.goals.forEach(function(g){if(g.monthly>0&&g.target>goalSaved(g.id)){rows.push({to:'save',g:g.id,want:g.monthly});gs+=g.monthly}});rows.push({to:'spend',want:Math.max(0,D.allow.a-fx-gs)});return rows}
 
 /* ── 창(sheet) ── */
-function sheet(html){$('sbox').innerHTML=html;$('sheet').hidden=false}
-function closeSheet(){$('sheet').hidden=true;$('sbox').innerHTML=''}
+function sheet(html){$('sbox').onclick=null;$('sbox').innerHTML=html;$('sheet').hidden=false}
+function closeSheet(){$('sheet').hidden=true;$('sbox').innerHTML='';$('sbox').onclick=null}
 function confirmSheet(msg,btn,fn){sheet('<h3>'+msg+'</h3><div class="rowb"><button class="ghost" type="button" id="cN">아니요</button><button class="go" type="button" id="cY">'+btn+'</button></div>');$('cN').onclick=closeSheet;$('cY').onclick=function(){closeSheet();fn()}}
 function moneyInput(el,cb){el.oninput=function(){var n=num(this.value);this.value=n?n.toLocaleString('ko-KR'):'';if(cb)cb()}}
 
@@ -512,6 +547,8 @@ function bind(){
     if(ds.del){var id=+ds.del;confirmSheet('이 기록을 지울까요?','지우기',function(){D.recs=D.recs.filter(function(r){return r.id!==id});store();render();toast('지웠어요')})}
     else if(ds.ac&&(x.classList.contains('ac')||x.classList.contains('ktop')))moveSheet(ds.ac);
     else if(ds.fill){var b=bals(),need=-b[ds.fill],av=function(id){return id==='save'?freeSave(b):b[id]},from=acList().filter(function(a){return a.id!==ds.fill}).sort(function(p,q){return av(q.id)-av(p.id)})[0];if(!from||av(from.id)<=0){toast('채울 돈이 있는 '+(KID?'통':'통장')+'이 없어요. 빠진 기록이 있는지 확인해 보세요.');return}moveSheet(from.id,ds.fill,Math.min(need,av(from.id)))}
+    else if(x.id==='recAll')allRecSheet();
+    else if(ds.gall){goalsAll=ds.gall==='1';renderGoals()}
     else if(ds.gin)goalMoveSheet(+ds.gin,true);
     else if(ds.gout)goalMoveSheet(+ds.gout,false);
     else if(ds.gedit)goalSheet(goalById(+ds.gedit));
@@ -546,7 +583,10 @@ function bind(){
     $('fxAdd').onclick=fixSheet;
     $('csv').onclick=function(){saveFile(M.file+'-표-'+today()+'.csv',csvText(),'text/csv','표 파일을 저장했어요')};
   }
-  if(KID)$('kidChart').addEventListener('click',function(e){var x=e.target.closest('button');if(!x||!x.dataset.kv)return;kidView=x.dataset.kv;$('kidChart').innerHTML=kidChartHtml()});
+  if(KID)$('kidChart').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;if(x.dataset.kv)kidView=x.dataset.kv;else if(x.dataset.kmore)kidMore=!kidMore;else return;$('kidChart').innerHTML=kidChartHtml();fitRecent()});
+  /* 2.6: 화면 크기가 바뀌면(돌리기 등) 다시 맞춤. 글자를 적는 중(키보드가 올라온 때)에는 그대로 둠 */
+  if(KID){var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'))return;if(cur==='home'||cur==='goal')render()},150)});
+    $('memo').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur()}})}
   $('nav').onclick=function(e){var x=e.target.closest('button');if(x)go(x.dataset.v)};
   document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
 }
