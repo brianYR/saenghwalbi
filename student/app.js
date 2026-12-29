@@ -1,4 +1,4 @@
-/* 유돈노미 학생판 공통 코드 (student-2.2)
+/* 유돈노미 학생판 공통 코드 (student-2.3)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-2.2',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-2.3',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -16,7 +16,7 @@ var MODES={
     GEMO:['🎮','🧸','📚','⚽','🎨','🚲','🎧','👟','🎁','🐶'],
     tabs:[['home','🏠','내 돈'],['add','✏️','적기'],['goal','🐷','저금통'],['set','👪','부모님']],
     kinds:[['in','💰 받았어요'],['out','🛒 썼어요']],quick:[100,500,1000,5000,10000]},
-  teen:{key:'ydn-teen-v1',ver:'teen-2.2',title:'유돈노미 청소년',kid:false,file:'유돈노미청소년',
+  teen:{key:'ydn-teen-v1',ver:'teen-2.3',title:'유돈노미 청소년',kid:false,file:'유돈노미청소년',
     acs:[{id:'inbox',ic:'📥',name:'받는 통장',role:'용돈·알바가 들어오는 곳'},{id:'spend',ic:'💳',name:'쓰는 통장',role:'체크카드로 매일 쓰는 돈'},{id:'fixed',ic:'📱',name:'고정 소비 통장',role:'휴대폰·구독이 빠지는 곳',opt:true},{id:'save',ic:'🎯',name:'모으는 통장',role:'목표를 위해 모으는 돈'}],
     OUT:[['food','🍔','식비·간식'],['move','🚌','교통'],['study','📚','학용품·책'],['look','👕','옷·꾸미기'],['fun','🎬','놀이·문화'],['game','🎮','게임·앱'],['gift','🎁','선물·경조'],['sub','📱','통신·구독'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['job','💼','아르바이트'],['got','🧧','받은 돈'],['etc','📦','기타']],
@@ -161,15 +161,18 @@ function spendable(){
 var ST=[null,['여유','--st1'],['적정','--st2'],['주의','--st3'],['비상','--st4']];
 
 /* ── 통계: 한 달의 들어온 돈·나간 돈·분류별 나간 돈. 통끼리 옮긴 돈(move)과 목표 이름표(tag)는 쓴 돈이 아니라 넣지 않음 ── */
-function monthStat(mo){var s={inn:0,out:0,cats:{},n:0};D.recs.forEach(function(r){if(ym(r.d)!==mo)return;if(r.t==='in'){s.inn+=r.a;s.n++}else if(r.t==='out'){s.out+=r.a;s.cats[r.c]=(s.cats[r.c]||0)+r.a;s.n++}});return s}
-/* 어린이: 이번 달 어디에 썼는지 분류별 막대 (첫 화면, 최근 기록 위) */
+function monthStat(mo){var s={inn:0,out:0,cats:{},icats:{},n:0};D.recs.forEach(function(r){if(ym(r.d)!==mo)return;if(r.t==='in'){s.inn+=r.a;s.icats[r.c]=(s.icats[r.c]||0)+r.a;s.n++}else if(r.t==='out'){s.out+=r.a;s.cats[r.c]=(s.cats[r.c]||0)+r.a;s.n++}});return s}
+/* 어린이: 이번 달 통계 카드(첫 화면, 최근 기록 위). '쓴 돈'·'받은 돈' 버튼으로 바꿔 봄(카드 길이는 그대로) */
+var kidView='out';
 function kidChartHtml(){
-  var t0=now(),mo=ym(today()),st=monthStat(mo),m=t0.getMonth()+1;
-  var h='<div class="row"><b>📊 '+m+'월에 어디에 썼을까?</b></div><div class="row sub" style="margin-top:2px"><span>받은 돈 <b class="num plus">'+won(st.inn)+'</b></span><span>쓴 돈 <b class="num minus">'+won(st.out)+'</b></span></div>';
-  if(!st.out)return h+'<div class="empty" style="padding:14px 4px 6px">'+m+'월에는 아직 쓴 돈이 없어요.<br>쓰면 여기에 막대로 보여요.</div>';
-  var mx=0;OUT.forEach(function(c){if((st.cats[c[0]]||0)>mx)mx=st.cats[c[0]]});
-  return h+'<div class="kbars">'+OUT.filter(function(c){return st.cats[c[0]]}).sort(function(a,b){return st.cats[b[0]]-st.cats[a[0]]}).map(function(c){var v=st.cats[c[0]];
-    return '<div class="kb"><i>'+c[1]+'</i><span class="kn">'+c[2]+'</span><b class="num">'+won(v)+'</b><div class="kbar"><b style="width:'+Math.max(4,Math.round(v/mx*100))+'%"></b></div><small>'+Math.round(v/st.out*100)+'%</small></div>'}).join('')+'</div>';
+  var t0=now(),mo=ym(today()),st=monthStat(mo),m=t0.getMonth()+1,isOut=kidView==='out';
+  var h='<div class="row"><b>📊 '+m+'월에 '+(isOut?'어디에 썼을까?':'어디서 받았을까?')+'</b></div>'+
+    '<div class="seg kseg" id="kidSeg"><button type="button" data-kv="out" aria-pressed="'+isOut+'">쓴 돈 '+won(st.out)+'</button><button type="button" data-kv="in" aria-pressed="'+!isOut+'">받은 돈 '+won(st.inn)+'</button></div>';
+  var arr=isOut?OUT:IN,cats=isOut?st.cats:st.icats,tot=isOut?st.out:st.inn;
+  if(!tot)return h+'<div class="empty" style="padding:10px 4px 4px">'+m+'월에는 아직 '+(isOut?'쓴':'받은')+' 돈이 없어요.<br>'+(isOut?'쓰면':'받으면')+' 여기에 막대로 보여요.</div>';
+  var mx=0;arr.forEach(function(c){if((cats[c[0]]||0)>mx)mx=cats[c[0]]});
+  return h+'<div class="kbars">'+arr.filter(function(c){return cats[c[0]]}).sort(function(a,b){return cats[b[0]]-cats[a[0]]}).map(function(c){var v=cats[c[0]];
+    return '<div class="kb"><i>'+c[1]+'</i><span class="kn">'+c[2]+'</span><b class="num">'+won(v)+'</b><div class="kbar"><b class="'+(isOut?'bo':'bi')+'" style="width:'+Math.max(4,Math.round(v/mx*100))+'%"></b></div><small>'+Math.round(v/tot*100)+'%</small></div>'}).join('')+'</div>';
 }
 /* 청소년: 고른 달까지 최근 6개월의 들어온 돈과 나간 돈 */
 function trendHtml(end){
@@ -206,7 +209,7 @@ function build(){
     '<p class="warn" id="addWarn" hidden></p><button class="go" id="save" type="button" disabled>'+(KID?'적기':'기록하기')+'</button>';
   sec.look='<div class="mnav"><button type="button" id="mPrev" aria-label="이전 달">‹</button><h2 id="mTitle"></h2><button type="button" id="mNext" aria-label="다음 달">›</button></div>'+
     '<div class="card"><div class="row"><span>들어온 돈</span><b class="num plus" id="lkIn"></b></div><div class="row"><span>나간 돈</span><b class="num minus" id="lkOut"></b></div><div class="row"><span>목표에 모은 돈</span><b class="num" id="lkSave"></b></div></div>'+
-    '<h3>최근 6개월 흐름</h3><div class="card" id="lkTrend"></div><h3>분류별 나간 돈 <small class="sub" style="font-weight:500">(괄호는 지난달과 차이)</small></h3><div class="card" id="lkCats"></div><h3>이 달의 기록</h3><div class="list" id="lkList"></div>';
+    '<h3>최근 6개월 흐름</h3><div class="card" id="lkTrend"></div><h3>분류별 들어온 돈 <small class="sub" style="font-weight:500">(괄호는 지난달과 차이)</small></h3><div class="card" id="lkInCats"></div><h3>분류별 나간 돈 <small class="sub" style="font-weight:500">(괄호는 지난달과 차이)</small></h3><div class="card" id="lkCats"></div><h3>이 달의 기록</h3><div class="list" id="lkList"></div>';
   sec.goal='<h2>'+(KID?'저금통':'모으기 목표')+'</h2><div class="card" id="saveHead"></div><div id="goals" style="margin-top:12px"></div>'+
     '<button class="ghost" id="newGoal" type="button">+ '+(KID?'새 저금통 만들기':'새 목표 만들기')+'</button>'+
     '<p class="note">'+(KID?'저금통에 넣은 돈은 🐷 모을 돈 안에 이름표를 붙여 두는 거예요. 꺼내면 모을 돈이나 쓸 돈으로 돌아와요.<br>🎁 선물을 사고 싶으면 \'친구 생일 선물\' 같은 저금통을 만들어 모은 뒤, 꺼내기로 쓸 돈에 옮겨서 쓰면 돼요.':'목표에 \'매달 모을 돈\'을 정하면, 용돈 날 옮길 돈에 들어가고, 이번 달에 아직 못 모은 만큼은 더 쓸 수 있는 돈에서 미리 빼고 보여 드려요.')+'</p>';
@@ -361,6 +364,13 @@ function renderLook(){
   });
   $('lkCats').innerHTML=rows.length?rows.join(''):'<div class="empty">이 달에 나간 돈 기록이 없어요.</div>';
   $('lkTrend').innerHTML=trendHtml(lkM);
+  /* 분류별 들어온 돈: 나간 돈과 같은 모양, 막대는 들어온 돈 색 */
+  var ci=monthStat(lkM).icats,pi=monthStat(pm).icats,mi=Math.max.apply(null,[1].concat(Object.keys(ci).map(function(k){return ci[k]})));
+  var irows=IN.filter(function(c){return ci[c[0]]||pi[c[0]]}).sort(function(a,b){return (ci[b[0]]||0)-(ci[a[0]]||0)}).map(function(c){
+    var v=ci[c[0]]||0,p=pi[c[0]]||0,df=v-p;
+    return '<div class="cb"><i>'+c[1]+'</i><span>'+c[2]+'<small>('+(df>0?'+':df<0?'−':'±')+won(Math.abs(df))+')</small></span><b class="num">'+won(v)+'</b><div class="bar"><b class="bi" style="width:'+Math.round(v/mi*100)+'%"></b></div></div>';
+  });
+  $('lkInCats').innerHTML=irows.length?irows.join(''):'<div class="empty">이 달에 들어온 돈 기록이 없어요.</div>';
   var l=sorted(D.recs.filter(function(r){return ym(r.d)===lkM}));
   $('lkList').innerHTML=l.length?l.map(recLine).join(''):'<div class="empty">기록이 없어요.</div>';
 }
@@ -534,6 +544,7 @@ function bind(){
     $('fxAdd').onclick=fixSheet;
     $('csv').onclick=function(){saveFile(M.file+'-표-'+today()+'.csv',csvText(),'text/csv','표 파일을 저장했어요')};
   }
+  if(KID)$('kidChart').addEventListener('click',function(e){var x=e.target.closest('button');if(!x||!x.dataset.kv)return;kidView=x.dataset.kv;$('kidChart').innerHTML=kidChartHtml()});
   $('nav').onclick=function(e){var x=e.target.closest('button');if(x)go(x.dataset.v)};
   document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
 }
