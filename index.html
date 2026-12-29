@@ -707,7 +707,7 @@ details .items .er.ebd{background:var(--ebb)}#edit .ebd .ebt small,.ebd .ebt sma
 :is(summary>.num.minus,#chartDet .cbal b.minus,#annOk b.minus,#aEnd.minus,#annualBox .big.minus){display:inline-flex;align-items:center;gap:.5em;white-space:nowrap;color:#fff;font-weight:700;letter-spacing:.045em;background:var(--nvb);border-radius:.6em;padding:.2em .6em .2em .4em;box-shadow:inset 0 0 0 1px var(--nvl)}
 :is(summary>.num.minus,#chartDet .cbal b.minus,#annOk b.minus,#aEnd.minus,#annualBox .big.minus)::before{content:"모자람";background:#ffa03a;color:#1b2550;font-size:max(.53em,8.5px);font-weight:700;line-height:1.35;padding:.12em .42em;border-radius:.42em;letter-spacing:0}
 summary>.num.minus{margin-right:-6px}
-/* 적기·달력·유형별은 모두 진한 귤색의 얇은 테두리(사용자 지정, 12.20-323 '달력', 324 셋 모두). 고른 버튼도 같음 */.hvs [data-hv]{border:1px solid var(--org)}.hvs :is([data-hv=c],[data-fv=d],[data-sv=m],[data-sv=a],[data-sv=b],[data-sv=e]){color:var(--vct)}.hvs :is([data-hv=c],[data-fv=d],[data-sv=m],[data-sv=a],[data-sv=b],[data-sv=e])[aria-pressed=true],.seg .cdt[aria-pressed=true]{color:var(--vcn)}
+/* 적기·달력·유형별은 버튼과 같은 색(보라·주황·초록)의 얇은 테두리(12.20-325, 사용자 지정. 323~324의 진한 귤색을 대신함) */.hvs [data-hv]{border:1px solid var(--c)}.hvs :is([data-hv=c],[data-fv=d],[data-sv=m],[data-sv=a],[data-sv=b],[data-sv=e]){color:var(--vct)}.hvs :is([data-hv=c],[data-fv=d],[data-sv=m],[data-sv=a],[data-sv=b],[data-sv=e])[aria-pressed=true],.seg .cdt[aria-pressed=true]{color:var(--vcn)}
 .hvs button:first-child{color:var(--btt)}.hvs button:first-child[aria-pressed=true]{color:var(--onbtn)}.hvs :is([data-hv=k],[data-fv=g],[data-sv=t],[data-sv=y])[aria-pressed=true],.seg .cty[aria-pressed=true]{color:var(--vkn)}
 /* 지출 탭 맨 위: 귤색 이름표는 맨 앞에 작게, 금액 칸은 '원'까지 넉넉하게. 좁으면 이름표가 위로 올라감. 이름표는 12.20-294에서 1.2배(11.5→13.8px, 사용자 지정). 칸은 두 바탕 모두 흰 바탕에 검은 글씨와 검은 테두리(12.20-292, 사용자 지정. 그 전에는 남색). 검은바탕에서는 검은 선이 둘레의 어두운 색에 묻히므로 선 바깥에 흰 가장자리를 2px 남김(--lfe) */
 #spLeft.minus{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;margin:2px 0;font-size:22px;font-size:min(23px,8.2cqw);line-height:1.2;letter-spacing:.03em}.hbg{container-type:inline-size}#spLeft.minus::before{content:"모자람";flex:none;background:#ffa03a;color:#1b2550;font-size:13.8px;font-weight:700;line-height:1.35;padding:2.4px 7.2px;border-radius:7.2px;letter-spacing:0}
@@ -4446,7 +4446,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-324';
+const VER='12.20-325';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
