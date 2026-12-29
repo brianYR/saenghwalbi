@@ -18,14 +18,14 @@ var D={v:2,mode:'kids',recs:[],goals:[],acs:{},split:{spend:70,save:30},fixed:[]
 function id(){return D.seq++}
 if(data!=='none'){
   var nr=data==='many'?80:4,ng=data==='many'?6:1,outs=['snack','school','play','gift','etc'],ins=['allow','present','help','etc'],memo=['떡볶이','공책','문구점 스티커 아주 긴 이름의 물건','','친구 생일']
-  for(var i=0;i<nr;i++){var d=day(Math.floor(i*1.1));if(i%4===0){var a=[10000,5000,3000,1000][i%4===0?(i/4)%4:0];D.recs.push({id:id(),t:'in',a:a,m:memo[i%5],d:d,c:ins[(i/4)%4|0],sp:{spend:a*0.7,save:a*0.3}})}
+  for(var i=0;i<nr;i++){var d=day(Math.floor(i*1.1));if(i%4===0){var a=P.get('neg')?[10000,5000,3000,1000][(i/4)%4]:[20000,15000,10000,10000][(i/4)%4];D.recs.push({id:id(),t:'in',a:a,m:memo[i%5],d:d,c:ins[(i/4)%4|0],sp:{spend:a*0.7,save:a*0.3}})}
     else D.recs.push({id:id(),t:'out',a:[500,1200,3000,800][i%4],m:memo[i%5],d:d,c:outs[i%5],ac:'spend'})}
   var names=['새 운동화','레고 우주선 세트를 사고 싶어요','엄마 생일 선물','자전거','책','강아지 장난감'],emo=['👟','🧸','🎁','🚲','📚','🐶'];
   for(var g=0;g<ng;g++){var gid=id();D.goals.push({id:gid,name:names[g],emo:emo[g],target:[50000,120000,20000,200000,15000,8000][g],monthly:0});D.recs.push({id:id(),t:'tag',g:gid,a:[3000,1500,20000,1000,500,0][g]||100,d:day(1)})}
 }
 localStorage.setItem(KEY,JSON.stringify(D));
 document.getElementById('head').textContent='기록 '+data+' · 칸 위 숫자: 내용 높이 / 보이는 높이 (안전 영역 뺀 화면)';
-devs.forEach(function(dev){var W=DEV[dev][0],H=DEV[dev][1],row=document.createElement('div');row.className='row';row.innerHTML='<b style="width:70px">'+dev+'<br>'+W+'×'+H+'</b>';document.body.appendChild(row);
+setTimeout(function(){devs.forEach(function(dev){var W=DEV[dev][0],H=DEV[dev][1],row=document.createElement('div');row.className='row';row.innerHTML='<b style="width:70px">'+dev+'<br>'+W+'×'+H+'</b>';document.body.appendChild(row);
 tabs.forEach(function(t){
   var box=document.createElement('div');box.className='box';box.innerHTML='<p>'+t+' …</p>';
   var wrap=document.createElement('div');wrap.style.width=W*sc+'px';wrap.style.height=H*sc+'px';wrap.style.overflow='hidden';
@@ -36,6 +36,6 @@ tabs.forEach(function(t){
     if(t==='add-out'||t==='add-in'){var k=doc.querySelector('#kind [data-k="'+t.split('-')[1]+'"]');if(k)k.click()}
     if(t==='add-in'){var a=doc.getElementById('amt');a.value='10,000';a.dispatchEvent(new Event('input',{bubbles:true}))}
     if(P.get('kb')&&v==='add'){var kb=+P.get('kb');f.height=H-kb;wrap.style.height=(H-kb)*sc+'px';doc.getElementById('main').scrollTop=99999}
-    setTimeout(function(){var m=doc.getElementById('main'),s=m.scrollHeight,c=m.clientHeight;box.firstChild.className=s>c?'bad':'ok';box.firstChild.textContent=t+': '+s+' / '+c+(s>c?' 넘침 '+(s-c):' 들어감');window['r_'+t.replace('-','_')]=[s,c]},400)},600)};
-});});
+    setTimeout(function(){var m=doc.getElementById('main'),s=m.scrollHeight,c=m.clientHeight;box.firstChild.className=s>c?'bad':'ok';box.firstChild.textContent=t+': '+s+' / '+c+(s>c?' 넘침 '+(s-c):' 들어감');var sec=doc.querySelector('main section:not([hidden])');if(sec&&P.get('dbg')){var q=document.createElement('small');q.style.cssText='display:block;font-weight:400;font-size:11px;width:'+W*sc+'px';q.textContent=[].map.call(sec.children,function(e){return (e.id||e.className||e.tagName).slice(0,10)+':'+Math.round(e.getBoundingClientRect().height)}).join(' ');box.insertBefore(q,wrap)}window['r_'+t.replace('-','_')]=[s,c]},400)},600)};
+});});},1500);
 </script></body></html>
