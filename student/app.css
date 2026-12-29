@@ -148,7 +148,16 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .kid .kcard{text-align:left}
 .khd{display:flex;justify-content:space-between;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
 .khd small{color:var(--mut);font-size:12.5px;font-weight:500}
-.kcard .acs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kcard .acs{grid-template-columns:minmax(0,1fr)}
 .kid .ac.main b{font-size:24px}
 .kid .ac b{white-space:nowrap}
 .ksep{border-top:1px solid #8885;margin:14px 0 10px}
+/* 2.5: 어린이 맨 위 큰 숫자(쓸 돈 통). 누르면 옮기기 */
+.ktop{display:block;width:100%;border:0;background:none;color:var(--ink);text-align:center;padding:2px 0 4px;font:inherit}
+.ktop .kl{display:block;font-weight:700}
+.ktop .big{display:block}
+.ktop small{display:block;color:var(--mut);font-size:13px;word-break:keep-all}
+.ktop.low .big{color:var(--neg)}
+.kid .kcard .ac{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 14px}
+.kid .kcard .ac small{flex:1;font-size:15px;color:var(--ink);font-weight:700}
+.kid .kcard .ac i{font-size:24px}

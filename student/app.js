@@ -1,4 +1,4 @@
-/* 유돈노미 학생판 공통 코드 (student-2.4)
+/* 유돈노미 학생판 공통 코드 (student-2.5)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
@@ -8,7 +8,7 @@
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-2.4',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-2.5',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -193,8 +193,8 @@ function build(){
   document.title=M.title;if(KID)document.body.classList.add('kid');
   var sec={};
   sec.home=KID?
-    /* 2.4: 남은 돈(통 두 칸)과 이번 달 기록(쓴 돈·받은 돈 유형별)을 카드 하나에. 같은 금액을 두 번 보이지 않음 */
-    '<div class="card hero kcard"><div class="khd"><b>💰 지금 통에 남아 있는 돈</b><small>통을 누르면 옮길 수 있어요</small></div><div class="acs" id="acs"></div>'+
+    /* 2.4: 남은 돈과 이번 달 기록(쓴 돈·받은 돈 유형별)을 카드 하나에. 2.5: 맨 위에 '지금 쓸 수 있는 돈'(쓸 돈 통) 큰 숫자를 되살리고 쓸 돈 칸은 그 숫자로 합침. 같은 금액은 한 번만 */
+    '<div class="card hero kcard"><button type="button" class="ktop" id="kTop" data-ac="spend"></button><div class="acs" id="acs"></div>'+
     '<div class="ksep"></div><div id="kidChart"></div></div><div id="alerts"></div>'+
     '<h3>최근 기록</h3><div class="list" id="recent"></div><p class="note" id="moLine"></p>'
    :'<div class="card hero"><div class="row"><span style="font-weight:700">더 쓸 수 있는 돈</span><span class="st" id="stTag"></span></div><div class="big" id="spend">0원</div><div class="sub" id="daily"></div><div class="calc" id="calc"></div></div>'+
@@ -250,8 +250,8 @@ function recLine(r){
   return '<div class="li"><span class="ic">'+ic+'</span><span class="t">'+esc(name)+'<small>'+esc(sm)+'</small></span><span class="a num '+cls+'">'+sign+won(Math.abs(r.a))+'</span><button class="x" type="button" data-del="'+r.id+'" aria-label="이 기록 지우기">✕</button></div>';
 }
 function sorted(list){return list.slice().sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:b.id-a.id})}
-function acCards(b){
-  return acList().map(function(a){var v=b[a.id]||0;return '<button type="button" class="ac'+(v<0?' low':'')+(KID&&a.id==='spend'?' main':'')+'" data-ac="'+a.id+'"><i>'+a.ic+'</i><small>'+esc(acName(a.id))+'</small><b>'+won(v)+'</b>'+(KID?'':'<small>'+esc(a.role)+'</small>')+'</button>'}).join('');
+function acCards(b,skip){
+  return acList().filter(function(a){return a.id!==skip}).map(function(a){var v=b[a.id]||0;return '<button type="button" class="ac'+(v<0?' low':'')+(KID&&a.id==='spend'?' main':'')+'" data-ac="'+a.id+'"><i>'+a.ic+'</i><small>'+esc(acName(a.id))+'</small><b>'+won(v)+'</b>'+(KID?'':'<small>'+esc(a.role)+'</small>')+'</button>'}).join('');
 }
 function lowAlerts(b){
   return acList().filter(function(a){return (b[a.id]||0)<0}).map(function(a){
@@ -264,6 +264,8 @@ function renderHome(){
   var t=today(),b;
   if(KID){
     b=bals();
+    $('kTop').className='ktop'+(b.spend<0?' low':'');
+    $('kTop').innerHTML='<span class="kl">지금 쓸 수 있는 돈</span><span class="big num">'+won(b.spend)+'</span><small>🛍️ \'쓸 돈\' 통에 있는 돈이에요 · 누르면 옮길 수 있어요</small>';
     $('moLine').textContent='';$('kidChart').innerHTML=kidChartHtml();
   }else{
     var s=spendable();b=s.b;
@@ -283,7 +285,7 @@ function renderHome(){
     $('wkRange').textContent=mdy(a)+' ~ '+mdy(e);
     $('wk').innerHTML='<div class="row"><span>쓴 돈</span><b class="num minus">'+won(wo)+'</b></div><div class="row"><span>지난주</span><span class="num sub">'+won(po)+'</span></div><div class="row"><span>지출을 적은 날</span><span class="num sub">'+Object.keys(dset).length+'일 / '+(dow+1)+'일</span></div>';
   }
-  $('acs').innerHTML=acCards(b);
+  $('acs').innerHTML=acCards(b,KID?'spend':null);
   var al='',pc=planNeeded();
   if(pc){var rows=planRows(),tot=rows.reduce(function(s,r){return s+r.a},0),short=rows.some(function(r){return r.a<r.want});
     al+='<div class="alert"><b>💸 용돈 날: 옮길 돈</b>'+rows.map(function(r){var g=r.g!=null?goalById(r.g):null;return '<div class="row"><span>'+esc(acName('inbox'))+' → '+esc(acName(r.to))+(g?' ('+esc(g.name)+')':'')+'</span><span class="num">'+won(r.a)+'</span></div>'}).join('')+
@@ -508,7 +510,7 @@ function bind(){
   $('main').addEventListener('click',function(e){
     var x=e.target.closest('button');if(!x)return;var ds=x.dataset;
     if(ds.del){var id=+ds.del;confirmSheet('이 기록을 지울까요?','지우기',function(){D.recs=D.recs.filter(function(r){return r.id!==id});store();render();toast('지웠어요')})}
-    else if(ds.ac&&x.classList.contains('ac'))moveSheet(ds.ac);
+    else if(ds.ac&&(x.classList.contains('ac')||x.classList.contains('ktop')))moveSheet(ds.ac);
     else if(ds.fill){var b=bals(),need=-b[ds.fill],av=function(id){return id==='save'?freeSave(b):b[id]},from=acList().filter(function(a){return a.id!==ds.fill}).sort(function(p,q){return av(q.id)-av(p.id)})[0];if(!from||av(from.id)<=0){toast('채울 돈이 있는 '+(KID?'통':'통장')+'이 없어요. 빠진 기록이 있는지 확인해 보세요.');return}moveSheet(from.id,ds.fill,Math.min(need,av(from.id)))}
     else if(ds.gin)goalMoveSheet(+ds.gin,true);
     else if(ds.gout)goalMoveSheet(+ds.gout,false);
