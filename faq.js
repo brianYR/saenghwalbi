@@ -1443,8 +1443,8 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ? h-event|축의금이나 부의금은 어디에 적나요?
 ~ 경조사비|결혼식 축의금|조의금|장례식|돌잔치|축의금 받은 돈|축의금 적는 곳|부의금 낸 거|경조사비 어디에|결혼식 갔다 왔어|친구 결혼 축의금 냈어|장례식장 가서 봉투 냈어요|사촌 결혼해서 20만원 했어요|돌잔치 가서 낸 돈|결혼식 축의금 받은 돈은요|조의금 보냈어요|돌잔치에 금반지 사 갔어요|결혼 선물로 냉장고를 사 줬어요|친구 결혼식 축의금|조의금 냈어요 어디 적죠|장례식장 가서 봉투한거|사촌 결혼해서 20 했음|친구아들결혼식에다녀왔어요봉투얼마했는데|친척 돌잔치에 금반지 사 갔는데 유형을 뭘로 하죠|친구 결혼해서 봉투 했어요|장례식 다녀와서 조의금 냈어요|돌잔치 봉투|경조사비 유형이 있나요|직장 동료 결혼식 5만원|부조금은 자주 나가는데 어디로 분류해요|결혼식 돈 이체로 보냈어요
 낸 돈은 지출 탭에서 지출 유형을 '경조사'로 골라 적습니다. 자주 나가시면 연간 항목에 달마다 얼마씩 넣어 미리 모아 두셔도 좋습니다.
-받은 돈은 설정 탭 → '월 수입'의 '수입 항목 추가'에서 그 달만의 별도 수입으로 넣으세요.
-> go=w re=y-add,n-extra
+받은 돈은 설정 탭 → '월 수입'의 '수입 항목 추가'에서 그 달만의 별도 수입으로 넣으세요. 이름에 '축의금', '부의금'처럼 적어 두시면 엑셀로 볼 표에서 낸 돈과 함께 '경조사'로 골라 보실 수 있습니다.
+> go=w re=y-add,n-extra,k-excel
 ? h-tax|자동차세나 재산세 같은 세금은 어디에 적나요?
 ~ 재산세 두 번 나눠 내는 거 어떻게 넣어요|세금|자동차세|재산세|종합소득세|주민세|세금 낼 돈 모으기|1년에 한두 번 내는 돈|세금 어디에 적어|재산세 낸 거|자동차세 낸 거|세금 냈어|세금 넣는 곳|종소세 냈어요|주민세 나왔어요|세금 고지서 왔는데 어디 적어요|건강보험 정산 나왔어요|부가세 내는 달이에요|사업자 세금은 어디에 적어요|자동차세를 1월에 한꺼번에 내면 깎아 준다던데 어디에 넣어요|자동차세 연납했어요|재산세는 어떤 칸에 넣는 게 맞아요|세금은 어디 칸에 넣어요|주민세 어디에 넣나요|재산세 나왔는데 어디에 넣어요|종소세 냈는데|부가세 내는 달에는 어디에 적어요|자동차세를 1월에 한꺼번에 내면 깎아 준다던데 그건 어디에 넣습니까|7월에 재산세 고지서 나와요|자동차세 연납 신청했어요|주민세 만원 나왔어요|종합소득세 5월에 내야 해요|세금 나가는 달이 정해져 있어요 미리 넣어 두려면|지방세 고지서 받은 거|재산세를 두 번에 나눠 내는데|세금은 연간 탭이에요 고정지출이에요
 **연간 항목**에 넣으시면 됩니다. 내는 달마다 한 건씩 넣어 두면 해마다 되풀이되고, 미리 얼마씩 모아야 하는지도 연간 탭에서 알려 드립니다.
@@ -1500,7 +1500,15 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ~ 자녀 용돈|학원비|과외비|어린이집 비용|유치원비|교육비|기저귀 분유|아이 학원비 적는 곳|아이 용돈 준 거|자녀 교육비|어린이집 비용 넣기|아이한테 쓴 돈|태권도 학원 보내요|아이 학습지 매달 나가요|유치원비 냈어요|애들 용돈 줬어요|손주 용돈 줬어요|아들 학원비|딸 용돈|아이 통장에 넣어주는 돈은 지출인가요|애 통장에 매달 넣어 주는 돈|아이 앞으로 저금하는 돈|애기 통장에 보내는 돈은 어떻게 적어|애들 학원비|태권도 학원 보내는데|손주한테용돈준거는어떻게해요|애 학원비 어디|유치원 원비랑 특활비|애 학원비가 세 군데예요|아들 용돈 만원 줬어요|유치원비 나가는 날이 정해져 있어요|기저귀랑 분유값은 뭘로 넣어요|방과후 수업료 분기마다 내요|아이 체크카드에 용돈 넣어 줬어요|학습지 매달 빠져나가요|애들 옷 산 거
 매달 같은 날 나가면 고정지출에 넣으세요. 과외비처럼 매주 나가면 주기를 '매주'로 고르고 한 번 금액을 넣으시면 됩니다.
 그때그때 쓰는 돈은 지출 탭에 적습니다. '육아'나 '교육' 같은 지출 유형을 새로 만들어 두시면 한눈에 모아 볼 수 있습니다.
-> go=fxadd les=cy re=f-daily,t-add
+아이마다 따로 보시려면 설정 탭의 **'식구'** 에 이름을 넣고 지출 유형마다 누구 것인지 정해 두세요. 지출 탭 '유형별' 화면의 '사람별'에 모여 나옵니다.
+> go=fxadd les=cy re=f-daily,t-add,h-fam
+? h-fam|아이마다, 식구마다 쓴 돈을 따로 볼 수 있나요?
+~ 자녀별 보기|자녀별로 보고 싶어요|아이별로 보고 싶어요|사람별로 보고 싶어요|자녀마다 쓴 돈|아이별로 보기|첫째 둘째 따로|아이마다 얼마 썼는지|자녀별 지출|식구별로 보고 싶어|사람별 지출|아이별 교육비|첫째한테 얼마 들었는지|애들마다 쓴 돈 따로 보고 싶어요|둘째 학원비만 모아 보기|아이 셋 각각 얼마 쓰는지|남편 용돈이랑 아이 돈 따로 보기|식구 이름 넣는 곳|사람별이 안 나와요|누구 것인지 고르는 칸|자녀별로 묶어서 보려면|애들 돈 따로따로 보고 싶어요|막내한테 얼마 쓰는지 궁금해요|가족마다 지출 나누기
+볼 수 있습니다. 설정 탭 → '목록 고치기' → **'식구'** 에서 이름(예: 첫째, 둘째)을 넣고, 그 밑에서 지출 유형마다 누구 것인지 정해 두세요. 예: 학원비는 첫째
+- 정해 두면 적을 때 따로 고르지 않아도 지출 탭 **'유형별'** 화면 아래 '사람별'에 사람마다 쓴 돈이 묶여 나옵니다. 고정지출은 오늘까지 나간 것만 더합니다.
+- 여러 사람이 함께 쓰는 유형은 '정하지 않음'으로 두고, 그 기록이나 고정지출 항목을 눌러 고치는 창의 '누구 것인지'에서 고르세요.
+- 쓸 돈 계산은 바뀌지 않습니다. 엑셀로 볼 표에도 '누구' 칸이 생깁니다.
+> go=fam les=fam re=h-kid,l-type,k-excel
 ? h-club|곗돈이나 모임 회비는 어디에 적나요?
 ~ 계모임|곗돈 탔어|동호회 회비|모임통장|회비 자동이체|모임 회비 적는 곳|회비 낸 거|계 붓는 돈|곗돈 냈어|모임통장에 넣은 돈|친목회비 냈어요|동호회 월회비|계 탔어요|모임 통장으로 매달 보내요|동기들이랑 매달 돈을 걷어요|친구들이랑 매달 2만원씩 모아요|매달 조금씩 걷는 모임 돈|부부 동반 계모임 매달 5만원|매달 내는 모임비|동창회 회비 매달 내요|계모임 돈은 어떻게 적나요|친목회비 3만원|대학 동기들이랑 매달 2만원씩 걷어요|동창회비 매달 3만원|계모임 돈 넣는 날이에요|곗돈 탔어요|동호회 연회비 냈어요|친목회 회비 자동이체|모임통장에 돈 넣었어요|곗돈 타는 달에는 어떻게 적죠|회비 걷어서 총무가 관리해요
 매달 내는 돈은 고정지출에 '쓴 돈'으로 넣으시면 됩니다. 가끔 내는 회비는 지출로 적으세요.
@@ -2000,6 +2008,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 ? a-week|일주일에 얼마 쓸 수 있는지 볼 수 있나요?
 ~ 주간 예산|이번 주에 쓸 돈|일주일 생활비|주 단위로 보기|주별로 나눠 쓰기|이번 주에 얼마 쓸 수 있는지|일주일에 얼마 써도 돼|한 주 예산|주마다 쓸 돈|이번 주에 얼마까지 써도 되는지|일주일 단위로 끊어서 쓰고 싶어요|한 주에 얼마씩 쓰면 되나요|일주일 예산 볼 수 있어?|이번 주 가용금액|이번 주 얼마 남았어 쓸 돈|일주일 단위로 쓸 돈을 보고 싶어요|이번 주 예산이 얼마인지|주 단위로 쪼개서 보고 싶어요|한 주에 쓸 수 있는 금액 보는 데|주말까지 얼마 쓰면 되는지 보는 법|일주일 단위로 끊어 쓰는 편이에요|7일 치 금액을 보려면|주간 한도 보기
 일주일 단위로 나누는 화면은 없습니다. 맨 위에 나오는 '하루 약 얼마'에 7을 곱하시면 됩니다.
+일요일부터 화요일까지는 알림에 **'한 주 돌아보기'** 가 나와, 지난주에 쓴 돈과 기록이 없는 날을 한 번에 보여 드립니다. '확인했어요'를 누르면 다음 주 일요일에 다시 나옵니다.
 > n=week go=hero re=a-day,f-daily
 == income|수입|in|월급, 수당, 보너스, 한 번만 들어온 돈
 ? n-add|월급은 어디에 넣나요?
@@ -2196,6 +2205,13 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 이번 달에 나가지 않으면 이번 달 합계와 '더 쓸 수 있는 돈'에는 들어가지 않습니다. 나갈 날이 한 달 안으로 가까워지면 저절로 위의 목록으로 올라갑니다.
 누르시면 금액이나 나가는 달을 고치실 수 있습니다.
 > go=fx les=cy re=f-ev,f-skip,f-sum
+? f-end|할부나 약정처럼 끝나는 달이 있는 고정지출은 어떻게 넣나요?
+~ 할부 끝나는 달|할부 몇 개월|약정 끝나는 날|할부 남은 횟수|12개월 할부 넣기|휴대폰 할부금 끝나는 달|할부가 끝나면 저절로 빠지나요|약정 기간이 있는 돈|몇 번만 나가는 고정지출|대출 남은 횟수|할부 다 끝났는데 계속 나와요|할부 끝나면 지워야 해요|남은 할부 3개월|정수기 약정 남은 달|끝나는 달 정하기|할부 끝난 항목이 끝남으로 나와요|끝남이 뭐예요 고정지출|할부 몇 번 남았는지 보기|할부 종료월|자동으로 끝나게 하고 싶어요
+고정지출을 넣거나 고치는 창의 **'남은 횟수 (할부·약정일 때, 선택)'** 에 남은 횟수를 적으세요. 바로 밑에 몇 월까지 나가는지 나오고, 그 달이 지나면 저절로 빠집니다.
+- 끝난 항목은 고정지출 목록에 '끝남'으로 남고, 이미 나간 돈은 그대로입니다. 지우지 않으셔도 됩니다.
+- 고치는 창에서는 지금 남은 횟수가 나옵니다. 0을 적으면 다음부터 나가지 않습니다.
+- 끝이 없는 돈이면 비워 두세요. 매일·매주 나가는 돈은 고치는 창의 '오늘부터 그만 넣기'로 끝냅니다.
+> go=fxadd les=ue re=f-gone,f-change,f-ev
 ? f-whole|'고정지출 (월 전체)'의 '월 전체'는 무슨 뜻인가요?
 ~ 고정지출 월 전체는 무슨 뜻이에요|월 전체가 뭐예요|고정지출 옆에 월 전체라고 적혀 있어요|월 전체라는 게 앞으로 나갈 것도 포함인가요|계산 과정에 고정지출이 왜 한 달 치 다 들어가 있어요|이번 달 전체 고정지출이라는 뜻인가요|고정지출은 아직 안 나간 것도 다 뺀 건가요|고정지출 월 전체 금액이 커요|계산 과정 고정지출 금액이 나간 돈보다 많아요|월 전체 고정지출|고정지출 옆에 월 전체라고 붙어 있어요|아직 안 나간 것까지 다 더한 금액이에요?|월 전체랑 지금까지 나간 거랑 달라요|왜 괄호 치고 월 전체라고 써 놨어요|계산 과정의 고정지출 금액이 나간 것보다 커요|기간 전체라고 나오는 건 뭐예요|한 달 치를 통째로 빼는 거예요 고정지출은
 이번 달에 이미 나간 것과 **아직 나가지 않은 것을 모두 더한** 고정지출이라는 뜻입니다.
@@ -2935,8 +2951,9 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > go=bal les=acct re=y-what,q-acct,y-save
 ? q-print|통계를 인쇄하거나 엑셀로 내보낼 수 있나요?
 ~ 통계 출력|pdf로 저장|엑셀 내보내기|보고서로 뽑기|프린트|엑셀로 받기|인쇄하기|통계 엑셀로|통계 뽑기|출력하고 싶어|엑셀로 내려받기|엑셀로 뽑기|표를 엑셀로 뽑고 싶어|가계부를 종이로 뽑고 싶어요|통계를 파일로 받고 싶어요|표를 인쇄해서 붙이고 싶어요|엑셀로 뽑을 수 있어?|프린트 하고 싶은데|통계 화면을 인쇄|엑셀 파일로 만들어 주나요|PDF로 저장되나|표로 내려받기|회사에 낼 거라 출력해야 해요|통계 캡처 말고 파일로 받기|엑셀로 뽑아서 정리하고 싶어요 통계|표를 엑셀로 받아서 보고 싶어요
-없습니다. 필요하시면 화면을 캡처해 주세요. '기록을 파일로 저장'으로 만든 파일은 되살리기에 쓰는 것이라 엑셀로 보기에는 알맞지 않습니다.
-> re=k-excel,q-what
+인쇄하는 기능은 없습니다. 엑셀로는 내보낼 수 있습니다. 설정 탭 → '앱' → '기록 저장과 되살리기'의 **'엑셀로 볼 표 저장'** 을 누르면 기록이 한 줄씩 든 표(.csv)가 저장되어, 엑셀이나 구글 시트에서 열고 인쇄하실 수 있습니다.
+통계 화면을 그대로 남기시려면 화면을 캡처해 주세요.
+> go=csv re=k-excel,q-what
 ? q-most|어디에 돈을 가장 많이 썼는지 보려면 어떻게 하나요?
 ~ 제일 많이 쓴 곳|지출 순위|어디서 돈이 새|돈이 다 어디로 갔지|많이 쓴 유형|돈 어디에 썼는지 모르겠어|가장 많이 쓴 곳|제일 많이 쓴 유형|어디에 돈을 많이 쓰는지|돈이 어디로 새는지|많이 쓴 순서|돈이 어디로 새는지 모르겠어요|내 돈 어디로 다 갔을까|제일 돈 많이 나간 데|뭐에 제일 많이 썼는지 보기|내가 제일 많이 쓴 데가 어디야|내 돈 어디로 다 갔니|나 뭐에 제일 돈 많이 씀?|지난달 어디에 돈이 제일 많이 들었는지 궁금해요|돈이 제일 많이 새는 데를 찾고 싶어요|어떤 유형이 1등인지 보는 화면|뭐에 가장 많이 쓰는지 확인하는 방법|지출 순위 보기|큰 비중 차지하는 유형 확인하기|어디서 제일 많이 나가는지 보는 데가 어디예요|많이 쓴 순서로 보기
 지출 탭의 **'유형별'** 화면에서 유형마다 쓴 돈을 보실 수 있습니다. 이름을 누르면 그 유형에 쓴 기록이 펼쳐집니다. 고정지출은 통계 탭의 '① 고정지출 합계'를 누르시면 유형마다 나옵니다.
@@ -3081,8 +3098,11 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > re=i-sync,n-both,m-couple
 ? k-excel|저장한 파일을 엑셀로 열 수 있나요?
 ~ 엑셀로 보기|csv 파일|엑셀 저장|표로 받고 싶어|저장 파일 열어보기|백업 파일 엑셀로|저장 파일을 엑셀에서|엑셀로 볼 수 있어|파일 열어 보기|저장한 파일을 엑셀에서 열고 싶어요|파일 열었더니 이상한 글자예요|저장 파일로 표 만들기|저장파일 엑셀로 열려?|csv 추출|백업 파일을 더블클릭하니 이상한 글자가 나와요|저장한 파일을 컴퓨터에서 열어 보고 싶어요|파일 확장자가 엑셀이 아니에요|스프레드시트로 볼 수 있나요 저장한 거|저장 파일 내용을 읽으려면|구글 시트에서 열기|저장본을 표로 바꾸기
-엑셀로 보기 좋은 모양은 아닙니다. 되살리기에 쓰는 파일(.json)이라 다른 앱에서 고치지 않으시는 것이 좋습니다. 엑셀로 내보내는 기능은 아직 없습니다.
-> re=k-load,q-print
+'기록을 파일로 저장'으로 만든 파일(.json)은 되살리기에 쓰는 것이라 엑셀로 보기에는 알맞지 않고, 다른 앱에서 고치지 않으시는 것이 좋습니다.
+엑셀이나 구글 시트로 보시려면 설정 탭 → '앱' → '기록 저장과 되살리기'의 **'엑셀로 볼 표 저장'** 을 누르세요. 날짜, 들어옴·나감, 유형, 금액, 메모, 결제 방법, 계좌가 한 줄씩 든 표(.csv)가 저장됩니다. 쓴 돈과 수입이 함께 들어갑니다.
+- 유형을 '경조사'로 거르면 낸 경조사비와 받은 경조사비가 함께 나옵니다. 받은 돈은 별도 수입 이름에 '축의금'처럼 적어 두셔야 '경조사'가 붙습니다.
+- 이 표로는 되살릴 수 없습니다.
+> go=csv re=k-load,q-print
 ? k-auto|자동으로 저장되거나 클라우드에 올라가나요?
 ~ 자동 백업|아이클라우드 백업|구글 드라이브 자동|알아서 저장돼|자동으로 백업돼|아이클라우드에 저장돼|클라우드 백업|저절로 저장돼|따로 저장 안 해도 알아서 백업돼요|아이클라우드에 자동으로 올라가요|폰 백업하면 이것도 백업돼요|폰이 고장 나도 서버에 남아 있겠죠|어딘가에 자동으로 보관되죠|아이클라우드에 자동저장 되나|따로 저장 안해도 알아서 백업 되나요|네이버 클라우드 같은 데 자동으로 올라가나요|폰이 고장 나도 어디 서버에 남아 있겠죠?|자동 백업돼요?|알아서 클라우드에 저장되면 좋겠어요|매일 자동으로 파일이 만들어지나|구글 드라이브 자동 업로드|적을 때마다 저장 버튼을 눌러야 해요?|저장 안 누르고 닫았는데 남아 있나요|따로 저장 안 해도 기록이 남죠
 휴대폰 안에는 적는 즉시 저장됩니다. 파일이나 클라우드로는 **저절로 올라가지 않습니다.** 한 달에 한 번 직접 저장해 주셔야 합니다.
@@ -4414,7 +4434,7 @@ const PL={hero:['더 쓸 수 있는 돈 보기','home','#hvW .hero',hm('w')],cal
  fx:['고정지출 목록 보기','fixed','#fixList',()=>B.fixGo('l')],fxadd:['고정지출 넣으러 가기','fixed','#fixForm',()=>B.fixGo('a')],mv:['옮길 돈 보기','fixed','#fixList [data-fa],#fixList:not(:has([data-fa]))'],cr:['카드값 보기','fixed','#fixList [data-cq],#crBox'],crset:['결제일 정하러 가기','fixed','',()=>B.crSet('')],ob:['갚을 외상값 보기','fixed','#obBox',()=>{if(!B.$('obBox').firstChild)B.crSet('')}],obset:['외상 정하러 가기','fixed','',()=>B.crSet(B.S.pays.find(n=>/장부|외상/.test(n))||'')],up:['앞으로 나갈 돈 보기','fixed','#fixList .nxc',()=>B.fixGo('l')],paid:['이미 나간 돈 보기','fixed','#fxDn',()=>{B.fixGo('l');const d=$('fxDn');if(d)d.open=true}],fxg:['고정지출 유형별 합계 보기','month','',()=>B.fxT()],
  ann:['연간 탭 보기','annual','#annualBox'],annbal:['연간 잔액이 나온 순서 보기','annual','#annMo'],annmon:['달마다 넣은 항목 보기','annual','#months'],annmo:['이번 달 연간 지출 보기','annual','#annMo'],
  edit:['설정 탭으로 가기','edit','#v-edit h2'],inctot:['수입 총합 보기','edit','#incHero',se('ivI')],inc:['월 수입 넣으러 가기','edit','#ivI>summary',se('ivI')],incadd:['수입 항목 추가하러 가기','edit','#incAddBtn',se('ivI')],per:['기간 정하러 가기','edit','#sePer>summary',se('sePer')],env:['계좌 보러 가기','edit','#seEnv>summary',se('seEnv')],envadd:['계좌 추가하러 가기','edit','#envNewN',se('seEnv')],baldate:['통장에 있던 돈 넣으러 가기','edit','#balD',se('seEnv')],ann2:['연간 항목 넣으러 가기','edit','#seAnn>summary',se('seAnn')],
- bk:['기록 저장하러 가기','edit','#bkOut',se('seBk')],bkin:['되살리기 버튼으로 가기','edit','label[for=bkIn]',se('seBk')],reins:['앱을 다시 설치하는 방법 보기','edit','#reIns',()=>{se('seBk')();$('reIns').open=true}],tut:['따라 하며 시작하기','','',()=>B.tuOpen()],intro:['처음 안내 다시 보기','','',()=>B.openIntro()],share:['앱 주소 보내러 가기','edit','#shareApp',se('seSh')],zoom:['글자 크기 바꾸러 가기','edit','#zoomSeg',se('seZm')],bg:['배경색 바꾸러 가기','edit','.seg:has([data-th])',se('seZm')],ver:['버전 보러 가기','edit','#seVer>summary',se('seVer')],pn:['알림 켜러 가기','edit','#pnBox',se('sePn')],reset:['초기화하는 곳 보기','edit','#seRst>summary',se('seRst')]};
+ bk:['기록 저장하러 가기','edit','#bkOut',se('seBk')],csv:['표 저장하러 가기','edit','#bkCsv',se('seBk')],fam:['식구 넣으러 가기','edit','#lsFam>summary',se('lsFam')],bkin:['되살리기 버튼으로 가기','edit','label[for=bkIn]',se('seBk')],reins:['앱을 다시 설치하는 방법 보기','edit','#reIns',()=>{se('seBk')();$('reIns').open=true}],tut:['따라 하며 시작하기','','',()=>B.tuOpen()],intro:['처음 안내 다시 보기','','',()=>B.openIntro()],share:['앱 주소 보내러 가기','edit','#shareApp',se('seSh')],zoom:['글자 크기 바꾸러 가기','edit','#zoomSeg',se('seZm')],bg:['배경색 바꾸러 가기','edit','.seg:has([data-th])',se('seZm')],ver:['버전 보러 가기','edit','#seVer>summary',se('seVer')],pn:['알림 켜러 가기','edit','#pnBox',se('sePn')],reset:['초기화하는 곳 보기','edit','#seRst>summary',se('seRst')]};
 /* 도움말을(그 아래에 열려 있던 창도) 닫고 그 자리로 감. 안드로이드는 창 때문에 넣은 주소 칸이 빠진 다음에 옮김(index.html의 popGo와 같은 까닭) */
 function leave(v,f){const go=()=>{if(v&&location.hash!=='#'+v)location.hash='#'+v;setTimeout(f,50)},w=B.AND&&(history.state||{}).sh&&!B.subV;B.clr();shut();if(w)addEventListener('popstate',()=>setTimeout(go),{once:true});else go()}
 function goTo(k,x={}){const P=PL[k];if(!P)return;leave(P[1],()=>{if(P[3])P[3](x);if(P[2])setTimeout(()=>flash(P[2]),60)})}
@@ -4449,7 +4469,7 @@ const hmB=on=>{const L=B.hmL();if(on&&!L.includes(on))L.unshift(on);return on&&L
 const hub=(h,f)=>{const z=qs('#fqL').lastElementChild;if(f){qs('#fqL').innerHTML=h;qs('#fqC').scrollTop=0}else{if(z&&z.matches('.fqab'))z.remove();top(add(h))}},none1=()=>!MS.length&&!qs('#fqL .me');
 function hello(){const f=none1();if(f){MS.length=0;last=null}asked=null;hub(`<div class="fqm fqab">${f?HELLO():'<p>더 궁금한 것을 적어 주세요.</p>'}${hmB()}${rows(L0(),'이런 것을 물어보실 수 있습니다')}<div class="fqg">${ALLQ}</div></div>`,f)}
 /* 누른 자리에 맞는 항목(HX의 키)에서 물어볼 만한 것. KX는 '설명의 키|찾을 때 앞에 붙일 말|질문들'. last에 넣어 두어 '언제 해?'처럼 짧게 물어도 그 항목으로 알아들음 */
-const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-state a-low a-diff/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/psf|채움에 붙여넣기|p-fill p-push e-fill p-twice/fill|채움|w-fillvs p-fill e-fillvs h-local/qs|바로 쓰는 이체|e-quick e-fill l-fill/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-view q-in q-past q-most/af|이번 달 흐름|q-view q-acct e-real e-howmuch/pay|결제 방법별 지출|q-pay l-pay c-next t-payacct/tr|달마다 수입과 지출|q-month q-gray l-year l-cmp/flow|수입이 간 곳|q-flow a-calc m-cut q-month/out|지출 총합|q-out q-in l-type f-sum/acct|계좌마다 지금 잔액|q-acct b-start b-diff b-fix/fix|고정지출 탭|f-view f-up f-split f-done/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|앞으로 나갈 돈|f-up f-change f-month f-gone/mo|이 달 금액만 고치기|f-month f-dollar f-vary c-nostmt/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-month f-del f-stop/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-nostmt c-prepay c-install/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/amo|이번 달 연간 지출|y-month y-done y-edit y-extra/dn|다 냈음|y-done y-pay w-ap y-edit/yr|연간 탭|y-state y-what y-short y-add/ann|연간목돈계좌|y-calc y-fix y-got y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|설정 탭|s-setview s-must s-forget k-save/incs|월 수입|n-month n-total n-extra n-net/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/pn|휴대폰 알림|x-push x-pushset x-pushno x-pushsrv/zm|글자 크기와 배경색|x-size x-dark x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
+const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-state a-low a-diff/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/psf|채움에 붙여넣기|p-fill p-push e-fill p-twice/fill|채움|w-fillvs p-fill e-fillvs h-local/qs|바로 쓰는 이체|e-quick e-fill l-fill/ue|할부 끝나는 달|f-end f-gone f-change f-up/csv|엑셀로 볼 표|k-excel q-print k-save/fam|식구별 보기|h-fam h-kid l-type/who|누구 것인지|h-fam h-kid w-edit/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-view q-in q-past q-most/af|이번 달 흐름|q-view q-acct e-real e-howmuch/pay|결제 방법별 지출|q-pay l-pay c-next t-payacct/tr|달마다 수입과 지출|q-month q-gray l-year l-cmp/flow|수입이 간 곳|q-flow a-calc m-cut q-month/out|지출 총합|q-out q-in l-type f-sum/acct|계좌마다 지금 잔액|q-acct b-start b-diff b-fix/fix|고정지출 탭|f-view f-up f-split f-done/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|앞으로 나갈 돈|f-up f-change f-month f-gone/mo|이 달 금액만 고치기|f-month f-dollar f-vary c-nostmt/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-month f-del f-stop/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-nostmt c-prepay c-install/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/amo|이번 달 연간 지출|y-month y-done y-edit y-extra/dn|다 냈음|y-done y-pay w-ap y-edit/yr|연간 탭|y-state y-what y-short y-add/ann|연간목돈계좌|y-calc y-fix y-got y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|설정 탭|s-setview s-must s-forget k-save/incs|월 수입|n-month n-total n-extra n-net/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/pn|휴대폰 알림|x-push x-pushset x-pushno x-pushsrv/zm|글자 크기와 배경색|x-size x-dark x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
 /* 항목의 설명: 고르는 버튼들, 설명(B.fwD), 순서와 연습, 이어 볼 질문. 옮기는 돈을 넣는 중이면 '돈이 빠져나가는 계좌' 자리에 '보내는 계좌'의 연습을 보여 줌 */
 function about(k){const x=B.HX[k];if(!x)return;const f=none1(),{t,L}=KX[k]||{t:x.h,L:[]},m=$('fsMv')&&$('fsMv').offsetParent?$('fsMv'):$('fxMv'),lk=k==='fe'&&m&&m.value==='1'?'fr':k,y=(typeof x.y==='function'?x.y():x.y)||[];
  last={k:'about',q:ID[L[0]],tp:t,L,...(k==='hero'?{o:{k:'left',t:''}}:{})};asked=null;
