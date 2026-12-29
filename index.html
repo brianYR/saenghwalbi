@@ -2078,17 +2078,17 @@ function annFlow(ab){const n=annNow(),p=proj(),T=annMon(Y,M),Q=n.Q,k0=v=>(v<0?'�
   irL('연간 지출 소계'+(cb&&oS>sumOf(out.concat(todo).map(x=>({a:-x[0]})))?sm('(기준일 전에 낸 돈까지)'):''),won(oS),' ao')+xsL(oS,annXo(T))+`<div class="alnk"><button type="button" class="link" data-agm="${M}">${M}월 항목 고치기·추가</button></div>`}
 $('amPrev').addEventListener('click',()=>{yp=(yp===null?ymI(Y,M):yp)-1;annMo();if($('amPrev').disabled)$('amNext').focus({preventScroll:true})});
 $('amNext').addEventListener('click',()=>{yp=yp+1>=ymI(Y,M)?null:yp+1;annMo();if($('amNext').disabled)$('amPrev').focus({preventScroll:true})});
-/* 연간 탭의 지금 상태와 막대(12.20-329, 사용자 지정: 지출 탭의 '이번 달 더 쓸 수 있는 돈'처럼). L 이번 달 말부터 열두 달 뒤 말까지의 잔액, lo·i 그중 가장 적은 때, b 처음 모자라는 때, out 그때까지 나갈 돈, all 모일 돈(지금 잔액과 앞으로 들어올 돈. 카드값은 뺌) = 끝에 남는 돈 + 나갈 돈, av 한 달 평균 나갈 돈.
+/* 연간 탭의 지금 상태와 막대(12.20-329, 사용자 지정: 지출 탭의 '이번 달 더 쓸 수 있는 돈'처럼). L 이번 달 말부터 열두 달 뒤 말까지의 잔액, lo·i 그중 가장 적은 달(지금 잔액은 견주지 않으므로 화면에는 '때'가 아니라 '달'), b 처음 모자라는 때, out 그때까지 나갈 돈, all 모일 돈(지금 잔액과 앞으로 들어올 돈. 카드값은 뺌) = 끝에 남는 돈 + 나갈 돈, av 한 달 평균 나갈 돈.
    막대는 지출 탭과 같은 뜻: 흰 통이 1년 동안 모일 돈, 안에 찬 것이 나갈 돈이고 넘으면 터짐. 상태: 비상 지금 0원 아래이거나 나갈 돈이 모일 돈을 넘음 · 주의 1년 치는 되지만 모자라는 달이 있음 · 적정 모자라는 달은 없지만 가장 적은 때 남는 돈이 한 달 평균보다 적음 · 여유 그보다 많음 */
 function annSt(n=annNow(),p=proj()){const L=[p.start,...p.bal],lo=Math.min(...L),i=L.indexOf(lo),b=L.findIndex(v=>v<0),out=n.left+sumOf(n.xoW)+RM.reduce((s,{y,m})=>s+sumOf(A().filter(x=>x.m===m&&!x.in))+sumOf(axL(y,m,false)),0),av=out/12,w=k=>k?(RM[k-1].y===Y?'':'내년 ')+RM[k-1].m+'월 말':M+'월 말';
  return{lo,i:b<0?i:b,out,all:p.end+out,av,now:n.now,at:w(b<0?i:b),v:b<0?lo:L[b],end:w(12),k:n.now<0||p.end<0?3:lo<0?2:lo<av?1:0,on:out>0}}
-function asDraw(){const s=annSt(),r=annMore();$('popB').innerHTML=`<p style="margin:4px 0 0;line-height:1.6;word-break:keep-all">${s.now<0?`이 계좌에 든 돈보다 <b>${won(-s.now)}</b> 더 나갔습니다.`:s.lo<0?`${s.at}에 <b>${won(-s.v)}</b> 모자랍니다.${r.n?` 다음 달부터 매달 <b>${won(r.n)}</b>씩 더 모으면 됩니다.`:''}`:`앞으로 모자라는 달이 없습니다. 가장 적은 때는 ${s.at}이고 <b>${won(s.v)}</b>이 남습니다.`} ${s.end}까지 모일 돈은 지금 잔액과 들어올 돈을 더해 ${won(Math.max(0,s.all))}이고, 그중 ${won(s.out)}이 나갈 돈입니다.</p><ul class="stl">${[`가장 적은 때에도 한 달 평균 나갈 돈(약 ${won(Math.round(s.av/1e3)*1e3)}) 넘게 남을 때`,'모자라는 달은 없지만 남는 돈이 그보다 적을 때','1년 치는 되지만 중간에 모자라는 달이 있을 때','지금 잔액이 0원 아래이거나, 1년 동안 나갈 돈이 모일 돈보다 많을 때'].map((t,k)=>`<li${k===s.k?' aria-current="true"':''}><span class="stp s${k}">${STN[k]}</span><span>${t}</span></li>`).join('')}</ul>`}
+function asDraw(){const s=annSt(),r=annMore();$('popB').innerHTML=`<p style="margin:4px 0 0;line-height:1.6;word-break:keep-all">${s.now<0?`이 계좌에 든 돈보다 <b>${won(-s.now)}</b> 더 나갔습니다.`:s.lo<0?`${s.at}에 <b>${won(-s.v)}</b> 모자랍니다.${r.n?` 다음 달부터 매달 <b>${won(r.n)}</b>씩 더 모으면 됩니다.`:''}`:`앞으로 모자라는 달이 없습니다. 월말 잔액이 가장 적은 달은 ${s.at}이고 <b>${won(s.v)}</b>이 남습니다.`} ${s.end}까지 모일 돈은 지금 잔액과 들어올 돈을 더해 ${won(Math.max(0,s.all))}이고, 그중 ${won(s.out)}이 나갈 돈입니다.</p><ul class="stl">${[`가장 적은 달에도 한 달 평균 나갈 돈(약 ${won(Math.round(s.av/1e3)*1e3)}) 넘게 남을 때`,'모자라는 달은 없지만 남는 돈이 그보다 적을 때','1년 치는 되지만 중간에 모자라는 달이 있을 때','지금 잔액이 0원 아래이거나, 1년 동안 나갈 돈이 모일 돈보다 많을 때'].map((t,k)=>`<li${k===s.k?' aria-current="true"':''}><span class="stp s${k}">${STN[k]}</span><span>${t}</span></li>`).join('')}</ul>`}
 function annual(){$('annTitle').textContent=AN();
  {const n=annNow(),s=annSt(n),sv=annSave(undefined,ymI(RM[0].y,RM[0].m)),b=$('anSt'),w=$('anMt'),N=$('anNote'),nd=!!kindEnv('annual')&&A().length>0&&annMore().n>0;
   $('anLbl').textContent=`지금 ${annBk()} 잔액`;leftPut(n.now,$('anLeft'));$('anPer').textContent=sv>0?`매달 ${manW(sv)}원 모음`:'';
   b.hidden=w.hidden=!s.on;b.className='stp s'+s.k;w.className='s'+s.k;b.textContent=STN[s.k];b.setAttribute('aria-label',`지금 상태 ${STN[s.k]}, 까닭 보기`);
   meter(w,s.all>0?s.out/s.all:99,s.on,'모일 돈 '+manW(Math.max(0,s.all)),'나갈 돈 '+manW(s.out),`${s.end}까지 모일 돈 ${won(Math.max(0,s.all))} 중 나갈 돈 ${won(s.out)}`);
-  /* 가장 적은 때 한 줄. 모자라는 달은 아래 안내(#annNeed)가 말하므로 겹치지 않게 뺌. 누르면 그 달로 */N.hidden=!s.on||nd;N.innerHTML=N.hidden?'':s.v<0?`${s.at} <b class="num">${won(-s.v)}</b> 모자람${CHR}`:`가장 적은 때 ${s.at} <b class="num">${manW(s.v)}원${CHR}</b>`;N.dataset.i=s.i;
+  /* 가장 적은 때 한 줄. 모자라는 달은 아래 안내(#annNeed)가 말하므로 겹치지 않게 뺌. 누르면 그 달로 */N.hidden=!s.on||nd;N.innerHTML=N.hidden?'':s.v<0?`${s.at} <b class="num">${won(-s.v)}</b> 모자람${CHR}`:`가장 적은 달 ${s.at} <b class="num">${manW(s.v)}원${CHR}</b>`;N.dataset.i=s.i;
   const q=n.has||!anId()?'':`이 계좌에도 '기준일 통장에 있던 돈'을 넣어 주세요. <button type="button" class="link" data-anb="${esc(anId())}">넣으러 가기</button>`;$('anPlan').hidden=!q;$('anPlan').innerHTML=q;
   HP('ann',`<p>명절, 세금처럼 가끔 나가는 큰돈을 내려고 모아 둔 돈입니다.</p><ul><li>${n.has?`설정 탭의 '계좌'에 넣은 '기준일 통장에 있던 돈'에, ${balFrom()} 들어온 돈을 더하고 나간 돈을 뺀 금액입니다.`:`${n.base?"예전에 넣으신 '앱 설치 전 잔액'에":'0원에'} ${(n.by===Y?'':n.by+'년 ')+n.bm}월 1일부터 들어온 돈을 더하고 나간 돈을 뺀 금액입니다.`} 한 줄씩은 바로 아래 '${M}월 연간 수입·지출'에 있습니다.</li><li><b>여유·적정·주의·비상</b>: 앞으로 1년 안에 모자라는 달이 있는지 알려 줍니다. 누르면 까닭과 기준이 나옵니다.</li><li><b>막대</b>: 흰 막대가 앞으로 1년 동안 모일 돈(지금 잔액과 들어올 돈)이고, 안에 찬 것이 나갈 돈입니다. 나갈 돈이 더 많으면 막대가 터집니다.</li><li><b>들어올 돈</b>은 '받음'을 누르면 지금 잔액에 더합니다. 그대로 두셔도 ${M}월이 끝나면 계획대로 반영됩니다.</li></ul>`)}
  if(popK==='as')asDraw();
@@ -4318,7 +4318,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-329';
+const VER='12.20-330';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
