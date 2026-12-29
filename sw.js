@@ -5,7 +5,8 @@ const FAQ='./faq.js';
 const LM='saenghwalbi-lm';
 // 묻고 답하는 파일(faq.js)은 크고 없어도 앱이 열리므로, 내려받지 못해도 설치를 막지 않고 처음 물어볼 때 다시 받습니다.
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))).then(()=>c.add(new Request(FAQ,{cache:'reload'})).catch(()=>{}))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==LM).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+// 이 앱(saenghwalbi-)의 옛 캐시만 지움. 같은 주소의 학생판(kids/·teen/)이 쓰는 ydn- 캐시는 건드리지 않음(12.20-334)
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('saenghwalbi')&&k!==CACHE&&k!==LM).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // 온라인이면 항상 서버에 새 버전이 있는지 확인하고(브라우저 캐시 무시), 오프라인이면 저장된 버전으로 엽니다.
 // 잠에서 깬 직후처럼 통신이 응답 없이 멈춰 있으면 WAIT만큼만 기다리고 저장된 버전으로 엽니다(빈 화면으로 멈추지 않게). 늦게 온 응답은 다음 번을 위해 저장됩니다.
 const WAIT=3000;
