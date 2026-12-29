@@ -1,8 +1,8 @@
 // 화면 수 세기. node test/screens.js
-// 기준(12.20-329): 탭 다섯, 화면 모두 열하나(지출 3, 통계 3, 고정지출 2, 설정 2, 연간 1).
-// 단순화(12.20-316~328)로 여덟까지 줄였다가, 사용자의 요청으로 통계·고정지출·설정을 나누면서 열하나가 됨.
+// 기준(12.20-331): 탭 다섯, 화면 모두 열둘(지출 3, 통계 3, 고정지출 2, 설정 2, 연간 2).
+// 단순화(12.20-316~328)로 여덟까지 줄였다가, 사용자의 요청으로 통계·고정지출·설정·연간을 나누면서 열둘이 됨.
 // 화면을 더하고 싶으면 먼저 뺄 화면을 정하고, 그래도 늘려야 하면 사용자께 여쭌 뒤 MAX를 고칠 것.
-const MAX = 11, TABS = 5;
+const MAX = 12, TABS = 5;
 const t = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
 const body = t.slice(t.indexOf('<main'), t.indexOf('</main>'));
 const S = body.split(/(?=<section id="v-)/).slice(1).map(s => {
