@@ -4276,7 +4276,7 @@ const FIG={
  'p-how':'<div class="gf" role="group" aria-label="결제 문자는 길게 눌러 복사하고 앱 알림은 화면을 캡처해 글자를 복사한 뒤, 지출 탭의 문자·알림 붙여넣기를 누르고 확인해 기록하는 그림"><div class="g3"><span class="g1c"><span class="gb cG">결제 문자<small>길게 눌러 복사</small></span><span class="gb cG">앱 알림<small>캡처해 글자 복사</small></span></span>~><span class="gb cC">문자·알림 붙여넣기<small>지출 탭에서 누르기</small></span>~><span class="gb cG">확인<small>기록하기</small></span></div><p class="gt c">가게, 금액, 날짜, 카드를 저절로 읽습니다</p></div>'},figOf=q=>FIG[q.id]?FIG[q.id].replace(/~>/g,'<svg class="ga" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg>'):'';
 const fmt=t=>B.esc(t).replace(/\*\*(.+?)\*\*( (?=(을|를|으로|로|에서|에|의|가|은|는|과|와|도|이라는|이라고)([\s.,]|$)))?/g,'<b>$1</b>');
 function body(q){let h='',on='',dv='';const me=B.IOS?'i':B.AND?'a':'',set=k=>{if(on===k)return;if(on)h+=`</${on}>`;on=k;if(k)h+=k==='ol'?'<ol class="fqo">':'<ul class="fqu">'};
- for(let l of q.b.split('\n')){let d='';if(/^@[ia] /.test(l)){d=l[1];l=l.slice(3);if(me&&d!==me)continue}if(!me&&d!==dv){set('');dv=d;if(d)h+=`<p class="fqs">${d==='i'?'아이폰':'안드로이드'}</p>`}
+ for(let l of(B.sy&&B.sy(q.id)||q.b).split('\n')){let d='';if(/^@[ia] /.test(l)){d=l[1];l=l.slice(3);if(me&&d!==me)continue}if(!me&&d!==dv){set('');dv=d;if(d)h+=`<p class="fqs">${d==='i'?'아이폰':'안드로이드'}</p>`}
   const m=l.match(/^(\d+)\) (.*)/);if(m){set('ol');h+=`<li value="${m[1]}"><span>${fmt(m[2])}</span></li>`}else if(l.startsWith('- ')){set('ul');h+=`<li>${fmt(l.slice(2))}</li>`}else{set('');h+=l.startsWith('= ')?`<p class="fqe">${fmt(l.slice(2))}</p>`:`<p>${fmt(l)}</p>`}}
  set('');const g=figOf(q);return g?h.includes('</p>')?h.replace('</p>',()=>'</p>'+g):g+h:h}
 /* 답 아래에 붙는 '내 기록' 한 줄. 세다가 잘못되면 안 붙임 */

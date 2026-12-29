@@ -1136,9 +1136,15 @@ const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 /* 저장이 안 되면(저장 공간이 가득 참, 비공개 창) 탭 메뉴 위에 알림 줄(#noSave)을 띄움.
    undoOff: '되돌리기'가 떠 있는 동안 기록이 또 바뀌면 그 버튼을 치움(나중에 고친 것까지 되돌아가지 않게) */
 const badK=new Set();let undoOff=null;
+/* ── 창 여러 개 (12.20-335) ── PC에서는 같은 앱을 창 두 개로 열기 쉬움. 창마다 기록을 따로 들고 있어, 옛 창에서 저장하면 새 창에서 적은 것이 통째로 사라짐.
+   그래서 마지막에 손댄 창(sb-tab = 그 창의 번호 TAB)만 기록을 저장하고, 다른 창(FRZ)은 저장하지 않다가 다시 손대는 순간 새 기록을 읽어 옴(tbIn). 번호를 적을 수 없으면(비공개 창 등) TAB이 빈 글자라 예전처럼 돎 */
+let FRZ=0,TAB=Date.now().toString(36)+Math.random().toString(36).slice(2,7);try{localStorage.setItem('sb-tab',TAB)}catch(_){TAB=''}
+const DKY=/^sb-(state-v2|spend-v2|cats-v1)$/,tbOk=()=>{if(!TAB)return true;if(FRZ)return false;let t=null;try{t=localStorage.getItem('sb-tab')}catch(_){}if(t&&t!==TAB)FRZ=1;return!FRZ};
+/* 기기 간 동기화(sync.js). 앱 주인이 등록한 기기에서만 불러옴(syLoad). 등록하지 않은 기기에서는 늘 null이고 화면에 아무것도 나오지 않음 */
+let SY=null;
 /* TUT: 따라 하기에서 연습하는 동안 1. 화면만 바뀌고 아무것도 저장하지 않음 */
 let TUT=0;
-const save=(k,v)=>{if(TUT&&k!=='sb-tut')return;const s=JSON.stringify(v);try{if(undoOff&&/^sb-[sc]/.test(k)&&localStorage.getItem(k)!==s)undoOff();localStorage.setItem(k,s);badK.delete(k)}catch(e){badK.add(k)}$('noSave').hidden=!badK.size};
+const save=(k,v)=>{if(TUT&&k!=='sb-tut')return;const dk=DKY.test(k);if(dk&&!tbOk())return;const s=JSON.stringify(v);let ch=0;try{if((undoOff&&/^sb-[sc]/.test(k)||dk&&SY)&&localStorage.getItem(k)!==s){ch=1;if(undoOff)undoOff()}localStorage.setItem(k,s);badK.delete(k)}catch(e){badK.add(k)}$('noSave').hidden=!badK.size;if(ch&&dk&&SY)SY.hook()};
 /* ── PC의 넓은 화면 (12.20-335, 사용자 요청 12-30 "pc용으로 만들고") ── 너비 1000px부터(WD, html.pcw) 탭 메뉴를 왼쪽에 두고, 한 탭 안의 화면들(적기·달력·유형별처럼)을 버튼으로 바꾸는 대신 나란히 모두 보여 줌. 휴대폰 화면은 그대로.
    화면을 감추는 곳(svSet·edSet·fvSet·anSet·spendView)은 모두 ofv(보는 화면인지)를 거침. 맨 위의 버튼은 넓은 화면에서는 그 칸의 제목이 되고, 누르면 그 칸으로 감(hv·stv 같은 '지금 화면' 값도 그대로 바뀌므로 연습과 순서 줄이 똑같이 돎). 모양은 스타일 맨 아래 'PC의 넓은 화면' 묶음 */
 const WDQ=matchMedia('(min-width:1000px)');let WD=WDQ.matches;const ofv=on=>!WD&&!on;
@@ -1146,7 +1152,8 @@ const WDQ=matchMedia('(min-width:1000px)');let WD=WDQ.matches;const ofv=on=>!WD&
 const DSK=!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),dvT=s=>DSK&&typeof s==='string'?s.replace(/이 휴대폰/g,'이 컴퓨터').replace(/휴대폰 저장 공간/g,'컴퓨터 저장 공간'):s,
  /* 탭의 설명 첫머리에 붙는 한 문장(넓은 화면일 때만) */wdP=()=>WD?'<p><b>지금은 넓은 화면이라 이 화면들이 나란히 함께 나옵니다.</b> 맨 위의 버튼을 누르면 그 칸으로 갑니다.</p>':'';
 let Y,M,D;const setNow=()=>{const t=new Date();Y=t.getFullYear();M=t.getMonth()+1;D=t.getDate()};setNow();
-let uid=Date.now();const nid=p=>p+(uid++).toString(36);
+/* NX: 등록한 기기마다 다른 두 글자. 두 기기가 같은 순간에 적어도 번호가 겹치지 않게 함. 등록하지 않은 기기에서는 빈 글자 */
+let uid=Date.now(),NX=(load('sb-sync',null)||{}).x||'';const nid=p=>p+(uid++).toString(36)+NX;
 
 /* 예시 기본값: 처음 여는 사람에게 보이는 일반적인 예시 (사람마다 상황에 맞게 고쳐 씀)
    계좌 역할: sal 급여(수입이 들어오는) · allow 수시지출(남는 돈 전부) · annual 연간 · set 일반(충전·고정지출) */
@@ -2506,7 +2513,7 @@ const keepB=(u,why)=>{if(TUT)return;try{localStorage.setItem('sb-before',JSON.st
 function bfShow(){let b=load('sb-before',null);if(b&&(Date.now()-new Date(b.t).getTime()>30*864e5||!b.j)){try{localStorage.removeItem('sb-before')}catch(_){}b=null}
  $('bfBox').hidden=!b;if(b)$('bfT').innerHTML=`<b class="ink">${md2(b.t.slice(0,10))} ${hmKo(b.t.slice(11))}, '${esc(b.why)}' 전의 기록</b>이 ${dvT('이 휴대폰')}에 남아 있습니다. 30일 뒤에 저절로 지워집니다.`}
 /* 초기화: fn이 상태를 바꾸고 알림 글을 돌려줌 */
-function wipe(why,fn){const u=snap(),o=own(),t=fn();payIn();persist();saveSp();saveCats();sel=new Set();renderAll();if(o)keepB(u,why);toast(t,undoTo(u))}
+function wipe(why,fn){const u=snap(),o=own(),t=fn();payIn();persist();saveSp();saveCats();sel=new Set();renderAll();if(o)keepB(u,why);toast(t,undoTo(u));if(SY)SY.hold(u.j)}
 const twOff=[],twice=(id,fn)=>{const label=$(id).textContent;let h=0;const off=()=>{clearTimeout(h);h=0;$(id).textContent=label};twOff.push(off);
  $(id).addEventListener('click',()=>{if(!h){$(id).textContent='한 번 더 누르면 실행합니다';h=setTimeout(off,TUT?20000:3000);return}off();wipe(label,fn)})};
 const fresh=()=>{const d=DEF();
@@ -2704,7 +2711,7 @@ const wkEnd=()=>{const T=NOW(),w=dow(T);return w===0?T:w<3?addD(T,-w):''},wkDays
 $('popB').addEventListener('click',e=>{const id=e.target.id;if(!/^wk(Ok|Cal|Bal)$/.test(id))return;const w=wkEnd();
  if(id==='wkOk'){save('sb-wk',w);ntView();if(popK==='nt'&&!NT().length)closePop();toast('다음 주 일요일에 다시 보여 드립니다');return}
  closePop();if(id==='wkCal'){const{y,m,d}=ymd(w);goP(y,m,d);dsel=0;homeGo('c');return}location.hash='#month';subGo('month','m')});
-function NT(){const L=[],m=mvL(),c=cbNear(),k=lkL(),d=dueL(),q=clAsk(),b=bkMsg(),z=fxNop(),fa=fxAsk(),wk=wkCard();
+function NT(){const L=[],m=mvL(),c=cbNear(),k=lkL(),d=dueL(),q=clAsk(),b=bkMsg(),z=fxNop(),fa=fxAsk(),wk=wkCard(),sy=SY&&SY.nt();
  if(m.length)L.push(['옮길 돈',won(sumOf(m)),1,mvHtml]);
  if(c.length)L.push(['카드값',won(c.reduce((s,b)=>s+b.fa,0)),1,()=>cbHtml(c)]);
  if(k.length)L[k[0].d0>addD(NOW(),3)?'push':'unshift'](['계좌에서 돈이 모자람',won(k[0].need),k.length,()=>k.map(lkRow).join(''),lkBt(k[0]),k.length<2?()=>lkOpen(k[0].id,'ntBtn'):0]);
@@ -2714,6 +2721,7 @@ function NT(){const L=[],m=mvL(),c=cbNear(),k=lkL(),d=dueL(),q=clAsk(),b=bkMsg()
  if(fa.length)L.push(['보내는 계좌 고르기',fa.length+'건',fa.length,()=>askHtml(fa)]);
  if(wk)L.push(['한 주 돌아보기',won(wk.sum),1,()=>wkHtml(wk)]);
  if(b)L.push(['기록 저장하기','',1,()=>`<div class="duer"><span id="bkAskT">${b}</span><button type="button" class="essb y" id="bkAskY">저장</button><button type="button" class="essb" id="bkAskN">나중에</button></div>`]);
+ if(sy)L.unshift(sy);
  if(!salEnv()&&S.envs.length)L.unshift(['급여 계좌 고르기','',1,salHtml,'급여 계좌를 골라 주세요']);
  return L}
 function ntView(){const L=NT(),b=$('ntBtn'),[t,v,c,,p]=L[0]||[],n=L.reduce((s,x)=>s+x[2],0)-(p?1:c);b.hidden=!L.length;
@@ -4452,13 +4460,13 @@ $('shareApp').addEventListener('click',async()=>{const text=shareText();
 const bkRead=d=>{const A=Array.isArray,s=d&&d.app==='saenghwalbi'&&d.state;if(!s||![s.income,s.fixed,s.annual,d.spends].every(A)||!d.spends.every(x=>x&&x.id&&x.y&&x.m&&x.d&&Number.isFinite(x.a)))return null;
  if(!s.plan)s.plan={annualNow:0};return{at:d.at,L:[s,d.spends,A(d.cats)&&d.cats.length?d.cats:cats]}};
 function bkPut(d){const u=snap(),o=own();try{put(...d.L)}catch(_){put(...JSON.parse(u.j));toast('파일 내용이 온전하지 않아 되살리지 못했습니다. 지금 기록은 그대로입니다');return}
- if(o)keepB(u,'파일에서 되살리기');introOff(1);closeIntro();toast('파일에서 기록을 되살렸습니다',undoTo(u))}
+ if(o)keepB(u,'파일에서 되살리기');introOff(1);closeIntro();toast('파일에서 기록을 되살렸습니다',undoTo(u));if(SY)SY.hold(u.j)}
 $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d=null;try{d=bkRead(JSON.parse(await f.text()))}catch(_){}
  if(!d){toast('유돈노미에서 저장한 파일이 아닙니다');return}
  if(!own()){bkPut(d);return}
  const last=L=>Math.max(0,...L.filter(x=>!x.p).map(dk)),a=last(spends),b=last(d.L[1]),kd=k=>k?md2(mkd(Math.floor(k/1e4),Math.floor(k/100)%100,k%100)):'없음',t=new Date(d.at),row=(n,p,q)=>`<span>${n}</span><b class="num">${p}</b><b class="num">${q}</b>`;
  ask('이 파일로 바꿀까요?',`<p class="sub">지금 앱의 기록이 파일의 기록으로 모두 바뀝니다.</p><div class="ask3"><i></i><span>지금 앱</span><span>파일</span>${row('지출 기록',spends.length+'건',d.L[1].length+'건')}${row('마지막 기록',kd(a),kd(b))}${isNaN(t)?'':row('저장한 날','',md2(mkd(t.getFullYear(),t.getMonth()+1,t.getDate())))}</div>${b<a?'<p class="sub" style="color:var(--gold)">지금 앱에 더 나중에 적은 기록이 있습니다. 바꾸면 그 기록은 보이지 않습니다.</p>':''}`,'이 파일로 바꾸기',()=>bkPut(d))});
-$('bfGo').addEventListener('click',()=>{const b=load('sb-before',null);if(!b)return;const u=snap(),o=own();put(...JSON.parse(b.j));try{localStorage.removeItem('sb-before')}catch(_){}if(o)keepB(u,'그때 기록으로 되돌리기');else bfShow();toast('그때 기록으로 되돌렸습니다',undoTo(u))});
+$('bfGo').addEventListener('click',()=>{const b=load('sb-before',null);if(!b)return;const u=snap(),o=own();put(...JSON.parse(b.j));try{localStorage.removeItem('sb-before')}catch(_){}if(o)keepB(u,'그때 기록으로 되돌리기');else bfShow();toast('그때 기록으로 되돌렸습니다',undoTo(u));if(SY)SY.hold(u.j)});
 $('bfX').addEventListener('click',()=>{try{localStorage.removeItem('sb-before')}catch(_){}bfShow();toast('남아 있던 기록을 지웠습니다')});bfShow();
 $('noSaveB').addEventListener('click',()=>$('bkOut').click());
 /* 묻는 창 하나: 제목, 설명, 실행 버튼 글, 실행할 일 */
@@ -4467,7 +4475,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-334';
+const VER='12.20-335';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -5456,13 +5464,29 @@ function newDay(){const oy=Y,om=M,d0=DAY0,ae=document.activeElement;if(ae&&ae!==
 function wake(){if(document.visibilityState!=='visible')return;theme();if(todayStr()!==DAY0)newDay()}
 document.addEventListener('visibilitychange',()=>{wake();if(document.visibilityState==='visible')navigator.serviceWorker?.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
 addEventListener('pageshow',wake);
+/* 다른 창에서 적은 기록을 읽어 옴(위의 '창 여러 개'). 고치는 창이 열려 있으면 그 창이 옛 기록을 보고 있는 것이라 닫음 */
+function tbRd(x){const g=k=>{try{return localStorage.getItem(k)}catch(_){return null}},a=g('sb-state-v2'),b=g('sb-spend-v2'),c=g('sb-cats-v1');if(TUT||!a||!b||!c||a===JSON.stringify(S)&&b===JSON.stringify(spends)&&c===JSON.stringify(cats))return;
+ const w=['sheet','fxSheet','pop','ask'].some(i=>!$(i).hidden);if(w&&!x)return;if(w){closeAsk();closePop();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs()}toastOff();syPut(JSON.parse(a),JSON.parse(b),JSON.parse(c));if(w)toast('다른 창에서 적은 기록을 읽어 왔습니다')}
+function tbIn(){if(!FRZ||TUT||document.visibilityState!=='visible')return;FRZ=0;try{localStorage.setItem('sb-tab',TAB)}catch(_){}tbRd(1);if(SY)SY.run()}
+/* 보던 자리를 지키며 기록을 통째로 바꿈 */
+function syPut(s,sp,ct){const m=$('main'),t=m.scrollTop;put(s,sp,ct);m.scrollTop=t}
+if(TAB){let h=0;addEventListener('storage',e=>{if(e.key==='sb-tab'){if(e.newValue&&e.newValue!==TAB)FRZ=1}else if(DKY.test(e.key||'')){clearTimeout(h);h=setTimeout(()=>tbRd(),150)}});
+ addEventListener('focus',tbIn);['pointerdown','keydown'].forEach(n=>addEventListener(n,tbIn,true));document.addEventListener('visibilitychange',tbIn);addEventListener('pageshow',tbIn)}
 /* 켜 둔 채 자정을 넘긴 경우. 적는 중이면 다음 번에 */
 setInterval(()=>{const a=document.activeElement;if(!sorting&&$('pkL').hidden&&!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)))wake()},30000);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+/* ── 기기 간 동기화 (12.20-335) ── 사용자 요청 12-30 "동기화는 저에만 보이게 만들어주세요". 하는 일은 모두 sync.js에 있고, 이 기기가 등록되어 있을 때(sb-sync)만 불러옴.
+   등록은 설정 탭 → '앱' → '앱 버전' 줄을 이어서 일곱 번 누르면 나오는 '기기 등록' 창에서 함. 이 창은 누구나 열 수 있지만, 서버가 받는 열쇠가 없으면 아무 일도 일어나지 않음(막는 일은 서버가 함) */
+/* 지금 기록을 바꾸면 안 되는 때: 창이나 안내가 열려 있거나, 끌어서 옮기는 중이거나, 방금까지 칸에 적던 중(t = 마지막으로 손댄 뒤 지난 때) */
+const syBz=t=>{const a=document.activeElement;return!!(sorting||t<1200||!$('pkL').hidden||document.querySelector('.sheet:not([hidden])')||['ask','tut','coach','help','intro'].some(i=>!$(i).hidden)||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&t<(a.closest('#v-edit,#v-fixed')?60000:8000))},
+ syB=()=>({$,PU,DSK,IOS,AND,HX,get S(){return S},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},get FRZ(){return FRZ},esc,won,josa,eul,ro,envName,toast,ask,openPop,closePop,ntView,keepB,seO,look,busy:syBz,put:syPut,bad:()=>badK.size>0,own:()=>S.demo?own()||demoEd():!blank(),sfx(){NX=(load('sb-sync',null)||{}).x||''},goSy(){location.hash='#edit';setTimeout(()=>seGo('seSy'),60)}});
+let syP=null;const syLoad=()=>syP||(syP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='sync.js?v='+VER;s.onload=()=>{try{ok(SY=ydSync(syB()))}catch(e){no(e)}};s.onerror=no;document.head.append(s)}).catch(e=>{syP=null;throw e})),
+ syUp=()=>{if(!SY&&load('sb-sync',null))syLoad().then(()=>ntView(),()=>{})};
+{let n=0,t=0;$('seVer').querySelector('summary').addEventListener('click',()=>{const w=performance.now();n=w-t<900?n+1:1;t=w;if(n===7&&!TUT){n=0;syLoad().then(y=>y.register(),()=>toast('인터넷에 연결한 뒤 다시 눌러 주세요'))}})}
 /* ── 궁금한 것 물어보기 ── 묻고 답하는 화면(#help)과 자주 묻는 질문은 faq.js에 있음. 처음 누를 때 불러오고, 기록과 계산 함수(fqB)만 넘겨주므로 답에 나오는 숫자는 늘 화면과 같음.
    ★ 화면의 말이나 기능을 바꾸면 faq.js의 답도 함께 고칠 것. 다른 곳에서 열 때는 fqOpen({q:'물을 말'}), fqOpen({id:'질문 이름표'}), fqOpen({c:'분야'}), fqOpen({k:'설명의 키'})(그 설명과 따라 하기부터 보여 줌) */
 let FQ=null,fqP=null;
-const fqB=()=>({dvT,DSK,get WD(){return WD},get S(){return S},get hv(){return hv},get stv(){return stv},get fv(){return fv},get edv(){return edv},get subV(){return subV()},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,roleN,roleX,roleWhy,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,obN,obU,obDue,obT,obShow,balHas,balNow,annNow,proj,lkAll,lkWhen,lkRec,lkF0,mvDue,mvOn,planP,NT,cmpPrev,trendStat,per0,clAsk,clN,envById,envOf,spEnv,pmEnv,facN,frOf,incDir,incTotal,annMon,annItems,axL,axOn,axDay,annPlanOf,axPlanOf,annPre,annGot,balAft,balDay,crOf,crDue,crOut,obOf,flEnv,fillsIn,fxNop,fxAsk,LUN,TIC,CHR,homeGo,fixGo,subGo,subNow,subTo,seGo,annTo,crSet,tuOpen,HX,lesson,lsN,tryB,lsB,fwOf,gdPin,mkOn,mkOff,fwD,hmL,oneOpen,openIntro,psHelp,fxT(){soGo('f')},
+const fqB=()=>({/* 등록한 기기에서만 달라지는 답 */sy:i=>SY?SY.faq(i):'',dvT,DSK,get WD(){return WD},get S(){return S},get hv(){return hv},get stv(){return stv},get fv(){return fv},get edv(){return edv},get subV(){return subV()},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,roleN,roleX,roleWhy,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,obN,obU,obDue,obT,obShow,balHas,balNow,annNow,proj,lkAll,lkWhen,lkRec,lkF0,mvDue,mvOn,planP,NT,cmpPrev,trendStat,per0,clAsk,clN,envById,envOf,spEnv,pmEnv,facN,frOf,incDir,incTotal,annMon,annItems,axL,axOn,axDay,annPlanOf,axPlanOf,annPre,annGot,balAft,balDay,crOf,crDue,crOut,obOf,flEnv,fillsIn,fxNop,fxAsk,LUN,TIC,CHR,homeGo,fixGo,subGo,subNow,subTo,seGo,annTo,crSet,tuOpen,HX,lesson,lsN,tryB,lsB,fwOf,gdPin,mkOn,mkOff,fwD,hmL,oneOpen,openIntro,psHelp,fxT(){soGo('f')},
  clr(){closePop();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs()},
  see(d){homeGo('c');goP(+d.slice(0,4),+d.slice(5,7),+d.slice(8));dsel=dkS(d);spendView()}});
 const fqLoad=()=>fqP||(fqP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='faq.js?v='+VER;s.onload=()=>{try{ok(FQ=fqMake(fqB()))}catch(e){no(e)}};s.onerror=no;document.head.append(s)}).catch(e=>{fqP=null;throw e}));
@@ -5523,6 +5547,7 @@ function kbUp(){const vv=window.visualViewport;if(!vv)return;const A=document.qu
 if(window.visualViewport){['resize','scroll'].forEach(n=>visualViewport.addEventListener(n,kbUp));document.addEventListener('focusin',()=>setTimeout(kbUp));document.addEventListener('focusout',()=>setTimeout(kbUp,90));addEventListener('touchstart',e=>{const p=e.touches[0];kbS=[p.clientX,p.clientY]},{passive:true,capture:true})}
 if(IOS){const f=a=>{if(!kbTx(a))return;a.style.opacity='0';setTimeout(()=>{a.style.opacity=''})};document.addEventListener('mousedown',e=>{if(e.target!==document.activeElement)f(e.target)},true);document.addEventListener('focusin',e=>f(e.target),true)}
 qbUp();document.fonts?.ready.then(()=>{ybK='';qbUp()});
+syUp();addEventListener('online',syUp);
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));</script>
