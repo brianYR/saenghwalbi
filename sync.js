@@ -50,7 +50,7 @@ function merge3(B,L,R,w,log=[]){
    if(y&&z)out.set(id,val(x,y,z,q));else{const o=y||z;if(!x)out.set(id,o);else if(cj(x)!==cj(o)){out.set(id,o);log.push({p:q,k:o,z:null,del:1})}}}
   return order([...mB.keys()],[...mL.keys()],[...mR.keys()],new Set(out.keys())).map(id=>out.get(id))};
  const T=[val(B[0],L[0],R[0],['S']),val(B[1],L[1],R[1],['sp']),val(B[2],L[2],R[2],['ct'])];
- return cj(L)===cj(B)||cj(R)===cj(B)?T:mend(B,L,R,T,w)}
+ return cj(L)===cj(B)||cj(R)===cj(B)?T:mend(B,L,R,/* 받은 기록(R)은 바탕이 되므로 고치지 않게 베껴서 */JSON.parse(JSON.stringify(T)),w)}
 /* 합친 뒤 서로 가리키는 것이 끊어지지 않게 손봄. 한쪽에서 지운 유형·결제 방법·계좌를 다른 쪽에서 새로 쓰고 있으면 되살리고, 하나만 있어야 하는 역할은 하나로 */
 function mend(B,L,R,T,w){const[S,sp,ct]=T;
  if(A(S.close)===false&&!isO(S.close))delete S.close;
@@ -59,23 +59,23 @@ function mend(B,L,R,T,w){const[S,sp,ct]=T;
  /* 바탕에 없었거나 바뀐 항목(= 어느 한쪽이 새로 쓴 것) */const fresh=G.flatMap(g=>{const m=new Map(g(B).map(x=>[x.id,x]));return g(T).filter(x=>{const o=m.get(x.id);return!o||cj(o)!==cj(x)})});
  const env=id=>{if(!id||typeof id!=='string'||S.envs.some(e=>e.id===id))return;for(const t of[L,R]){const e=(t[0].envs||[]).find(e=>e.id===id);if(e){S.envs.push({...e,...(e.k==='sal'||e.k==='allow'||e.k==='annual'?{k:'set'}:{})});return}}};
  const pay=p=>{if(!p||!A(S.pays)||S.pays.includes(p))return;for(const t of[L,R])if((t[0].pays||[]).includes(p)){S.pays.push(p);const e=(t[0].payEnv||{})[p];if(e){(S.payEnv=S.payEnv||{})[p]=e;env(e)}return}};
- if(A(S.envs)){fresh.forEach(x=>{pay(x.pm);['ac','env','fr','from','to'].forEach(k=>env(x[k]))});
+ if(A(S.envs)){fresh.forEach(x=>{pay(x.pm);['ac','env','fr','from','to'].forEach(k=>env(x[k]))});Object.entries(S.payEnv||{}).forEach(([p,e])=>{if((B[0].payEnv||{})[p]!==e)env(e)});
   const one=k=>{const H=S.envs.filter(e=>e.k===k),n=t=>(t[0].envs||[]).filter(e=>e.k===k);if(H.length>1&&n(L).length<2&&n(R).length<2){const me=(n(w==='L'?L:R)[0]||{}).id,z=H.find(e=>e.id===me)||H[0];H.forEach(e=>{if(e!==z)e.k='set'})}
-   if(!H.length&&k==='sal'){const me=(n(w==='L'?L:R)[0]||n(L)[0]||n(R)[0]||{}).id,e=S.envs.find(e=>e.id===me);if(e)e.k='sal'}};['sal','allow','annual'].forEach(one)}
+   if(!H.length&&(k==='sal'||n(L).length&&n(R).length)){const c=[...n(w==='L'?L:R),...n(L),...n(R)].map(x=>S.envs.find(e=>e.id===x.id)).filter(Boolean),e=c.find(e=>e.k==='set')||k==='sal'&&c[0];if(e)e.k=k}};['sal','allow','annual'].forEach(one)}
  (S.fixed||[]).forEach(x=>{if(x.t&&A(S.ftypes)&&!S.ftypes.includes(x.t))S.ftypes.push(x.t)});
  return[S,sp,ct]}
 /* 바탕 없이 처음 합칠 때(양쪽에 따로 적던 기록이 있을 때): 수입·계좌·고정지출·연간 같은 설정은 R의 것을 쓰고, L의 지출·채움·그 달만의 수입과 지출을 더함.
-   번호가 같으면 같은 기록. 번호가 달라도 날짜·금액·유형·메모·결제 방법이 모두 같으면 같은 것을 양쪽에 적은 것으로 보아, 한쪽에 적힌 개수(많은 쪽)만큼만 남김. dup = 그렇게 하나로 본 건수 */
-function join(L,R){const S=JSON.parse(JSON.stringify(R[0])),ct=[...R[2]],o={add:0,dup:0},E=new Map();(L[0].envs||[]).forEach(e=>{const m=(S.envs||[]).find(x=>x.id===e.id)||(S.envs||[]).find(x=>x.n===e.n);if(m)E.set(e.id,m.id)});
+   번호가 같으면 같은 기록이고, 내용이 다르면 R의 것을 남기고 L의 것은 dif에 적어 알림. 번호가 달라도 날짜·금액·유형·메모·결제 방법이 모두 같으면 같은 것을 양쪽에 적은 것으로 보아, 한쪽에 적힌 개수(많은 쪽)만큼만 남김. dup = 그렇게 하나로 본 건수 */
+function join(L,R){const S=JSON.parse(JSON.stringify(R[0])),ct=[...R[2]],o={add:0,dup:0,dif:[]},E=new Map();(L[0].envs||[]).forEach(e=>{const m=(S.envs||[]).find(x=>x.id===e.id)||(S.envs||[]).find(x=>x.n===e.n);if(m)E.set(e.id,m.id)});
  L[2].forEach(c=>{if(!ct.includes(c)){ct.push(c);if((L[0].ess||[]).includes(c)&&A(S.ess))S.ess.push(c)}});
  const ann=new Set([...(S.annual||[]),...(S.annX||[])].map(x=>x.id)),fam=new Set((S.fam||[]).map(x=>x.id));
- const un=(l,r,key,fix)=>{const id=new Set(r.map(x=>x.id)),C=new Map();r.forEach(x=>{const k=key(x);C.set(k,(C.get(k)||0)+1)});l.forEach(x=>{if(id.has(x.id)){const k=key(x);if(C.get(k)>0)C.set(k,C.get(k)-1)}});
-  const N=[];l.forEach(x=>{if(id.has(x.id))return;const k=key(x);if(C.get(k)>0){C.set(k,C.get(k)-1);o.dup++;return}N.push(fix(JSON.parse(JSON.stringify(x))))});o.add+=N.length;return[...r,...N]};
+ const un=(l,r,key,fix,g)=>{const id=new Map(r.map(x=>[x.id,x])),C=new Map(),pl=x=>{const{o:_,...y}=x;return cj(y)};r.forEach(x=>{const k=key(x);C.set(k,(C.get(k)||0)+1)});l.forEach(x=>{if(id.has(x.id)){const k=key(x);if(C.get(k)>0)C.set(k,C.get(k)-1)}});
+  const N=[];l.forEach(x=>{const y=id.get(x.id);if(y){if(pl(y)!==pl(x))o.dif.push({p:[...g,{i:x.id}],k:y,z:JSON.parse(JSON.stringify(x))});return}const k=key(x);if(C.get(k)>0){C.set(k,C.get(k)-1);o.dup++;return}N.push(fix(JSON.parse(JSON.stringify(x))))});o.add+=N.length;return[...r,...N]};
  const mp=(x,k)=>{if(!x[k])return;const e=E.get(x[k]);if(e)x[k]=e;else delete x[k]},day=x=>[x.y,x.m,x.d,x.a].join('|');
- const sp=un(L[1],R[1],x=>[day(x),x.c,x.t||'',x.pm||'',x.p?1:0].join('|'),x=>{if(x.pm&&A(S.pays)&&!S.pays.includes(x.pm)){S.pays.push(x.pm);const e=E.get((L[0].payEnv||{})[x.pm]);if(e)(S.payEnv=S.payEnv||{})[x.pm]=e}mp(x,'ac');if(x.ap&&!ann.has(x.ap))delete x.ap;if(x.who&&x.who!=='-'&&!fam.has(x.who))delete x.who;return x});
+ const sp=un(L[1],R[1],x=>[day(x),x.c,x.t||'',x.pm||'',x.p?1:0].join('|'),x=>{if(x.pm&&A(S.pays)&&!S.pays.includes(x.pm)){S.pays.push(x.pm);const e=E.get((L[0].payEnv||{})[x.pm]);if(e)(S.payEnv=S.payEnv||{})[x.pm]=e}mp(x,'ac');if(x.ap&&!ann.has(x.ap))delete x.ap;if(x.who&&x.who!=='-'&&!fam.has(x.who))delete x.who;return x},['sp']);
  const f=(L[0].fills||[]).filter(x=>E.has(x.from)&&E.has(x.to));o.lost=(L[0].fills||[]).length-f.length;
- if(f.length||(S.fills||[]).length)S.fills=un(f,S.fills||[],x=>[day(x),E.get(x.from)||x.from,E.get(x.to)||x.to].join('|'),x=>{mp(x,'from');mp(x,'to');return x});
- ['incX','annX'].forEach(k=>{if((L[0][k]||[]).length)S[k]=un(L[0][k],S[k]||[],x=>[day(x),x.n,x.in||0].join('|'),x=>{mp(x,'env');delete x.ap;return x})});
+ if(f.length||(S.fills||[]).length)S.fills=un(f,S.fills||[],x=>[day(x),E.get(x.from)||x.from,E.get(x.to)||x.to].join('|'),x=>{mp(x,'from');mp(x,'to');return x},['S','fills']);
+ ['incX','annX'].forEach(k=>{if((L[0][k]||[]).length)S[k]=un(L[0][k],S[k]||[],x=>[day(x),x.n,x.in||0].join('|'),x=>{mp(x,'env');delete x.ap;return x},['S',k])});
  return{T:[S,sp,ct],...o}}
 /* a에서 b로 바뀔 때 없어지는 항목 수. isBulk = 평소에 하나씩 지우는 일로는 나오지 않을 만큼 한꺼번에 많이 없어짐(초기화, 옛 파일로 되살리기, 저장 공간이 지워짐) */
 const KS=['fills','fixed','income','annual','annX','incX','envs'],ids=T=>[...T[1].map(x=>'p'+x.id),...KS.flatMap(k=>(T[0][k]||[]).map(x=>k+x.id))];
@@ -109,43 +109,47 @@ const st=()=>rd('sb-sync')||{},up=o=>{const s=rd('sb-sync');if(!s)return;for(con
  base=()=>{const b=rd('sb-syncb');return b&&A(b.j)?b:null},setB=(v,j,h,w)=>wr('sb-syncb',{v,j,h:h||[],w:w||0}),offP=()=>LS.removeItem('sb-synp'),offB=()=>{LS.removeItem('sb-syncb');offP()},
  cur=()=>JSON.parse(JSON.stringify([B.S,B.spends,B.cats])),lg=()=>rd('sb-synl')||[];
 let on1=0,again=0,tm=0,err='',wt=0,LD=null,LDe='',mv=-1e6,mute=0,bz=0,hj=null;/* err 마지막 어긋남: net·srv·closed·big·quota·lock. mv 마지막으로 손댄 때. mute 받은 기록을 넣는 중(내가 고친 것으로 세지 않음). bz 받을 것이 있는데 적는 중이라 기다림. hj 통째로 바꾸기 전 모습 */
-const post=async(p,b,ka)=>{const s=st(),c=new AbortController,h=setTimeout(()=>c.abort(),20000),x=JSON.stringify({d:s.d,k:s.k,...b});try{const r=await fetch(B.PU+'/s/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:x,signal:c.signal,...(ka&&x.length<60000?{keepalive:true}:{})});let j={};try{j=await r.json()}catch(_){}return{s:r.status,j}}catch(_){throw Error('net')}finally{clearTimeout(h)}};
+const post=async(p,b,ka)=>{const s=st(),c=new AbortController,h=setTimeout(()=>c.abort(),20000),x=JSON.stringify({d:s.d,k:s.k,...b});try{const r=await fetch(B.PU+'/s/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:x,signal:c.signal,...(ka&&x.length<60000?{keepalive:true}:{})});/* 200인데 글이 온전하지 않으면 끊긴 것(빈 서버로 잘못 보지 않게) */const j=await r.json().catch(e=>{if(r.ok)throw e;return{}});return{s:r.status,j}}catch(_){throw Error('net')}finally{clearTimeout(h)}};
 const ad=v=>'yd1|'+v,open=q=>unseal(st().e,q.b,ad(q.v)).catch(()=>{throw Error('lock')});
-const idle=()=>!reg()||st().m!=='on'||B.TUT||B.FRZ;
+const idle=()=>!reg()||st().m!=='on'||B.TUT||B.FRZ,/* 고르시기를 기다리며 멈춘 것인지. 기다리는(await) 사이에 멈출 수 있어 그때마다 다시 봄 */held=()=>{const z=st().pz;return!!z&&z!=='old'},vis=()=>document.visibilityState==='visible';
 /* 언제 다시 볼지: 바뀐 것이 있으면 곧(0.9초), 앱을 쓰는 중이면 25초, 두고만 있으면 2분, 가려져 있으면 다시 보일 때 */
-function plan(ms){clearTimeout(tm);if(idle()||document.visibilityState!=='visible')return;tm=setTimeout(run,ms!==undefined?ms:err?30000:performance.now()-mv<180000?25000:120000)}
-async function run(q){if(idle())return;if(on1){again=1;return}if(bz&&B.busy(performance.now()-mv)){plan(1500);return}bz=0;on1=1;again=0;clearTimeout(tm);let nx;const e0=err;draw();
- try{if(B.bad())throw Error('quota');const b=base();/* 화면을 닫는 때(q)에는 받을 틈이 없으니 올리기만 함 */nx=await(q===1&&b&&!st().pz&&!rd('sb-synp')?push(b.v,0,1):step());err=''}catch(e){err=['net','lock','closed','big','quota','srv'].includes(e.message)?e.message:'srv';if(err==='srv')console.warn('sync',e)}
+function plan(ms){clearTimeout(tm);if(!vis()||!reg()||st().m!=='on')return;if(idle()){/* 연습 중이거나 다른 창이 쓰는 중: 보내지 않고, 끝났는지만 봄 */tm=setTimeout(run,3000);return}tm=setTimeout(run,ms!==undefined?ms:err?30000:performance.now()-mv<180000?25000:120000)}
+async function run(q){if(idle()){plan();return}if(on1){again=1;return}if(bz&&B.busy(performance.now()-mv)){plan(1500);return}bz=0;on1=1;again=0;clearTimeout(tm);let nx;const e0=err;draw();
+ try{if(B.bad())throw Error('quota');const b=base();/* 화면을 닫는 때(q)에는 받을 틈이 없으니 올리기만 함 */nx=await(q===1&&b&&!st().pz&&!rd('sb-synp')?push(b.v,0,1):step());err=''}catch(e){if(e.message!=='idle')err=['net','lock','closed','big','quota','srv'].includes(e.message)?e.message:'srv';if(err==='srv'&&e.message!=='srv')console.warn('sync',e)}
  on1=0;draw();if(e0!==err)B.ntView();plan(again?300:nx)}
 /* 한 번 맞추기. 돌려주는 수 = 그만큼 뒤에 다시 */
-async function step(){const s=st();if(s.pz&&s.pz!=='old')return;let b0=base();const r=await post('get',{v:b0?b0.v:0});if(idle())return;
+async function step(){if(held())return;let b0=base();const r=await post('get',{v:b0?b0.v:0});if(idle()||held())return;
  if(r.s===401){cutOff();return}if(r.s===404)throw Error('closed');if(r.s!==200)throw Error('srv');const q=r.j;
  if(q.g){if(b0){/* 다른 기기에서 서버 기록을 지움 */offB();up({m:'off',pz:undefined});say('다른 기기에서 서버의 기록을 지우고 동기화를 껐습니다. 이 기기의 기록은 그대로 있습니다.');return}return first(q.v)}
  if(!q.v)return b0?halt('back'):first(0);
  if(b0&&q.v===b0.v)return push(b0.v);
  if(b0&&q.v<b0.v)return halt('back');
  const R=await open(q);if(R.dv>DV)return halt('old');if(!A(R.j)||!isO(R.j[0])||!A(R.j[1])||!A(R.j[2]))throw Error('lock');
- if(idle())return;if(B.busy(performance.now()-mv)){bz=1;return 1500}
- const sp=rd('sb-synp');if(sp&&A(sp.j)&&A(R.h)&&R.h.includes(sp.o))b0={v:sp.v,j:sp.j,h:[]};
+ if(idle()||held())return;if(B.busy(performance.now()-mv)){bz=1;return 1500}
+ const sp=rd('sb-synp');if(sp&&A(sp.j)&&A(R.h)&&R.h.includes(sp.o)&&(!b0||sp.v>b0.v))b0={v:sp.v,j:sp.j,h:[]};
  /* 여기부터 저장까지는 끊기지 않고 한 번에 */
- const L=cur();if(!b0){if(!B.own()){take(R.j);setOk(q.v,R);up({pz:undefined});B.toast(R.n?`${R.n}의 기록을 받았습니다`:'기록을 받았습니다');return push(q.v)}
+ const L=cur();if(!b0){if(!B.own()){putIn(R.j,q.v,R);up({pz:undefined});B.toast(R.n?`${R.n}의 기록을 받았습니다`:'기록을 받았습니다');return push(q.v)}
   if(same(L,R.j)){setOk(q.v,R);done();return}return halt('ask')}
  const log=[],w=(st().lt||0)>=(R.t||0)?'L':'R',M=cj(L)===cj(b0.j)?R.j:merge3(b0.j,L,R.j,w,log);
- if(isBulk(gone(R.j,M))&&!s.bk)return halt('bulk');
+ if(isBulk(gone(R.j,M))&&!st().bk)return halt('bulk');
  const g=gone(L,M),al=(R.w||0)>b0.v;if(isBulk(g)||al&&cj(M)!==cj(L)){B.keepB({j:JSON.stringify(L)},'다른 기기의 변경 받기');say((al?`${R.n||'다른 기기'}에서 고르신 대로 이 기기의 기록도 그 기기의 기록으로 바뀌었습니다.`:`다른 기기에서 기록 ${g.n}건을 한꺼번에 지워 이 기기에서도 빠졌습니다.`)+` 잘못된 일이면 설정 탭 → '앱' → '기록 저장과 되살리기'에서 30일 안에 되돌릴 수 있습니다.`)}
- if(cj(M)!==cj(L))take(M);setOk(q.v,R);if(log.length)note(log,M);if(s.pz)up({pz:undefined});return push(q.v)}
-const setOk=(v,R)=>{if(B.bad())throw Error('quota');setB(v,R.j,R.h,R.w);offP();up({rt:R.t||0})},take=M=>{mute=1;try{B.put(...JSON.parse(JSON.stringify(M)))}finally{mute=0}};
+ if(cj(M)!==cj(L))putIn(M,q.v,R);else setOk(q.v,R);if(log.length)note(log,M);if(st().pz==='old')up({pz:undefined});return push(q.v)}
+/* 받은 판을 바탕으로 적음. ★ 기록이 정말로 저장된 뒤에만(연습 중이거나 다른 창이 쓰는 중이면 저장이 안 됨). 바탕을 적지 못하면 멈춤 */
+const setOk=(v,R)=>{if(B.TUT||B.FRZ)throw Error('idle');if(B.bad()||!setB(v,R.j,R.h,R.w))throw Error('quota');offP();up({rt:R.t||0})},
+ /* 받은 기록 M을 넣고 바탕을 적음. 저장 공간이 거의 차서 기록만 들어가고 바탕은 못 적는 일이 없게, 바탕이 들어갈 자리(sb-synn)를 먼저 잡아 보고 시작함 */
+ putIn=(M,v,R)=>{if(B.TUT||B.FRZ)throw Error('idle');if(!wr('sb-synn',{v,j:R.j,h:R.h}))throw Error('quota');try{take(M)}finally{LS.removeItem('sb-synn')}setOk(v,R)},take=M=>{mute=1;try{B.put(...JSON.parse(JSON.stringify(M)))}finally{mute=0}};
 /* 서버가 비어 있을 때: 내 기록이 있는 기기만 처음 올림(예시 금액은 올리지 않음) */
 function first(v){if(!B.own()){wt=1;return}wt=0;return push(v,1)}
-async function push(v,f,ka){const L=cur(),b=base();if(!f&&b&&same(L,b.j)){done();return}if(b&&!f&&!st().bk&&isBulk(gone(b.j,L)))return halt('bulk');
+async function push(v,f,ka){if(held())return;const L=cur(),b=base();if(!f&&b&&same(L,b.j)){done();return}if(b&&!f&&!st().bk&&isBulk(gone(b.j,L)))return halt('bulk');
  const s=st(),o=b64(rnd(6)),h=[...(b&&b.h||[]),o].slice(-30),w=s.bk?v+1:b&&b.w||0,tt=Math.max(s.lt||0,s.rt||0)||Date.now(),t=await seal(s.e,{a:'ydsync',dv:DV,t:tt,n:s.n||'',h,w,j:L},ad(v+1));if(t.length>1400000)throw Error('big');if(idle())return;
- wr('sb-synp',{v:v+1,o,j:L});const r=await post('put',{v,b:t},ka);offP();if(r.s===401){cutOff();return}if(r.s===409)return 200+Math.random()*600;if(r.s===413||r.s===400)throw Error('big');if(r.s!==200)throw Error(r.s===404?'closed':'srv');
- setB(r.j.v,L,h,w);up({bk:undefined,rt:tt});wt=0;done();if(!same(cur(),L))return 500}
-const done=()=>{wt=0;up({at:Date.now()})},halt=k=>{up({pz:k});B.ntView();draw()};
+ if(!wr('sb-synp',{v:v+1,o,j:L}))throw Error('quota');const r=await post('put',{v,b:t},ka);/* 500대는 올라갔는지 알 수 없으므로 sb-synp를 남겨 둠. 그 사이 껐거나 연습을 시작했으면 다음에 이어짐 */if(r.s!==200&&r.s<500)offP();if(idle())return;if(r.s===401){cutOff();return}if(r.s===409)return 200+Math.random()*600;if(r.s===413||r.s===400)throw Error('big');if(r.s!==200)throw Error(r.s===404?'closed':'srv');
+ if(!setB(r.j.v,L,h,w))throw Error('quota');offP();up({rt:tt});done();if(!same(cur(),L))return 500}
+const done=()=>{wt=0;up({at:Date.now(),bk:undefined})},halt=k=>{up({pz:k});B.ntView();draw()};
 /* 화면에 남겨 두는 한 줄(확인을 누를 때까지) */
-const say=t=>{const L=lg();L.unshift({t:Date.now(),x:t});wr('sb-synl',L.slice(0,30));B.toast(t);B.ntView();draw()};
+const keepL=L=>{const n=L.length-300;if(n>0){L=L.slice(0,300);L[299]={t:Date.now(),x:`이 밖에도 다르게 고친 것이 ${n+1}건 더 있었습니다. 나중에 고친 쪽으로 남겼습니다.`}}wr('sb-synl',L)};
+const say=t=>{const L=lg();L.unshift({t:Date.now(),x:t});keepL(L);B.toast(t);B.ntView();draw()};
 /* 등록이 끊긴 기기: 표와 암호 열쇠를 지우고 메뉴도 없앰. 기록은 그대로 둠 */
-function cutOff(me){['sb-sync','sb-syncb','sb-synl','sb-synp'].forEach(k=>LS.removeItem(k));clearTimeout(tm);const e=$('seSy');if(e)e.remove();delete B.HX.sy;txt();B.ntView();if(!me)B.ask('이 기기의 등록이 끊겼습니다','<p class="sub">다른 기기에서 이 기기의 등록을 끊었거나 서버의 열쇠가 바뀌었습니다. 지금까지의 기록은 이 기기에 그대로 있습니다.</p>','확인',()=>{})}
+function cutOff(me){['sb-sync','sb-syncb','sb-synl','sb-synp','sb-synn'].forEach(k=>LS.removeItem(k));clearTimeout(tm);const e=$('seSy');if(e)e.remove();delete B.HX.sy;txt();B.ntView();if(!me)B.ask('이 기기의 등록이 끊겼습니다','<p class="sub">다른 기기에서 이 기기의 등록을 끊었거나 서버의 열쇠가 바뀌었습니다. 지금까지의 기록은 이 기기에 그대로 있습니다.</p>','확인',()=>{})}
 
 /* ── 다르게 고친 것 ── */
 const FN={a:'금액',t:'메모',c:'지출 유형',pm:'결제 방법',ac:'계좌',n:'이름',d:'날',날짜:'날짜',p:'지출 예정',env:'계좌',k:'역할',m:'달',in:'수입·지출',who:'누구 것인지',bn:'할인·덤',ue:'끝나는 달',ev:'주기',ef:'주기',from:'보내는 계좌',to:'받는 계좌',mv:'돈의 종류',fr:'보내는 계좌'},
@@ -154,7 +158,10 @@ const nmOf=(p,M)=>{const g=p[0]==='sp'?'지출':GN[p[1]]||'설정',i=p.find(x=>t
  vl=(v,f)=>v===undefined||v===null||v===''?'없음':f==='날짜'?`${v.m}월 ${v.d}일`:typeof v==='number'&&/^(a|bn)$/.test(f)?B.won(v):typeof v==='object'?'':/^(ac|env|from|to|fr)$/.test(f)?B.envName(v)||'':String(v);
 function note(log,M){const L=lg();log.forEach(o=>{const f=o.p[o.p.length-1],n=nmOf(o.p,M);if(o.del)L.unshift({t:Date.now(),x:`${n}: 한쪽에서 지웠지만 다른 쪽에서 고쳐서 남겨 두었습니다.`,p:o.p,del:1,b:'지우기'});
   else{const F=typeof f==='string'&&o.p.some(x=>typeof x==='object')?FN[f]||'':'',num=o.p[1]==='incM'||o.p[1]==='fxAm'||o.p[1]==='plan'?'a':f,z=vl(o.z,num),k=vl(o.k,num);L.unshift({t:Date.now(),x:`${n}: 두 기기에서 ${F?`${F}${B.josa(F,B.eul)} `:''}다르게 고쳐, 나중에 고친 ${k?`'${k}'${B.josa(k,B.ro)} `:'쪽으로 '}남겼습니다.${o.p[1]==='bal'||o.p[1]==='annFix'?" 통계 탭 '잔액·계좌'에서 실제 잔액과 맞는지 한 번 봐 주세요.":''}`,p:o.p,z:o.z,b:z?`'${z}'${B.josa(z,B.ro)} 바꾸기`:'다른 쪽 값으로 바꾸기'})}});
- wr('sb-synl',L.slice(0,30));B.ntView();draw()}
+ keepL(L);B.ntView();draw()}
+/* 처음 합칠 때 번호는 같은데 내용이 다른 기록: 서버의 것을 남기고 이 기기의 값을 적어 둠 */
+function noteJ(D,M){const L=lg();D.forEach(o=>{const K=[...new Set([...Object.keys(o.k),...Object.keys(o.z)])].filter(k=>!['id','o','h','y','m','d'].includes(k)&&cj(o.k[k])!==cj(o.z[k])),d=['y','m','d'].some(k=>o.k[k]!==o.z[k]),t=[...(d?[`날짜 '${vl(o.z,'날짜')}'`]:[]),...K.map(k=>`${FN[k]||'그 밖의 칸'} '${vl(o.z[k],k)||'다름'}'`)].join(', ');
+ L.unshift({t:Date.now(),x:`${nmOf(o.p,M)}: 두 기록의 내용이 달라 서버의 것을 남겼습니다. 이 기기에는 ${t}${B.josa(t.replace(/'$/,''),B.ro)} 적혀 있었습니다.`,p:o.p,z:o.z,b:'이 기기의 것으로 바꾸기'})});keepL(L)}
 /* 남기지 않은 값으로 바꾸기 */
 function swap(i){const L=lg(),o=L[i];if(!o||!o.p)return;const M=cur();let r=o.p[0]==='sp'?M[1]:o.p[0]==='ct'?M[2]:M[0];const P=o.p.slice(1);let ok=1;
  for(let j=0;j<P.length;j++){const k=P[j],last=j===P.length-1;if(typeof k==='object'){const q=r.findIndex(x=>x.id===k.i);if(q<0){ok=0;break}if(last){if(o.del)r.splice(q,1);else r[q]=o.z}else r=r[q]}else if(last){if(k==='날짜')Object.assign(r,o.z);else if(o.z===undefined||o.z===null)delete r[k];else r[k]=o.z}else{if(!r[k]){ok=0;break}r=r[k]}}
@@ -175,16 +182,17 @@ const chooseH=()=>p('고르시기 전에는 기록을 보내지 않습니다. �
 const choose=()=>B.openPop('기록을 어디에 둘까요?',chooseH(),'sySum','sy','');
 /* 멈췄을 때 고르는 단추. 무엇을 고르든 바뀌기 전 기록을 이 기기에 30일 남겨 둠 */
 function pzH(){const k=st().pz,o=PZ[k];if(!o)return'';if(k==='old')return p(o[1]);const L=cur(),n=L[1].length+'건';
- return p(o[1])+(k==='ask'?bt('j-join','두 기록 합치기','go')+p(`이 기기의 지출·채움을 서버의 기록에 더합니다. 똑같은 기록은 하나로 셉니다. 월 수입, 계좌, 고정지출, 연간 항목은 서버의 것을 씁니다.`,'note')+bt('j-theirs','서버의 기록으로 바꾸기')+p(`이 기기의 지금 기록(지출 ${n})은 30일 동안 '기록 저장과 되살리기'에 남습니다.`,'note')+bt('j-mine','이 기기의 기록으로 바꾸기')+p('다른 기기의 기록도 이 기기의 기록으로 바뀝니다. 다른 기기의 지금 기록은 그 기기에 30일 동안 남습니다.','note')
+ return p(o[1])+(k==='ask'?bt('j-join','두 기록 합치기','go')+p(`이 기기의 지출·채움을 서버의 기록에 더합니다. 똑같은 기록은 하나로 세고, 같은 기록의 내용이 서로 다르면 서버의 것을 남기고 알려 드립니다. 월 수입, 계좌, 고정지출, 연간 항목은 서버의 것을 씁니다.`,'note')+bt('j-theirs','서버의 기록으로 바꾸기')+p(`이 기기의 지금 기록(지출 ${n})은 30일 동안 '기록 저장과 되살리기'에 남습니다.`,'note')+bt('j-mine','이 기기의 기록으로 바꾸기')+p('다른 기기의 기록도 이 기기의 기록으로 바뀝니다. 다른 기기의 지금 기록은 그 기기에 30일 동안 남습니다.','note')
   :bt('j-theirs',k==='bulk'?'없어지기 전 기록으로 되돌리기':'서버의 기록 받기',k==='bulk'?'go':'ghost')+p(k==='bulk'?'마지막으로 맞춘 기록을 다시 받습니다. 이 기기의 지금 모습은 30일 동안 남습니다.':'서버에 있는 기록으로 바꿉니다. 이 기기의 지금 기록은 30일 동안 남습니다.','note')+bt('j-mine','이 기기의 지금 기록을 모두에 쓰기')+p('다른 기기에서도 똑같이 없어지거나 바뀝니다. 다른 기기의 지금 기록은 그 기기에 30일 동안 남습니다.','note'))+bt('m-off','이 기기는 동기화 끄기')}
-async function settle(k){if(k==='mine'){const r=await post('get',{v:-1}).catch(()=>null);if(!r||r.s!==200){B.toast('서버에 닿지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요');return}
-  /* 서버의 지금 판 위에 올림. 바탕을 서버의 내용으로 두어 다른 기기가 바뀐 것을 알게 함 */
-  let j=null;if(r.j.v&&!r.j.g)j=await open(r.j).catch(()=>null);if(j&&j.dv>DV){B.toast('다른 기기가 더 새 버전을 씁니다. 먼저 새 버전을 받아 주세요');return}if(j)setB(r.j.v,j.j,j.h,j.w);else offB();offP();up({pz:undefined,bk:j?1:undefined,lt:Date.now()});if(!j){on1=1;try{await push(r.j.v||0,1);err=''}catch(e){err=e.message}on1=0}}
- else{const r=await post('get',{v:-1}).catch(()=>null);if(!r||r.s!==200||!r.j.v||r.j.g){B.toast(r&&r.s===200?'서버에 받을 기록이 없습니다':'서버에 닿지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요');return}
-  const R=await open(r.j).catch(()=>null);if(!R||R.dv>DV){B.toast('서버의 기록을 열지 못했습니다');return}const L=cur();B.keepB({j:JSON.stringify(L)},k==='join'?'두 기록 합치기':'서버의 기록으로 바꾸기');
-  if(k==='join'){const J=join(L,R.j);take(J.T);if(B.bad())return;setOk(r.j.v,R);up({pz:undefined,lt:Date.now()});B.closePop();B.toast(`${J.add}건을 더했습니다${J.dup?`. 똑같은 ${J.dup}건은 하나로 셌습니다`:''}${J.lost?`. 계좌가 달라 채움 ${J.lost}건은 더하지 못했습니다`:''}`)}
-  else{take(R.j);if(B.bad())return;setOk(r.j.v,R);up({pz:undefined});B.closePop();B.toast('서버의 기록으로 바꿨습니다')}}
- if(k==='mine'){B.closePop();B.toast('이 기기의 기록을 올립니다')}B.ntView();draw();run()}
+/* 고르신 대로 함. 맞추는 중이면 끝나기를 기다렸다가 혼자서 함(on1). 기다리는 사이에 연습을 시작했거나 다른 창으로 옮겼으면 아무것도 바꾸지 않음 */
+async function settle(k){for(let i=0;on1&&i<250;i++)await new Promise(f=>setTimeout(f,100));if(on1)return;on1=1;let m='';try{m=await pick(k)}catch(e){m=e.message==='idle'?'':e.message==='quota'?ER.quota:'서버에 닿지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요'}on1=0;if(m)B.toast(m);B.ntView();draw();run()}
+async function pick(k){const r=await post('get',{v:-1}),q=r.j;if(idle())return'';if(r.s!==200)throw Error('srv');const has=q.v&&!q.g,R=has?await open(q).catch(()=>null):null;if(idle())return'';
+ if(R&&R.dv>DV)return'다른 기기가 더 새 버전을 씁니다. 먼저 새 버전을 받아 주세요';
+ /* 서버의 지금 판 위에 올림. 바탕을 서버의 내용으로 두고 bk를 켜서, 다른 기기가 통째로 바뀐 것을 알고 전의 기록을 남기게 함 */
+ if(k==='mine'){if(R){if(!setB(q.v,R.j,R.h,R.w))throw Error('quota')}else offB();offP();hj=null;up({pz:undefined,bk:1,lt:Date.now()});B.closePop();if(!R)await push(q.v||0,1);return'이 기기의 기록을 올립니다'}
+ if(!has)return'서버에 받을 기록이 없습니다';if(!R)return'서버의 기록을 열지 못했습니다';
+ const L=cur();B.keepB({j:JSON.stringify(L)},k==='join'?'두 기록 합치기':'서버의 기록으로 바꾸기');const J=k==='join'?join(L,R.j):null;putIn(J?J.T:R.j,q.v,R);hj=null;up({pz:undefined,...(J?{lt:Date.now()}:{})});B.closePop();if(!J)return'서버의 기록으로 바꿨습니다';
+ if(J.dif.length)noteJ(J.dif,J.T);return`${J.add}건을 더했습니다${J.dup?`. 똑같은 ${J.dup}건은 하나로 셌습니다`:''}${J.dif.length?`. 내용이 다른 ${J.dif.length}건은 알림에 적어 두었습니다`:''}${J.lost?`. 계좌가 달라 채움 ${J.lost}건은 더하지 못했습니다`:''}`}
 /* 알림(지출 탭)에 낼 것: 멈춘 까닭과 아직 확인하지 않은 것 */
 const nt=()=>{if(!reg()||B.TUT)return null;const s=st(),L=lg();if(!s.m)return['기록 둘 곳 고르기','',1,()=>p('이 기기에서만 쓰실지, 다른 기기와 맞추실지 골라 주세요. 고르시기 전에는 기록을 보내지 않습니다.')+bt('ch','장단점 보고 고르기','essb y')];
  if(s.m==='on'&&s.pz)return['동기화: '+PZ[s.pz][0],'',1,()=>pzH()];return L.length?['동기화에서 확인할 것',L.length+'건',L.length,()=>logH()]:null};
@@ -228,8 +236,8 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-sy
  else if(k==='wrote'){rk=nk;$('popB').innerHTML=p('등록하는 중입니다.')+'<p class="note" id="syMs" role="status"></p>';doReg()}
  else if(k==='cpk'||k==='cpf'){const t=k==='cpk'?keyShow(nk):$('syFp').textContent;try{await navigator.clipboard.writeText(t);B.toast('복사했습니다')}catch(_){B.toast('복사하지 못했습니다. 직접 적어 주세요')}}
  else if(k==='ch')choose();
- else if(k==='m-on'){B.closePop();if(st().m!=='on'){up({m:'on',pz:undefined});err='';wt=0;run()}draw();B.ntView();B.goSy()}
- else if(k==='m-off'){B.closePop();up({m:'off',pz:undefined});clearTimeout(tm);draw();B.ntView();B.toast('이 기기에서만 씁니다')}
+ else if(k==='m-on'){B.closePop();if(st().m!=='on'){up({m:'on',...keepZ()});err='';wt=0;run()}draw();B.ntView();B.goSy()}
+ else if(k==='m-off'){B.closePop();up({m:'off',...keepZ()});clearTimeout(tm);draw();B.ntView();B.toast('이 기기에서만 씁니다')}
  else if(k==='now'){if(on1)return;await run();B.toast(err?'지금은 맞추지 못했습니다':st().pz?'먼저 고르실 것이 있습니다':'맞췄습니다')}
  else if(k==='off')B.openPop('동기화 끄기',p('어느 쪽을 고르셔도 기기에 있는 기록은 지워지지 않습니다.')+bt('m-off','이 기기만 끄기','go')+p('다른 기기는 계속 맞춰지고, 서버에는 잠근 기록이 남습니다. 다시 켜시면 그동안 달라진 것을 합칩니다.','note')+bt('del','서버 기록을 지우고 모두 끄기')+p('서버의 기록을 바로 지웁니다. 다른 기기도 다음에 열 때 꺼집니다. 서버 회사(Cloudflare)의 복구용 사본에는 잠긴 채로 7일(유료 요금제는 30일)까지 남을 수 있습니다.','note'),'sySum','sy','');
  else if(k==='del')B.ask('서버의 기록을 지울까요?','<p class="sub">서버에서 지우고 모든 기기의 동기화를 끕니다. 기기마다 있는 기록은 그대로 남습니다. 다른 기기가 아직 받지 못한 기록이 있으면 그 기기에는 나타나지 않습니다.</p>','서버에서 지우기',async()=>{const r=await post('del',{}).catch(()=>null);if(r&&r.s===401){cutOff();return}if(!r||r.s!==200){B.toast('지우지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요');return}offB();up({m:'off',pz:undefined,at:undefined});B.closePop();draw();B.ntView();B.toast('서버의 기록을 지우고 동기화를 껐습니다')});
@@ -238,13 +246,15 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-sy
  else if(k.startsWith('c-')){const id=k.slice(2),me=id===st().d,x=(LD||[]).find(x=>x.id===id)||{};B.ask(me?'이 기기의 등록을 끊을까요?':`'${esc(x.nm||'')}'의 등록을 끊을까요?`,`<p class="sub">${me?'이 기기에서 동기화 메뉴가 사라집니다. 기록은 이 기기에 그대로 남고, 다시 쓰시려면 열쇠가 필요합니다.':'그 기기는 바로 서버에 들어오지 못합니다. 다시 쓰시려면 그 기기에서 열쇠로 새로 등록해야 합니다.'}</p>`,'등록 끊기',async()=>{const r=await post('cut',{id}).catch(()=>null);if(!r||r.s!==200){B.toast('끊지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요');return}if(me)cutOff(1);else devs();B.toast('등록을 끊었습니다')})}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='syKey'){e.preventDefault();document.querySelector('[data-sy=reg]').click()}});
+/* 끄거나 켤 때: 초기화나 되살리기를 한 뒤 아직 고르지 않으셨으면 그 멈춤은 남김(껐다 켜서 그냥 퍼지지 않게). 나머지는 다시 맞출 때 저절로 알게 됨 */
+const keepZ=()=>st().pz==='bulk'&&base()?{}:{pz:undefined};
 /* 기록이 저장될 때마다(index.html의 save). 앱이 스스로 다시 적은 것까지 오므로 0.9초 모아서 한 번에. 열 번 넘게 이어지면(두 기기가 서로 고쳐 쓰는 일이 생기면) 천천히 */
-let P=[];const hook=()=>{if(mute||idle())return;const s=st();if(performance.now()-mv<20000&&Date.now()-(s.lt||0)>500)up({lt:Date.now()});
- /* '되돌리기'로 통째로 바꾸기 전 모습이 되었으면 묻지 않음 */if(hj&&s.pz==='bulk'&&cj(cur())===hj){hj=null;up({pz:undefined});B.ntView();draw()}if(on1){again=1;return}const n=performance.now();P=P.filter(t=>n-t<600000);P.push(n);plan(P.length>60&&n-mv>60000?60000:900)};
+let P=[];const hook=()=>{if(mute||B.TUT||!reg())return;const s=st();if(performance.now()-mv<20000&&Date.now()-(s.lt||0)>500)up({lt:Date.now()});
+ /* '되돌리기'로 통째로 바꾸기 전 모습이 되었으면 묻지 않음 */if(hj&&s.pz==='bulk'&&cj(cur())===hj){hj=null;up({pz:undefined});B.ntView();draw()}if(idle())return;if(on1){again=1;return}const n=performance.now();P=P.filter(t=>n-t<600000);P.push(n);plan(P.length>60&&n-mv>60000?60000:900)};
 /* 통째로 바꾸는 일(초기화, 파일에서 되살리기) 뒤에는 그대로 퍼지지 않게 멈추고 물음 */
-const hold=j=>{if(reg()&&st().m==='on'&&base()){hj=cj(JSON.parse(j));halt('bulk')}};
+const hold=j=>{if(reg()&&base()){hj=cj(JSON.parse(j));halt('bulk')}};
 ['pointerdown','keydown'].forEach(n=>addEventListener(n,()=>{const o=mv;mv=performance.now();if(mv-o>180000)plan(1000)},{passive:true,capture:true}));
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')run();else if(!idle()&&!on1){const b=base();if(b&&!same(cur(),b.j))run(1)}});addEventListener('online',()=>run());
+document.addEventListener('visibilitychange',()=>{if(vis())run();else if(!idle()&&!on1){const b=base();if(b&&!same(cur(),b.j))run(1)}});addEventListener('online',()=>run());
 if(reg()){row();setTimeout(run,300)}
 return{nt,hook,hold,register,faq,run,get on(){return reg()&&st().m==='on'},_:{st,base,cur,get err(){return err},get busy(){return on1}}}};
 root.ydSync.core=core;

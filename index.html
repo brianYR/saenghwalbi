@@ -1142,6 +1142,8 @@ let FRZ=0,TAB=Date.now().toString(36)+Math.random().toString(36).slice(2,7);try{
 const DKY=/^sb-(state-v2|spend-v2|cats-v1)$/,tbOk=()=>{if(!TAB)return true;if(FRZ)return false;let t=null;try{t=localStorage.getItem('sb-tab')}catch(_){}if(t&&t!==TAB)FRZ=1;return!FRZ};
 /* 기기 간 동기화(sync.js). 앱 주인이 등록한 기기에서만 불러옴(syLoad). 등록하지 않은 기기에서는 늘 null이고 화면에 아무것도 나오지 않음 */
 let SY=null;
+/* 통째로 바꾼 뒤(초기화, 되살리기): 등록한 기기면 다른 기기로 그대로 퍼지지 않게 멈추고 물음. sync.js를 아직 못 불러왔으면 표시만 남김 */
+const syHold=j=>{if(SY){SY.hold(j);return}const s=load('sb-sync',null);if(s&&s.d&&load('sb-syncb',null))try{localStorage.setItem('sb-sync',JSON.stringify({...s,pz:'bulk'}))}catch(_){}};
 /* TUT: 따라 하기에서 연습하는 동안 1. 화면만 바뀌고 아무것도 저장하지 않음 */
 let TUT=0;
 const save=(k,v)=>{if(TUT&&k!=='sb-tut')return;const dk=DKY.test(k);if(dk&&!tbOk())return;const s=JSON.stringify(v);let ch=0;try{if((undoOff&&/^sb-[sc]/.test(k)||dk&&SY)&&localStorage.getItem(k)!==s){ch=1;if(undoOff)undoOff()}localStorage.setItem(k,s);badK.delete(k)}catch(e){badK.add(k)}$('noSave').hidden=!badK.size;if(ch&&dk&&SY)SY.hook()};
@@ -2513,7 +2515,7 @@ const keepB=(u,why)=>{if(TUT)return;try{localStorage.setItem('sb-before',JSON.st
 function bfShow(){let b=load('sb-before',null);if(b&&(Date.now()-new Date(b.t).getTime()>30*864e5||!b.j)){try{localStorage.removeItem('sb-before')}catch(_){}b=null}
  $('bfBox').hidden=!b;if(b)$('bfT').innerHTML=`<b class="ink">${md2(b.t.slice(0,10))} ${hmKo(b.t.slice(11))}, '${esc(b.why)}' 전의 기록</b>이 ${dvT('이 휴대폰')}에 남아 있습니다. 30일 뒤에 저절로 지워집니다.`}
 /* 초기화: fn이 상태를 바꾸고 알림 글을 돌려줌 */
-function wipe(why,fn){const u=snap(),o=own(),t=fn();payIn();persist();saveSp();saveCats();sel=new Set();renderAll();if(o)keepB(u,why);toast(t,undoTo(u));if(SY)SY.hold(u.j)}
+function wipe(why,fn){const u=snap(),o=own(),t=fn();payIn();persist();saveSp();saveCats();sel=new Set();renderAll();if(o)keepB(u,why);toast(t,undoTo(u));syHold(u.j)}
 const twOff=[],twice=(id,fn)=>{const label=$(id).textContent;let h=0;const off=()=>{clearTimeout(h);h=0;$(id).textContent=label};twOff.push(off);
  $(id).addEventListener('click',()=>{if(!h){$(id).textContent='한 번 더 누르면 실행합니다';h=setTimeout(off,TUT?20000:3000);return}off();wipe(label,fn)})};
 const fresh=()=>{const d=DEF();
@@ -4460,13 +4462,13 @@ $('shareApp').addEventListener('click',async()=>{const text=shareText();
 const bkRead=d=>{const A=Array.isArray,s=d&&d.app==='saenghwalbi'&&d.state;if(!s||![s.income,s.fixed,s.annual,d.spends].every(A)||!d.spends.every(x=>x&&x.id&&x.y&&x.m&&x.d&&Number.isFinite(x.a)))return null;
  if(!s.plan)s.plan={annualNow:0};return{at:d.at,L:[s,d.spends,A(d.cats)&&d.cats.length?d.cats:cats]}};
 function bkPut(d){const u=snap(),o=own();try{put(...d.L)}catch(_){put(...JSON.parse(u.j));toast('파일 내용이 온전하지 않아 되살리지 못했습니다. 지금 기록은 그대로입니다');return}
- if(o)keepB(u,'파일에서 되살리기');introOff(1);closeIntro();toast('파일에서 기록을 되살렸습니다',undoTo(u));if(SY)SY.hold(u.j)}
+ if(o)keepB(u,'파일에서 되살리기');introOff(1);closeIntro();toast('파일에서 기록을 되살렸습니다',undoTo(u));syHold(u.j)}
 $('bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let d=null;try{d=bkRead(JSON.parse(await f.text()))}catch(_){}
  if(!d){toast('유돈노미에서 저장한 파일이 아닙니다');return}
  if(!own()){bkPut(d);return}
  const last=L=>Math.max(0,...L.filter(x=>!x.p).map(dk)),a=last(spends),b=last(d.L[1]),kd=k=>k?md2(mkd(Math.floor(k/1e4),Math.floor(k/100)%100,k%100)):'없음',t=new Date(d.at),row=(n,p,q)=>`<span>${n}</span><b class="num">${p}</b><b class="num">${q}</b>`;
  ask('이 파일로 바꿀까요?',`<p class="sub">지금 앱의 기록이 파일의 기록으로 모두 바뀝니다.</p><div class="ask3"><i></i><span>지금 앱</span><span>파일</span>${row('지출 기록',spends.length+'건',d.L[1].length+'건')}${row('마지막 기록',kd(a),kd(b))}${isNaN(t)?'':row('저장한 날','',md2(mkd(t.getFullYear(),t.getMonth()+1,t.getDate())))}</div>${b<a?'<p class="sub" style="color:var(--gold)">지금 앱에 더 나중에 적은 기록이 있습니다. 바꾸면 그 기록은 보이지 않습니다.</p>':''}`,'이 파일로 바꾸기',()=>bkPut(d))});
-$('bfGo').addEventListener('click',()=>{const b=load('sb-before',null);if(!b)return;const u=snap(),o=own();put(...JSON.parse(b.j));try{localStorage.removeItem('sb-before')}catch(_){}if(o)keepB(u,'그때 기록으로 되돌리기');else bfShow();toast('그때 기록으로 되돌렸습니다',undoTo(u));if(SY)SY.hold(u.j)});
+$('bfGo').addEventListener('click',()=>{const b=load('sb-before',null);if(!b)return;const u=snap(),o=own();put(...JSON.parse(b.j));try{localStorage.removeItem('sb-before')}catch(_){}if(o)keepB(u,'그때 기록으로 되돌리기');else bfShow();toast('그때 기록으로 되돌렸습니다',undoTo(u));syHold(u.j)});
 $('bfX').addEventListener('click',()=>{try{localStorage.removeItem('sb-before')}catch(_){}bfShow();toast('남아 있던 기록을 지웠습니다')});bfShow();
 $('noSaveB').addEventListener('click',()=>$('bkOut').click());
 /* 묻는 창 하나: 제목, 설명, 실행 버튼 글, 실행할 일 */
@@ -5465,9 +5467,9 @@ function wake(){if(document.visibilityState!=='visible')return;theme();if(todayS
 document.addEventListener('visibilitychange',()=>{wake();if(document.visibilityState==='visible')navigator.serviceWorker?.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
 addEventListener('pageshow',wake);
 /* 다른 창에서 적은 기록을 읽어 옴(위의 '창 여러 개'). 고치는 창이 열려 있으면 그 창이 옛 기록을 보고 있는 것이라 닫음 */
-function tbRd(x){const g=k=>{try{return localStorage.getItem(k)}catch(_){return null}},a=g('sb-state-v2'),b=g('sb-spend-v2'),c=g('sb-cats-v1');if(TUT||!a||!b||!c||a===JSON.stringify(S)&&b===JSON.stringify(spends)&&c===JSON.stringify(cats))return;
- const w=['sheet','fxSheet','pop','ask'].some(i=>!$(i).hidden);if(w&&!x)return;if(w){closeAsk();closePop();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs()}toastOff();syPut(JSON.parse(a),JSON.parse(b),JSON.parse(c));if(w)toast('다른 창에서 적은 기록을 읽어 왔습니다')}
-function tbIn(){if(!FRZ||TUT||document.visibilityState!=='visible')return;FRZ=0;try{localStorage.setItem('sb-tab',TAB)}catch(_){}tbRd(1);if(SY)SY.run()}
+function tbRd(x){const g=k=>{try{return localStorage.getItem(k)}catch(_){return null}},a=g('sb-state-v2'),b=g('sb-spend-v2'),c=g('sb-cats-v1');if(TUT||!a||!b)return;const ct=c||JSON.stringify(CATS0());/* 유형을 한 번도 안 고쳤으면 sb-cats-v1이 없음 */if(a===JSON.stringify(S)&&b===JSON.stringify(spends)&&ct===JSON.stringify(cats))return;
+ const w=['sheet','fxSheet','pop','ask'].some(i=>!$(i).hidden);if(w&&!x)return;if(w){closeAsk();closePop();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs()}toastOff();syPut(JSON.parse(a),JSON.parse(b),JSON.parse(ct));if(w)toast('다른 창에서 적은 기록을 읽어 왔습니다')}
+function tbIn(){/* 알림(storage)을 못 받았을 수도 있으니 직접 견줌 */tbOk();if(!FRZ||TUT||document.visibilityState!=='visible')return;FRZ=0;try{localStorage.setItem('sb-tab',TAB)}catch(_){TAB=''}tbRd(1);if(SY)SY.run()}
 /* 보던 자리를 지키며 기록을 통째로 바꿈 */
 function syPut(s,sp,ct){const m=$('main'),t=m.scrollTop;put(s,sp,ct);m.scrollTop=t}
 if(TAB){let h=0;addEventListener('storage',e=>{if(e.key==='sb-tab'){if(e.newValue&&e.newValue!==TAB)FRZ=1}else if(DKY.test(e.key||'')){clearTimeout(h);h=setTimeout(()=>tbRd(),150)}});
@@ -5479,7 +5481,7 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
    등록은 설정 탭 → '앱' → '앱 버전' 줄을 이어서 일곱 번 누르면 나오는 '기기 등록' 창에서 함. 이 창은 누구나 열 수 있지만, 서버가 받는 열쇠가 없으면 아무 일도 일어나지 않음(막는 일은 서버가 함) */
 /* 지금 기록을 바꾸면 안 되는 때: 창이나 안내가 열려 있거나, 끌어서 옮기는 중이거나, 방금까지 칸에 적던 중(t = 마지막으로 손댄 뒤 지난 때) */
 const syBz=t=>{const a=document.activeElement;return!!(sorting||t<1200||!$('pkL').hidden||document.querySelector('.sheet:not([hidden])')||['ask','tut','coach','help','intro'].some(i=>!$(i).hidden)||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&t<(a.closest('#v-edit,#v-fixed')?60000:8000))},
- syB=()=>({$,PU,DSK,IOS,AND,HX,get S(){return S},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},get FRZ(){return FRZ},esc,won,josa,eul,ro,envName,toast,ask,openPop,closePop,ntView,keepB,seO,look,busy:syBz,put:syPut,bad:()=>badK.size>0,own:()=>S.demo?own()||demoEd():!blank(),sfx(){NX=(load('sb-sync',null)||{}).x||''},goSy(){location.hash='#edit';setTimeout(()=>seGo('seSy'),60)}});
+ syB=()=>({$,PU,DSK,IOS,AND,HX,get S(){return S},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},get FRZ(){return!tbOk()},esc,won,josa,eul,ro,envName,toast,ask,openPop,closePop,ntView,keepB,seO,look,busy:syBz,put:syPut,bad:()=>badK.size>0,own:()=>S.demo?own()||demoEd():!blank(),sfx(){NX=(load('sb-sync',null)||{}).x||''},goSy(){location.hash='#edit';setTimeout(()=>seGo('seSy'),60)}});
 let syP=null;const syLoad=()=>syP||(syP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='sync.js?v='+VER;s.onload=()=>{try{ok(SY=ydSync(syB()))}catch(e){no(e)}};s.onerror=no;document.head.append(s)}).catch(e=>{syP=null;throw e})),
  syUp=()=>{if(!SY&&load('sb-sync',null))syLoad().then(()=>ntView(),()=>{})};
 {let n=0,t=0;$('seVer').querySelector('summary').addEventListener('click',()=>{const w=performance.now();n=w-t<900?n+1:1;t=w;if(n===7&&!TUT){n=0;syLoad().then(y=>y.register(),()=>toast('인터넷에 연결한 뒤 다시 눌러 주세요'))}})}
