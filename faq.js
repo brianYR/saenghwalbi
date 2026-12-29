@@ -1051,7 +1051,8 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > go=bk re=k-save,k-load
 ? i-tablet|아이패드나 컴퓨터에서도 쓸 수 있나요?
 ~ pc에서도 돼|컴퓨터로 보고 싶어|노트북에서 사용|태블릿에서 되나|큰 화면으로 보기|아이패드에서 쓰기|컴퓨터에서 쓰기|PC로 접속|노트북으로 봐도 돼|태블릿에서도 되나요|회사 컴퓨터로도 볼 수 있을까요|맥북으로 보고 싶어요|큰 화면으로 보고 싶어요|아이맥에서도 되나요|노트북에서도 되나요|아이패드로 쓸 수 있어?|맥북으로 보고싶은데|노트북에서도 열리나요|큰 화면으로 보고 싶어요 컴퓨터로|태블릿에 깔아도 돼요?|윈도우 컴퓨터에서 쓰는 법|맥북에서 되나요|갤럭시탭에서도 돌아가요?|집에서는 피시로 정리하고 싶은데
-같은 주소를 인터넷 창에 넣으면 열립니다. 다만 기록은 **기기마다 따로** 저장되어 휴대폰의 기록이 저절로 보이지 않습니다.
+네. 같은 주소를 인터넷 창에 넣으면 열립니다. 창이 넓으면 탭 메뉴가 왼쪽에 놓이고, 지출 탭의 적기·달력·유형별처럼 한 탭의 화면들이 **나란히** 나옵니다. 계산과 기능은 휴대폰과 같습니다.
+다만 기록은 **기기마다 따로** 저장되어 휴대폰의 기록이 저절로 보이지 않습니다.
 휴대폰에서 '기록을 파일로 저장'을 하고, 그 파일을 옮겨 '파일에서 되살리기'를 하시면 같은 내용을 볼 수 있습니다.
 > re=i-sync,k-save
 ? i-sync|휴대폰 두 대에서 같이 쓸 수 있나요?
@@ -3309,7 +3310,7 @@ const TXT=`== start|처음 시작하기|flag|어떤 앱인지, 무엇부터 하�
 > go=w re=x-keep,s-tabs
 ? x-top|맨 위로 한 번에 올라가려면 어떻게 하나요?
 ~ 위로 한 번에 올리고 싶어요|맨 위로 올라가기|화면 맨 위로|한 번에 위로 올라가기|시계 누르면 위로|상단 누르면 올라가기|위쪽을 눌러도 안 올라가요|스크롤 맨 위로|처음 위치로 올라가기|맨 위로 바로 가는 방법|아이폰에서는 왼쪽 위 상단을 터치하면 최상위로 올라가는데 이 앱은 안 되나요|한참 내려왔는데 위로 가기 힘들어요|맨 위로 가는 단추|스크롤 빨리 올리기|화면 꼭대기로 한 번에|시계 있는 데를 눌러도 안 올라가요|위로 가기 버튼 없어요?|밑에서 위로 한 번에 이동
-보고 있는 탭의 이름을 화면 맨 아래에서 **한 번 더** 누르시면 맨 위로 올라갑니다. 지출 탭의 달력처럼 그 탭의 다른 화면을 보고 계셨으면 첫 화면으로 돌아갑니다.
+보고 있는 탭의 이름을 메뉴(휴대폰은 화면 맨 아래, 넓은 화면은 왼쪽)에서 **한 번 더** 누르시면 맨 위로 올라갑니다. 지출 탭의 달력처럼 그 탭의 다른 화면을 보고 계셨으면 첫 화면으로 돌아갑니다.
 @i 홈 화면에 설치한 앱에서는 휴대폰 **맨 위 시계가 있는 자리**를 톡 누르셔도 됩니다. 열린 창에서도 같습니다. 글자를 적는 중에는 올라가지 않습니다.
 > re=s-tabs,x-back
 ? x-keep|접거나 펴 둔 칸은 앱을 다시 켜도 그대로인가요?
@@ -4466,7 +4467,7 @@ const L0=()=>{const b=qs('#v-home:not([hidden])')?'home':(qs('main>section:not([
 /* 지금 화면에 있는 것(보이지 않는 표시 .hm)을 고르는 버튼들. on = 지금 설명을 보고 있는 것 */
 const hmB=on=>{const L=B.hmL();if(on&&!L.includes(on))L.unshift(on);return on&&L.length<2||!L.length?'':`<div class="fqhm" role="group" aria-label="이 화면에 있는 것의 설명">${on?'':'<p class="fqy">이 화면에 있는 것</p>'}${L.map(k=>`<button type="button" data-fqab="${k}"${on?` aria-pressed="${k===on}"`:''}>${B.HX[k].h}</button>`).join('')}</div>`};
 /* 첫 화면. 묻고 답한 것이 있으면 그 아래에 붙여, 위로 올려 앞의 답을 다시 볼 수 있게 함 */
-const hub=(h,f)=>{const z=qs('#fqL').lastElementChild;if(f){qs('#fqL').innerHTML=h;qs('#fqC').scrollTop=0}else{if(z&&z.matches('.fqab'))z.remove();top(add(h))}},none1=()=>!MS.length&&!qs('#fqL .me');
+const hub=(h,f)=>{const z=qs('#fqL').lastElementChild;if(f){qs('#fqL').innerHTML=B.dvT(h);qs('#fqC').scrollTop=0}else{if(z&&z.matches('.fqab'))z.remove();top(add(h))}},none1=()=>!MS.length&&!qs('#fqL .me');
 function hello(){const f=none1();if(f){MS.length=0;last=null}asked=null;hub(`<div class="fqm fqab">${f?HELLO():'<p>더 궁금한 것을 적어 주세요.</p>'}${hmB()}${rows(L0(),'이런 것을 물어보실 수 있습니다')}<div class="fqg">${ALLQ}</div></div>`,f)}
 /* 누른 자리에 맞는 항목(HX의 키)에서 물어볼 만한 것. KX는 '설명의 키|찾을 때 앞에 붙일 말|질문들'. last에 넣어 두어 '언제 해?'처럼 짧게 물어도 그 항목으로 알아들음 */
 const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps|문자 붙여넣기|p-push p-many p-allow p-twice/hero|더 쓸 수 있는 돈|a-calc a-state a-low a-diff/hv|지출 탭 화면|l-past l-type w-just x-tab/ed|적은 기록|w-undo w-order h-refund w-split/td|적은 기록|w-edit w-today w-sum/psf|채움에 붙여넣기|p-fill p-push e-fill p-twice/fill|채움|w-fillvs p-fill e-fillvs h-local/qs|바로 쓰는 이체|e-quick e-fill l-fill/ue|할부 끝나는 달|f-end f-gone f-change f-up/csv|엑셀로 볼 표|k-excel q-print k-save/fam|식구별 보기|h-fam h-kid l-type/who|누구 것인지|h-fam h-kid w-edit/bn|할인·덤|h-bonus10 h-two h-monthbn h-local/fr|보내는 계좌|h-reserve h-pmfr h-twodiff h-two/bnx|매달 받는 할인·덤|h-monthbn h-two h-twodiff h-bonus10/cc|남은 충전 돈|a-charge b-start h-local e-charge/flist|채움 기록|l-fill e-fill w-edit/cat|지출 유형|h-type t-ess t-count t-del/pm|결제 방법|t-payacct t-cards h-cash c-when/ac|지출의 계좌|w-acct l-out t-payacct y-pay/ap|연간 탭에 적을 곳|w-ap y-pay w-big y-what/nt|알림|x-notice h-askfr e-off b-alert x-push/cal|달력|l-color l-missing l-fixed l-add/find|기록 찾기|l-sum l-missing l-year/list|적은 기록|w-order w-edit l-missing/kind|지출 유형별 합계|l-cmp m-cut t-budget l-only/one|통장 나누기|m-why m-count m-what s-one/cl|한 달 마감|d-left d-over d-redo d-noclose/lk|계좌 모자람 알림|b-act b-nofill b-diff b-noalert e-fill/lkd|옮기는 날 추천|b-nofill b-safe b-daylate b-nocard/st|통계 탭|q-view q-in q-past q-most/af|이번 달 흐름|q-view q-acct e-real e-howmuch/pay|결제 방법별 지출|q-pay l-pay c-next t-payacct/tr|달마다 수입과 지출|q-month q-gray l-year l-cmp/flow|수입이 간 곳|q-flow a-calc m-cut q-month/out|지출 총합|q-out q-in l-type f-sum/acct|계좌마다 지금 잔액|q-acct b-start b-diff b-fix/fix|고정지출 탭|f-view f-up f-split f-done/mvd|옮길 돈|e-howmuch e-real e-moved e-off/fxl|앞으로 나갈 돈|f-up f-change f-month f-gone/mo|이 달 금액만 고치기|f-month f-dollar f-vary c-nostmt/fxo|고정지출 순서|f-order f-change f-sum/fxe|고정지출|f-change f-month f-del f-stop/fxa|고정지출|f-split f-ev f-short h-saving/cy|고정지출 주기|f-ev f-skip f-short f-holiday/fe|고정지출 계좌|f-pay h-pmfr e-role e-add/fpm|고정지출 결제 방법|f-pay h-pmfr c-when t-payadd/ft|고정지출 유형|t-fxtype f-graph/mv|돈의 종류|f-kind h-pmfr f-send h-saving h-family/cr|신용카드 결제일|c-bill c-period c-diff c-none/crs|신용카드 결제일|c-period c-many c-holiday c-check/cbs|카드값 명세서|c-statement c-nostmt c-prepay c-install/cbp|선결제한 항목 빼기|c-prepay c-preacct c-preback c-preamt/ob|외상값|c-obpay c-obpart c-ob c-obback/obs|외상 정하기|c-obset c-ob c-obpay c-obvar/amo|이번 달 연간 지출|y-month y-done y-edit y-extra/dn|다 냈음|y-done y-pay w-ap y-edit/yr|연간 탭|y-state y-what y-short y-add/ann|연간목돈계좌|y-calc y-fix y-got y-short/mon|연간 항목|y-holiday y-edit y-extra/an|연간 항목|y-extra y-edit y-year/es|설정 탭|s-setview s-must s-forget k-save/incs|월 수입|n-month n-total n-extra n-net/per|기간 시작일|d-set d-safe d-end a-payday/env|계좌|e-rolelist e-nosal e-amount b-start m-count/enva|새 계좌 추가|e-add e-save e-charge e-role/ann2|연간 항목|y-extra y-holiday y-bonus h-tax/rst|초기화|s-mustreset k-reset3 k-undo s-demodel/bk|기록 저장|k-often k-file k-phone k-auto/sh|다른 사람과 함께|k-couple v-see i-how/pn|휴대폰 알림|x-push x-pushset x-pushno x-pushsrv/zm|글자 크기와 배경색|x-size x-dark x-pinch z-layout/th|화면 배경색|x-dark/ver|앱 버전|x-update x-updsafe x-ver`.split('/').map(l=>{const[k,t,L]=l.split('|');return[k,{t,L:L.split(' ')}]}));
@@ -4474,7 +4475,7 @@ const KX=Object.fromEntries(`amt|쓴 돈 적기|w-late w-future h-type w-nogo/ps
 function about(k){const x=B.HX[k];if(!x)return;const f=none1(),{t,L}=KX[k]||{t:x.h,L:[]},m=$('fsMv')&&$('fsMv').offsetParent?$('fsMv'):$('fxMv'),lk=k==='fe'&&m&&m.value==='1'?'fr':k,y=(typeof x.y==='function'?x.y():x.y)||[];
  last={k:'about',q:ID[L[0]],tp:t,L,...(k==='hero'?{o:{k:'left',t:''}}:{})};asked=null;
  hub(`<div class="fqm fqab" data-ab="${k}">${hmB(k)}<p class="fqt">${x.h}</p><div class="fqxd">${B.fwD(k).replace(/<ul>/g,'<ul class="fqu">')}</div>${tryF(lk)}${y.map(i=>tryF(i,1)).join('')}${rows(L,'이어서 볼 질문')}<div class="fqg">${ALLQ}</div></div>`,f)}
-const add=h=>{const L=qs('#fqL');L.insertAdjacentHTML('beforeend',h);return L.lastElementChild};
+const add=h=>{const L=qs('#fqL');L.insertAdjacentHTML('beforeend',B.dvT(h));return L.lastElementChild};
 /* 방금 물은 말이 맨 위에 오게 옮김. 글자 크기(zoom)에 따라 자리 값이 달라져 비율로 맞춤 */
 const top=e=>{const c=qs('#fqC'),a=c.getBoundingClientRect(),z=a.height/c.offsetHeight||1;c.scrollTop+=(e.getBoundingClientRect().top-a.top)/z-8};
 let busy=0;
