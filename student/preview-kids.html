@@ -199,8 +199,11 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .kid .kb .kbar{height:12px}
 .kid .kb>b.num{font-size:15px}
 .kid .kb>b.num small{display:inline-block;min-width:34px;font-size:12.5px;font-weight:500;color:var(--mut);margin-left:4px;text-align:right}
-.kmore{display:block;width:100%;border:0;background:none;color:var(--btt);font-weight:700;font-size:14.5px;min-height:36px;margin-top:2px}
-.kid .li{padding:7px 0}
+.kmore{border:0;background:none;color:var(--btt);font-weight:700;font-size:14.5px;min-height:38px;padding:0 2px 0 10px;margin:-8px 0;flex:none}
+.krow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 0;min-height:22px}
+.kh3{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}.kh3 h3{margin:0}
+.kid .li{padding:7px 0;gap:8px}
+.kid .li .t{line-height:1.35}.kid .li .t small{font-size:12.5px}
 .kid .li .ic{font-size:24px;width:34px}
 .kid .li .a{font-size:15.5px}.kid .li .x{width:34px}
 .kall{margin-top:8px;min-height:44px}
@@ -427,14 +430,14 @@ function kidChartHtml(){
   var h='<div class="khd"><b>📊 '+m+'월에 있었던 일</b><small>'+m+'월에 적은 기록만 세요</small></div>'+
     '<div class="seg kseg" id="kidSeg"><button type="button" data-kv="out" aria-pressed="'+isOut+'">쓴 돈 '+won(st.out)+'</button><button type="button" data-kv="in" aria-pressed="'+!isOut+'">받은 돈 '+won(st.inn)+'</button></div>';
   var arr=isOut?OUT:IN,cats=isOut?st.cats:st.icats,tot=isOut?st.out:st.inn;
-  h+='<div class="sub" style="margin:2px 2px 0;font-weight:700">'+(isOut?'어디에 썼을까?':'어디서 받았을까?')+'</div>';
-  if(!tot)return h+'<div class="empty" style="padding:10px 4px 4px">'+m+'월에는 아직 '+(isOut?'쓴':'받은')+' 돈이 없어요.<br>'+(isOut?'쓰면':'받으면')+' 여기에 막대로 보여요.</div>';
+  var lbl='<span class="sub" style="font-weight:700">'+(isOut?'어디에 썼을까?':'어디서 받았을까?')+'</span>';
+  if(!tot)return h+'<div class="krow">'+lbl+'</div><div class="empty" style="padding:10px 4px 4px">'+m+'월에는 아직 '+(isOut?'쓴':'받은')+' 돈이 없어요.<br>'+(isOut?'쓰면':'받으면')+' 여기에 막대로 보여요.</div>';
   var mx=0;arr.forEach(function(c){if((cats[c[0]]||0)>mx)mx=cats[c[0]]});
   /* 2.6: 한 화면에 들어가게 많은 순 3개만 먼저 보이고, 나머지는 '더 보기'로 펼침 */
   var list=arr.filter(function(c){return cats[c[0]]}).sort(function(a,b){return cats[b[0]]-cats[a[0]]}),more=list.length>3?list.length-3:0;
+  h+='<div class="krow">'+lbl+(more?'<button type="button" class="kmore" data-kmore="1">'+(kidMore?'접기 ▴':'나머지 '+more+'개 더 보기 ▾')+'</button>':'')+'</div>';
   return h+'<div class="kbars">'+list.slice(0,more&&!kidMore?3:list.length).map(function(c){var v=cats[c[0]];
-    return '<div class="kb"><i>'+c[1]+'</i><span class="kn">'+c[2]+'</span><div class="kbar"><b class="'+(isOut?'bo':'bi')+'" style="width:'+Math.max(4,Math.round(v/mx*100))+'%"></b></div><b class="num">'+won(v)+'<small>'+Math.round(v/tot*100)+'%</small></b></div>'}).join('')+'</div>'+
-    (more?'<button type="button" class="kmore" data-kmore="1">'+(kidMore?'접기 ▴':'나머지 '+more+'개 더 보기 ▾')+'</button>':'');
+    return '<div class="kb"><i>'+c[1]+'</i><span class="kn">'+c[2]+'</span><div class="kbar"><b class="'+(isOut?'bo':'bi')+'" style="width:'+Math.max(4,Math.round(v/mx*100))+'%"></b></div><b class="num">'+won(v)+'<small>'+Math.round(v/tot*100)+'%</small></b></div>'}).join('')+'</div>';
 }
 /* 청소년: 고른 달까지 최근 6개월의 들어온 돈과 나간 돈 */
 function trendHtml(end){
@@ -456,7 +459,7 @@ function build(){
     /* 2.4: 남은 돈과 이번 달 기록(쓴 돈·받은 돈 유형별)을 카드 하나에. 2.5: 맨 위에 '지금 쓸 수 있는 돈'(쓸 돈 통) 큰 숫자를 되살리고 쓸 돈 칸은 그 숫자로 합침. 같은 금액은 한 번만 */
     '<div class="card hero kcard"><button type="button" class="ktop" id="kTop" data-ac="spend"></button><div class="acs" id="acs"></div>'+
     '<div class="ksep"></div><div id="kidChart"></div></div><div id="alerts"></div>'+
-    '<h3>최근 기록</h3><div class="list" id="recent"></div><button class="ghost kall" id="recAll" type="button" hidden></button><p class="note" id="moLine"></p>'
+    '<div class="kh3"><h3>최근 기록</h3><button class="kmore" id="recAll" type="button" hidden></button></div><div class="list" id="recent"></div><p class="note" id="moLine"></p>'
    :'<div class="card hero"><div class="row"><span style="font-weight:700">더 쓸 수 있는 돈</span><span class="st" id="stTag"></span></div><div class="big" id="spend">0원</div><div class="sub" id="daily"></div><div class="calc" id="calc"></div></div>'+
     '<button class="go" id="allowBtn" type="button" hidden></button><div id="alerts"></div>'+
     '<h3>내 통장</h3><div class="acs" id="acs"></div>'+
@@ -565,7 +568,7 @@ function overflows(){var m=$('main');return m.clientHeight>0&&m.scrollHeight>m.c
 function fitRecent(){
   var all=sorted(D.recs),n=all.length,k=Math.min(n,15),btn=$('recAll');
   if(!n){$('recent').innerHTML='<div class="empty">아직 기록이 없어요.<br>용돈을 받거나 쓰면 ✏️ 적기에서 적어요.</div>';btn.hidden=true;return}
-  function draw(){$('recent').innerHTML=all.slice(0,k).map(recLine).join('');btn.hidden=k>=n;btn.textContent='기록 모두 보기 ('+n+'개)'}
+  function draw(){$('recent').innerHTML=all.slice(0,k).map(recLine).join('');btn.hidden=k>=n;btn.textContent='모두 보기 ('+n+'개) ›'}
   draw();while(k>1&&overflows()){k--;draw()}
 }
 function allRecSheet(){
