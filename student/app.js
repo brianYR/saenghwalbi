@@ -1,22 +1,23 @@
-/* 유돈노미 학생판 공통 코드 (student-2.0)
+/* 유돈노미 학생판 공통 코드 (student-2.1)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
-   - 어린이: 통 3개(쓸 돈 · 모을 돈 · 나눌 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음
+   - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
+     (2.1, 12-30 Brian 결정: '나눌 돈' 통을 뺌. 예전 나눌 돈 기록과 돈은 모을 돈으로 옮김)
    - 청소년: 통장 4개(받는 · 쓰는 · 고정 · 모으는). 용돈 날에 '옮길 돈'을 알려 주고, 쓸 돈 한 숫자를 보여 줌
    기록은 휴대폰 안 localStorage에만 둡니다(어린이 'ydn-kids-v1', 청소년 'ydn-teen-v1'. 안의 v가 판 번호). */
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-2.0',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
-    acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'},{id:'give',ic:'🎁',name:'나눌 돈',role:'선물하거나 돕는 데 쓸 돈'}],
+  kids:{key:'ydn-kids-v1',ver:'kids-2.1',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+    acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
-    catAc:{gift:'give'},inAc:'spend',outAc:'spend',
+    catAc:{},inAc:'spend',outAc:'spend',
     GEMO:['🎮','🧸','📚','⚽','🎨','🚲','🎧','👟','🎁','🐶'],
     tabs:[['home','🏠','내 돈'],['add','✏️','적기'],['goal','🐷','저금통'],['set','👪','부모님']],
     kinds:[['in','💰 받았어요'],['out','🛒 썼어요']],quick:[100,500,1000,5000,10000]},
-  teen:{key:'ydn-teen-v1',ver:'teen-2.0',title:'유돈노미 청소년',kid:false,file:'유돈노미청소년',
-    acs:[{id:'inbox',ic:'📥',name:'받는 통장',role:'용돈·알바가 들어오는 곳'},{id:'spend',ic:'💳',name:'쓰는 통장',role:'체크카드로 매일 쓰는 돈'},{id:'fixed',ic:'📱',name:'고정 통장',role:'휴대폰·구독이 빠지는 곳',opt:true},{id:'save',ic:'🎯',name:'모으는 통장',role:'목표를 위해 모으는 돈'}],
+  teen:{key:'ydn-teen-v1',ver:'teen-2.1',title:'유돈노미 청소년',kid:false,file:'유돈노미청소년',
+    acs:[{id:'inbox',ic:'📥',name:'받는 통장',role:'용돈·알바가 들어오는 곳'},{id:'spend',ic:'💳',name:'쓰는 통장',role:'체크카드로 매일 쓰는 돈'},{id:'fixed',ic:'📱',name:'고정 소비 통장',role:'휴대폰·구독이 빠지는 곳',opt:true},{id:'save',ic:'🎯',name:'모으는 통장',role:'목표를 위해 모으는 돈'}],
     OUT:[['food','🍔','식비·간식'],['move','🚌','교통'],['study','📚','학용품·책'],['look','👕','옷·꾸미기'],['fun','🎬','놀이·문화'],['game','🎮','게임·앱'],['gift','🎁','선물·경조'],['sub','📱','통신·구독'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['job','💼','아르바이트'],['got','🧧','받은 돈'],['etc','📦','기타']],
     catAc:{sub:'fixed'},inAc:'inbox',outAc:'spend',
@@ -29,11 +30,11 @@ var OUT=M.OUT,IN=M.IN;
 var canSave=true,D;
 
 /* ── 저장 ── */
-function blank(){return{v:2,mode:MODE,recs:[],goals:[],acs:{},split:{spend:70,save:20,give:10},fixed:[],posted:{},allow:{a:0,day:0},plans:{},seq:1}}
+function blank(){return{v:2,mode:MODE,recs:[],goals:[],acs:{},split:M.split||{},fixed:[],posted:{},allow:{a:0,day:0},plans:{},seq:1}}
 function fill(d){var b=blank();for(var k in b)if(d[k]==null)d[k]=b[k];return d}
 /* 1.0판(통장 없음) 기록을 2.0판으로: 들어온 돈·나간 돈은 쓸 돈(쓰는 통장)에, 저금통에 넣고 뺀 돈은 쓸 돈 ↔ 모을 돈 옮기기로. 숫자는 그대로 */
 function migrate(d){
-  if(d.v===2)return fill(d);
+  if(d.v===2)return dropGive(fill(d));
   try{localStorage.setItem(KEY+'-bak-v1',JSON.stringify(d))}catch(e){}
   var n=fill({v:2,mode:MODE,recs:[],goals:d.goals||[],fixed:d.fixed||[],posted:d.posted||{},allow:d.allow||{a:0,day:0},seq:d.seq||1});
   (d.recs||[]).forEach(function(r){
@@ -44,11 +45,31 @@ function migrate(d){
     n.recs.push(x);
   });
   var cs=cycleStartOf(n);if(cs)n.plans[cs]='v1';
-  return n;
+  return dropGive(n);
+}
+/* 어린이 2.1: 예전 '나눌 돈'(give) 통의 돈과 기록을 모을 돈(save)으로. 합계는 그대로. 바꾸기 전 기록은 -bak-give에 남김 */
+function dropGive(d){
+  if(MODE!=='kids')return d;
+  var has=JSON.stringify(d.recs).indexOf('"give"')>=0||(d.split&&d.split.give!=null)||(d.acs&&d.acs.give);
+  if(!has)return d;
+  try{localStorage.setItem(KEY+'-bak-give',JSON.stringify(d))}catch(e){}
+  var out=[];
+  d.recs.forEach(function(r){
+    var x={};for(var k in r)x[k]=r[k];
+    if(x.t==='in'&&x.sp&&x.sp.give!=null){x.sp.save=(x.sp.save||0)+x.sp.give;delete x.sp.give}
+    if(x.ac==='give')x.ac='save';
+    if(x.t==='move'){if(x.from==='give')x.from='save';if(x.to==='give')x.to='save';
+      if(x.from===x.to){if(x.g==null)return;x={id:x.id,t:'tag',g:x.g,a:r.to==='save'?x.a:-x.a,d:x.d};if(r.gn)x.gn=r.gn}}
+    out.push(x);
+  });
+  d.recs=out;
+  if(d.split&&d.split.give!=null){d.split.save=(d.split.save||0)+d.split.give;delete d.split.give}
+  if(d.acs)delete d.acs.give;
+  return d;
 }
 function load(){
   try{var s=localStorage.getItem(KEY);localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t');
-    if(s){var d=JSON.parse(s);if(d&&Array.isArray(d.recs)){var m=migrate(d);if(d.v!==2)localStorage.setItem(KEY,JSON.stringify(m));return m}}}catch(e){canSave=false}
+    if(s){var d=JSON.parse(s);if(d&&Array.isArray(d.recs)){var before=s,m=migrate(d),after=JSON.stringify(m);if(after!==before)localStorage.setItem(KEY,after);return m}}}catch(e){canSave=false}
   return blank();
 }
 function store(){if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){canSave=false;$('nos').hidden=false}}
@@ -111,7 +132,7 @@ function nextAllowDate(){var d=D.allow.day;if(!(d>=1))return null;var t=today(),
 function allowGot(cs){return D.recs.some(function(r){return r.t==='in'&&r.c==='allow'&&r.d>=cs})}
 function goalShare(g,cm){var sm=Math.max(0,goalSaved(g.id,cm)),left=g.target-goalSaved(g.id);if(!(g.monthly>0)||left<=0)return 0;return Math.max(0,Math.min(g.monthly,left+sm)-sm)}
 
-/* 옮길 돈(청소년): 용돈이 받는 통장에 들어오면 고정 통장 → 목표 → 쓰는 통장 차례로 나눔(원본의 '옮길 돈'과 같은 생각) */
+/* 옮길 돈(청소년): 용돈이 받는 통장에 들어오면 고정 소비 통장 → 목표 → 쓰는 통장 차례로 나눔(원본의 '옮길 돈'과 같은 생각) */
 function planRows(){
   var b=bals(),avail=Math.max(0,b.inbox),rows=[],fx=fixedAc()==='fixed'?D.fixed.reduce(function(s,f){return s+f.a},0):0,cm=ym(today());
   function take(a){var x=Math.min(a,avail);avail-=x;return x}
@@ -123,7 +144,7 @@ function planRows(){
 }
 function planNeeded(){if(KID||!(D.allow.a>0))return null;var cs=cycleStartOf(D);if(!cs||D.plans[cs]||!allowGot(cs))return null;return cs}
 
-/* 쓸 돈 한 숫자(청소년) = 받는 통장 + 쓰는 통장 − 다음 용돈 전까지 나갈 정기 지출 중 고정 통장에 없는 만큼 − 이번 달 목표에 아직 못 넣은 몫 */
+/* 쓸 돈 한 숫자(청소년) = 받는 통장 + 쓰는 통장 − 다음 용돈 전까지 나갈 정기 지출 중 고정 소비 통장에 없는 만큼 − 이번 달 목표에 아직 못 넣은 몫 */
 function spendable(){
   postFixed();
   var t=today(),cm=ym(t),end=nextAllowDate(),endLbl;
@@ -165,17 +186,17 @@ function build(){
     '<h3>분류별 나간 돈 <small class="sub" style="font-weight:500">(괄호는 지난달과 차이)</small></h3><div class="card" id="lkCats"></div><h3>이 달의 기록</h3><div class="list" id="lkList"></div>';
   sec.goal='<h2>'+(KID?'저금통':'모으기 목표')+'</h2><div class="card" id="saveHead"></div><div id="goals" style="margin-top:12px"></div>'+
     '<button class="ghost" id="newGoal" type="button">+ '+(KID?'새 저금통 만들기':'새 목표 만들기')+'</button>'+
-    '<p class="note">'+(KID?'저금통에 넣은 돈은 🐷 모을 돈 안에 이름표를 붙여 두는 거예요. 꺼내면 모을 돈이나 쓸 돈으로 돌아와요.':'목표에 \'매달 모을 돈\'을 정하면, 용돈 날 옮길 돈에 들어가고, 이번 달에 아직 못 모은 만큼은 더 쓸 수 있는 돈에서 미리 빼고 보여 드려요.')+'</p>';
+    '<p class="note">'+(KID?'저금통에 넣은 돈은 🐷 모을 돈 안에 이름표를 붙여 두는 거예요. 꺼내면 모을 돈이나 쓸 돈으로 돌아와요.<br>🎁 선물을 사고 싶으면 \'친구 생일 선물\' 같은 저금통을 만들어 모은 뒤, 꺼내기로 쓸 돈에 옮겨서 쓰면 돼요.':'목표에 \'매달 모을 돈\'을 정하면, 용돈 날 옮길 돈에 들어가고, 이번 달에 아직 못 모은 만큼은 더 쓸 수 있는 돈에서 미리 빼고 보여 드려요.')+'</p>';
   sec.set=KID?
-    '<h2>부모님과 함께</h2><div class="card"><b>용돈 나누는 비율</b><p class="note" style="margin-top:4px">용돈을 받으면 이 비율대로 세 통에 나눠 넣어요. 더해서 100이 되게 정해 주세요.</p>'+
+    '<h2>부모님과 함께</h2><div class="card"><b>용돈 나누는 비율</b><p class="note" style="margin-top:4px">용돈을 받으면 이 비율대로 두 통에 나눠 넣어요. 더해서 100이 되게 정해 주세요.</p>'+
     '<div class="f3">'+M.acs.map(function(a){return '<div><label for="sp_'+a.id+'">'+a.ic+' '+a.name+' %</label><input class="inp" id="sp_'+a.id+'" inputmode="numeric"></div>'}).join('')+'</div><button class="ghost" id="spS" type="button">비율 저장</button></div>'+
     '<div class="card"><b>기록 지키기</b><p class="note" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸거나 앱을 지우기 전에 파일로 저장해 두세요.</p><button class="ghost" id="bk" type="button">기록 파일로 저장하기</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button></div>'+
     '<div class="card"><b>처음부터 다시</b><p class="note" style="margin-top:4px">기록과 저금통을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p><button class="ghost" id="wipe" type="button">모두 지우기</button></div>'
    :'<h2>설정</h2><div class="card"><b>매달 받는 용돈</b><div class="f2"><input class="inp" id="alA" inputmode="numeric" placeholder="금액 (예: 100,000)"><input class="inp" id="alD" inputmode="numeric" placeholder="받는 날 (1~31)"></div><button class="ghost" id="alS" type="button">저장</button>'+
     '<p class="note">용돈은 📥 받는 통장으로 들어와요. 받는 날을 정하면 그날 옮길 돈을 알려 드리고, \'다음 용돈까지 하루 얼마\'로 보여 드려요.</p></div>'+
     '<div class="card"><b>내 통장</b><p class="note" style="margin-top:4px">통장이 실제로 따로 없어도 돼요. 앱 안에서 돈을 나눠 두는 칸으로 써도 됩니다. 이름을 실제 통장 이름으로 바꿔도 좋아요.</p><div id="acSet" style="margin-top:6px"></div></div>'+
-    '<div class="card"><b>용돈 날 옮길 돈</b><p class="note" style="margin-top:4px">고정 통장에는 매달 나가는 돈, 모으는 통장에는 목표마다 매달 모을 돈, 쓰는 통장에는 나머지를 옮겨요.</p><div id="planSet" style="margin-top:6px"></div></div>'+
-    '<div class="card"><b>매달 나가는 돈</b><p class="note" style="margin-top:4px">휴대폰 요금, 구독처럼 내가 내는 돈. 정한 날이 되면 고정 통장에서 저절로 기록돼요.</p><div id="fxList" style="margin-top:8px"></div><button class="ghost" id="fxAdd" type="button">+ 추가</button></div>'+
+    '<div class="card"><b>용돈 날 옮길 돈</b><p class="note" style="margin-top:4px">'+esc(acName('fixed'))+'에는 매달 나가는 돈, 모으는 통장에는 목표마다 매달 모을 돈, 쓰는 통장에는 나머지를 옮겨요.</p><div id="planSet" style="margin-top:6px"></div></div>'+
+    '<div class="card"><b>매달 나가는 돈</b><p class="note" style="margin-top:4px">휴대폰 요금, 구독처럼 내가 내는 돈. 정한 날이 되면 '+esc(acName('fixed'))+'에서 저절로 기록돼요.</p><div id="fxList" style="margin-top:8px"></div><button class="ghost" id="fxAdd" type="button">+ 추가</button></div>'+
     '<div class="card"><b>기록 지키기</b><p class="note" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸기 전에 파일로 저장해 두세요.</p><button class="ghost" id="bk" type="button">기록 파일로 저장 (되살리기용)</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button><button class="ghost" id="csv" type="button">엑셀로 볼 표(CSV) 저장</button></div>'+
     '<div class="card"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모든 기록 지우기</button></div>';
   sec.set+='<input type="file" id="rsF" accept=".json,application/json" hidden><p class="note">'+M.title+' '+M.ver+' · '+(KID?'12세 이하용':'18세 이하용')+'</p>';
@@ -224,7 +245,7 @@ function renderHome(){
     $('daily').textContent=s.sp>0?s.endLbl+' 하루 '+won(Math.floor(s.daily/10)*10)+' ('+s.days+'일)':(s.sp<0?'계획보다 '+won(-s.sp)+' 모자라요. 목표 모으기를 잠시 미루거나 지출을 줄여야 해요.':'남은 돈이 없어요.');
     var tg=$('stTag');if(s.st){tg.textContent=ST[s.st][0];tg.style.background='var('+ST[s.st][1]+')';tg.hidden=false}else tg.hidden=true;
     var c='<div class="row"><span>'+esc(acName('inbox'))+' + '+esc(acName('spend'))+'</span><span class="num">'+won(s.have)+'</span></div>';
-    if(s.fxShort)c+='<div class="row"><span>곧 나갈 돈 ('+esc(s.fxN.slice(0,2).join(', '))+(s.fxN.length>2?' 외':'')+')'+(fixedAc()==='fixed'?' 중 고정 통장에 없는 만큼':'')+'</span><span class="num">−'+won(s.fxShort)+'</span></div>';
+    if(s.fxShort)c+='<div class="row"><span>곧 나갈 돈 ('+esc(s.fxN.slice(0,2).join(', '))+(s.fxN.length>2?' 외':'')+')'+(fixedAc()==='fixed'?' 중 '+esc(acName('fixed'))+'에 없는 만큼':'')+'</span><span class="num">−'+won(s.fxShort)+'</span></div>';
     if(s.gl)c+='<div class="row"><span>이번 달 목표에 모을 몫</span><span class="num">−'+won(s.gl)+'</span></div>';
     $('calc').innerHTML=c;
     var ab=$('allowBtn'),cs=cycleStartOf(D);ab.hidden=true;
@@ -240,7 +261,7 @@ function renderHome(){
   var al='',pc=planNeeded();
   if(pc){var rows=planRows(),tot=rows.reduce(function(s,r){return s+r.a},0),short=rows.some(function(r){return r.a<r.want});
     al+='<div class="alert"><b>💸 용돈 날: 옮길 돈</b>'+rows.map(function(r){var g=r.g!=null?goalById(r.g):null;return '<div class="row"><span>'+esc(acName('inbox'))+' → '+esc(acName(r.to))+(g?' ('+esc(g.name)+')':'')+'</span><span class="num">'+won(r.a)+'</span></div>'}).join('')+
-      (short?'<p class="warn" style="margin:4px 0 0">받는 통장에 돈이 모자라 고정 통장과 목표부터 채웠어요.</p>':'')+
+      (short?'<p class="warn" style="margin:4px 0 0">'+esc(acName('inbox'))+'에 돈이 모자라 '+esc(acName('fixed'))+jo(acName('fixed'),'과','와')+' 목표부터 채웠어요.</p>':'')+
       '<p class="note" style="margin:6px 0 0">은행 앱에서 옮긴 뒤 눌러 주세요. 통장이 따로 없으면 그냥 누르면 앱 안에서 나눠져요.</p><div class="rowb"><button class="ghost" type="button" id="plSkip">이번엔 안 옮겨요</button><button class="go" type="button" id="plDo"'+(tot>0?'':' disabled')+'>모두 옮겼어요</button></div></div>'}
   al+=lowAlerts(b);
   $('alerts').innerHTML=al;
@@ -264,7 +285,7 @@ function renderAdd(){
   if(kind!=='move'){$('catLbl').textContent=KID?(kind==='in'?'어디서 받았나요?':'어디에 썼나요?'):'분류';
     $('cats').innerHTML=arr.map(function(c){return '<button type="button" data-c="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'"><i>'+c[1]+'</i>'+c[2]+'</button>'}).join('')}
   if(!acTouched||!acSel||!acOn(acSel))acSel=defAc();
-  $('acBox2').hidden=kind!=='move';$('split').hidden=true;
+  $('acBox2').hidden=kind!=='move';$('split').hidden=true;$('acBox').hidden=KID&&kind==='out';
   if(kind==='in'&&KID){
     $('acLbl').textContent='어느 통에 넣을까요?';
     $('acChips').innerHTML='<button type="button" class="chip" data-sm="rule" aria-pressed="'+(splitMode==='rule')+'">⚖️ 나눠 넣기</button>'+acList().map(function(a){return '<button type="button" class="chip" data-sm="'+a.id+'" aria-pressed="'+(splitMode===a.id)+'">'+a.ic+' '+a.name+'에 다</button>'}).join('');

@@ -97,7 +97,7 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .emo button[aria-pressed=true]{border-color:var(--btn)}
 .rowb{display:flex;gap:8px}.rowb>*{flex:1}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
-.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 8px}
+.f3{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0 8px}
 .f3 label{font-size:13px;color:var(--mut);margin-top:8px;display:block}
 .f3 .inp{margin-top:2px;text-align:right}
 .nos{background:var(--nvb);color:#fff;font-size:13px;padding:8px 14px;text-align:center}
