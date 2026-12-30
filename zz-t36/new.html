@@ -306,9 +306,9 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .ckb button{min-height:44px;border:1px solid var(--altl);border-radius:12px;background:var(--alt);color:var(--ink);font-size:14.5px;font-weight:600;padding:2px 10px;white-space:nowrap}
 .ckb button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700}
 .kid .cks{line-height:1.4}.cks .row{align-items:center}.kid .cks .kmore{margin:-6px 0}
-.kid .ckt .ckw button{min-height:48px;padding:2px 0}.kid .ckt .ckr{min-height:44px;padding:1px 0}.kid .ckt .ckb button{min-height:40px}.kid .ckt .ckg{margin-top:2px;line-height:1.3}.kid #ck.ckt .card{padding:6px 14px}.kid .ckt .card+.card{margin-top:8px}.kid .ckt .ckw{margin-bottom:6px}
+.kid .ckt .ckw button{min-height:48px;padding:2px 0}.kid .ckt .ckr{min-height:42px;padding:1px 0}.kid #ck.ckt .khr{min-height:34px}.kid #ck.ckt .cko{min-height:34px}.kid .ckt .cks{line-height:1.3}.kid .ckt .ckb button{min-height:40px}.kid .ckt .ckg{margin-top:2px;line-height:1.3}.kid #ck.ckt .card{padding:6px 14px}.kid .ckt .card+.card{margin-top:8px}.kid .ckt .ckw{margin-bottom:6px}
 .cknt{white-space:pre-line;word-break:keep-all;line-height:1.6;margin:8px 2px;font-size:15.5px}.cknt.sm{font-size:13px;color:var(--mut);margin:10px 2px 0}
-.ckd{margin-top:12px;font-size:15px}.ckd small{display:block;color:var(--mut);font-size:12.5px;word-break:keep-all}
+.ckd{margin-top:12px;font-size:15px}.ckd small{display:block;color:var(--mut);font-size:12.5px;word-break:keep-all}.ckd small button{border:0;background:none;color:var(--btt);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:34px;padding:0 4px}
 .cka{display:flex;align-items:center;gap:8px;min-height:50px;border-top:1px solid var(--line)}
 .cka .ckb button{padding:2px 8px;font-size:14px}
 .ckp{margin:6px 0 0;padding-left:0}
@@ -1721,7 +1721,7 @@ function ckParent(){
   if(rst&&daysBetween(rst,today())<=31)h+='<p class="warn">'+dayS(rst)+'에 부모님 번호를 새로 정했어요. 직접 하신 것이 아니면 아이와 이야기해 주세요.</p>';
   h+='<div class="rwb"><b>확인할 것</b>'+(w.length?'<p class="note">아이가 적은 대로 골라 두었어요. 다른 것만 바꾸고 맨 아래를 눌러 주세요.</p>':'<p class="note">지금은 없어요. 빈칸은 한 달 표에서 직접 적을 수 있어요.</p>');
   w.forEach(function(k){var d=k.slice(0,10),x=ckIt(k.slice(11)),c=K.c[k],e;sel[k]=ckSel[k]!=null?ckSel[k]:ckWant(x,c);
-    if(d!==day){day=d;e=ckOf(d).filter(function(y){return !K.c[d+'|'+y.i]&&!ckRest(y,d)});h+='<div class="ckd"><b>'+dayS(d)+(K.o[d]?' · 🚗 외출한 날':'')+'</b>'+(e.length?'<small>빈칸: '+e.map(function(y){return esc(y.n)}).join(', ')+'</small>':'')+'</div>'}
+    if(d!==day){day=d;e=ckOf(d).filter(function(y){return !K.c[d+'|'+y.i]&&!ckRest(y,d)});h+='<div class="ckd"><b>'+dayS(d)+(K.o[d]?' · 🚗 외출한 날':'')+'</b>'+(e.length?'<small>빈칸 (눌러서 직접 적기): '+e.map(function(y){return '<button type="button" data-ckc="'+d+'|'+y.i+'">'+esc(y.n)+'</button>'}).join(' ')+'</small>':'')+'</div>'}
     h+='<div class="cka"><span class="t"><b>'+esc(x.n)+'</b><small>'+(x.k==='f'?(c.k===3?'못 지켰어요':'지켰어요'):c.k===2?'반만':'했어요')+(x.t&&!(x.m==='f'&&ckSkip(x,d))?' · '+esc(x.t):'')+'</small></span><span class="ckb">'+ckOpts(x,c).map(function(o){return '<button type="button" data-ckk="'+k+'" data-n="'+o[0]+'" aria-pressed="'+(o[0]===sel[k])+'">'+o[1]+'</button>'}).join('')+'</span></div>'});
   h+=(w.length?(Object.keys(K.o).some(function(d){return w.some(function(k){return k.slice(0,10)===d})})&&K.nt?'<p class="cknt sm">'+esc(K.nt)+'</p>':'')+'<button class="go" type="button" id="ckY">고른 대로 '+w.length+'칸 허락하기</button>':'')+'</div>';
   /* 줄 돈: 아직 안 준 것이 두 달에 걸쳐 있으면 지난달까지만 줄 수도 있음 */
@@ -1733,6 +1733,7 @@ function ckParent(){
   sheet(h);$('kwC').onclick=closeSheet;$('ckE').onclick=function(){ckTable(ym(today()),true)};$('ckS').onclick=ckSetup;if($('ckL'))$('ckL').onclick=ckPays;
   $('sbox').onclick=function(e){var b=e.target.closest('button');if(!b||!pOpen)return;
     if(b.dataset.ckk){ckSel[b.dataset.ckk]=sel[b.dataset.ckk]=+b.dataset.n;[].forEach.call(b.parentNode.children,function(y){y.setAttribute('aria-pressed',y===b)})}
+    else if(b.dataset.ckc)ckCell(b.dataset.ckc,ckParent);
     else if(b.dataset.ckto!=null){ckTo=b.dataset.ckto;var y=$('sbox').scrollTop;ckParent();$('sbox').scrollTop=y}};
   if($('ckY'))$('ckY').onclick=function(){if(!pOpen)return;w.forEach(function(k){var c=D.ck.c[k];if(c&&c.v==null)c.v=sel[k]});ckSel={};store();render();ckParent();$('sbox').scrollTop=0;toast('허락했어요')};
   if($('ckG'))$('ckG').onclick=function(){pAsk(won(a)+jo(won(a),'을','를')+' 실제로 주셨나요?<br><small class="sub">네를 누르면 받은 돈으로 적고, 정해 둔 비율대로 쓸 돈과 모을 돈에 나눠 넣어요. 적기에서 또 적지 않아도 돼요.</small>','네, 줬어요',function(){var g=ckPay(ckTo?pe:'');render();toast('받은 돈 '+won(g)+jo(won(g),'을','를')+' 적었어요')},ckParent)};
