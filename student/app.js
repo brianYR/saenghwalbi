@@ -1,4 +1,4 @@
-/* 유돈노미 학생판 공통 코드 (student-3.8)
+/* 유돈노미 학생판 공통 코드 (student-3.9)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
@@ -11,11 +11,12 @@
    - 3.5 어린이: 게임 '내려간다'(둘이 겨루기 포함)와 '식기 전에'를 더하고, 🎮 게임을 누르면 고르는 화면이 먼저 나옴
    - 3.6 어린이: '매일 체크' 탭. 아이가 체크한 상금·벌금은 부모님이 번호를 넣고 허락해야 셈하고, '줬어요'를 눌러야 받은 돈이 됨(D.ck)
    - 3.7 어린이: 양치질에서 '반만'을 빼고, 매일 체크 탭을 맨 왼쪽으로(여는 화면은 그대로 '내 돈')
-   - 3.8 어린이: 돈을 모으면 자라는 생물(student/pet/, 저금통 탭의 작은 창). 저금통에서 꺼내면 잠깐 시들고, 목표를 다 모아 꺼내면 시들지 않음(D.pet) */
+   - 3.8 어린이: 돈을 모으면 자라는 생물(student/pet/, 저금통 탭의 작은 창). 저금통에서 꺼내면 잠깐 시들고, 목표를 다 모아 꺼내면 시들지 않음(D.pet)
+   - 3.9 어린이: 매일 체크의 금액 이름을 '○월 상금 − 벌금', '부모님께 받을 돈'으로(부모님 창에서는 '줄 돈'). 셈은 그대로 */
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-3.8',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-3.9',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -665,7 +666,7 @@ function parentHome(){
   g=Math.max(p.on?x.debt:0,p.sv.on?saveNow().debt:0);
   if(g>0)w+='<div class="cp"><span class="t"><b>꺼낸 돈 '+won(g)+'</b><small>이만큼 다시 채울 때까지는 '+(p.on&&p.sv.on?'보태기와 쿠폰을':p.on?'보태기를':'쿠폰을')+' 세지 않아요. 목표한 것을 사려고 꺼냈다면 새로 시작해 주세요.</small></span><button class="chip" type="button" data-p="fresh">새로 시작</button></div>';
   h+='<div class="rwb"><b>확인할 것</b>'+(w||'<p class="note">지금은 없어요.</p>')+'</div>';
-  h+='<div class="rwb"><div class="khr"><b>✅ 매일 체크</b><button class="chip" type="button" data-p="ck">'+(ckLive().length?'열기':'약속 정하기')+'</button></div><p class="note">'+(ckLive().length?'약속 '+ckLive().length+'가지. 이번 달에 허락한 돈은 '+won(ckSum(ym(today())).p-ckSum(ym(today())).f)+', 아직 안 준 돈은 '+won(Math.max(0,ckDue()))+'이에요.':'매일 할 일과 상금·벌금을 정하면 아이가 매일 체크해요.')+'</p></div>';
+  h+='<div class="rwb"><div class="khr"><b>✅ 매일 체크</b><button class="chip" type="button" data-p="ck">'+(ckLive().length?'열기':'약속 정하기')+'</button></div><p class="note">'+(ckLive().length?'약속 '+ckLive().length+'가지. 이번 달 상금 − 벌금은 '+won(ckSum(ym(today())).p-ckSum(ym(today())).f)+', 줄 돈은 '+won(Math.max(0,ckDue()))+'이에요.':'매일 할 일과 상금·벌금을 정하면 아이가 매일 체크해요.')+'</p></div>';
   h+='<div class="rwb"><div class="khr"><b>🤝 저금통에 보태기</b><button class="chip" type="button" data-p="set">'+(p.on?'고치기':'정하고 켜기')+'</button></div><p class="note">'+(p.on?'새로 넣은 돈의 '+p.rate+'%, 한 달에 '+won(p.cap)+'까지. 이번 달에 '+won(matchPaid(ym(today())))+'을 줬어요.':'꺼져 있어요. 비율과 한 달 한도를 정하면 켜져요.')+'</p></div>';
   var l=p.cps.filter(function(c){return c.s==='open'||c.s==='ready'});
   h+='<div class="rwb"><div class="khr"><b>🎟️ 돈을 모으면 쿠폰</b><button class="chip" type="button" data-p="sv">'+(p.sv.on?'고치기':'정하고 켜기')+'</button></div><p class="note">'+(p.sv.on?'저금통에 '+won(p.sv.a)+' 모을 때마다 "'+esc(p.sv.r)+'" 1장, 한 달에 '+p.sv.m+'장까지. 지금 '+won(saveNow().got)+' 모았고 이번 달에 '+saveNow().n+'장 나갔어요.':'꺼져 있어요. 금액과 쿠폰을 정하면 켜져요.')+'</p></div>';
@@ -794,8 +795,8 @@ function renderChk(){
   for(i=6;i>=0;i--){d=dayAdd(t,-i);m=ckMark(d);h+='<button type="button" data-ckd="'+d+'" aria-pressed="'+(d===ckDay)+'"'+(ckOf(d).length?'':' disabled')+' aria-label="'+dayName(d)+(m[1]?', '+m[1]:'')+'"><small>'+(i?WK.charAt(dow(d)):'오늘')+'</small><b>'+(+d.slice(8))+'</b><i class="'+m[0]+'"></i></button>'}
   l=ckOf(ckDay);mo=ym(ckDay);s=ckSum(mo);due=ckDue();
   $('ck').innerHTML='<div class="ckw">'+h+'</div><div class="card"><div class="khr"><b>'+(ckDay===t?'오늘 ':'')+dayName(ckDay)+'</b>'+(K.nt?'<button type="button" class="chip cko" data-cko="1" aria-pressed="'+!!K.o[ckDay]+'">🚗 외출했어요</button>':'')+'</div>'+ckGroup(l,ckDay)+'</div>'+
-    '<div class="card cks"><div class="row"><b>'+(+mo.slice(5))+'월에 허락받은 돈</b><b class="num">'+won(s.p-s.f)+'</b></div><div class="row sub"><span>상금 '+won(s.p)+(s.f?' · 벌금 '+won(s.f):'')+'</span><button type="button" class="kmore" id="ckTbl">한 달 표 ›</button></div>'+
-    '<div class="row sub"><span>'+(due<0?'벌금이 더 많아서, 다음 상금에서 '+won(-due)+'을 빼요':'아직 안 받은 돈')+'</span>'+(due<0?'':'<b class="num">'+won(due)+'</b>')+'</div></div>';
+    '<div class="card cks"><div class="row"><b>'+(+mo.slice(5))+'월 상금 − 벌금</b><b class="num">'+won(s.p-s.f)+'</b></div><div class="row sub"><span>상금 '+won(s.p)+(s.f?' · 벌금 '+won(s.f):'')+'</span><button type="button" class="kmore" id="ckTbl">한 달 표 ›</button></div>'+
+    '<div class="row sub"><span>'+(due<0?'벌금이 더 많아서, 다음 상금에서 '+won(-due)+'을 빼요':'부모님께 받을 돈')+'</span>'+(due<0?'':'<b class="num">'+won(due)+'</b>')+'</div></div>';
   $('ck').className='';if(overflows())$('ck').className='ckt';
 }
 function ckTap(i,v){
@@ -815,7 +816,7 @@ function ckTable(mo,ed){
       var c=K.c[d+'|'+x.i],on=ckOf(d).indexOf(x)>=0,v=c?(c.v==null?'<i>기다림</i>':c.v===0?(x.k==='f'?'👍':'0'):'<b class="'+(c.v<0?'m':'')+'">'+nm(c.v)+'</b>'):on&&ckRest(x,d)?'<i>쉼</i>':ed?'<i>+</i>':'';
       return '<td>'+(ed?'<button type="button" data-ckc="'+d+'|'+x.i+'" aria-label="'+mdy(d)+' '+esc(x.n)+'">'+v+'</button>':v)+'</td>'}).join('')+'</tr>'}
   sheet('<div class="khr"><h3>'+(ed?'한 달 표 고치기':'한 달 표')+'</h3><button class="x" type="button" id="kwC" aria-label="닫기">✕</button></div><div class="mnav"><button type="button" data-ckm="-1" aria-label="이전 달"'+(mo<=first&&!ed?' disabled':'')+'>‹</button><b>'+(+mo.slice(0,4))+'년 '+(+mo.slice(5))+'월</b><button type="button" data-ckm="1" aria-label="다음 달"'+(mo>=cm?' disabled':'')+'>›</button></div>'+
-    '<div class="rwb ckq"><div class="row"><span>상금</span><b class="num">'+won(s.p)+'</b></div><div class="row"><span>벌금</span><b class="num">'+(s.f?'−':'')+won(s.f)+'</b></div><div class="row"><b>모두</b><b class="num">'+won(s.p-s.f)+'</b></div></div>'+
+    '<div class="rwb ckq"><div class="row"><span>상금</span><b class="num">'+won(s.p)+'</b></div><div class="row"><span>벌금</span><b class="num">'+(s.f?'−':'')+won(s.f)+'</b></div><div class="row"><b>상금 − 벌금</b><b class="num">'+won(s.p-s.f)+'</b></div></div>'+
     (ed?'<p class="note">칸을 누르면 고칠 수 있어요. 이미 준 날을 고치면 차이만큼 다음에 줄 돈에서 맞춰요.</p>':'')+
     '<div class="ckx"><table class="ckm'+(ed?' ed':'')+'" style="min-width:'+(40+it.length*56)+'px"><thead><tr><th></th>'+it.map(function(x){return '<th class="'+x.k+'">'+esc(x.n)+'<small>'+(x.k==='f'?'벌금 ':'')+x.a.toLocaleString('ko-KR')+'</small></th>'}).join('')+'</tr></thead><tbody>'+b+'</tbody><tfoot><tr><th>합계</th>'+sum.map(function(v){return '<td><b class="'+(v<0?'m':'')+'">'+nm(v)+'</b></td>'}).join('')+'</tr></tfoot></table></div>'+(ed?'<button class="ghost" type="button" id="ckB">돌아가기</button>':''));
   $('kwC').onclick=closeSheet;if(ed)$('ckB').onclick=ckParent;
