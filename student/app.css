@@ -271,3 +271,32 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .pf{display:block;margin:8px auto 0;padding:0 10px}
 .kid .cpx .chip{min-height:38px;font-size:14px;padding:4px 10px}
 .svk{border-radius:14px;background:var(--s2);padding:4px 12px 10px;margin-top:8px}.svk .row{font-size:14.5px}.svk .row.sub{font-size:13px;margin-top:0}
+/* ── 주인이 등록한 PC의 넓은 화면(.pcw, app.js의 wdSet) ── 등록하지 않은 기기에는 이 이름이 붙지 않아 아무것도 바뀌지 않음 */
+.pcw button{cursor:pointer}
+.pcw .app{display:grid;grid-template:"nav nos" auto "nav main" minmax(0,1fr) "sync main" auto/216px minmax(0,1fr);max-width:none;height:100vh;margin:0;border:0;border-radius:0;flex:none;background:linear-gradient(90deg,var(--nav) 215px,var(--line) 215px 216px,var(--bg) 216px)}
+.pcw nav{grid-area:nav;display:flex;flex-direction:column;gap:4px;border:0;background:none;padding:18px 12px}
+.pcw nav:before{content:attr(data-t);font-weight:700;font-size:17px;padding:2px 12px 14px}
+.pcw nav button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;font-size:16px;padding:8px 14px;border-radius:12px;color:var(--ink)}
+.pcw nav button[aria-current]{background:var(--alt)}
+.pcw .nos{grid-area:nos}
+.pcw main{grid-area:main;padding:24px 28px 36px}
+.pcw main>section{width:100%;max-width:1180px;margin:0 auto}
+.pcw main.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,400px);gap:28px;align-items:start;align-content:start;max-width:1520px}
+.pcw .two>section{max-width:none;margin:0}
+.pcw .two #v-add{position:sticky;top:0;background:var(--s1);border-radius:22px;padding:18px;box-shadow:var(--ring)}
+.pcw .hr{margin-top:20px}
+.pcw .hr h3{margin-top:0}
+@media(min-width:1320px){.pcw .two #v-home{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 24px;align-items:start}.pcw #syAl{grid-column:1/3}.pcw .hr{margin-top:0}.pcw .hr .kh3{margin-top:0}}
+.pcw #goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.pcw #goals .card{margin:0}
+.pcw #newGoal{max-width:320px}
+.pcw #v-look,.pcw #v-set{columns:2;column-gap:24px}
+.pcw #v-look>.mnav,.pcw #v-set>h2,.pcw #v-set>.kht,.pcw #v-set>.note{column-span:all}
+.pcw #v-look>.card,.pcw #v-set>.card{break-inside:avoid}
+.pcw #v-set>.card,.pcw #v-set>.card+.card{margin:0 0 14px}
+.pcw #v-look>h3{break-after:avoid}
+.pcw #v-look>h3:last-of-type{break-before:column;margin-top:0}
+.pcw .kht{max-width:none}.pcw .kht h2{flex:none;margin-right:8px}
+.pcw .sheet{align-items:center;justify-content:center}
+.pcw .sbox{max-width:480px;border-radius:22px;max-height:88%}
+.pcw .toast{left:216px;bottom:28px}
