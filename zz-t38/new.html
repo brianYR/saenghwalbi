@@ -406,11 +406,11 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 #pet .ptg small{display:block;font-size:13px;font-weight:500}
 #pet .psy{position:absolute;left:10px;right:10px;top:62px;text-align:center;pointer-events:none}
 #pet .psy span{display:inline-block;background:#0b1220cc;border-radius:13px;padding:7px 13px;font-size:15px;line-height:1.4;font-weight:600}
-#pet .pfd{position:absolute;right:12px;bottom:12px;width:78px;height:78px;border-radius:50%;background:#0b1220a8;border:2.5px solid #fff;padding:0;touch-action:none;animation:pbob 1.3s ease-in-out infinite}
+#pet .pfd{position:absolute;right:12px;bottom:12px;width:78px;height:78px;border-radius:50%;background:#0b1220a8;border:2.5px solid #fff;padding:0;touch-action:none}
 #pet .pfd.h{border-color:var(--po);box-shadow:0 0 0 5px #ffe08a55}
-#pet .pfd canvas{display:block;width:100%;height:100%;pointer-events:none}
+#pet .pfd canvas{display:block;width:100%;height:100%;pointer-events:none;animation:pbob 1.3s ease-in-out infinite}/* 누를 단추는 가만히 있고 그림만 움직임 */
 #pet .pfd b{position:absolute;right:-3px;top:-5px;min-width:26px;border-radius:13px;background:var(--po);color:#1b1420;font-size:14.5px;line-height:26px;padding:0 6px}
-@keyframes pbob{50%{transform:translateY(-6px)}}
+@keyframes pbob{50%{transform:translateY(-5px) scale(1.05)}}
 #pet .pbt{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:9px 4px 0;min-height:66px}
 #pet .pbt p{margin:0;grid-column:1}
 #pet .pnx{font-size:16px;font-weight:700;line-height:1.35}
@@ -441,7 +441,7 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 #pet .pbx button{width:100%;min-height:48px;border-radius:14px;background:#1d1a24;color:#fff;font-size:16px;margin-top:14px}
 #pet button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #pet [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){#pet,#pet .pfd{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){#pet,#pet .pfd canvas{animation:none;transition:none}}
 </style></head><body><div class="app" id="app"></div><script>
 
 function seed(mode,kind){var t=new Date(),z=function(n){return String(n).padStart(2,'0')},ds=function(k){var d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-k);return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
