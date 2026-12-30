@@ -247,3 +247,28 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .kid .kseg button{min-height:40px}
 .kid .kb{padding:3px 0;line-height:1.3}.kid .kb i{line-height:1.2}
 .kid .li .x{width:30px}.kid .li{gap:6px}
+/* 3.0 어린이: 부모님 보상과 장날 게임 들어가는 곳, 보상 창. 게임 화면 모양은 game.css */
+.kht{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.kid .kht h2{margin:0;flex:1;white-space:nowrap}
+.kpl{position:relative;flex:none;min-height:40px;margin:-7px 0;border:1px solid var(--altl);border-radius:99px;background:var(--alt);color:var(--ink);font-size:14.5px;font-weight:700;padding:4px 12px;white-space:nowrap}
+.kpl b{display:inline-block;min-width:20px;border-radius:99px;background:var(--inc);color:var(--bg);font-size:12.5px;line-height:20px;text-align:center;margin-left:5px;padding:0 5px}
+.kcard{position:relative}
+.kcat{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;border-radius:50%;background:#ffd34d;font-size:25px;line-height:1;padding:0;display:grid;place-items:center}
+.rwb{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}
+.rwb>b,.rwb .khr>b{font-size:16.5px}
+.rwb .note{margin:4px 0 0}.rwb .row{margin-top:6px}
+.rwb .khr{min-height:40px}.kid .rwb .khr .chip{min-height:40px;font-size:15px;flex:none}
+.rwb .chips .chip{flex:1;padding:4px 6px;white-space:nowrap}
+.khr h3{flex:1}
+.cp{display:flex;align-items:center;gap:8px;border:1.5px dashed var(--altl);border-radius:14px;background:var(--s2);padding:8px 10px;margin-top:8px}
+.cp.asked,.cp.ready{border-style:solid;border-color:var(--btn)}
+.cp .t{flex:1;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}.cp .t b{display:block;font-size:16px}
+.cp .t small{display:block;color:var(--mut);font-size:13px;line-height:1.45}
+.cp em{font-style:normal;font-size:13.5px;font-weight:700;color:var(--btt);flex:none}
+.kid .cp .chip{min-height:42px;font-size:14.5px;padding:4px 10px;flex:none;white-space:nowrap}
+.cp .chip.y{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700}
+.cb2{display:flex;flex-direction:column;gap:6px;flex:none}
+.pin{text-align:center;font-size:24px;letter-spacing:.4em;-webkit-text-security:disc}
+.pin::placeholder{font-size:15px;letter-spacing:0}
+.pf{display:block;margin:8px auto 0;padding:0 10px}
+.kid .cpx .chip{min-height:38px;font-size:14px;padding:4px 10px}

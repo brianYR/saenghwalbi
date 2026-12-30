@@ -1,14 +1,16 @@
 # 학생판 껍데기 만들기: python3 student/build.py
 # kids/index.html 과 teen/index.html 은 이 파일이 만듭니다(직접 고치지 말 것). 기능과 모양은 student/app.js · app.css 한 곳에서 고칩니다.
+# 어린이판은 장날 게임(student/game.js · game.css)도 함께 부르고 저장합니다. 청소년판은 부르지 않습니다.
 # 고친 뒤에는 VER을 올리면 두 판의 서비스 워커(sw.js)가 새 파일을 받습니다.
 # 인자로 폴더를 주면 그 폴더에 css·js를 안에 넣은 한 파일짜리(미리 보기용)도 만듭니다: python3 student/build.py /tmp/out
 import os, sys, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = 'student-2.6'
+VER = 'student-3.0'
 APPS = {
-    'kids': ('유돈노미 어린이', '12세 이하 어린이용 용돈 기록 앱입니다. 받은 용돈을 쓸 돈과 모을 돈 두 통에 나눠 넣고, 저금통 목표에 모읍니다.'),
+    'kids': ('유돈노미 어린이', '12세 이하 어린이용 용돈 기록 앱입니다. 받은 용돈을 쓸 돈과 모을 돈 두 통에 나눠 넣고, 저금통 목표에 모읍니다. 부모님 보상과 장날 게임이 있습니다.'),
     'teen': ('유돈노미 청소년', '18세 이하 청소년용 통장 쪼개기 가계부입니다. 받는·쓰는·고정 소비·모으는 통장으로 용돈을 나누고, 더 쓸 수 있는 돈과 하루 금액을 봅니다.'),
 }
+EXTRA = {'kids': ['game'], 'teen': []}  # 판마다 더 부르는 파일(.css와 .js 한 쌍)
 HEAD = '''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -37,7 +39,7 @@ SW_REG = "<script>if('serviceWorker' in navigator&&location.protocol==='https:')
 SW = '''// {title}: 이 폴더({mode}/)만 맡는 서비스 워커. 유돈노미 원본(맨 위 sw.js)과 따로 움직입니다. student/build.py가 만듭니다.
 // 온라인이면 늘 새 버전을 받고, 인터넷이 없거나 3초 넘게 응답이 없으면 저장해 둔 것으로 엽니다.
 const CACHE='ydn-{mode}-{ver}';
-const SHARED=['../student/app.js','../student/app.css'];
+const SHARED=[{shared}];
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'].concat(SHARED);
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{{cache:'reload'}})))).then(()=>self.skipWaiting()))}});
 // 이 앱의 옛 캐시만 지웁니다(원본·다른 학생판 캐시는 건드리지 않음).
@@ -56,19 +58,19 @@ self.addEventListener('fetch',e=>{{
 }});
 '''
 def main():
-    css = open(os.path.join(ROOT, 'student', 'app.css'), encoding='utf-8').read()
-    js = open(os.path.join(ROOT, 'student', 'app.js'), encoding='utf-8').read()
+    read = lambda f: open(os.path.join(ROOT, 'student', f), encoding='utf-8').read()
     out = sys.argv[1] if len(sys.argv) > 1 else None
     for mode, (title, desc) in APPS.items():
         q = '?v=' + VER
+        css, js = ['app.css'] + [x + '.css' for x in EXTRA[mode]], [x + '.js' for x in EXTRA[mode]] + ['app.js']
         html = HEAD.format(title=title, desc=desc, ver=VER, mode=mode, links=LINKS,
-                           css='<link rel="stylesheet" href="../student/app.css%s">' % q,
-                           js='<script src="../student/app.js%s"></script>' % q, sw=SW_REG)
+                           css='\n'.join('<link rel="stylesheet" href="../student/%s%s">' % (f, q) for f in css),
+                           js='\n'.join('<script src="../student/%s%s"></script>' % (f, q) for f in js), sw=SW_REG)
         open(os.path.join(ROOT, mode, 'index.html'), 'w', encoding='utf-8').write(html)
-        open(os.path.join(ROOT, mode, 'sw.js'), 'w', encoding='utf-8').write(SW.format(title=title, mode=mode, ver=VER))
+        open(os.path.join(ROOT, mode, 'sw.js'), 'w', encoding='utf-8').write(SW.format(title=title, mode=mode, ver=VER, shared=','.join("'../student/%s'" % f for f in js[::-1] + css)))
         if out:
             one = HEAD.format(title=title, desc=desc, ver=VER, mode=mode, links='',
-                              css='<style>\n' + css + '</style>', js='<script>\n' + js.replace('</script', '<\\/script') + '</script>', sw='')
+                              css='<style>\n' + '\n'.join(map(read, css)) + '</style>', js='\n'.join('<script>\n' + read(f).replace('</script', '<\\/script') + '</script>' for f in js), sw='')
             open(os.path.join(out, '%s.html' % mode), 'w', encoding='utf-8').write(one)
     print('built', VER)
 main()
