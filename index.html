@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#1b1526" id="tc">
-<script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and');if(matchMedia('(min-width:1000px)').matches)document.documentElement.classList.add('pcw');if(navigator.standalone===true)document.documentElement.classList.add('ios');try{var t=localStorage.getItem('sb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.mode=t;var z=+localStorage.getItem('sb-zoom');if(z>=80&&z<=130)document.documentElement.style.setProperty('--z',z/100)}catch(e){}</script>
+<script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and');try{if(matchMedia('(min-width:1000px)').matches&&(JSON.parse(localStorage.getItem('sb-sync'))||{}).d)document.documentElement.classList.add('pcw')}catch(e){}if(navigator.standalone===true)document.documentElement.classList.add('ios');try{var t=localStorage.getItem('sb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.mode=t;var z=+localStorage.getItem('sb-zoom');if(z>=80&&z<=130)document.documentElement.style.setProperty('--z',z/100)}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <!-- 아이폰이 날짜·숫자를 전화번호나 일정 링크로 보고 파랗게 바꾸지 않게 함 -->
@@ -722,7 +722,7 @@ summary>.num.minus{margin-right:-6px}
 .fxh{display:flex;align-items:flex-end}.fxh h3{margin:0;font-size:17px;color:var(--ink)}.fxh h3 small{font-size:13px;font-weight:500;color:var(--mut);margin-left:4px}.fx0 .sub{margin:0}.fx0 .go{margin-top:12px}.nxd+.nxd{margin-top:8px}
 /* 고정지출(적기·목록)과 통계(요약·잔액·계좌·그래프)의 버튼: 지출 탭과 같은 색 차례(보라·주황·초록)와 얇은 테두리 */
 .hvs :is([data-fv],[data-sv]){border:1px solid var(--c)}.hvs [data-sv=i]{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.8'/%3E%3Cpath d='M7.6 9l2.2 6.4L12 9.6l2.2 5.8L16.4 9M6.8 12.2h10.4' stroke-width='1.9'/%3E%3C/svg%3E")}.hvs [data-sv=p]{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6.5' y='2.8' width='11' height='18.4' rx='2.6'/%3E%3Cpath d='M11 18h2'/%3E%3C/svg%3E")}.hvs [data-sv=s]{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z'/%3E%3Cpath d='M16 3.8A8.5 8.5 0 0 1 20.2 8H16z'/%3E%3C/svg%3E")}.hvs [data-sv=m]{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13.5' rx='2.5'/%3E%3Cpath d='M3 10h18M15.5 15h2'/%3E%3C/svg%3E")}.hvs [data-sv=t]{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19.5v-7M12 19.5v-15M19 19.5v-10'/%3E%3C/svg%3E")}.hvs :is([data-fv=l],[data-sv=e]){--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5.5h11M9 12h11M9 18.5h11M4 5.5h.01M4 12h.01M4 18.5h.01'/%3E%3C/svg%3E")}
-/* ── PC의 넓은 화면 (12.20-335, 사용자 요청 12-30) ── 너비 1000px부터(html.pcw, 스크립트의 WD). 탭 메뉴는 왼쪽(--nw), 한 탭의 화면들은 버튼으로 바꾸지 않고 나란히 놓음. 맨 위의 버튼(.hvs)이 그 칸들의 제목 자리라 순서와 색이 같음.
+/* ── PC의 넓은 화면 (12.20-335, 사용자 요청 12-30) ── 앱 주인이 등록한 기기에서만, 너비 1000px부터(html.pcw, 스크립트의 WD). 등록하지 않은 기기는 PC에서도 가운데의 휴대폰 모양 그대로. 탭 메뉴는 왼쪽(--nw), 한 탭의 화면들은 버튼으로 바꾸지 않고 나란히 놓음. 맨 위의 버튼(.hvs)이 그 칸들의 제목 자리라 순서와 색이 같음.
    칸 하나의 너비는 휴대폰 화면과 비슷해서(330~440px) 안의 모양은 휴대폰과 같은 규칙을 그대로 씀. 1000px 아래의 모양에는 아무 영향이 없게 모두 .pcw로 시작할 것 */
 .pcw{--nw:168px}
 .pcw .app{flex:1;display:grid;grid-template-columns:var(--nw) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;width:100%;max-width:none;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--bg)}
@@ -1147,11 +1147,12 @@ const syHold=j=>{if(SY){SY.hold(j);return}const s=load('sb-sync',null);if(s&&s.d
 /* TUT: 따라 하기에서 연습하는 동안 1. 화면만 바뀌고 아무것도 저장하지 않음 */
 let TUT=0;
 const save=(k,v)=>{if(TUT&&k!=='sb-tut')return;const dk=DKY.test(k);if(dk&&!tbOk())return;const s=JSON.stringify(v);let ch=0;try{if((undoOff&&/^sb-[sc]/.test(k)||dk&&SY)&&localStorage.getItem(k)!==s){ch=1;if(undoOff)undoOff()}localStorage.setItem(k,s);badK.delete(k)}catch(e){badK.add(k)}$('noSave').hidden=!badK.size;if(ch&&dk&&SY)SY.hook()};
-/* ── PC의 넓은 화면 (12.20-335, 사용자 요청 12-30 "pc용으로 만들고") ── 너비 1000px부터(WD, html.pcw) 탭 메뉴를 왼쪽에 두고, 한 탭 안의 화면들(적기·달력·유형별처럼)을 버튼으로 바꾸는 대신 나란히 모두 보여 줌. 휴대폰 화면은 그대로.
+/* ── PC의 넓은 화면 (12.20-335, 사용자 요청 12-30 "pc용으로 만들고", "다른 사용자들에게는 pc화면이 나가지 않게합니다") ── ★ 앱 주인이 등록한 기기(RG, 아래 '기기 간 동기화')에서만 나옴. 등록하지 않은 기기에서는 PC에서도 334까지와 똑같은 휴대폰 모양이고, 넓은 화면이 있다는 말도 어디에도 나오지 않음. 동기화를 켰는지, 인터넷이 되는지와는 상관없음. 등록을 끊으면 휴대폰 모양으로 돌아감(wdSet).
+   너비 1000px부터(WD, html.pcw) 탭 메뉴를 왼쪽에 두고, 한 탭 안의 화면들(적기·달력·유형별처럼)을 버튼으로 바꾸는 대신 나란히 모두 보여 줌. 휴대폰 화면은 그대로.
    화면을 감추는 곳(svSet·edSet·fvSet·anSet·spendView)은 모두 ofv(보는 화면인지)를 거침. 맨 위의 버튼은 넓은 화면에서는 그 칸의 제목이 되고, 누르면 그 칸으로 감(hv·stv 같은 '지금 화면' 값도 그대로 바뀌므로 연습과 순서 줄이 똑같이 돎). 모양은 스타일 맨 아래 'PC의 넓은 화면' 묶음 */
-const WDQ=matchMedia('(min-width:1000px)');let WD=WDQ.matches;const ofv=on=>!WD&&!on;
-/* DSK 컴퓨터의 브라우저인지(휴대폰·태블릿이 아님). 컴퓨터에서는 화면 글의 '이 휴대폰'을 '이 컴퓨터'로 읽음(dvT). 글을 그리는 곳(설명 fwD, 연습 말풍선, 창 openPop, 안내 창, faq.js의 답)에서 거치고, 화면에 놓아 둔 글은 맨 아래에서 한 번 바꿈 */
-const DSK=!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),dvT=s=>DSK&&typeof s==='string'?s.replace(/이 휴대폰/g,'이 컴퓨터').replace(/휴대폰 저장 공간/g,'컴퓨터 저장 공간'):s,
+const rgOn=()=>!!(load('sb-sync',null)||{}).d,WDQ=matchMedia('(min-width:1000px)');let RG=rgOn(),WD=RG&&WDQ.matches;const ofv=on=>!WD&&!on;
+/* PCU 컴퓨터의 브라우저인지(휴대폰·태블릿이 아님). DSK 등록한 컴퓨터인지. 등록한 컴퓨터에서는 화면 글의 '이 휴대폰'을 '이 컴퓨터'로 읽음(dvT). 글을 그리는 곳(설명 fwD, 연습 말풍선, 창 openPop, 안내 창, faq.js의 답)에서 거치고, 화면에 놓아 둔 글은 맨 아래(dsT)에서 바꿈 */
+const PCU=!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)&&!(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);let DSK=PCU&&RG;const dvT=s=>DSK&&typeof s==='string'?s.replace(/이 휴대폰/g,'이 컴퓨터').replace(/휴대폰 저장 공간/g,'컴퓨터 저장 공간'):s,
  /* 탭의 설명 첫머리에 붙는 한 문장(넓은 화면일 때만) */wdP=()=>WD?'<p><b>지금은 넓은 화면이라 이 화면들이 나란히 함께 나옵니다.</b> 맨 위의 버튼을 누르면 그 칸으로 갑니다.</p>':'';
 let Y,M,D;const setNow=()=>{const t=new Date();Y=t.getFullYear();M=t.getMonth()+1;D=t.getDate()};setNow();
 /* NX: 등록한 기기마다 다른 두 글자. 두 기기가 같은 순간에 적어도 번호가 겹치지 않게 함. 등록하지 않은 기기에서는 빈 글자 */
@@ -3242,7 +3243,9 @@ const hvOut=()=>{if(hvD){hvD=0;if(!amtVal())resetDate()}};
 function homeGo(k){hvOut();hv=k;fq='';$('fdQ').value='';spendView();toCol(k==='k'?'hvK':k==='c'?'hvC':'hvW')}
 /* 화면을 바꾼 뒤 맨 위로. 넓은 화면에서 칸이 아래쪽에 놓여 있으면(너비가 모자라 두 줄이 된 때) 그 칸으로 */
 function toCol(i){const m=$('main'),e=$(i);m.scrollTop=0;if(WD&&e&&e.getBoundingClientRect().top-m.getBoundingClientRect().top>m.clientHeight*.6)e.scrollIntoView({block:'start'})}
-WDQ.addEventListener('change',()=>{WD=WDQ.matches;document.documentElement.classList.toggle('pcw',WD);svSet();edSet();fvSet();anSet();renderAll();fitFxAll();fitB();fitT();lfY();qbUp()});
+/* 창 너비나 등록이 바뀌었을 때 화면을 맞춤 */
+function wdSet(){RG=rgOn();const w=RG&&WDQ.matches,k=PCU&&RG;if(k!==DSK){DSK=k;dsT();bfShow()}if(w===WD)return;WD=w;document.documentElement.classList.toggle('pcw',WD);svSet();edSet();fvSet();anSet();renderAll();fitFxAll();fitB();fitT();lfY();qbUp()}
+WDQ.addEventListener('change',wdSet);
 /* 적는 칸(왼쪽)은 목록을 내려도 따라 보임. 화면보다 길면 그 끝이 보이게 붙음(--sty) */
 const stY=()=>{const e=$('hvW'),m=$('main');if(!WD||!e.offsetHeight)return;e.style.setProperty('--sty',Math.min(0,m.clientHeight-e.offsetHeight-16)+'px')};
 if(window.ResizeObserver){const o=new ResizeObserver(()=>requestAnimationFrame(stY));o.observe($('hvW'));o.observe($('main'))}
@@ -5408,7 +5411,9 @@ $('gdC').addEventListener('click',e=>{const b=e.target.closest('[data-fi]');if(b
 /* 줄을 펴거나 설명을 펴서 가리키던 곳이 밀려났으면 다시 보이게 */const gdSee=()=>{gdBar();if(mkS.L){const L=mkS.L.filter(isV);if(L.length)mkSee(L)}};$('gdTx').addEventListener('click',()=>{gd.tx=gd.tx?0:1;gdSee()});$('gdMin').addEventListener('click',()=>{if(gd.kb){gd.kb=0;gd.min=0}else gd.min=gd.min?0:1;gdSee()});$('gdX').addEventListener('click',gdOff);
 $('gdNx').addEventListener('click',()=>{const x=fwX(gd.k);if(x&&x.nx)gdPin(x.nx)});$('gdRe').addEventListener('click',()=>{const F=gdF();gd.seen.clear();gd.cur=-1;gdHere(F);gdBar();const i=gdNext(F);if(i>=0)gdMark(i,1)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(b){e.preventDefault();gdPin(b.dataset.pin)}});
-if(DSK){document.querySelector('[data-th=auto]').textContent='컴퓨터 설정';for(const r of document.querySelectorAll('#v-edit,.nos')){const w=document.createTreeWalker(r,4);while(w.nextNode()){const n=w.currentNode,t=dvT(n.data);if(t!==n.data)n.data=t}}}
+/* 화면에 놓아 둔 글: 등록한 컴퓨터에서는 바꾸고(처음 글은 dsO에 적어 둠), 등록을 끊으면 되돌림 */
+let dsO=[];function dsT(){dsO.forEach(([n,t])=>{n.data=t});dsO=[];if(!DSK)return;const put=(n,t)=>{dsO.push([n,n.data]);n.data=t};put(document.querySelector('[data-th=auto]').firstChild,'컴퓨터 설정');for(const r of document.querySelectorAll('#v-edit,.nos')){const w=document.createTreeWalker(r,4);while(w.nextNode()){const n=w.currentNode,t=dvT(n.data);if(t!==n.data)put(n,t)}}}
+dsT();
 /* 누를 때마다: 자리 표시는 지우고, 누른 칸에 ✓. 화면이 바뀐 뒤에 줄을 다시 그림(펼쳐진 칸이 달라졌을 수 있음) */
 document.addEventListener('click',e=>{if(mkS.L&&!e.target.closest('#gd'))mkOff();if(!gd.k)return;/* 고르기 칸은 누른 때가 아니라 고른 때(input) ✓ */if(!e.target.closest('.pkb'))gdTouch(e.target);setTimeout(()=>{if(gd.k&&!TUT)gdBar()})},true);document.addEventListener('input',e=>{if(gd.k){gdTouch(e.target);gdBar()}},true);
 if(window.ResizeObserver)new ResizeObserver(gdH).observe($('gd'));
@@ -5472,23 +5477,23 @@ function tbRd(x){const g=k=>{try{return localStorage.getItem(k)}catch(_){return 
 function tbIn(){/* 알림(storage)을 못 받았을 수도 있으니 직접 견줌 */tbOk();if(!FRZ||TUT||document.visibilityState!=='visible')return;FRZ=0;try{localStorage.setItem('sb-tab',TAB)}catch(_){TAB=''}tbRd(1);if(SY)SY.run()}
 /* 보던 자리를 지키며 기록을 통째로 바꿈 */
 function syPut(s,sp,ct){const m=$('main'),t=m.scrollTop;put(s,sp,ct);m.scrollTop=t}
-if(TAB){let h=0;addEventListener('storage',e=>{if(e.key==='sb-tab'){if(e.newValue&&e.newValue!==TAB)FRZ=1}else if(DKY.test(e.key||'')){clearTimeout(h);h=setTimeout(()=>tbRd(),150)}});
+if(TAB){let h=0;addEventListener('storage',e=>{if(e.key==='sb-tab'){if(e.newValue&&e.newValue!==TAB)FRZ=1}else if(e.key==='sb-sync'){/* 다른 창에서 이 기기를 등록했거나 끊음 */if(rgOn()!==RG)location.reload()}else if(DKY.test(e.key||'')){clearTimeout(h);h=setTimeout(()=>tbRd(),150)}});
  addEventListener('focus',tbIn);['pointerdown','keydown'].forEach(n=>addEventListener(n,tbIn,true));document.addEventListener('visibilitychange',tbIn);addEventListener('pageshow',tbIn)}
 /* 켜 둔 채 자정을 넘긴 경우. 적는 중이면 다음 번에 */
 setInterval(()=>{const a=document.activeElement;if(!sorting&&$('pkL').hidden&&!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)))wake()},30000);
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-/* ── 기기 간 동기화 (12.20-335) ── 사용자 요청 12-30 "동기화는 저에만 보이게 만들어주세요". 하는 일은 모두 sync.js에 있고, 이 기기가 등록되어 있을 때(sb-sync)만 불러옴.
+/* ── 기기 간 동기화 (12.20-335) ── 사용자 요청 12-30 "동기화는 저에만 보이게 만들어주세요". PC의 넓은 화면도 이 등록을 따름. 하는 일은 모두 sync.js에 있고, 이 기기가 등록되어 있을 때(sb-sync)만 불러옴.
    등록은 설정 탭 → '앱' → '앱 버전' 줄을 이어서 일곱 번 누르면 나오는 '기기 등록' 창에서 함. 이 창은 누구나 열 수 있지만, 서버가 받는 열쇠가 없으면 아무 일도 일어나지 않음(막는 일은 서버가 함) */
 /* 지금 기록을 바꾸면 안 되는 때: 창이나 안내가 열려 있거나, 끌어서 옮기는 중이거나, 방금까지 칸에 적던 중(t = 마지막으로 손댄 뒤 지난 때) */
 const syBz=t=>{const a=document.activeElement;return!!(sorting||t<1200||!$('pkL').hidden||document.querySelector('.sheet:not([hidden])')||['ask','tut','coach','help','intro'].some(i=>!$(i).hidden)||a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&t<(a.closest('#v-edit,#v-fixed')?60000:8000))},
- syB=()=>({$,PU,DSK,IOS,AND,HX,get S(){return S},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},get FRZ(){return!tbOk()},esc,won,josa,eul,ro,envName,toast,ask,openPop,closePop,ntView,keepB,seO,look,busy:syBz,put:syPut,bad:()=>badK.size>0,own:()=>S.demo?own()||demoEd():!blank(),sfx(){NX=(load('sb-sync',null)||{}).x||''},goSy(){location.hash='#edit';setTimeout(()=>seGo('seSy'),60)}});
+ syB=()=>({$,PU,PCU,dvT,get WD(){return WD},IOS,AND,HX,get S(){return S},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},get FRZ(){return!tbOk()},esc,won,josa,eul,ro,envName,toast,ask,openPop,closePop,ntView,keepB,seO,look,busy:syBz,put:syPut,bad:()=>badK.size>0,own:()=>S.demo?own()||demoEd():!blank(),sfx(){NX=(load('sb-sync',null)||{}).x||'';wdSet()},goSy(){location.hash='#edit';setTimeout(()=>seGo('seSy'),60)}});
 let syP=null;const syLoad=()=>syP||(syP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='sync.js?v='+VER;s.onload=()=>{try{ok(SY=ydSync(syB()))}catch(e){no(e)}};s.onerror=no;document.head.append(s)}).catch(e=>{syP=null;throw e})),
  syUp=()=>{if(!SY&&load('sb-sync',null))syLoad().then(()=>ntView(),()=>{})};
 {let n=0,t=0;$('seVer').querySelector('summary').addEventListener('click',()=>{const w=performance.now();n=w-t<900?n+1:1;t=w;if(n===7&&!TUT){n=0;syLoad().then(y=>y.register(),()=>toast('인터넷에 연결한 뒤 다시 눌러 주세요'))}})}
 /* ── 궁금한 것 물어보기 ── 묻고 답하는 화면(#help)과 자주 묻는 질문은 faq.js에 있음. 처음 누를 때 불러오고, 기록과 계산 함수(fqB)만 넘겨주므로 답에 나오는 숫자는 늘 화면과 같음.
    ★ 화면의 말이나 기능을 바꾸면 faq.js의 답도 함께 고칠 것. 다른 곳에서 열 때는 fqOpen({q:'물을 말'}), fqOpen({id:'질문 이름표'}), fqOpen({c:'분야'}), fqOpen({k:'설명의 키'})(그 설명과 따라 하기부터 보여 줌) */
 let FQ=null,fqP=null;
-const fqB=()=>({/* 등록한 기기에서만 달라지는 답 */sy:i=>SY?SY.faq(i):'',dvT,DSK,get WD(){return WD},get S(){return S},get hv(){return hv},get stv(){return stv},get fv(){return fv},get edv(){return edv},get subV(){return subV()},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,roleN,roleX,roleWhy,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,obN,obU,obDue,obT,obShow,balHas,balNow,annNow,proj,lkAll,lkWhen,lkRec,lkF0,mvDue,mvOn,planP,NT,cmpPrev,trendStat,per0,clAsk,clN,envById,envOf,spEnv,pmEnv,facN,frOf,incDir,incTotal,annMon,annItems,axL,axOn,axDay,annPlanOf,axPlanOf,annPre,annGot,balAft,balDay,crOf,crDue,crOut,obOf,flEnv,fillsIn,fxNop,fxAsk,LUN,TIC,CHR,homeGo,fixGo,subGo,subNow,subTo,seGo,annTo,crSet,tuOpen,HX,lesson,lsN,tryB,lsB,fwOf,gdPin,mkOn,mkOff,fwD,hmL,oneOpen,openIntro,psHelp,fxT(){soGo('f')},
+const fqB=()=>({/* 등록한 기기에서만 달라지는 답 */sy:i=>SY?SY.faq(i):'',dvT,get S(){return S},get hv(){return hv},get stv(){return stv},get fv(){return fv},get edv(){return edv},get subV(){return subV()},get spends(){return spends},get cats(){return cats},get TUT(){return TUT},$,VER,IOS,AND,roleN,roleX,roleWhy,won,eun,eul,iga,ro,esc,load,save,toast,mkd,addD,dayN,dayNm,md2,dk,dkS,sumOf,NOW,CP,perAt,perOn,tNow,pvN,inP,restN,dayWon,availNow,planOut,inOcc,fxOcc,perFix,pFx,pMv,isTr,isAnn,wS,evN,envName,kindEnv,salEnv,AN,crN,crList,obN,obU,obDue,obT,obShow,balHas,balNow,annNow,proj,lkAll,lkWhen,lkRec,lkF0,mvDue,mvOn,planP,NT,cmpPrev,trendStat,per0,clAsk,clN,envById,envOf,spEnv,pmEnv,facN,frOf,incDir,incTotal,annMon,annItems,axL,axOn,axDay,annPlanOf,axPlanOf,annPre,annGot,balAft,balDay,crOf,crDue,crOut,obOf,flEnv,fillsIn,fxNop,fxAsk,LUN,TIC,CHR,homeGo,fixGo,subGo,subNow,subTo,seGo,annTo,crSet,tuOpen,HX,lesson,lsN,tryB,lsB,fwOf,gdPin,mkOn,mkOff,fwD,hmL,oneOpen,openIntro,psHelp,fxT(){soGo('f')},
  clr(){closePop();if(!$('sheet').hidden)closeEd();if(!$('fxSheet').hidden)closeFs()},
  see(d){homeGo('c');goP(+d.slice(0,4),+d.slice(5,7),+d.slice(8));dsel=dkS(d);spendView()}});
 const fqLoad=()=>fqP||(fqP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='faq.js?v='+VER;s.onload=()=>{try{ok(FQ=fqMake(fqB()))}catch(e){no(e)}};s.onerror=no;document.head.append(s)}).catch(e=>{fqP=null;throw e}));

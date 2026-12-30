@@ -6,6 +6,7 @@
      reg 등록 값(등록할 때 한 번만 서버로 보냄. 서버의 OWNER = 이 값의 지문) · enc 암호 열쇠(기기 밖으로 나가지 않음) · 지문 fp(서버에 넣을 값)
    기기에는 열쇠와 reg를 남기지 않음. 그래서 잃어버린 기기로 새 기기를 등록할 수 없고, 등록을 끊으면(cut) 그 기기는 다시 들어오지 못함.
 
+   이 등록(sb-sync의 d)이 있으면 PC의 넓은 화면도 나옴(index.html의 RG·WD). 동기화를 끄거나 인터넷이 안 되어도 그대로이고, 등록을 끊으면 휴대폰 모양으로 돌아감.
    sb-sync  = {d 기기 번호, k 기기 표(서버에는 지문만 있음), e 암호 열쇠, x 기록 번호에 붙이는 두 글자, n 이 기기 이름, m 고른 것('' 아직, 'off' 이 기기에서만, 'on' 동기화), lt 이 기기에서 마지막으로 고친 때, rt 받은 기록이 마지막으로 고쳐진 때, at 마지막으로 맞춘 때, pz 멈춘 까닭}
    sb-syncb = {v 서버의 판, j [S, spends, cats], h 그 판까지 올라간 덩어리들의 번호(최근 30개), w 어느 기기가 '이 기기의 기록을 모두에 쓰기'로 통째로 바꾼 마지막 판} 마지막으로 서버와 맞춘 기록(바탕). ★ 늘 '서버에 있는 그 판의 내용'이어야 함
    sb-synp  = {v, o 번호, j} 지금 올리는 중인 것. 답을 받으면 지움. 답을 못 받고 끊겼는데 사실은 올라갔을 때, 다음에 받은 판의 h에 이 번호가 있으면 이것을 바탕으로 삼음(내가 올린 것을 다른 기기가 고친 것으로 잘못 보지 않게)
@@ -149,7 +150,7 @@ const done=()=>{wt=0;up({at:Date.now(),bk:undefined})},halt=k=>{up({pz:k});B.ntV
 const keepL=L=>{const n=L.length-300;if(n>0){L=L.slice(0,300);L[299]={t:Date.now(),x:`이 밖에도 다르게 고친 것이 ${n+1}건 더 있었습니다. 나중에 고친 쪽으로 남겼습니다.`}}wr('sb-synl',L)};
 const say=t=>{const L=lg();L.unshift({t:Date.now(),x:t});keepL(L);B.toast(t);B.ntView();draw()};
 /* 등록이 끊긴 기기: 표와 암호 열쇠를 지우고 메뉴도 없앰. 기록은 그대로 둠 */
-function cutOff(me){['sb-sync','sb-syncb','sb-synl','sb-synp','sb-synn'].forEach(k=>LS.removeItem(k));clearTimeout(tm);const e=$('seSy');if(e)e.remove();delete B.HX.sy;txt();B.ntView();if(!me)B.ask('이 기기의 등록이 끊겼습니다','<p class="sub">다른 기기에서 이 기기의 등록을 끊었거나 서버의 열쇠가 바뀌었습니다. 지금까지의 기록은 이 기기에 그대로 있습니다.</p>','확인',()=>{})}
+function cutOff(me){['sb-sync','sb-syncb','sb-synl','sb-synp','sb-synn'].forEach(k=>LS.removeItem(k));clearTimeout(tm);const e=$('seSy'),w=B.WD;if(e)e.remove();delete B.HX.sy;B.sfx();txt();B.ntView();if(!me)B.ask('이 기기의 등록이 끊겼습니다',`<p class="sub">다른 기기에서 이 기기의 등록을 끊었거나 서버의 열쇠가 바뀌었습니다. 지금까지의 기록은 이 기기에 그대로 있습니다.${w?' 넓은 화면은 꺼지고 휴대폰 모양으로 나옵니다.':''}</p>`,'확인',()=>{})}
 
 /* ── 다르게 고친 것 ── */
 const FN={a:'금액',t:'메모',c:'지출 유형',pm:'결제 방법',ac:'계좌',n:'이름',d:'날',날짜:'날짜',p:'지출 예정',env:'계좌',k:'역할',m:'달',in:'수입·지출',who:'누구 것인지',bn:'할인·덤',ue:'끝나는 달',ev:'주기',ef:'주기',from:'보내는 계좌',to:'받는 계좌',mv:'돈의 종류',fr:'보내는 계좌'},
@@ -178,7 +179,7 @@ const PZ={ask:['기록 고르기','이 기기와 서버에 서로 다른 기록�
 /* 장단점(고르는 창). 두 쪽을 같은 크기로 놓고, 어느 쪽도 미리 골라 두지 않음 */
 const PROS=[['off','이 기기에서만 쓰기',['기록이 기기 밖으로 나가지 않습니다.','인터넷과 열쇠가 필요 없습니다.'],['다른 기기에서는 보이지 않습니다. 옮기려면 파일로 저장해 되살려야 합니다.','기기를 잃거나 고장 나면 마지막으로 저장한 파일까지만 되살릴 수 있습니다.']],
  ['on','동기화하기',['한쪽에서 적으면 다른 기기에도 나타납니다. 앱을 열어 두면 30초쯤 안에, 닫아 두었으면 다음에 열 때 맞춥니다.','기기 하나를 잃어도 기록이 다른 기기에 남습니다.','서로 다른 때 따로 적은 기록도 합쳐집니다.'],['기록이 보관되는 곳이 서버 한 곳 더 늘어납니다. 이 기기에서 암호로 잠가 올리므로 서버에서는 내용을 읽을 수 없습니다.','열쇠나 잠금이 풀린 기기가 남의 손에 들어가면 기록을 볼 수 있습니다.','열쇠를 잃으면 새 기기를 더할 수 없습니다. 열쇠와 모든 기기를 함께 잃으면 서버의 기록은 누구도 풀 수 없습니다.']]];
-const chooseH=()=>p('고르시기 전에는 기록을 보내지 않습니다. 언제든 여기에서 다시 바꿀 수 있습니다.')+`<div class="syc">${PROS.map(([k,n,g,b])=>`<section><h4>${n}</h4><p class="syp">좋은 점</p><ul>${g.map(x=>`<li>${x}</li>`).join('')}</ul><p class="syp n">아쉬운 점</p><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>${bt('m-'+k,n+(st().m===k?' (지금 쓰는 방법)':''),'go')}</section>`).join('')}</div>`+p("동기화를 끌 때는 서버에 남은 기록을 지울지 다른 기기를 위해 둘지 고릅니다. 어느 쪽이든 기기에 있는 기록은 지워지지 않습니다. 한 달에 한 번 '기록을 파일로 저장'은 어느 쪽에서나 권합니다.",'note');
+const chooseH=()=>p('고르시기 전에는 기록을 보내지 않습니다. 언제든 여기에서 다시 바꿀 수 있습니다.')+`<div class="syc">${PROS.map(([k,n,g,b])=>`<section><h4>${n}</h4><p class="syp">좋은 점</p><ul>${g.map(x=>`<li>${x}</li>`).join('')}</ul><p class="syp n">아쉬운 점</p><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>${bt('m-'+k,n+(st().m===k?' (지금 쓰는 방법)':''),'go')}</section>`).join('')}</div>`+p("동기화를 끌 때는 서버에 남은 기록을 지울지 다른 기기를 위해 둘지 고릅니다. 어느 쪽이든 기기에 있는 기록은 지워지지 않습니다. 한 달에 한 번 '기록을 파일로 저장'은 어느 쪽에서나 권합니다."+(B.WD?' 지금 보시는 넓은 화면도 어느 쪽에서나 그대로입니다.':''),'note');
 const choose=()=>B.openPop('기록을 어디에 둘까요?',chooseH(),'sySum','sy','');
 /* 멈췄을 때 고르는 단추. 무엇을 고르든 바뀌기 전 기록을 이 기기에 30일 남겨 둠 */
 function pzH(){const k=st().pz,o=PZ[k];if(!o)return'';if(k==='old')return p(o[1]);const L=cur(),n=L[1].length+'건';
@@ -204,7 +205,7 @@ function draw(){txt();const e=$('seSy');if(!e)return;$('seSyN').textContent=B.TU
   (s.pz?pzH():p(err?ER[err]:wt?'서버에 아직 기록이 없습니다. 기록이 있는 기기에서 동기화를 켜시면 여기로 받습니다. 지금 보이는 예시는 올리지 않습니다.':s.at?`<b class="ink">${when(s.at)} 맞췄습니다.</b> 적으시면 저절로 올라가고, 다른 기기에서 적은 것도 저절로 받습니다.`:'맞추는 중입니다.')+bt('now','지금 맞추기','go'))+bt('off','동기화 끄기')+bt('ch','장단점 다시 보기');
  b.innerHTML=h+(lg().length?'<p class="sgl">확인할 것</p>'+logH():'')+`<p class="sgl">등록한 기기</p><div id="syDv">${LD?LD.map(x=>`<div class="duer"><span>${esc(x.nm)}${x.id===s.d?' <b>(이 기기)</b>':''}<small>마지막으로 연결한 때: ${when(x.l)}</small></span><button type="button" class="essb" data-sy="c-${esc(x.id)}">등록 끊기</button></div>`).join(''):p(LDe||'불러오는 중입니다.','note')}</div>`+p("잃어버린 기기는 다른 기기에서 등록을 끊으면 더 맞춰지지 않습니다. 그 기기 안에 이미 있던 기록은 지우지 못하니, 휴대폰의 '나의 찾기'로도 잠가 주세요.",'note')}
 /* 기록 저장 칸의 한 줄은 고른 방법에 맞게 */
-let tx0=null;function txt(){const e=document.querySelector('#seBk .sgi>.sub');if(!e)return;if(tx0===null)tx0=e.innerHTML;const on=reg()&&st().m==='on',h=on?'기록은 등록한 기기들에 저장되고, 서버에는 암호로 잠근 것 하나만 있습니다. 한 달에 한 번 파일로도 저장해 두시면 잘못 지웠을 때 되살릴 수 있습니다.':tx0;if(e.innerHTML!==h)e.innerHTML=h}
+let tx0=null;function txt(){const e=document.querySelector('#seBk .sgi>.sub');if(!e)return;if(tx0===null)tx0=e.innerHTML.replace(/이 컴퓨터/g,'이 휴대폰');const on=reg()&&st().m==='on',h=on?'기록은 등록한 기기들에 저장되고, 서버에는 암호로 잠근 것 하나만 있습니다. 한 달에 한 번 파일로도 저장해 두시면 잘못 지웠을 때 되살릴 수 있습니다.':B.dvT(tx0);if(e.innerHTML!==h)e.innerHTML=h}
 async function devs(){LDe='';try{const r=await post('dev',{});if(r.s===401){cutOff();return}if(r.s!==200)throw 0;LD=await Promise.all(r.j.L.map(async x=>({...x,nm:await unseal(st().e,x.n,'nm|'+x.id).catch(()=>'이름을 읽지 못한 기기')})))}catch(_){LD=null;LDe='인터넷에 연결되면 목록이 나옵니다.'}draw()}
 /* 설정 탭 '앱' 화면의 한 줄. 등록한 기기에서만 만들어 넣음 */
 function row(){if($('seSy'))return;const d=document.createElement('details');d.className='sg';d.id='seSy';d.innerHTML='<summary id="sySum"><span class="m" style="width:auto">기기 간 동기화<br><small>휴대폰과 PC의 기록 맞추기</small></span><i class="hm" data-hb="sy" aria-hidden="true"></i><span class="io"></span><span class="num sub" id="seSyN"></span></summary><div class="sgi" id="syBox"></div>';$('seBk').after(d);
@@ -214,12 +215,13 @@ function row(){if($('seSy'))return;const d=document.createElement('details');d.c
 /* '궁금하면'의 답 가운데 등록한 기기에서만 달라지는 것(질문 이름표 → 답) */
 const faq=id=>{if(!reg())return'';const on=st().m==='on';return{'i-sync':`네. 이 기기는 등록되어 있어 다른 기기와 기록을 맞출 수 있습니다. 설정 탭 → '앱' → **'기기 간 동기화'** 에서 켜고 끕니다.\n두 기기에서 따로 적어도 합쳐지고, 같은 기록을 다르게 고쳤으면 나중에 고친 쪽을 남긴 뒤 알려 드립니다.`,
  'i-tablet':`네. 같은 주소를 인터넷 창에 넣으면 열립니다. 창이 넓으면 탭 메뉴가 왼쪽에 놓이고, 한 탭의 화면들이 **나란히** 나옵니다.\n등록한 기기끼리는 설정 탭 → '앱' → **'기기 간 동기화'** 로 기록을 맞출 수 있습니다.`,
+ 'x-top':B.WD?`보고 있는 탭의 이름을 왼쪽 메뉴에서 **한 번 더** 누르시면 맨 위로 올라갑니다. 지출 탭의 달력처럼 그 탭의 다른 화면을 보고 계셨으면 첫 화면으로 돌아갑니다.\n휴대폰에서는 메뉴가 화면 맨 아래에 있습니다.`:'',
  'k-where':on?`등록한 **기기들 안에** 저장되고, 서버에는 암호로 잠근 것 하나만 있습니다. 여는 열쇠는 기기에만 있어 서버에서는 읽을 수 없습니다.\n기기와 열쇠를 모두 잃으면 되살릴 수 없으니 한 달에 한 번은 파일로도 저장해 두세요.`:'',
  'k-auto':on?`적는 즉시 이 기기에 저장되고, 등록한 다른 기기와 저절로 맞춰집니다. 잘못 지운 것도 함께 맞춰지므로, 한 달에 한 번은 **파일로도** 저장해 두세요.`:'',
  'v-where':on?`등록한 기기끼리 맞추려고 **암호로 잠근 기록**이 서버로 갑니다. 여는 열쇠는 기기 밖으로 나가지 않아 서버에서는 읽을 수 없습니다.\n그 밖에는 파일로 저장하거나 보내실 때만 밖으로 나갑니다. 설정 탭 → '앱' → '기기 간 동기화'에서 끄면 보내지 않습니다.`:''}[id]||''};
 
 /* ── 등록 ── 앱 버전 줄을 일곱 번 누르면 나오는 창(index.html). 열쇠가 서버와 맞지 않으면 아무 일도 일어나지 않음 */
-let nk='';const dn=()=>B.DSK?'PC':B.IOS?(/iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)?'아이패드':'아이폰'):B.AND?'안드로이드 휴대폰':'기기';
+let nk='';const dn=()=>B.PCU?'PC':B.IOS?(/iPad/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)?'아이패드':'아이폰'):B.AND?'안드로이드 휴대폰':'기기';
 const regH=()=>p('등록 열쇠를 넣어 주세요.')+`<input class="memo syk" id="syKey" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="30" placeholder="20글자" aria-label="등록 열쇠"><input class="memo" id="syNm" type="text" maxlength="20" autocomplete="off" value="${esc(dn())}" aria-label="이 기기의 이름">`+bt('reg','등록하기','go')+`<p class="note" id="syMs" role="status"></p>`+bt('new','열쇠를 처음 만들기');
 const register=()=>{if(reg()){B.goSy();return}nk='';mk=0;B.openPop('기기 등록',regH(),'verSum','sy','')};
 const newH=()=>p('<b class="ink">이 열쇠를 지금 적어 두세요.</b> 다른 기기를 등록할 때 씁니다. 앱은 열쇠를 저장하지 않아 다시 보여 드리지 못합니다.')+`<p class="syk big" id="syNew">${keyShow(nk)}</p>`+bt('cpk','열쇠 복사')+p("종이에 적거나 휴대폰의 '암호' 앱처럼 잠기는 곳에 두세요. 다른 사람에게 보내거나 대화에 붙여넣지 마세요.",'note')+bt('wrote','적어 두었습니다','go');
@@ -243,7 +245,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-sy
  else if(k==='del')B.ask('서버의 기록을 지울까요?','<p class="sub">서버에서 지우고 모든 기기의 동기화를 끕니다. 기기마다 있는 기록은 그대로 남습니다. 다른 기기가 아직 받지 못한 기록이 있으면 그 기기에는 나타나지 않습니다.</p>','서버에서 지우기',async()=>{const r=await post('del',{}).catch(()=>null);if(r&&r.s===401){cutOff();return}if(!r||r.s!==200){B.toast('지우지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요');return}offB();up({m:'off',pz:undefined,at:undefined});B.closePop();draw();B.ntView();B.toast('서버의 기록을 지우고 동기화를 껐습니다')});
  else if(k==='lgx'){LS.removeItem('sb-synl');B.ntView();draw()}
  else if(k.startsWith('w-'))swap(+k.slice(2));else if(k.startsWith('j-')){b.disabled=true;await settle(k.slice(2));b.disabled=false}
- else if(k.startsWith('c-')){const id=k.slice(2),me=id===st().d,x=(LD||[]).find(x=>x.id===id)||{};B.ask(me?'이 기기의 등록을 끊을까요?':`'${esc(x.nm||'')}'의 등록을 끊을까요?`,`<p class="sub">${me?'이 기기에서 동기화 메뉴가 사라집니다. 기록은 이 기기에 그대로 남고, 다시 쓰시려면 열쇠가 필요합니다.':'그 기기는 바로 서버에 들어오지 못합니다. 다시 쓰시려면 그 기기에서 열쇠로 새로 등록해야 합니다.'}</p>`,'등록 끊기',async()=>{const r=await post('cut',{id}).catch(()=>null);if(!r||r.s!==200){B.toast('끊지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요');return}if(me)cutOff(1);else devs();B.toast('등록을 끊었습니다')})}
+ else if(k.startsWith('c-')){const id=k.slice(2),me=id===st().d,x=(LD||[]).find(x=>x.id===id)||{};B.ask(me?'이 기기의 등록을 끊을까요?':`'${esc(x.nm||'')}'의 등록을 끊을까요?`,`<p class="sub">${me?`이 기기에서 동기화 메뉴${B.WD?'와 넓은 화면이':'가'} 사라집니다. 기록은 이 기기에 그대로 남고, 다시 쓰시려면 열쇠가 필요합니다.`:'그 기기는 바로 서버에 들어오지 못합니다. 다시 쓰시려면 그 기기에서 열쇠로 새로 등록해야 합니다.'}</p>`,'등록 끊기',async()=>{const r=await post('cut',{id}).catch(()=>null);if(!r||r.s!==200){B.toast('끊지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요');return}if(me)cutOff(1);else devs();B.toast('등록을 끊었습니다')})}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='syKey'){e.preventDefault();document.querySelector('[data-sy=reg]').click()}});
 /* 끄거나 켤 때: 초기화나 되살리기를 한 뒤 아직 고르지 않으셨으면 그 멈춤은 남김(껐다 켜서 그냥 퍼지지 않게). 나머지는 다시 맞출 때 저절로 알게 됨 */
