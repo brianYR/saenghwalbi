@@ -1,15 +1,16 @@
-/* 유돈노미 학생판 공통 코드 (student-3.2)
+/* 유돈노미 학생판 공통 코드 (student-3.3)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
      (2.1, 12-30 Brian 결정: '나눌 돈' 통을 뺌. 예전 나눌 돈 기록과 돈은 모을 돈으로 옮김)
    - 청소년: 통장 4개(받는 · 쓰는 · 고정 · 모으는). 용돈 날에 '옮길 돈'을 알려 주고, 쓸 돈 한 숫자를 보여 줌
+   ★ 앱 주인이 등록한 기기에서만 PC의 넓은 화면과 기기 간 동기화가 나옴(REG·WD, student/sync.js). 등록하지 않은 기기에서는 아무것도 바뀌지 않고 그 말도 나오지 않음
    기록은 휴대폰 안 localStorage에만 둡니다(어린이 'ydn-kids-v1', 청소년 'ydn-teen-v1'. 안의 v가 판 번호).
    - 3.0 어린이: 부모님 보상(보태기·쿠폰). 3.2: 장날 게임을 빼고(12-30 Brian), 정한 금액을 모으면 생기는 쿠폰을 더함 */
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-3.2',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-3.3',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -18,7 +19,7 @@ var MODES={
     GEMO:['🎮','🧸','📚','⚽','🎨','🚲','🎧','👟','🎁','🐶'],
     tabs:[['home','🏠','내 돈'],['add','✏️','적기'],['goal','🐷','저금통'],['set','👪','부모님']],
     kinds:[['in','💰 받았어요'],['out','🛒 썼어요']],quick:[100,500,1000,5000,10000]},
-  teen:{key:'ydn-teen-v1',ver:'teen-2.4',title:'유돈노미 청소년',kid:false,file:'유돈노미청소년',
+  teen:{key:'ydn-teen-v1',ver:'teen-2.5',title:'유돈노미 청소년',kid:false,file:'유돈노미청소년',
     acs:[{id:'inbox',ic:'📥',name:'받는 통장',role:'용돈·알바가 들어오는 곳'},{id:'spend',ic:'💳',name:'쓰는 통장',role:'체크카드로 매일 쓰는 돈'},{id:'fixed',ic:'📱',name:'고정 소비 통장',role:'휴대폰·구독이 빠지는 곳',opt:true},{id:'save',ic:'🎯',name:'모으는 통장',role:'목표를 위해 모으는 돈'}],
     OUT:[['food','🍔','식비·간식'],['move','🚌','교통'],['study','📚','학용품·책'],['look','👕','옷·꾸미기'],['fun','🎬','놀이·문화'],['game','🎮','게임·앱'],['gift','🎁','선물·경조'],['sub','📱','통신·구독'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['job','💼','아르바이트'],['got','🧧','받은 돈'],['etc','📦','기타']],
@@ -30,6 +31,10 @@ var MODES={
 var CFG=window.YDN_CFG||{mode:'teen'},MODE=MODES[CFG.mode]?CFG.mode:'teen',M=MODES[MODE],KEY=CFG.key||M.key,KID=M.kid;
 var OUT=M.OUT,IN=M.IN,INA=(M.INX||[]).concat(IN);
 var canSave=true,D;
+/* ── 주인이 등록한 기기인지 ── 이 앱에서 등록했거나(KEY-reg), 같은 브라우저의 유돈노미에 등록되어 있거나(sb-sync, 읽기만 함). 시험용 이름(CFG.key)으로 열면 가계부의 등록은 보지 않음 */
+var SRC=(document.currentScript||{}).src||'',SB=CFG.sb||(CFG.key?'':'sb-sync'),SY=null,WD=false,idL=0;
+function regOn(){function on(k){try{return !!(k&&(JSON.parse(localStorage.getItem(k))||{}).d)}catch(e){return false}}return on(KEY+'-reg')||on(SB)}
+var REG=regOn(),PCQ=window.matchMedia?window.matchMedia('(min-width:1000px)'):null;
 
 /* ── 저장 ── */
 function blank(){var b={v:2,mode:MODE,recs:[],goals:[],acs:{},split:M.split||{},fixed:[],posted:{},allow:{a:0,day:0},plans:{},seq:1};if(KID)b.par=blankPar();return b}
@@ -74,7 +79,7 @@ function load(){
     if(s){var d=JSON.parse(s);if(d&&Array.isArray(d.recs)){var before=s,m=migrate(d),after=JSON.stringify(m);if(after!==before)localStorage.setItem(KEY,after);return m}}}catch(e){canSave=false}
   return blank();
 }
-function store(){matchTick();saveTick();if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){canSave=false;$('nos').hidden=false}}
+function store(){matchTick();saveTick();if(!canSave)return;try{if(SY)SY.save();else localStorage.setItem(KEY,JSON.stringify(D))}catch(e){canSave=false;$('nos').hidden=false}}
 
 /* ── 작은 도구 ── */
 function $(id){return document.getElementById(id)}
@@ -89,7 +94,8 @@ function lastDay(y,m){return new Date(y,m,0).getDate()}
 function addMonth(s,k){var y=+s.slice(0,4),m=+s.slice(5,7)-1+k;y+=Math.floor(m/12);m=((m%12)+12)%12;return y+'-'+pad(m+1)}
 function dueDate(mo,day){return mo+'-'+pad(Math.min(day,lastDay(+mo.slice(0,4),+mo.slice(5,7))))}
 function daysBetween(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5)}
-function nid(){return D.seq++}
+/* 등록한 기기에서는 번호를 시각으로 만듦(두 기기가 같은 번호를 쓰지 않게). 그 밖에는 1, 2, 3… */
+function nid(){if(!REG)return D.seq++;idL=Math.max(Date.now()*1000+Math.floor(Math.random()*1000),idL+1);return idL}
 function find(arr,k){for(var i=0;i<arr.length;i++)if(arr[i][0]===k)return arr[i];return arr[arr.length-1]}
 function goalById(id){for(var i=0;i<D.goals.length;i++)if(D.goals[i].id===id)return D.goals[i];return null}
 function num(v){return parseInt(String(v||'').replace(/[^0-9]/g,''),10)||0}
@@ -199,14 +205,14 @@ function build(){
   var sec={};
   sec.home=KID?
     /* 2.4: 남은 돈과 이번 달 기록(쓴 돈·받은 돈 유형별)을 카드 하나에. 2.5: 맨 위에 '지금 쓸 수 있는 돈'(쓸 돈 통) 큰 숫자를 되살리고 쓸 돈 칸은 그 숫자로 합침. 같은 금액은 한 번만 */
-    '<div class="card hero kcard"><button type="button" class="ktop" id="kTop" data-ac="spend"></button><div class="acs" id="acs"></div>'+
-    '<div class="ksep"></div><div id="kidChart"></div></div><div id="alerts"></div>'+
-    '<div class="kh3"><h3>최근 기록</h3><button class="kmore" id="recAll" type="button" hidden></button></div><div class="list" id="recent"></div><p class="note" id="moLine"></p>'
-   :'<div class="card hero"><div class="row"><span style="font-weight:700">더 쓸 수 있는 돈</span><span class="st" id="stTag"></span></div><div class="big" id="spend">0원</div><div class="sub" id="daily"></div><div class="calc" id="calc"></div></div>'+
+    '<div class="hl"><div class="card hero kcard"><button type="button" class="ktop" id="kTop" data-ac="spend"></button><div class="acs" id="acs"></div>'+
+    '<div class="ksep"></div><div id="kidChart"></div></div><div id="alerts"></div></div><div class="hr">'+
+    '<div class="kh3"><h3>최근 기록</h3><button class="kmore" id="recAll" type="button" hidden></button></div><div class="list" id="recent"></div><p class="note" id="moLine"></p></div>'
+   :'<div class="hl"><div class="card hero"><div class="row"><span style="font-weight:700">더 쓸 수 있는 돈</span><span class="st" id="stTag"></span></div><div class="big" id="spend">0원</div><div class="sub" id="daily"></div><div class="calc" id="calc"></div></div>'+
     '<button class="go" id="allowBtn" type="button" hidden></button><div id="alerts"></div>'+
     '<h3>내 통장</h3><div class="acs" id="acs"></div>'+
-    '<div class="card wk" style="margin-top:12px"><div class="row"><b>이번 주</b><span class="sub" id="wkRange"></span></div><div id="wk"></div></div>'+
-    '<h3>최근 기록</h3><div class="list" id="recent"></div>';
+    '<div class="card wk" style="margin-top:12px"><div class="row"><b>이번 주</b><span class="sub" id="wkRange"></span></div><div id="wk"></div></div></div><div class="hr">'+
+    '<h3>최근 기록</h3><div class="list" id="recent"></div></div>';
   sec.add='<h2>'+(KID?'용돈 적기':'적기')+'</h2><div class="seg" id="kind">'+M.kinds.map(function(k){return '<button type="button" data-k="'+k[0]+'">'+k[1]+'</button>'}).join('')+'</div>'+
     '<input class="amt" id="amt" inputmode="numeric" placeholder="0원" autocomplete="off" aria-label="금액">'+
     '<div class="qk" id="quick">'+M.quick.map(function(v){return '<button type="button" data-v="'+v+'">+'+(v>=10000&&!KID?(v/10000)+'만':v>=1000&&!KID?(v/1000)+'천':v.toLocaleString('ko-KR'))+'</button>'}).join('')+'<button type="button" data-v="0">지우기</button></div>'+
@@ -226,16 +232,16 @@ function build(){
     '<div class="kht"><h2>부모님과 함께</h2><button type="button" class="kpl" id="rwPar">🎁 보상 정하기</button></div><div class="card"><b>용돈 나누는 비율</b><p class="note" style="margin-top:4px">용돈을 받으면 이 비율대로 두 통에 나눠 넣어요. 더해서 100이 되게 정해 주세요.</p>'+
     /* 2.6: 한 화면에 들어가게 비율 칸과 저장 버튼, 파일 버튼 두 개를 한 줄로 */
     '<div class="f3 ksp">'+M.acs.map(function(a){return '<div><label for="sp_'+a.id+'">'+a.ic+' '+a.name+' %</label><input class="inp" id="sp_'+a.id+'" inputmode="numeric"></div>'}).join('')+'<button class="ghost" id="spS" type="button">비율 저장</button></div></div>'+
-    '<div class="card"><b>기록 지키기</b><p class="note" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸거나 앱을 지우기 전에 파일로 저장해 두세요.</p><div class="rowb"><button class="ghost" id="bk" type="button">기록 파일로 저장하기</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button></div></div>'+
+    '<div class="card"><b>기록 지키기</b><p class="note" id="bkN" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸거나 앱을 지우기 전에 파일로 저장해 두세요.</p><div class="rowb"><button class="ghost" id="bk" type="button">기록 파일로 저장하기</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button></div></div>'+
     '<div class="card"><div class="khr"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모두 지우기</button></div><p class="note" style="margin-top:4px">기록, 저금통, 보상을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p></div>'
    :'<h2>설정</h2><div class="card"><b>매달 받는 용돈</b><div class="f2"><input class="inp" id="alA" inputmode="numeric" placeholder="금액 (예: 100,000)"><input class="inp" id="alD" inputmode="numeric" placeholder="받는 날 (1~31)"></div><button class="ghost" id="alS" type="button">저장</button>'+
     '<p class="note">용돈은 📥 받는 통장으로 들어와요. 받는 날을 정하면 그날 옮길 돈을 알려 드리고, \'다음 용돈까지 하루 얼마\'로 보여 드려요.</p></div>'+
     '<div class="card"><b>내 통장</b><p class="note" style="margin-top:4px">통장이 실제로 따로 없어도 돼요. 앱 안에서 돈을 나눠 두는 칸으로 써도 됩니다. 이름을 실제 통장 이름으로 바꿔도 좋아요.</p><div id="acSet" style="margin-top:6px"></div></div>'+
     '<div class="card"><b>용돈 날 옮길 돈</b><p class="note" style="margin-top:4px">'+esc(acName('fixed'))+'에는 매달 나가는 돈, 모으는 통장에는 목표마다 매달 모을 돈, 쓰는 통장에는 나머지를 옮겨요.</p><div id="planSet" style="margin-top:6px"></div></div>'+
     '<div class="card"><b>매달 나가는 돈</b><p class="note" style="margin-top:4px">휴대폰 요금, 구독처럼 내가 내는 돈. 정한 날이 되면 '+esc(acName('fixed'))+'에서 저절로 기록돼요.</p><div id="fxList" style="margin-top:8px"></div><button class="ghost" id="fxAdd" type="button">+ 추가</button></div>'+
-    '<div class="card"><b>기록 지키기</b><p class="note" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸기 전에 파일로 저장해 두세요.</p><button class="ghost" id="bk" type="button">기록 파일로 저장 (되살리기용)</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button><button class="ghost" id="csv" type="button">엑셀로 볼 표(CSV) 저장</button></div>'+
+    '<div class="card"><b>기록 지키기</b><p class="note" id="bkN" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸기 전에 파일로 저장해 두세요.</p><button class="ghost" id="bk" type="button">기록 파일로 저장 (되살리기용)</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button><button class="ghost" id="csv" type="button">엑셀로 볼 표(CSV) 저장</button></div>'+
     '<div class="card"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모든 기록 지우기</button></div>';
-  sec.set+='<input type="file" id="rsF" accept=".json,application/json" hidden><p class="note">'+M.title+' '+M.ver+' · '+(KID?'12세 이하용':'18세 이하용')+'</p>';
+  sec.set+='<input type="file" id="rsF" accept=".json,application/json" hidden><p class="note" id="verN">'+M.title+' '+M.ver+' · '+(KID?'12세 이하용':'18세 이하용')+'</p>';
   $('app').innerHTML='<main id="main">'+M.tabs.map(function(t){return '<section id="v-'+t[0]+'"'+(t[0]==='home'?'':' hidden')+'>'+sec[t[0]]+'</section>'}).join('')+'</main>'+
     '<div class="nos" id="nos" hidden>이 화면에서는 기록이 저장되지 않아요. 홈 화면에 앱으로 추가해서 써 주세요.</div>'+
     '<nav id="nav">'+M.tabs.map(function(t,i){return '<button type="button" data-v="'+t[0]+'"'+(i?'':' aria-current="page"')+'><i>'+t[1]+'</i>'+t[2]+'</button>'}).join('')+'</nav>'+
@@ -302,13 +308,13 @@ function renderHome(){
   $('alerts').innerHTML=al;
   if($('plDo')){$('plDo').onclick=function(){doPlan(pc)};$('plSkip').onclick=function(){D.plans[pc]='skip';store();render();toast('이번 옮길 돈은 넘어갔어요')}}
   if(KID){fitRecent();return}
-  var r=sorted(D.recs).slice(0,KID?15:12);
+  var r=sorted(D.recs).slice(0,WD?30:KID?15:12);
   $('recent').innerHTML=r.length?r.map(recLine).join(''):'<div class="empty">'+(KID?'아직 기록이 없어요.<br>용돈을 받거나 쓰면 ✏️ 적기에서 적어요.':'아직 기록이 없어요. 설정에서 용돈을 정하고, 적기에서 첫 기록을 남겨 보세요.')+'</div>';
 }
 /* 2.6 어린이: 최근 기록은 화면에 들어가는 만큼만(최대 15개) 보이고, 나머지는 '기록 모두 보기'로 봄. 1개도 안 들어가는 작은 화면에서는 밀어서 봄 */
-function overflows(){var m=$('main');return m.clientHeight>0&&m.scrollHeight>m.clientHeight+1}
+function overflows(){if(WD)return false;/* PC의 넓은 화면은 줄이지 않고 밀어서 봄 */var m=$('main');return m.clientHeight>0&&m.scrollHeight>m.clientHeight+1}
 function fitRecent(){
-  var all=sorted(D.recs),n=all.length,k=Math.min(n,15),btn=$('recAll');
+  var all=sorted(D.recs),n=all.length,k=Math.min(n,WD?30:15),btn=$('recAll');
   if(!n){$('recent').innerHTML='<div class="empty">아직 기록이 없어요.<br>용돈을 받거나 쓰면 ✏️ 적기에서 적어요.</div>';btn.hidden=true;return}
   function draw(){$('recent').innerHTML=all.slice(0,k).map(recLine).join('');btn.hidden=k>=n;btn.textContent='모두 보기 ('+n+'개) ›'}
   draw();while(k>1&&overflows()){k--;draw()}
@@ -754,9 +760,9 @@ function bind(){
   $('rs').onclick=function(){$('rsF').value='';$('rsF').click()};
   $('rsF').onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();
     rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||!Array.isArray(d.recs)||(d.mode&&d.mode!==MODE))throw 0;
-      confirmSheet('파일의 기록 '+d.recs.length+'개로 바꿀까요?<br><small class="sub">지금 휴대폰의 기록은 없어져요.</small>','바꾸기',function(){var pr=D.par;delete d.game;/* 3.0·3.1 파일에 든 장날 게임 기록은 쓰지 않음 */if(KID){var fp=d.par;d.par=null;D=migrate(d);if(fp)D.par=mergePar(pr,fp);else{D.par=fixPar(pr);D.par.lvl=Math.max(D.par.lvl,tagged())}if(D.par.sv.on&&!(fp&&fp.sv&&fp.sv.on))D.par.sv.lvl=Math.max(D.par.sv.lvl,tagged());/* 되살리기만으로 쿠폰이 생기지 않게 */}else D=migrate(d);store();render();toast('기록을 되살렸어요')})
+      confirmSheet('파일의 기록 '+d.recs.length+'개로 바꿀까요?<br><small class="sub">지금 휴대폰의 기록은 없어져요.</small>','바꾸기',function(){if(SY)SY.hold('기록 파일 되살리기');var pr=D.par;delete d.game;/* 3.0·3.1 파일에 든 장날 게임 기록은 쓰지 않음 */if(KID){var fp=d.par;d.par=null;D=migrate(d);if(fp)D.par=mergePar(pr,fp);else{D.par=fixPar(pr);D.par.lvl=Math.max(D.par.lvl,tagged())}if(D.par.sv.on&&!(fp&&fp.sv&&fp.sv.on))D.par.sv.lvl=Math.max(D.par.sv.lvl,tagged());/* 되살리기만으로 쿠폰이 생기지 않게 */}else D=migrate(d);store();render();toast('기록을 되살렸어요')})
     }catch(e){toast(M.title+' 기록 파일이 아니에요')}};rd.readAsText(f)};
-  function wipe(){confirmSheet('모든 기록을 지울까요?','모두 지우기',function(){confirmSheet('정말 지울까요? 되돌릴 수 없어요.','네, 지워요',function(){D=blank();if(KID)try{localStorage.removeItem('ydn-kids-game-v1')}catch(e){}/* 3.1까지 있던 장날 게임 기록 */store();render();toast('처음 상태로 돌렸어요')})})}
+  function wipe(){confirmSheet('모든 기록을 지울까요?','모두 지우기',function(){confirmSheet('정말 지울까요? 되돌릴 수 없어요.','네, 지워요',function(){if(SY)SY.hold('모두 지우기');D=blank();if(KID)try{localStorage.removeItem('ydn-kids-game-v1')}catch(e){}/* 3.1까지 있던 장날 게임 기록 */store();render();toast('처음 상태로 돌렸어요')})})}
   /* 부모님 번호가 있으면 번호를 넣어야 모두 지울 수 있음(지우고 번호를 새로 정하는 것을 막음) */
   $('wipe').onclick=function(){if(KID&&D.par.pin)pinAsk('모두 지우려면 부모님 번호가 필요해요',wipe);else wipe()};
   if(KID){
@@ -779,10 +785,13 @@ function bind(){
   document.addEventListener('visibilitychange',function(){if(document.hidden){if(pOpen)closeSheet()}else render()});
 }
 var cur='home';
-function go(v){cur=v;M.tabs.forEach(function(t){$('v-'+t[0]).hidden=t[0]!==v});
+/* PC의 넓은 화면(등록한 PC, 너비 1000px 이상): 메뉴가 왼쪽에 서고, 첫 화면과 적기가 나란히 나옴. 모양은 app.css 맨 아래 .pcw */
+function duo(v){return v==='home'||v==='add'}
+function wdSet(){var w=REG&&!!PCQ&&PCQ.matches;if(w===WD)return;WD=w;document.documentElement.classList.toggle('pcw',w);$('nav').dataset.t=M.title;go(cur)}
+function go(v){cur=v;M.tabs.forEach(function(t){$('v-'+t[0]).hidden=!(t[0]===v||WD&&duo(v)&&duo(t[0]))});$('main').className=WD&&duo(v)?'two':'';
   [].forEach.call($('nav').children,function(x){if(x.dataset.v===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
   $('main').scrollTop=0;render()}
-function render(){postFixed();rewardBadges();dayTick();if(cur==='home')renderHome();else if(cur==='add')renderAdd();else if(cur==='look')renderLook();else if(cur==='goal')renderGoals();else renderSet()}
+function render(){postFixed();rewardBadges();dayTick();if(WD&&duo(cur)){renderHome();renderAdd()}else if(cur==='home')renderHome();else if(cur==='add')renderAdd();else if(cur==='look')renderLook();else if(cur==='goal')renderGoals();else renderSet()}
 
 /* ── 시작 ── */
 D=load();build();bind();
@@ -791,5 +800,18 @@ var framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
 if(framed&&canSave){$('nos').textContent='미리 보기 화면이에요. 기록이 오래 남지 않을 수 있고, 파일 저장은 막힐 수 있어요.';$('nos').hidden=false}
 if(!canSave)$('nos').hidden=false;
 render();
-window.__ydn={D:function(){return D},bals:bals,monthStat:monthStat,tagged:tagged,matchNow:matchNow,saveNow:saveNow,spendable:spendable,render:render,freeSave:function(){return freeSave()},goalSaved:goalSaved,mode:MODE};
+/* ── 동기화(student/sync.js) ── 등록한 기기에서만 부름. 등록은 맨 아래 버전 줄을 이어서 일곱 번 누르면 나오는 창에서. 창은 누구나 열 수 있지만 서버가 받는 열쇠가 없으면 아무 일도 일어나지 않음 */
+var UA=navigator.userAgent,PCU=!/Android|iPhone|iPad|iPod/i.test(UA)&&!(navigator.maxTouchPoints>1&&/Macintosh/.test(UA));
+function syB(){return{$:$,esc:esc,won:won,toast:toast,sheet:sheet,closeSheet:closeSheet,confirm:confirmSheet,render:render,key:KEY,app:MODE,sb:SB,pc:PCU,pu:CFG.pu||'https://yudonomi-push.yudonomi.workers.dev',norm:migrate,
+  get D(){return D},set:function(d){D=d},ok:function(){return canSave},get reg(){return REG},setReg:function(){REG=regOn();wdSet()},
+  tick:function(){if(!KID)return;var n=D.par.cps.length;saveTick();if(D.par.cps.length>n){store();render()}},
+  own:function(){var p=D.par;return !!(D.recs.length||D.goals.length||D.fixed.length||D.allow.a>0||p&&(p.pin||p.on||p.cps.length))},
+  /* 등록을 끊은 뒤에는 다시 1씩 올라가는 번호를 씀. 지금 있는 번호보다 뒤에서 시작 */
+  setSeq:function(){D.recs.concat(D.goals,D.fixed).forEach(function(x){if(x.id>=D.seq)D.seq=x.id+1});try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}},
+  line:function(r){return mdy(r.d)+' '+(r.m||(r.t==='in'?find(INA,r.c)[2]:r.t==='out'?find(OUT,r.c)[2]:'옮긴 돈'))+' '+won(Math.abs(r.a))}}}
+function syLoad(ok){if(SY){if(ok)ok(SY);return}var s=document.createElement('script');s.src=SRC.replace('app.js','sync.js');s.onload=function(){SY=SY||window.ydnSync(syB());if(ok)ok(SY)};s.onerror=function(){s.remove();if(ok)toast('인터넷에 연결한 뒤 다시 눌러 주세요')};document.head.appendChild(s)}
+if(SRC){(function(){var n=0,t=0;$('verN').addEventListener('click',function(){var w=Date.now();n=w-t<900?n+1:1;t=w;if(n===7){n=0;syLoad(function(y){y.register()})}})})()}
+if(PCQ&&PCQ.addEventListener)PCQ.addEventListener('change',wdSet);
+if(REG){wdSet();if(SRC)syLoad()}
+window.__ydn={SY:function(){return SY},D:function(){return D},bals:bals,monthStat:monthStat,tagged:tagged,matchNow:matchNow,saveNow:saveNow,spendable:spendable,render:render,freeSave:function(){return freeSave()},goalSaved:goalSaved,mode:MODE};
 })();
