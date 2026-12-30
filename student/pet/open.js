@@ -52,7 +52,9 @@ function open(box,B){
     if(calm&&!dirty)return;dirty=false;paint(clock())}
   function say(s,ms){sy.textContent='';clearTimeout(sayT);if(!s)return;var x=document.createElement('span');x.textContent=s;sy.appendChild(x);if(ms)sayT=setTimeout(function(){sy.textContent=''},ms)}
   function item(){return A.heal?'heal':A.food&&!A.wilt?foodOf(o,Math.floor(n+.001)).k:''}
-  function info(){if(!o||dead)return;var m=Math.floor(n+.001),nx=o.next(m),k=item(),f=foodOf(o,m).name,g,c;
+  /* 다음에 달라지는 때: 새로 만나는 것과 이름이 바뀌는 때(씨앗 → 새싹, 알 → 애벌레) 가운데 먼저 오는 것 */
+  function near(m){var x=o.next(m),i,e=x?x.at:m+30;if(o.guests||o.stage(m)==='알')for(i=m+1;i<e;i++)if(o.stage(i)!==o.stage(m))return{at:i};return x}
+  function info(){if(!o||dead)return;var m=Math.floor(n+.001),nx=near(m),k=item(),f=foodOf(o,m).name,g,c;
     var b0=box.style.background;if(!b0)box.style.transition='none';box.style.background=o.bg;if(!b0){void box.offsetWidth;box.style.transition=''}/* 처음 열 때는 바탕색이 바뀌는 모습 없이 */box.style.setProperty('--po',o.on);q('#pnm').textContent=o.name;q('.ptg span').textContent=o.stage(m);q('.ptg small').textContent=o.meter(m);
     fb.hidden=!k||!!fly||!!gro;fb.className='pfd'+(k==='heal'?' h':'');c=fb.querySelector('b');c.textContent=k==='heal'?'':A.food;c.hidden=k==='heal';fb.setAttribute('aria-label',k==='heal'?'살리는 물 주기':f+' 주기');
     if(k){g=fb.querySelector('canvas').getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,150,150);g.setTransform(2.6,0,0,2.6,75,75);food(g,k,1)}
@@ -61,7 +63,7 @@ function open(box,B){
     q('[data-p=book]').textContent=o.guests?'만난 것 보기':'나방 도감 보기';cv.setAttribute('aria-label',o.name+', '+o.stage(m)+(A.wilt?', 시들었어요':''));dirty=true}
   /* 먹이를 다 먹었거나 살아난 뒤 */
   function done(hl){var m=Math.round(n),u=o.guests&&o.guests.filter(function(x){return x.at===m})[0];info();
-    if(hl)say(iga(o.nm)+' 살아났어요!',3000);else if(u)say(u.name+', 새로 나타났어요!',3200);else if(o.id==='moth'&&m%o.LIFE===7)say('나방이 날개를 폈어요!',3200);else say('',0)}
+    if(hl)say(iga(o.nm)+' 살아났어요!',3000);else if(u)say(u.name+', 새로 나타났어요!',3200);else if(o.id==='moth'&&m%o.LIFE===7)say('나방이 날개를 폈어요!',3200);else if(o.guests&&m>0&&o.stage(m)!==o.stage(m-1))say(iga(o.stage(m))+' 되었어요!',3000);else say('',0)}
   /* 준 것은 바로 저장하고(중간에 닫아도 남게) 그림은 뒤따라감 */
   function feed(x,y){if(dead||!o||fly||gro)return;A=B.get();var k=item();if(!k){info();return}var m=Math.floor(n+.001),ok=k==='heal'?B.heal():B.feed();if(!ok){A=B.get();info();return}
     A=B.get();var far=x==null;fly={k:k,b:A.n,from:far?[310,392]:[x,y],to:o.mouth(m,clock()),p:0,up:far?70:0,x:far?310:x,y:far?392:y};say('');info()}
