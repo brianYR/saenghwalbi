@@ -1635,7 +1635,7 @@ function open(box,B){
   function say(s,ms){sy.textContent='';clearTimeout(sayT);if(!s)return;var x=document.createElement('span');x.textContent=s;sy.appendChild(x);if(ms)sayT=setTimeout(function(){sy.textContent=''},ms)}
   function item(){return A.heal?'heal':A.food&&!A.wilt?foodOf(o,Math.floor(n+.001)).k:''}
   function info(){if(!o||dead)return;var m=Math.floor(n+.001),nx=o.next(m),k=item(),f=foodOf(o,m).name,g,c;
-    box.style.background=o.bg;box.style.setProperty('--po',o.on);q('#pnm').textContent=o.name;q('.ptg span').textContent=o.stage(m);q('.ptg small').textContent=o.meter(m);
+    var b0=box.style.background;if(!b0)box.style.transition='none';box.style.background=o.bg;if(!b0){void box.offsetWidth;box.style.transition=''}/* 처음 열 때는 바탕색이 바뀌는 모습 없이 */box.style.setProperty('--po',o.on);q('#pnm').textContent=o.name;q('.ptg span').textContent=o.stage(m);q('.ptg small').textContent=o.meter(m);
     fb.hidden=!k||!!fly||!!gro;fb.className='pfd'+(k==='heal'?' h':'');c=fb.querySelector('b');c.textContent=k==='heal'?'':A.food;c.hidden=k==='heal';fb.setAttribute('aria-label',k==='heal'?'살리는 물 주기':f+' 주기');
     if(k){g=fb.querySelector('canvas').getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,150,150);g.setTransform(2.6,0,0,2.6,75,75);food(g,k,1)}
     q('.pnx').textContent=A.wilt?(A.heal?'살리는 물을 주면 바로 살아나요':'다시 저금하면 살아나요'):nx?(nx.at-m===1?'한 번 더 주면 무언가 달라져요':nx.at-m+'번 더 주면 무언가 달라져요'):'다 자랐어요. 정말 대단해요!';
