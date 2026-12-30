@@ -1,6 +1,8 @@
-/* 유돈노미 알림 서버 (Cloudflare Workers + D1)
-   하는 일: 정해 둔 시각이 되면 그 휴대폰으로 "가계부 적을 시간입니다"를 보냄. 그것뿐임.
-   저장하는 것: 알림을 보낼 주소와 암호 열쇠(휴대폰의 브라우저가 만들어 줌), 받을 시각. 가계부 기록과 금액은 받지도 저장하지도 않음.
+/* 유돈노미 서버 (Cloudflare Workers + D1). 하는 일은 둘이고 서로 섞이지 않음
+   ① 알림: 정해 둔 시각이 되면 그 휴대폰으로 "가계부 적을 시간입니다"를 보냄.
+      저장하는 것: 알림을 보낼 주소와 암호 열쇠(휴대폰의 브라우저가 만들어 줌), 받을 시각. 가계부 기록과 금액은 받지도 저장하지도 않음.
+   ② 주인의 기기끼리 기록 맞추기(/s/, 12.20-335): 앱 주인 한 사람의 등록한 기기만 씀. 변수 OWNER가 없으면 이 길은 모두 닫혀 있음(404).
+      저장하는 것: 기기가 잠가서(암호화해서) 올린 덩어리 하나, 등록한 기기 목록(표의 지문, 잠근 이름, 때). 여는 열쇠는 서버로 오지 않으므로 서버도 내용을 읽지 못함.
    준비(README의 '알림 서버'): 변수 이름이 DB인 D1 데이터베이스를 연결하고, 크론(Cron Triggers)을 * * * * * 로 둠.
    비밀 열쇠: 처음 한 번 스스로 만들어 D1에 넣어 둠. 이 파일과 저장소에는 비밀이 없음. DB를 지우면 열쇠가 바뀌고, 앱이 다음에 열릴 때 저절로 다시 등록함.
    시각은 모두 한국 시간이고 0시부터 센 분(12:40 = 760)으로 적음. */
@@ -13,6 +15,8 @@ const MAXT = 4, MAXD = 500;                            // 휴대폰마다 시각
 // 알림을 실제로 전하는 곳(애플, 구글, 모질라, 마이크로소프트). 다른 주소로는 아무것도 보내지 않음
 const HOSTS = /^([\w-]+\.)*push\.apple\.com$|^fcm\.googleapis\.com$|^([\w-]+\.)*push\.services\.mozilla\.com$|^([\w-]+\.)*notify\.windows\.com$/;
 
+const MAXB = 1500000, MAXG = 8;                         // 잠근 기록의 크기(글자 수), 등록할 수 있는 기기 수
+
 const enc = new TextEncoder();
 const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const unb = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -22,7 +26,9 @@ const cat = (...a) => { const r = new Uint8Array(a.reduce((n, x) => n + x.length
 let ready = null;
 const init = env => ready || (ready = env.DB.batch([
   env.DB.prepare('CREATE TABLE IF NOT EXISTS conf(k TEXT PRIMARY KEY, v TEXT)'),
-  env.DB.prepare('CREATE TABLE IF NOT EXISTS sub(ep TEXT PRIMARY KEY, p TEXT, a TEXT, t TEXT, last INTEGER, tst INTEGER DEFAULT 0)')
+  env.DB.prepare('CREATE TABLE IF NOT EXISTS sub(ep TEXT PRIMARY KEY, p TEXT, a TEXT, t TEXT, last INTEGER, tst INTEGER DEFAULT 0)'),
+  env.DB.prepare('CREATE TABLE IF NOT EXISTS sdev(id TEXT PRIMARY KEY, o TEXT, h TEXT, n TEXT, c INTEGER, l INTEGER)'),
+  env.DB.prepare('CREATE TABLE IF NOT EXISTS svt(o TEXT PRIMARY KEY, v INTEGER, b TEXT, t INTEGER, d TEXT, g INTEGER DEFAULT 0)')
 ]).catch(e => { ready = null; throw e }));
 
 /* 서버 신분증 열쇠(VAPID). 두 요청이 함께 만들어도 먼저 들어간 하나만 남음 */
@@ -111,6 +117,46 @@ async function tick(env, ms) {
   return L.length;
 }
 
+/* ── 주인의 기기끼리 기록 맞추기 (12.20-335) ── 모두 POST. 주인(o) = 변수 OWNER = 등록 열쇠에서 만든 값의 지문(SHA-256)이라 이 값을 알아도 등록할 수 없음. 변수를 바꾸면 옛 기기와 옛 기록은 모두 쓸 수 없게 됨.
+   /s/reg {r 등록 값, id 기기 번호, h 기기 표의 지문, n 잠근 이름} 등록. 나머지는 모두 {d 기기 번호, k 기기 표}가 맞아야 함(아니면 401)
+   /s/get {v 아는 판} 새 판이 있으면 받기 · /s/put {v 바탕 판, b 덩어리} 바탕이 지금 판일 때만 올리기(아니면 409, 덮어쓰지 않음) · /s/del 서버 기록 지우기(지웠다는 표시 g만 남김) · /s/dev 기기 목록 · /s/cut {id} 기기 등록 끊기 */
+const sha = async s => b64(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+const same = (a, b) => { if (a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0 };
+const tok = (s, a, z) => typeof s === 'string' && s.length >= a && s.length <= z && /^[\w-]+$/.test(s);
+async function sync(path, b, env) {
+  const O = String(env.OWNER || '').trim(), DB = env.DB, now = Date.now();
+  if (!tok(O, 43, 43)) return [404, {}];
+  if (!b || typeof b !== 'object') return [400, {}];
+  if (path === '/s/reg') {
+    if (!tok(b.r, 43, 43) || !same(await sha(b.r), O)) return [403, {}];
+    if (!tok(b.id, 16, 40) || !tok(b.h, 43, 43) || !tok(b.n, 1, 400)) return [400, {}];
+    await init(env);
+    await DB.batch([DB.prepare('DELETE FROM sdev WHERE o<>?').bind(O), DB.prepare('DELETE FROM svt WHERE o<>?').bind(O)]);
+    const q = await DB.prepare(`INSERT INTO sdev(id,o,h,n,c,l) SELECT ?1,?2,?3,?4,?5,?5 WHERE (SELECT count(*) FROM sdev)<${MAXG}`).bind(b.id, O, b.h, b.n, now).run();
+    return q.meta.changes ? [200, { ok: 1 }] : [507, {}];
+  }
+  if (!tok(b.d, 16, 40) || !tok(b.k, 43, 43)) return [401, {}];
+  await init(env);
+  const me = await DB.prepare('SELECT h,l FROM sdev WHERE id=? AND o=?').bind(b.d, O).first();
+  if (!me || !same(await sha(b.k), me.h)) return [401, {}];
+  if (now - me.l > 600000) await DB.prepare('UPDATE sdev SET l=? WHERE id=?').bind(now, b.d).run();
+  if (path === '/s/get') {
+    const r = await DB.prepare('SELECT v,b,t,d,g FROM svt WHERE o=?').bind(O).first();
+    if (!r) return [200, { v: 0 }];
+    return [200, r.v === b.v ? { v: r.v, g: r.g, same: 1 } : r];
+  }
+  if (path === '/s/put') {
+    if (!tok(b.b, 20, MAXB) || !Number.isInteger(b.v) || b.v < 0) return [400, {}];
+    const q = b.v ? await DB.prepare('UPDATE svt SET v=v+1,b=?,t=?,d=?,g=0 WHERE o=? AND v=?').bind(b.b, now, b.d, O, b.v).run()
+      : await DB.prepare('INSERT OR IGNORE INTO svt(o,v,b,t,d,g) VALUES(?,1,?,?,?,0)').bind(O, b.b, now, b.d).run();
+    return q.meta.changes ? [200, { v: b.v + 1 }] : [409, {}];
+  }
+  if (path === '/s/del') { await DB.prepare("UPDATE svt SET v=v+1,b='',t=?,d=?,g=1 WHERE o=? AND g=0").bind(now, b.d, O).run(); return [200, { ok: 1 }] }
+  if (path === '/s/dev') return [200, { L: (await DB.prepare('SELECT id,n,c,l FROM sdev WHERE o=? ORDER BY c').bind(O).all()).results }];
+  if (path === '/s/cut') { if (!tok(b.id, 16, 40)) return [400, {}]; await DB.prepare('DELETE FROM sdev WHERE id=? AND o=?').bind(b.id, O).run(); return [200, { ok: 1 }] }
+  return [404, {}];
+}
+
 /* ── 앱의 요청 ── GET /key 공개 열쇠, POST /on 켜기·시각 바꾸기, /off 끄기, /test 시험 알림 */
 const okEp = s => { try { const u = new URL(s); return typeof s === 'string' && s.length < 1000 && u.protocol === 'https:' && !u.port && !u.username && HOSTS.test(u.hostname) } catch { return false } };
 const okKey = (s, n) => { try { return typeof s === 'string' && s.length < 200 && unb(s).length === n } catch { return false } };
@@ -119,8 +165,11 @@ async function api(req, env) {
   if (req.method === 'GET') return path === '/key' ? [200, { key: (await vapid(env)).pub }] : path === '/' ? [200, { ok: 1, name: '유돈노미 알림 서버' }] : [404, {}];
   if (req.method !== 'POST') return [405, {}];
   if (req.headers.get('Origin') !== ORIGIN) return [403, {}];
-  const raw = await req.text(); if (raw.length > 4000) return [413, {}];
+  const sy = path.startsWith('/s/'), top = sy ? MAXB + 1000 : 4000;
+  if (+req.headers.get('Content-Length') > top) return [413, {}];
+  const raw = await req.text(); if (raw.length > top) return [413, {}];
   let b; try { b = JSON.parse(raw) } catch { return [400, {}] }
+  if (sy) return sync(path, b, env);
   if (!b || !okEp(b.ep)) return [400, { e: 'ep' }];
   const now = Date.now(), DB = env.DB;
   if (path === '/on') {
