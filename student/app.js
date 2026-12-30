@@ -1,4 +1,4 @@
-/* 유돈노미 학생판 공통 코드 (student-3.9)
+/* 유돈노미 학생판 공통 코드 (student-4.0)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
@@ -12,11 +12,12 @@
    - 3.6 어린이: '매일 체크' 탭. 아이가 체크한 상금·벌금은 부모님이 번호를 넣고 허락해야 셈하고, '줬어요'를 눌러야 받은 돈이 됨(D.ck)
    - 3.7 어린이: 양치질에서 '반만'을 빼고, 매일 체크 탭을 맨 왼쪽으로(여는 화면은 그대로 '내 돈')
    - 3.8 어린이: 돈을 모으면 자라는 생물(student/pet/, 저금통 탭의 작은 창). 저금통에서 꺼내면 잠깐 시들고, 목표를 다 모아 꺼내면 시들지 않음(D.pet)
-   - 3.9 어린이: 매일 체크의 금액 이름을 '○월 상금 − 벌금', '부모님께 받을 돈'으로(부모님 창에서는 '줄 돈'). 셈은 그대로 */
+   - 3.9 어린이: 매일 체크의 금액 이름을 '○월 상금 − 벌금', '부모님께 받을 돈'으로(부모님 창에서는 '줄 돈'). 셈은 그대로
+   - 4.0 어린이: 매일 체크에서 '외출했어요' 단추를 뺌(12-30 Brian). 우리 집 규칙은 부모님 확인 창에서 언제나 펼쳐 볼 수 있음. '줄 돈'에 준 금액을 적는 칸(일부만 줄 때) */
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-3.9',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-4.0',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -728,10 +729,10 @@ function logSheet(){
 
 /* ── 어린이: 매일 체크 (3.6, 12-30 Brian "매일 체크할 수 있는 탭 … 부모님의 허락을 받아야하는 시스템") ── 집에서 쓰던 종이 상금·벌금 표를 옮긴 것
    D.ck 안에만 둠. 약속을 정하기 전에는 칸이 없어서 쓰지 않는 집의 기록은 그대로임
-   s 시작하는 날, nt 우리 집 규칙(글), o {날짜:1} 외출했다고 적은 날
+   s 시작하는 날, nt 우리 집 규칙(글), o {날짜:1} 3.9까지 외출했다고 적은 날(4.0에서 단추를 뺌. 화면과 셈에 쓰지 않고, 옛 버전 기기와 맞추려고 지우지만 않음)
    it 약속: i 번호, n 이름, a 금액, k 'p' 상금·'f' 벌금, h 반만 해도 인정(0 아님, 2 부모님이 켬. 1은 3.6에서 켜진 것: 양치질은 3.7에서 뺐으므로 0으로 읽고, 나머지는 켠 것으로 봄), t 조건 글(예: 저녁 먹기 전), w 빼는 요일(0 일요일~6), m 빼는 요일에 'o' 안 해도 됨·'f' 조건만 안 봄, s 나중에 더한 날, x 지운 날
    c {'날짜|약속 번호':{k 아이가 적은 것(1 했어요·지켰어요, 2 반만, 3 못 지켰어요, 0 부모님이 적음), a 그때의 금액, v 허락한 금액}}. v가 없으면 아직 허락 전이라 어디에도 세지 않음. 벌금은 v가 0보다 작음
-   py 준 돈: a 금액, d 준 날, t 어느 날까지, r 받은 돈 기록의 번호
+   py 준 돈: a 금액, d 준 날, t 어느 날까지 체크한 것을 다 주었는지(일부만 주었으면 ''), r 받은 돈 기록의 번호
    줄 돈 = 허락한 금액을 모두 더한 것 − 준 돈. 그래서 지난 날을 고치면 차이만큼 다음에 줄 돈이 달라지고, 같은 돈이 두 번 세지지 않음. '줬어요'를 눌러야 받은 돈(c:'check')이 됨. 벌금이 더 많으면 다음 상금에서만 빼고, 이미 받은 용돈에서는 빼지 않음
    ★ 빈칸은 벌금으로 세지 않음. 벌금은 부모님이 정할 때만 생김 */
 var WK='일월화수목금토',ckDay='',ckNow='',ckSel={},ckTo='';
@@ -744,7 +745,7 @@ function fixCk(p){
   Object.keys(ob(p.c)).forEach(function(k){var c=p.c[k],y;if(!c||!dt(k.slice(0,10))||k.charAt(10)!=='|'||!has['_'+k.slice(11)])return;y={k:n(c.k,3),a:n(c.a,1e6)};
     if(c.v!=null){y.v=Math.round(+c.v)||0;y.v=Math.max(-1e6,Math.min(1e6,y.v))}else if(!y.k)return;b.c[k]=y});
   Object.keys(ob(p.o)).forEach(function(d){if(dt(d)&&p.o[d])b.o[d]=1});
-  if(Array.isArray(p.py))b.py=p.py.filter(function(x){return x&&dt(x.d)&&n(x.a,1e9)}).map(function(x){return{u:String(x.u),a:n(x.a,1e9),d:x.d,t:dt(x.t)||x.d,r:+x.r||0}});
+  if(Array.isArray(p.py))b.py=p.py.filter(function(x){return x&&dt(x.d)&&n(x.a,1e9)}).map(function(x){return{u:String(x.u),a:n(x.a,1e9),d:x.d,t:dt(x.t),r:+x.r||0}});
   return b;
 }
 /* 두 기록을 합침(파일 되살리기, 등록한 기기의 처음 합치기). 설정은 p의 것. 허락한 칸과 준 돈은 어느 쪽에 있든 남겨서, 이미 준 돈이 다시 줄 돈으로 돌아오지 않게 함 */
@@ -794,7 +795,7 @@ function renderChk(){
   if(!ckDay||ckNow!==t)ckDay=t;ckNow=t;
   for(i=6;i>=0;i--){d=dayAdd(t,-i);m=ckMark(d);h+='<button type="button" data-ckd="'+d+'" aria-pressed="'+(d===ckDay)+'"'+(ckOf(d).length?'':' disabled')+' aria-label="'+dayName(d)+(m[1]?', '+m[1]:'')+'"><small>'+(i?WK.charAt(dow(d)):'오늘')+'</small><b>'+(+d.slice(8))+'</b><i class="'+m[0]+'"></i></button>'}
   l=ckOf(ckDay);mo=ym(ckDay);s=ckSum(mo);due=ckDue();
-  $('ck').innerHTML='<div class="ckw">'+h+'</div><div class="card"><div class="khr"><b>'+(ckDay===t?'오늘 ':'')+dayName(ckDay)+'</b>'+(K.nt?'<button type="button" class="chip cko" data-cko="1" aria-pressed="'+!!K.o[ckDay]+'">🚗 외출했어요</button>':'')+'</div>'+ckGroup(l,ckDay)+'</div>'+
+  $('ck').innerHTML='<div class="ckw">'+h+'</div><div class="card"><div class="khr"><b>'+(ckDay===t?'오늘 ':'')+dayName(ckDay)+'</b></div>'+ckGroup(l,ckDay)+'</div>'+
     '<div class="card cks"><div class="row"><b>'+(+mo.slice(5))+'월 상금 − 벌금</b><b class="num">'+won(s.p-s.f)+'</b></div><div class="row sub"><span>상금 '+won(s.p)+(s.f?' · 벌금 '+won(s.f):'')+'</span><button type="button" class="kmore" id="ckTbl">한 달 표 ›</button></div>'+
     '<div class="row sub"><span>'+(due<0?'벌금이 더 많아서, 다음 상금에서 '+won(-due)+'을 빼요':'부모님께 받을 돈')+'</span>'+(due<0?'':'<b class="num">'+won(due)+'</b>')+'</div></div>';
   $('ck').className='';if(overflows())$('ck').className='ckt';
@@ -833,14 +834,15 @@ function ckParent(){
   if(rst&&daysBetween(rst,today())<=31)h+='<p class="warn">'+dayS(rst)+'에 부모님 번호를 새로 정했어요. 직접 하신 것이 아니면 아이와 이야기해 주세요.</p>';
   h+='<div class="rwb"><b>확인할 것</b>'+(w.length?'<p class="note">아이가 적은 대로 골라 두었어요. 다른 것만 바꾸고 맨 아래를 눌러 주세요.</p>':'<p class="note">지금은 없어요. 빈칸은 한 달 표에서 직접 적을 수 있어요.</p>');
   w.forEach(function(k){var d=k.slice(0,10),x=ckIt(k.slice(11)),c=K.c[k],e;sel[k]=ckSel[k]!=null?ckSel[k]:ckWant(x,c);
-    if(d!==day){day=d;e=ckOf(d).filter(function(y){return !K.c[d+'|'+y.i]&&!ckRest(y,d)});h+='<div class="ckd"><b>'+dayS(d)+(K.o[d]?' · 🚗 외출한 날':'')+'</b>'+(e.length?'<small>빈칸 (눌러서 직접 적기): '+e.map(function(y){return '<button type="button" data-ckc="'+d+'|'+y.i+'">'+esc(y.n)+'</button>'}).join(' ')+'</small>':'')+'</div>'}
+    if(d!==day){day=d;e=ckOf(d).filter(function(y){return !K.c[d+'|'+y.i]&&!ckRest(y,d)});h+='<div class="ckd"><b>'+dayS(d)+'</b>'+(e.length?'<small>빈칸 (눌러서 직접 적기): '+e.map(function(y){return '<button type="button" data-ckc="'+d+'|'+y.i+'">'+esc(y.n)+'</button>'}).join(' ')+'</small>':'')+'</div>'}
     h+='<div class="cka"><span class="t"><b>'+esc(x.n)+'</b><small>'+(x.k==='f'?(c.k===3?'못 지켰어요':'지켰어요'):c.k===2?'반만':'했어요')+(x.t&&!(x.m==='f'&&ckSkip(x,d))?' · '+esc(x.t):'')+'</small></span><span class="ckb">'+ckOpts(x,c).map(function(o){return '<button type="button" data-ckk="'+k+'" data-n="'+o[0]+'" aria-pressed="'+(o[0]===sel[k])+'">'+o[1]+'</button>'}).join('')+'</span></div>'});
-  h+=(w.length?(Object.keys(K.o).some(function(d){return w.some(function(k){return k.slice(0,10)===d})})&&K.nt?'<p class="cknt sm">'+esc(K.nt)+'</p>':'')+'<button class="go" type="button" id="ckY">고른 대로 '+w.length+'칸 허락하기</button>':'')+'</div>';
+  h+=(w.length?(K.nt?'<details class="kdet"><summary>ⓘ 우리 집 규칙 보기</summary><p class="cknt sm">'+esc(K.nt)+'</p></details>':'')+'<button class="go" type="button" id="ckY">고른 대로 '+w.length+'칸 허락하기</button>':'')+'</div>';
   /* 줄 돈: 아직 안 준 것이 두 달에 걸쳐 있으면 지난달까지만 줄 수도 있음 */
   n=ym(today());for(var k in K.c)if(K.c[k].v!=null)ms[ym(k)]=1;due=ckDue();
   var pm=addMonth(n,-1),pe=pm+'-'+pad(lastDay(+pm.slice(0,4),+pm.slice(5))),two=ms[n]&&ckDue(pe)>0&&ckDue(pe)!==due;if(!two)ckTo='';a=ckTo?ckDue(pe):due;
-  h+='<div class="rwb"><b>💰 줄 돈</b><div class="cp'+(a>0?' asked':'')+'"><span class="t"><b>'+(a<0?'지금은 없어요':won(a))+'</b><small>'+(a<0?'벌금이 '+won(-a)+' 더 많아요. 다음 상금에서 빼고, 이미 받은 용돈에서는 빼지 않아요.':'허락한 상금에서 벌금과 이미 준 돈을 뺀 금액이에요. 직접 주신 뒤에 눌러 주세요.')+'</small></span>'+(a>0?'<button class="chip y" type="button" id="ckG">줬어요</button>':'')+'</div>'+
-    (two?'<div class="chips">'+[['1',(+pm.slice(5))+'월까지 '+won(ckDue(pe))],['','오늘까지 '+won(due)]].map(function(o){return '<button type="button" class="chip" data-ckto="'+o[0]+'" aria-pressed="'+(ckTo===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>':'')+(K.py.length?'<button class="kmore ckp" type="button" id="ckL">준 돈 보기 ('+K.py.length+'번) ›</button>':'')+'</div>';
+  h+='<div class="rwb"><b>💰 줄 돈</b><div class="cp'+(a>0?' asked':'')+'"><span class="t"><b>'+(a<0?'지금은 없어요':won(a))+'</b><small>'+(a<0?'벌금이 '+won(-a)+' 더 많아요. 다음 상금에서 빼고, 이미 받은 용돈에서는 빼지 않아요.':'허락한 상금에서 벌금과 이미 준 돈을 뺀 금액이에요. 직접 주신 뒤에 눌러 주세요.')+'</small></span></div>'+
+    (two?'<div class="chips">'+[['1',(+pm.slice(5))+'월까지 '+won(ckDue(pe))],['','오늘까지 '+won(due)]].map(function(o){return '<button type="button" class="chip" data-ckto="'+o[0]+'" aria-pressed="'+(ckTo===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>':'')+
+    (a>0?'<label class="lbl" for="ckA">준 금액 (일부만 주셨으면 고쳐 주세요)</label><div class="ckgv"><input class="inp" id="ckA" inputmode="numeric" value="'+a.toLocaleString('ko-KR')+'"><button class="chip y" type="button" id="ckG">줬어요</button></div><p class="note" id="ckW" role="status" hidden></p>':'')+(K.py.length?'<button class="kmore ckp" type="button" id="ckL">준 돈 보기 ('+K.py.length+'번) ›</button>':'')+'</div>';
   h+='<div class="rowb"><button class="ghost" type="button" id="ckE">한 달 표 고치기</button><button class="ghost" type="button" id="ckS">약속과 금액 정하기</button></div>';
   sheet(h);$('kwC').onclick=closeSheet;$('ckE').onclick=function(){ckTable(ym(today()),true)};$('ckS').onclick=ckSetup;if($('ckL'))$('ckL').onclick=ckPays;
   $('sbox').onclick=function(e){var b=e.target.closest('button');if(!b||!pOpen)return;
@@ -848,16 +850,20 @@ function ckParent(){
     else if(b.dataset.ckc)ckCell(b.dataset.ckc,ckParent);
     else if(b.dataset.ckto!=null){ckTo=b.dataset.ckto;var y=$('sbox').scrollTop;ckParent();$('sbox').scrollTop=y}};
   if($('ckY'))$('ckY').onclick=function(){if(!pOpen)return;w.forEach(function(k){var c=D.ck.c[k];if(c&&c.v==null)c.v=sel[k]});ckSel={};store();render();ckParent();$('sbox').scrollTop=0;toast('허락했어요')};
-  if($('ckG'))$('ckG').onclick=function(){pAsk(won(a)+jo(won(a),'을','를')+' 실제로 주셨나요?<br><small class="sub">네를 누르면 받은 돈으로 적고, 정해 둔 비율대로 쓸 돈과 모을 돈에 나눠 넣어요. 적기에서 또 적지 않아도 돼요.</small>','네, 줬어요',function(){var g=ckPay(ckTo?pe:'');render();toast('받은 돈 '+won(g)+jo(won(g),'을','를')+' 적었어요')},ckParent)};
+  if($('ckG')){var gv=function(){var g=num($('ckA').value),bad=!(g>0)||g>a;$('ckG').disabled=bad;$('ckW').className=bad?'warn':'note';$('ckW').hidden=g===a;$('ckW').textContent=!(g>0)?'준 금액을 적어 주세요.':g>a?'줄 돈은 '+won(a)+'이에요. 그보다 많이는 적을 수 없어요.':'나머지 '+won(a-g)+'은 줄 돈에 남아요.';return bad?0:g};
+    moneyInput($('ckA'),gv);
+    $('ckG').onclick=function(){var g=gv();if(!g||!pOpen)return;var to=ckTo?pe:'';
+      pAsk(won(g)+jo(won(g),'을','를')+' 실제로 주셨나요?<br><small class="sub">네를 누르면 받은 돈으로 적고, 정해 둔 비율대로 쓸 돈과 모을 돈에 나눠 넣어요. 적기에서 또 적지 않아도 돼요.'+(g<a?' 나머지 '+won(a-g)+'은 줄 돈에 남아요.':'')+'</small>','네, 줬어요',function(){var n=ckPay(to,g);render();toast(n?'받은 돈 '+won(n)+jo(won(n),'을','를')+' 적었어요':'줄 돈이 그사이 바뀌었어요. 다시 봐 주세요')},ckParent)}}
 }
-function ckPay(to){
-  var a=ckDue(to),t=to||today(),r;if(!(a>0))return 0;r={id:nid(),t:'in',a:a,c:'check',m:'매일 체크 ('+mdy(t)+'까지)',d:today(),sp:splitOf(a)};
-  D.recs.push(r);D.ck.py.push({u:uid(),a:a,d:today(),t:t,r:r.id});ckTo='';store();return a;
+/* 준 돈 적기. g 준 금액(없으면 줄 돈 전부). 줄 돈보다 많이는 적지 않음. 일부만 주었으면 나머지는 줄 돈에 남음 */
+function ckPay(to,g){
+  var a=ckDue(to),t=to||today(),r;if(g==null)g=a;if(!(g>0)||g>a)return 0;if(g<a)t='';r={id:nid(),t:'in',a:g,c:'check',m:'매일 체크 ('+(t?mdy(t)+'까지':'일부')+')',d:today(),sp:splitOf(g)};
+  D.recs.push(r);D.ck.py.push({u:uid(),a:g,d:today(),t:t,r:r.id});ckTo='';store();return g;
 }
 /* 잘못 누른 '줬어요'는 여기서 되돌림: 받은 돈 기록도 함께 뺌 */
 function ckPays(){
   if(!pOpen){closeSheet();return}
-  sheet('<h3>준 돈</h3><p class="note">잘못 누른 것은 취소하면 받은 돈 기록도 함께 지워지고, 다시 줄 돈으로 돌아와요.</p>'+(D.ck.py.length?'<div class="list ksl">'+D.ck.py.slice().reverse().map(function(x){return '<div class="li"><span class="t">'+won(x.a)+'<small>'+mdy(x.d)+'에 줌 · '+mdy(x.t)+'까지 체크한 것</small></span><button class="chip" type="button" data-ckx="'+esc(x.u)+'">취소</button></div>'}).join('')+'</div>':'<p class="note">아직 없어요.</p>')+'<button class="ghost" type="button" id="ckB">돌아가기</button>');
+  sheet('<h3>준 돈</h3><p class="note">잘못 누른 것은 취소하면 받은 돈 기록도 함께 지워지고, 다시 줄 돈으로 돌아와요.</p>'+(D.ck.py.length?'<div class="list ksl">'+D.ck.py.slice().reverse().map(function(x){return '<div class="li"><span class="t">'+won(x.a)+'<small>'+mdy(x.d)+(x.t?'에 줌 · '+mdy(x.t)+'까지 체크한 것':'에 일부만 줌')+'</small></span><button class="chip" type="button" data-ckx="'+esc(x.u)+'">취소</button></div>'}).join('')+'</div>':'<p class="note">아직 없어요.</p>')+'<button class="ghost" type="button" id="ckB">돌아가기</button>');
   $('ckB').onclick=ckParent;
   $('sbox').onclick=function(e){var b=e.target.closest('[data-ckx]');if(!b||!pOpen)return;var x=D.ck.py.filter(function(z){return z.u===b.dataset.ckx})[0];if(!x)return;
     pAsk(mdy(x.d)+'에 준 '+won(x.a)+jo(won(x.a),'을','를')+' 취소할까요?','취소하기',function(){
@@ -1028,7 +1034,6 @@ function bind(){
     else if(x.id==='recAll')allRecSheet();
     else if(ds.ckv)ckTap(ds.cki,+ds.ckv);
     else if(ds.ckd){ckDay=ds.ckd;renderChk()}
-    else if(ds.cko){if(D.ck.o[ckDay])delete D.ck.o[ckDay];else D.ck.o[ckDay]=1;store();renderChk()}
     else if(x.id==='ckPar'||x.id==='ckNew')ckGate();
     else if(x.id==='ckRule')ckRuleSheet();
     else if(x.id==='ckTbl')ckTable(ym(ckDay),false);
