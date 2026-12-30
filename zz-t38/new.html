@@ -392,7 +392,7 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 /* student/build.py가 student/pet/에서 묶음 */
 /* 어린이판 생물 화면(#pet): 키우는 화면, 고르는 화면(.pmn), 만난 것·도감(.pbk). 생물 그림은 canvas가 그림. 저금통 탭의 작은 창(.ptw)은 app.css에 */
 #pet{position:absolute;inset:0;z-index:6;background:#17473a;color:#fff;transition:background .4s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;word-break:keep-all;--po:#ffd27a}
-#pet .pin,#pet .pmw{position:absolute;top:env(safe-area-inset-top,0px);bottom:calc(env(safe-area-inset-bottom,0px)*.6);left:0;right:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:6px 12px 10px}
+#pet .pbody,#pet .pmw{position:absolute;top:env(safe-area-inset-top,0px);bottom:calc(env(safe-area-inset-bottom,0px)*.6);left:0;right:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:6px 12px 10px}
 #pet .pmn{position:absolute;inset:0;background:#1b1526;z-index:2}
 #pet button{border:0;cursor:pointer;color:inherit;font-weight:700;touch-action:manipulation}
 #pet .ptp{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:6px;flex:none}
@@ -1611,7 +1611,7 @@ function thumb(c,id,n,s){var o=P.by[id],q=cut(o,n),k=c.width/q[2],w=P.cv(P.W*k,P
 
 function open(box,B){
   var calm=false;try{calm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-  box.innerHTML='<div class="pin"><div class="ptp"><b id="pnm"></b><button type="button" data-p="menu">바꾸기</button><button type="button" class="pcl" data-p="exit" aria-label="닫기">✕</button></div>'+
+  box.innerHTML='<div class="pbody"><div class="ptp"><b id="pnm"></b><button type="button" data-p="menu">바꾸기</button><button type="button" class="pcl" data-p="exit" aria-label="닫기">✕</button></div>'+
     '<div class="pst"><div class="psg"><canvas role="img"></canvas><div class="ptg"><span></span><small></small></div><div class="psy" aria-live="polite"></div><button type="button" class="pfd" hidden><canvas width="150" height="150"></canvas><b></b></button></div></div>'+
     '<div class="pbt"><p class="pnx"></p><p class="pwy"></p><button type="button" data-p="book"></button></div>'+
     '</div><div class="pmn" hidden></div><div class="pbk" hidden></div>';
