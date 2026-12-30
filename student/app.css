@@ -247,13 +247,11 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .kid .kseg button{min-height:40px}
 .kid .kb{padding:3px 0;line-height:1.3}.kid .kb i{line-height:1.2}
 .kid .li .x{width:30px}.kid .li{gap:6px}
-/* 3.0 어린이: 부모님 보상과 장날 게임 들어가는 곳, 보상 창. 게임 화면 모양은 game.css */
+/* 3.0 어린이: 부모님 보상 들어가는 곳과 보상 창 */
 .kht{display:flex;align-items:center;gap:6px;margin:0 0 8px}
 .kid .kht h2{margin:0;flex:1;white-space:nowrap}
 .kpl{position:relative;flex:none;min-height:40px;margin:-7px 0;border:1px solid var(--altl);border-radius:99px;background:var(--alt);color:var(--ink);font-size:14.5px;font-weight:700;padding:4px 12px;white-space:nowrap}
 .kpl b{display:inline-block;min-width:20px;border-radius:99px;background:var(--inc);color:var(--bg);font-size:12.5px;line-height:20px;text-align:center;margin-left:5px;padding:0 5px}
-.kcard{position:relative}
-.kcat{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;border-radius:50%;background:#ffd34d;font-size:25px;line-height:1;padding:0;display:grid;place-items:center}
 .rwb{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}
 .rwb>b,.rwb .khr>b{font-size:16.5px}
 .rwb .note{margin:4px 0 0}.rwb .row{margin-top:6px}
@@ -272,3 +270,4 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .pin::placeholder{font-size:15px;letter-spacing:0}
 .pf{display:block;margin:8px auto 0;padding:0 10px}
 .kid .cpx .chip{min-height:38px;font-size:14px;padding:4px 10px}
+.svk{border-radius:14px;background:var(--s2);padding:4px 12px 10px;margin-top:8px}.svk .row{font-size:14.5px}.svk .row.sub{font-size:13px;margin-top:0}
