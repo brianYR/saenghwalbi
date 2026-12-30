@@ -79,7 +79,7 @@ h1{font-size:clamp(40px,11vw,68px)}
 #rs .bt button{min-height:56px;border-radius:18px;font:400 21px/1 "Black Han Sans",sans-serif;background:#ece8f0}
 #rs .bt button:last-child{background:#ffd23f;font-size:25px}
 #rs .lk{display:flex;gap:7px;justify-content:center;margin-top:12px}
-#rs .lk button{min-height:44px;border-radius:12px;padding:0 13px;font-weight:700;font-size:14px;background:#f4f1f7}
+#rs .lk button{min-height:44px;border-radius:12px;padding:0 clamp(6px,3.2vw,13px);word-break:keep-all;line-height:1.25;font-weight:700;font-size:14px;background:#f4f1f7}
 #rs .lk button[aria-pressed=true]{background:#1a1420;color:#fff}
 </style></head>
 <body>
@@ -384,7 +384,7 @@ function next(){ph++;if(ph>=PH.length){st='end';wait=0;return}st='go';var q=PH[p
   e.snd('roll')}
 function take(b,w){var l=b.l;b.pr=Math.round(b.pr/10)*10;b.st='sold';b.t=0;b.win=w;l.by=w;l.p=b.pr;e.snd('gavel');
   if(w<2){var m=me[w],g=l.v-b.pr;m.cash-=b.pr;m.got.push({k:l.k,w:l.w,v:l.v,p:b.pr});fx.shake(5);fx.burst(b.cx,L.item,20,['#ffd23f','#fff',IT[l.k].c[0]],{v:230,k:2,s:8});
-    fx.text(b.cx,L.item-70,(g>=0?'+':'-')+U.won(Math.abs(g)),g>=l.v*.3?'#ffd23f':g>=0?'#fff':'#ff9c8c',(g>=l.v*.3?44:34)*(b.pair?.8:1),1.2);if(g>=l.v*.3)e.snd('perfect',4);else if(g<0)e.snd('bad');else e.snd('good',2);e.buzz(25);
+    fx.text(b.cx,L.item-(two?20:46),(g>=0?'+':'-')+U.won(Math.abs(g)),g>=l.v*.3?'#ffd23f':g>=0?'#fff':'#ff9c8c',(g>=l.v*.3?44:34)*(b.pair?.8:1),1.2);if(g>=l.v*.3)e.snd('perfect',4);else if(g<0)e.snd('bad');else e.snd('good',2);e.buzz(25);
     if(!l.w&&m.ord.indexOf(l.k)>=0&&!m.have[l.k]){m.have[l.k]=1;m.pop=1;if(m.ord.every(function(k){return m.have[k]})){m.bon=SET;e.snd('win');var y=w?L.top+60:L.by-30;fx.text(W/2,y,'꽃다발 완성! +'+U.won(SET),'#ffd23f',30,2);fx.burst(W/2,y,44,['#ff7d8e','#ffd23f','#6c9bff','#fff'],{v:330,k:2,s:9,m:1.1})}else e.snd('coin',6)}}
   else{RV[w-2].cash-=b.pr;RV[w-2].got++}}
 function done(){return B.every(function(b){return b.st==='sold'})}
@@ -530,9 +530,9 @@ function moveMe(dt){if(me.stun>0){me.stun-=dt;return}if(!me.dx&&!me.dy)return;va
     if(d-m<1e-5){me.c=Math.round(me.c);me.r=Math.round(me.r);me.thru=!tryTurn();if(me.thru&&!open(me.c,me.r,me.dx,me.dy)){me.dx=me.dy=0;return}}}}
 function at(b,c,r){return Math.abs(r-b.r)<.01&&Math.abs(c-b.c)*L.sx<13}
 function take(s){var o=s.o;s.o=null;s.w=1.6+R()*2.6;o.hot=1;bag.push(o);n.max=Math.max(n.max,bag.length);e.snd('pick',bag.length*2);e.buzz(12);fx.burst(X(s.b.c),Y(s.b.r)-14,10,[FD[o.k].c,'#fff'],{v:150});fx.text(X(s.b.c),Y(s.b.r)-30,'받았다!','#fff',17,.7);if(guide===1)guide=2}
-function give(o){var v=pay(o),x=X(o.h.c),y=Y(o.h.r),hot=o.hot>.62;bag.splice(bag.indexOf(o),1);money+=v;n.d++;coin++;e.snd(hot?'perfect':'good',Math.min(n.d,10));e.snd('coin',Math.min(n.d,12));e.buzz(20);fx.burst(x,y-16,18,['#ffd23f','#fff',FD[o.k].c],{v:230});fx.text(U.cl(x,60,W-60),y-34,(hot?'따끈! ':'')+'+'+U.won(v),hot?'#ffd23f':'#fff',hot?28:22,1.1);if(guide===2)guide=3}
-function cold(o){bag.splice(bag.indexOf(o),1);n.cold++;var v=Math.min(money,1000);money-=v;e.snd('bad');fx.shake(6);fx.text(X(o.h.c),Y(o.h.r)-34,'식었다'+(v?' -'+U.won(v):''),'#9fd4ff',22,1.2)}
-function crash(){me.stun=1.05;me.inv=2.4;n.hit++;e.snd('crash');e.buzz(120);fx.shake(14);var x=X(me.c),y=Y(me.r);fx.burst(x,y,22,['#fff','#ffd23f','#b9b4c9'],{v:260});var o=bag.pop();if(o){fx.text(U.cl(x,70,W-70),y-30,FD[o.k].n+' 쏟았다!','#ff9c8c',23,1.3);drops.push({x:x,y:y,k:o.k,t:0})}else fx.text(U.cl(x,60,W-60),y-30,'쿵!','#fff',26)}
+function give(o){var v=pay(o),x=X(o.h.c),y=Y(o.h.r),hot=o.hot>.62;bag.splice(bag.indexOf(o),1);money+=v;n.d++;coin++;e.snd(hot?'perfect':'good',Math.min(n.d,10));e.snd('coin',Math.min(n.d,12));e.buzz(20);fx.burst(x,y-16,18,['#ffd23f','#fff',FD[o.k].c],{v:230});fx.text(U.cl(x,hot?108:62,W-(hot?108:62)),y-34-(fx.lt&&time-fx.lt<.5?30:0),(hot?'따끈! ':'')+'+'+U.won(v),hot?'#ffd23f':'#fff',hot?28:22,1.1);fx.lt=time;if(guide===2)guide=3}
+function cold(o){bag.splice(bag.indexOf(o),1);n.cold++;var v=Math.min(money,1000);money-=v;e.snd('bad');fx.shake(6);fx.text(U.cl(X(o.h.c),84,W-84),Y(o.h.r)-34,'식었다'+(v?' -'+U.won(v):''),'#9fd4ff',22,1.2)}
+function crash(){me.stun=1.05;me.inv=2.4;n.hit++;e.snd('crash');e.buzz(120);fx.shake(14);var x=X(me.c),y=Y(me.r);fx.burst(x,y,22,['#fff','#ffd23f','#b9b4c9'],{v:260});var o=bag.pop();if(o){fx.text(U.cl(x,92,W-92),y-30,FD[o.k].n+' 쏟았다!','#ff9c8c',23,1.3);drops.push({x:x,y:y,k:o.k,t:0})}else fx.text(U.cl(x,60,W-60),y-30,'쿵!','#fff',26)}
 function buy(k){if(own[k])return;if(money<PR[k]){e.snd('bad');fx.text(k==='bike'?W-140:W-50,L.bot+6,'돈이 모자라요','#ffb3a6',16);return}money-=PR[k];own[k]=1;buys.push([t,money]);e.snd('buy');e.buzz(30);fx.burst(X(me.c),Y(me.r),22,['#ffd23f','#7dffcf','#fff'],{v:220});msg={s:k==='bike'?'더 빨라졌다!':'천천히 식는다!',t:1.1}}
 /* 차 */
 function addCar(){var h=R()<.5,line=h?1+Math.floor(R()*(ROW-1)):Math.floor(R()*C),s=R()<.5?1:-1,L0=h?C-1:ROW-1,p=s>0?-.7:L0+.7;if(cars.some(function(c){return c.h===h&&c.l===line&&(c.s!==s||Math.abs(c.p-p)<1.2)}))return;cars.push({h:h,l:line,s:s,p:p,v:.95+R()*.5+Math.min(.4,t/150),c:['#f4f1ff','#ffcf33','#ff7f6e','#7fc4ff','#c9b4ff'][Math.floor(R()*5)],bus:R()<.16,w:0,hk:0})}
@@ -550,7 +550,7 @@ function moveRv(dt){if(!rv){if(t>13&&!e.poster){rv={c:C-1,r:0,o:null,g:null,a:0,
   var to=rv.o?rv.o.h:rv.g.b,left=1.12*dt,x0=rv.c,y0=rv.r;if(Math.abs(rv.r-to.r)>1e-4){var ic=Math.round(rv.c);if(Math.abs(rv.c-ic)>1e-4){var tc=to.c>rv.c?Math.ceil(rv.c):Math.floor(rv.c);step('c',tc)}else step('r',to.r)}else step('c',to.c);
   function step(k,v){var d=v-rv[k],m=Math.min(Math.abs(d),left);rv[k]+=Math.sign(d)*m;if(m===Math.abs(d))rv[k]=v}
   if(rv.c!==x0||rv.r!==y0)rv.a=turn(rv.a,Math.atan2(rv.r-y0,rv.c-x0),dt*12);
-  if(Math.abs(rv.c-to.c)<1e-3&&Math.abs(rv.r-to.r)<1e-3){if(rv.o){rv.o=null;rv.g=null;rv.wait=1.1}else{rv.o=rv.g.o;rv.g.o=null;rv.g.w=2+R()*2.5;e.snd('tap');fx.text(U.cl(X(rv.c),60,W-60),Y(rv.r)-34,'먼저 가져갔다','#d9c2ff',16,1)}}}
+  if(Math.abs(rv.c-to.c)<1e-3&&Math.abs(rv.r-to.r)<1e-3){if(rv.o){rv.o=null;rv.g=null;rv.wait=1.1}else{rv.o=rv.g.o;rv.g.o=null;rv.g.w=2+R()*2.5;e.snd('tap');fx.text(U.cl(X(rv.c),64,W-64),Y(rv.r)-34,'먼저 가져갔다','#d9c2ff',16,1)}}}
 function turn(a,b,k){var d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*Math.min(1,k)}
 var A={over:false,score:0,ptr:null,
  down:function(x,y,id){if(y>L.bot+14&&x>206&&st==='go'){buy(x<298?'bike':'box');return}A.ptr={id:id,x:x,y:y}},
@@ -566,7 +566,7 @@ var A={over:false,score:0,ptr:null,
     if(guide===0&&e.first)guide=1;
     if(t-dt<RN[0]&&t>=RN[0]){msg={s:'비 온다! 배달료 1.5배',t:1.7};e.snd('bell');shops.forEach(function(s){if(s.o){s.o.f=Math.round(s.o.f*1.5/100)*100;s.o.rn=1;s.p=1}})}if(t-dt<RN[0]-5&&t>=RN[0]-5)msg={s:'곧 비가 와요',t:1.3};
     var s=Math.ceil(T-t);if(s<=5&&s!==lastS&&s>0){lastS=s;e.snd('tick')}
-    if(t>=T){t=T;st='end';hist.push([T,money]);e.snd('bell');fx.shake(6);A.over=true}
+    if(t>=T){t=T;st='end';shown=money;hist.push([T,money]);e.snd('bell');fx.shake(6);A.over=true}
   }else if(st==='ready'&&!shops[0].o)order(shops[0],true);
   if(me.dx||me.dy){me.a=turn(me.a,Math.atan2(me.dy,me.dx),dt*16);me.k+=dt*spd()*7}
   for(i=drops.length;i--;)if((drops[i].t+=dt)>2.4)drops.splice(i,1);
