@@ -1,6 +1,6 @@
 // 유돈노미 어린이: 이 폴더(kids/)만 맡는 서비스 워커. 유돈노미 원본(맨 위 sw.js)과 따로 움직입니다. student/build.py가 만듭니다.
 // 온라인이면 늘 새 버전을 받고, 인터넷이 없거나 3초 넘게 응답이 없으면 저장해 둔 것으로 엽니다.
-const CACHE='ydn-kids-student-3.5';
+const CACHE='ydn-kids-student-3.6';
 const SHARED=['../student/app.js','../student/game.js','../student/app.css','../student/game.css'];
 // 앱 주인이 등록한 기기에서만 부르는 파일. 미리 받지 않고, 부른 적이 있는 기기에만 저장해 둠
 const OPT=['../student/sync.js'];

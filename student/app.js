@@ -1,4 +1,4 @@
-/* 유돈노미 학생판 공통 코드 (student-3.5)
+/* 유돈노미 학생판 공통 코드 (student-3.6)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
@@ -8,18 +8,19 @@
    기록은 휴대폰 안 localStorage에만 둡니다(어린이 'ydn-kids-v1', 청소년 'ydn-teen-v1'. 안의 v가 판 번호).
    - 3.0 어린이: 부모님 보상(보태기·쿠폰). 3.2: 장날 게임을 빼고(12-30 Brian), 정한 금액을 모으면 생기는 쿠폰을 더함
    - 3.4 어린이: 게임 '숨 한 번'(student/games/, 저금통 탭의 🎮 게임). 용돈 기록과 섞이지 않게 최고 기록만 GKEY에 따로 둠
-   - 3.5 어린이: 게임 '내려간다'(둘이 겨루기 포함)와 '식기 전에'를 더하고, 🎮 게임을 누르면 고르는 화면이 먼저 나옴 */
+   - 3.5 어린이: 게임 '내려간다'(둘이 겨루기 포함)와 '식기 전에'를 더하고, 🎮 게임을 누르면 고르는 화면이 먼저 나옴
+   - 3.6 어린이: '매일 체크' 탭. 아이가 체크한 상금·벌금은 부모님이 번호를 넣고 허락해야 셈하고, '줬어요'를 눌러야 받은 돈이 됨(D.ck) */
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-3.5',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-3.6',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
-    INX:[['match','🤝','부모님 보태기']], /* 적기에서는 고를 수 없고, 부모님이 확인했을 때만 생기는 받은 돈 */
+    INX:[['match','🤝','부모님 보태기'],['check','✅','매일 체크 상금']], /* 적기에서는 고를 수 없고, 부모님이 확인했을 때만 생기는 받은 돈 */
     catAc:{},inAc:'spend',outAc:'spend',
     GEMO:['🎮','🧸','📚','⚽','🎨','🚲','🎧','👟','🎁','🐶'],
-    tabs:[['home','🏠','내 돈'],['add','✏️','적기'],['goal','🐷','저금통'],['set','👪','부모님']],
+    tabs:[['home','🏠','내 돈'],['add','✏️','적기'],['chk','✅','매일 체크'],['goal','🐷','저금통'],['set','👪','부모님']],
     kinds:[['in','💰 받았어요'],['out','🛒 썼어요']],quick:[100,500,1000,5000,10000]},
   teen:{key:'ydn-teen-v1',ver:'teen-2.5',title:'유돈노미 청소년',kid:false,file:'유돈노미청소년',
     acs:[{id:'inbox',ic:'📥',name:'받는 통장',role:'용돈·알바가 들어오는 곳'},{id:'spend',ic:'💳',name:'쓰는 통장',role:'체크카드로 매일 쓰는 돈'},{id:'fixed',ic:'📱',name:'고정 소비 통장',role:'휴대폰·구독이 빠지는 곳',opt:true},{id:'save',ic:'🎯',name:'모으는 통장',role:'목표를 위해 모으는 돈'}],
@@ -40,7 +41,7 @@ var REG=regOn(),PCQ=window.matchMedia?window.matchMedia('(min-width:1000px)'):nu
 
 /* ── 저장 ── */
 function blank(){var b={v:2,mode:MODE,recs:[],goals:[],acs:{},split:M.split||{},fixed:[],posted:{},allow:{a:0,day:0},plans:{},seq:1};if(KID)b.par=blankPar();return b}
-function fill(d){var b=blank();for(var k in b)if(d[k]==null)d[k]=b[k];if(KID)d.par=fixPar(d.par);return d}
+function fill(d){var b=blank();for(var k in b)if(d[k]==null)d[k]=b[k];if(KID){d.par=fixPar(d.par);if(d.ck!=null){var c=fixCk(d.ck);if(c)d.ck=c;else delete d.ck}}return d}
 /* 1.0판(통장 없음) 기록을 2.0판으로: 들어온 돈·나간 돈은 쓸 돈(쓰는 통장)에, 저금통에 넣고 뺀 돈은 쓸 돈 ↔ 모을 돈 옮기기로. 숫자는 그대로 */
 function migrate(d){
   if(d.v===2)return dropGive(fill(d));
@@ -227,6 +228,7 @@ function build(){
   sec.look='<div class="mnav"><button type="button" id="mPrev" aria-label="이전 달">‹</button><h2 id="mTitle"></h2><button type="button" id="mNext" aria-label="다음 달">›</button></div>'+
     '<div class="card"><div class="row"><span>들어온 돈</span><b class="num plus" id="lkIn"></b></div><div class="row"><span>나간 돈</span><b class="num minus" id="lkOut"></b></div><div class="row"><span>목표에 모은 돈</span><b class="num" id="lkSave"></b></div></div>'+
     '<h3>최근 6개월 흐름</h3><div class="card" id="lkTrend"></div><h3>분류별 들어온 돈 <small class="sub" style="font-weight:500">(괄호는 지난달과 차이)</small></h3><div class="card" id="lkInCats"></div><h3>분류별 나간 돈 <small class="sub" style="font-weight:500">(괄호는 지난달과 차이)</small></h3><div class="card" id="lkCats"></div><h3>이 달의 기록</h3><div class="list" id="lkList"></div>';
+  if(KID)sec.chk='<div class="kht"><h2>매일 체크</h2><button type="button" class="kpl" id="ckRule" hidden>ⓘ 규칙</button><button type="button" class="kpl" id="ckPar">👪 부모님 확인</button></div><div id="ck"></div>';
   sec.goal=(KID?'<div class="kht"><h2>저금통</h2><button type="button" class="kpl" id="rwKid">🎁 보상</button><button type="button" class="kpl" id="gmOpen">🎮 게임</button></div>':'<h2>모으기 목표</h2>')+'<div class="card" id="saveHead"></div><div id="goals" style="margin-top:12px"></div>'+
     '<button class="ghost" id="newGoal" type="button">+ '+(KID?'새 저금통 만들기':'새 목표 만들기')+'</button>'+
     (KID?'<details class="kdet"><summary>ⓘ 저금통은 이렇게 써요</summary>':'')+'<p class="note">'+(KID?'저금통에 넣은 돈은 🐷 모을 돈 안에 이름표를 붙여 두는 거예요. 꺼내면 모을 돈이나 쓸 돈으로 돌아와요.<br>🎁 선물을 사고 싶으면 \'친구 생일 선물\' 같은 저금통을 만들어 모은 뒤, 꺼내기로 쓸 돈에 옮겨서 쓰면 돼요.':'목표에 \'매달 모을 돈\'을 정하면, 용돈 날 옮길 돈에 들어가고, 이번 달에 아직 못 모은 만큼은 더 쓸 수 있는 돈에서 미리 빼고 보여 드려요.')+'</p>'+(KID?'</details>':'');
@@ -235,7 +237,7 @@ function build(){
     /* 2.6: 한 화면에 들어가게 비율 칸과 저장 버튼, 파일 버튼 두 개를 한 줄로 */
     '<div class="f3 ksp">'+M.acs.map(function(a){return '<div><label for="sp_'+a.id+'">'+a.ic+' '+a.name+' %</label><input class="inp" id="sp_'+a.id+'" inputmode="numeric"></div>'}).join('')+'<button class="ghost" id="spS" type="button">비율 저장</button></div></div>'+
     '<div class="card"><b>기록 지키기</b><p class="note" id="bkN" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸거나 앱을 지우기 전에 파일로 저장해 두세요.</p><div class="rowb"><button class="ghost" id="bk" type="button">기록 파일로 저장하기</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button></div></div>'+
-    '<div class="card"><div class="khr"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모두 지우기</button></div><p class="note" style="margin-top:4px">기록, 저금통, 보상, 게임을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p></div>'
+    '<div class="card"><div class="khr"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모두 지우기</button></div><p class="note" style="margin-top:4px">기록, 저금통, 매일 체크, 보상, 게임을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p></div>'
    :'<h2>설정</h2><div class="card"><b>매달 받는 용돈</b><div class="f2"><input class="inp" id="alA" inputmode="numeric" placeholder="금액 (예: 100,000)"><input class="inp" id="alD" inputmode="numeric" placeholder="받는 날 (1~31)"></div><button class="ghost" id="alS" type="button">저장</button>'+
     '<p class="note">용돈은 📥 받는 통장으로 들어와요. 받는 날을 정하면 그날 옮길 돈을 알려 드리고, \'다음 용돈까지 하루 얼마\'로 보여 드려요.</p></div>'+
     '<div class="card"><b>내 통장</b><p class="note" style="margin-top:4px">통장이 실제로 따로 없어도 돼요. 앱 안에서 돈을 나눠 두는 칸으로 써도 됩니다. 이름을 실제 통장 이름으로 바꿔도 좋아요.</p><div id="acSet" style="margin-top:6px"></div></div>'+
@@ -371,7 +373,7 @@ function checkAdd(){
 }
 /* 적기의 날짜(3.1): 앱을 켜 둔 채 날이 바뀌면 오늘로 바꿈. 직접 고른 날짜(dayPick)는 그대로 두고, 금액·메모·분류는 건드리지 않음 */
 var dayPick=false;
-function dayTick(){var e=$('day'),t=today();if(e.max!==t)e.max=t;if(!dayPick&&e.value!==t)e.value=t}
+function dayTick(){var e=$('day'),t=today();if(cur==='chk'&&ckNow&&ckNow!==t&&$('sheet').hidden)renderChk();if(e.max!==t)e.max=t;if(!dayPick&&e.value!==t)e.value=t}
 function saveRec(){
   var a=amtVal();if(!(a>0))return;var d=$('day').value||today(),r={id:nid(),t:kind,a:a,m:$('memo').value.trim(),d:d};
   if(kind==='move'){r.from=acSel;r.to=acTo;delete r.m;if($('memo').value.trim())r.m=$('memo').value.trim()}
@@ -517,7 +519,7 @@ function matchPay(){
   D.recs.push(r);plog('m',x.a,x.base);D.par.lvl=Math.max(D.par.lvl,tagged())+(g?0:x.a);if(D.par.sv.lvl||D.par.sv.on)D.par.sv.lvl+=x.a;/* 부모님이 보태 준 돈은 쿠폰에 세지 않음 */store();return x.a;
 }
 function matchSkip(){var x=matchNow();plog('s',x.a,x.base);D.par.lvl=Math.max(D.par.lvl,tagged());store()}
-function waits(){return (matchNow().a>0?1:0)+D.par.cps.filter(function(c){return c.s==='asked'}).length}
+function waits(){return (matchNow().a>0?1:0)+(ckWait().length?1:0)+D.par.cps.filter(function(c){return c.s==='asked'}).length}
 function rewardBadges(){
   if(!KID)return;var n=waits(),r=D.par.cps.filter(function(c){return c.s==='ready'}).length;
   $('rwKid').innerHTML='🎁 보상'+(r?'<b>'+r+'</b>':'');$('rwPar').innerHTML='🎁 보상 정하기'+(n?'<b>'+n+'</b>':'');
@@ -549,14 +551,14 @@ function cpBy(u){return D.par.cps.filter(function(c){return c.u===u})[0]}
 var pOpen=false;
 function parentReward(){pOpen=false;if(!D.par.pin)pinNew();else pinAsk('부모님 번호를 눌러 주세요',parentHome)}
 function pinField(id,ph){return '<input class="inp pin" id="'+id+'" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="'+ph+'" aria-label="'+ph+'">'}
-function pinNew(){
-  sheet('<h3>부모님 번호 정하기</h3><p class="note">부모님만 아는 숫자 네 자리를 정해 주세요. 보태 준 돈과 쿠폰을 확인할 때 써요.<br>은행이나 휴대폰 잠금에 쓰는 번호는 쓰지 마세요.</p>'+pinField('pA','숫자 네 자리')+pinField('pB','한 번 더')+
+function pinNew(ok){
+  sheet('<h3>부모님 번호 정하기</h3><p class="note">부모님만 아는 숫자 네 자리를 정해 주세요. 보태 준 돈과 쿠폰, 매일 체크를 확인할 때 써요.<br>은행이나 휴대폰 잠금에 쓰는 번호는 쓰지 마세요.</p>'+pinField('pA','숫자 네 자리')+pinField('pB','한 번 더')+
     '<p class="warn" id="pW" hidden></p><div class="rowb"><button class="ghost" type="button" id="pC">그만두기</button><button class="go" type="button" id="pS">정하기</button></div>');
   $('pC').onclick=closeSheet;
   $('pS').onclick=function(){var a=$('pA').value,b=$('pB').value,m='';
     if(!/^\d{4}$/.test(a))m='숫자 네 자리로 정해 주세요.';else if(/^(\d)\1{3}$/.test(a)||a==='1234')m='맞히기 쉬운 번호예요. 다른 번호로 정해 주세요.';else if(a!==b)m='두 번호가 달라요. 다시 넣어 주세요.';
     if(m){$('pW').textContent=m;$('pW').hidden=false;return}
-    var s=uid();D.par.pin={h:pinHash(a,s),s:s};D.par.bad={n:0,t:0};store();pOpen=true;parentHome()};
+    var s=uid();D.par.pin={h:pinHash(a,s),s:s};D.par.bad={n:0,t:0};store();pOpen=true;(ok||parentHome)()};
 }
 function pinAsk(msg,ok){
   sheet('<h3>'+msg+'</h3>'+pinField('pA','숫자 네 자리')+'<p class="warn" id="pW" hidden></p><div class="rowb"><button class="ghost" type="button" id="pC">그만두기</button><button class="go" type="button" id="pS">열기</button></div><button class="kmore pf" type="button" id="pF">번호를 잊었어요</button>');
@@ -571,17 +573,19 @@ function pinAsk(msg,ok){
     p.bad={n:0,t:0};store();pOpen=true;ok()};
   $('pA').onkeydown=function(e){if(e.key==='Enter')$('pS').click()};
   $('pF').onclick=function(){confirmSheet('번호를 새로 정할까요?<br><small class="sub">보태기와 모으기 쿠폰이 꺼지고, 아직 안 쓴 쿠폰이 지워져요. 용돈 기록과 저금통은 그대로예요. 번호를 새로 정한 날은 지난 일에 남아요.</small>','새로 정하기',function(){
-    var p=D.par;p.pin=null;p.on=false;p.rate=0;p.cap=0;p.sv.on=false;p.sv.lvl=Math.max(p.sv.lvl,tagged());p.cps=p.cps.filter(function(c){return c.s==='used'});p.lvl=Math.max(p.lvl,tagged());p.bad={n:0,t:0};plog('p');store();render();pinNew()})};
+    var p=D.par;p.pin=null;p.on=false;p.rate=0;p.cap=0;p.sv.on=false;p.sv.lvl=Math.max(p.sv.lvl,tagged());p.cps=p.cps.filter(function(c){return c.s==='used'});p.lvl=Math.max(p.lvl,tagged());p.bad={n:0,t:0};plog('p');store();render();pinNew(ok===ckParent?ok:null)})};
 }
-function pAsk(msg,btn,fn){sheet('<h3>'+msg+'</h3><div class="rowb"><button class="ghost" type="button" id="cN">아니요</button><button class="go" type="button" id="cY">'+btn+'</button></div>');$('cN').onclick=parentHome;$('cY').onclick=function(){fn();parentHome()}}
+function pAsk(msg,btn,fn,to){to=to||parentHome;sheet('<h3>'+msg+'</h3><div class="rowb"><button class="ghost" type="button" id="cN">아니요</button><button class="go" type="button" id="cY">'+btn+'</button></div>');$('cN').onclick=to;$('cY').onclick=function(){fn();to()}}
 function parentHome(){
   if(!pOpen){closeSheet();return}
   var p=D.par,x=matchNow(),g,h='<div class="khr"><h3>부모님 보상 정하기</h3><button class="x" type="button" id="kwC" aria-label="닫기">✕</button></div>',w='';
   if(x.a>0){g=matchGoal();w+='<div class="cp asked"><span class="t"><b>보태 줄 돈 '+won(x.a)+'</b><small>저금통에 '+won(x.base)+'을 새로 넣었어요 ('+p.rate+'%'+(x.full>x.a?', 한도까지만':'')+'). 저금통에 적힌 돈은 모두 '+won(tagged())+'이에요. 실제 돈과 맞는지 보고 직접 주세요.'+(g?' '+esc(g.name)+' 저금통에 적혀요.':'')+'</small></span><span class="cb2"><button class="chip y" type="button" data-p="pay">줬어요</button><button class="chip" type="button" data-p="skip">안 줘요</button></span></div>'}
+  var cw=ckWait();if(cw.length)w+='<div class="cp asked"><span class="t"><b>매일 체크 '+cw.length+'칸</b><small>'+dayS(cw[0].slice(0,10))+(cw[0].slice(0,10)!==cw[cw.length-1].slice(0,10)?'부터 '+dayS(cw[cw.length-1].slice(0,10))+'까지':'')+' 체크한 것이 허락을 기다려요.</small></span><button class="chip y" type="button" data-p="ck">보기</button></div>';
   p.cps.filter(function(c){return c.s==='asked'}).forEach(function(c){var sv=c.k==='s';w+='<div class="cp asked"><span class="t"><b>'+(sv?won(c.a)+'을 모았어요':'약속을 지켰대요')+'</b><small>'+(sv?'쿠폰: '+esc(c.r)+'. 저금통에 적힌 돈은 모두 '+won(tagged())+'이에요. 실제 돈과 맞는지 봐 주세요.':esc(c.p||'약속 없음')+' → '+esc(c.r))+'</small></span><span class="cb2"><button class="chip y" type="button" data-p="yes" data-u="'+esc(c.u)+'">확인했어요</button><button class="chip" type="button" data-p="no" data-u="'+esc(c.u)+'">'+(sv?'취소':'아직이에요')+'</button></span></div>'});
   g=Math.max(p.on?x.debt:0,p.sv.on?saveNow().debt:0);
   if(g>0)w+='<div class="cp"><span class="t"><b>꺼낸 돈 '+won(g)+'</b><small>이만큼 다시 채울 때까지는 '+(p.on&&p.sv.on?'보태기와 쿠폰을':p.on?'보태기를':'쿠폰을')+' 세지 않아요. 목표한 것을 사려고 꺼냈다면 새로 시작해 주세요.</small></span><button class="chip" type="button" data-p="fresh">새로 시작</button></div>';
   h+='<div class="rwb"><b>확인할 것</b>'+(w||'<p class="note">지금은 없어요.</p>')+'</div>';
+  h+='<div class="rwb"><div class="khr"><b>✅ 매일 체크</b><button class="chip" type="button" data-p="ck">'+(ckLive().length?'열기':'약속 정하기')+'</button></div><p class="note">'+(ckLive().length?'약속 '+ckLive().length+'가지. 이번 달에 허락한 돈은 '+won(ckSum(ym(today())).p-ckSum(ym(today())).f)+', 아직 안 준 돈은 '+won(Math.max(0,ckDue()))+'이에요.':'매일 할 일과 상금·벌금을 정하면 아이가 매일 체크해요.')+'</p></div>';
   h+='<div class="rwb"><div class="khr"><b>🤝 저금통에 보태기</b><button class="chip" type="button" data-p="set">'+(p.on?'고치기':'정하고 켜기')+'</button></div><p class="note">'+(p.on?'새로 넣은 돈의 '+p.rate+'%, 한 달에 '+won(p.cap)+'까지. 이번 달에 '+won(matchPaid(ym(today())))+'을 줬어요.':'꺼져 있어요. 비율과 한 달 한도를 정하면 켜져요.')+'</p></div>';
   var l=p.cps.filter(function(c){return c.s==='open'||c.s==='ready'});
   h+='<div class="rwb"><div class="khr"><b>🎟️ 돈을 모으면 쿠폰</b><button class="chip" type="button" data-p="sv">'+(p.sv.on?'고치기':'정하고 켜기')+'</button></div><p class="note">'+(p.sv.on?'저금통에 '+won(p.sv.a)+' 모을 때마다 "'+esc(p.sv.r)+'" 1장, 한 달에 '+p.sv.m+'장까지. 지금 '+won(saveNow().got)+' 모았고 이번 달에 '+saveNow().n+'장 나갔어요.':'꺼져 있어요. 금액과 쿠폰을 정하면 켜져요.')+'</p></div>';
@@ -596,6 +600,7 @@ function parentHome(){
     else if(k==='no'&&c&&c.s==='asked'){if(c.k==='s')pAsk('이 쿠폰을 취소할까요?<br><small class="sub">'+won(c.a)+'은 센 것으로 하고, 다음에 모으는 돈부터 다시 세요.</small>','취소하기',function(){D.par.cps=D.par.cps.filter(function(z){return z!==c});store();render()});else{c.s='open';store();render();parentHome()}}
     else if(k==='used'&&c&&c.s==='ready')pAsk('"'+esc(c.r)+'" 쿠폰을 함께 썼나요?','네, 함께했어요',function(){c.s='used';c.e=today();store();render()});
     else if(k==='del'&&c)pAsk('"'+esc(c.r)+'" 쿠폰을 지울까요?','지우기',function(){D.par.cps=D.par.cps.filter(function(z){return z!==c});store();render()});
+    else if(k==='ck')ckParent();
     else if(k==='new')cpSheet();
     else if(k==='sv')saveSheet();
     else if(k==='set')matchSheet();
@@ -640,9 +645,200 @@ function logSheet(){
   sheet('<h3>지난 일</h3>'+(l.length?'<div class="list ksl">'+l.map(function(x){return '<div class="li"><span class="t">'+esc(x.t)+'<small>'+mdy(x.d)+(x.s?' · '+esc(x.s):'')+'</small></span></div>'}).join('')+'</div>':'<p class="note">아직 없어요.</p>')+'<button class="ghost" type="button" id="lC">돌아가기</button>');$('lC').onclick=parentHome;
 }
 
+/* ── 어린이: 매일 체크 (3.6, 12-30 Brian "매일 체크할 수 있는 탭 … 부모님의 허락을 받아야하는 시스템") ── 집에서 쓰던 종이 상금·벌금 표를 옮긴 것
+   D.ck 안에만 둠. 약속을 정하기 전에는 칸이 없어서 쓰지 않는 집의 기록은 그대로임
+   s 시작하는 날, nt 우리 집 규칙(글), o {날짜:1} 외출했다고 적은 날
+   it 약속: i 번호, n 이름, a 금액, k 'p' 상금·'f' 벌금, h 반만 해도 인정, t 조건 글(예: 저녁 먹기 전), w 빼는 요일(0 일요일~6), m 빼는 요일에 'o' 안 해도 됨·'f' 조건만 안 봄, s 나중에 더한 날, x 지운 날
+   c {'날짜|약속 번호':{k 아이가 적은 것(1 했어요·지켰어요, 2 반만, 3 못 지켰어요, 0 부모님이 적음), a 그때의 금액, v 허락한 금액}}. v가 없으면 아직 허락 전이라 어디에도 세지 않음. 벌금은 v가 0보다 작음
+   py 준 돈: a 금액, d 준 날, t 어느 날까지, r 받은 돈 기록의 번호
+   줄 돈 = 허락한 금액을 모두 더한 것 − 준 돈. 그래서 지난 날을 고치면 차이만큼 다음에 줄 돈이 달라지고, 같은 돈이 두 번 세지지 않음. '줬어요'를 눌러야 받은 돈(c:'check')이 됨. 벌금이 더 많으면 다음 상금에서만 빼고, 이미 받은 용돈에서는 빼지 않음
+   ★ 빈칸은 벌금으로 세지 않음. 벌금은 부모님이 정할 때만 생김 */
+var WK='일월화수목금토',ckDay='',ckNow='',ckSel={},ckTo='';
+function ckId(){var i;do{i=Math.random().toString(36).slice(2,8)}while(!i||D.ck&&D.ck.it.some(function(x){return x.i===i}));return i}
+function fixCk(p){
+  if(!p||typeof p!=='object'||!Array.isArray(p.it))return null;
+  var n=function(v,mx){v=Math.floor(+v);return v>0?Math.min(v,mx):0},dt=function(d){return /^\d{4}-\d\d-\d\d$/.test(d)?d:''},ob=function(o){return o&&typeof o==='object'?o:{}},has={},b={s:dt(p.s)||today(),it:[],nt:String(p.nt||'').slice(0,400),c:{},o:{},py:[]};
+  p.it.forEach(function(x){if(!x||!/^[a-z0-9]{1,20}$/i.test(x.i)||has['_'+x.i]||!x.n||!n(x.a,1e6))return;has['_'+x.i]=1;
+    b.it.push({i:String(x.i),n:String(x.n).slice(0,20),a:n(x.a,1e6),k:x.k==='f'?'f':'p',h:x.h&&x.k!=='f'?1:0,t:String(x.t||'').slice(0,20),w:[0,1,2,3,4,5,6].filter(function(d){return Array.isArray(x.w)&&x.w.indexOf(d)>=0}),m:x.m==='f'?'f':'o',s:dt(x.s),x:dt(x.x)})});
+  Object.keys(ob(p.c)).forEach(function(k){var c=p.c[k],y;if(!c||!dt(k.slice(0,10))||k.charAt(10)!=='|'||!has['_'+k.slice(11)])return;y={k:n(c.k,3),a:n(c.a,1e6)};
+    if(c.v!=null){y.v=Math.round(+c.v)||0;y.v=Math.max(-1e6,Math.min(1e6,y.v))}else if(!y.k)return;b.c[k]=y});
+  Object.keys(ob(p.o)).forEach(function(d){if(dt(d)&&p.o[d])b.o[d]=1});
+  if(Array.isArray(p.py))b.py=p.py.filter(function(x){return x&&dt(x.d)&&n(x.a,1e9)}).map(function(x){return{u:String(x.u),a:n(x.a,1e9),d:x.d,t:dt(x.t)||x.d,r:+x.r||0}});
+  return b;
+}
+/* 두 기록을 합침(파일 되살리기, 등록한 기기의 처음 합치기). 설정은 p의 것. 허락한 칸과 준 돈은 어느 쪽에 있든 남겨서, 이미 준 돈이 다시 줄 돈으로 돌아오지 않게 함 */
+function mergeCk(p,q){
+  p=fixCk(p);q=fixCk(q);if(!p||!q)return p||q;var id={};
+  q.it.forEach(function(x){var y=p.it.filter(function(z){return z.i===x.i})[0]||p.it.filter(function(z){return z.n===x.n&&z.k===x.k&&!z.x===!x.x})[0];if(!y){p.it.push(x);y=x}id['_'+x.i]=y.i});
+  Object.keys(q.c).forEach(function(k){var t=k.slice(0,11)+id['_'+k.slice(11)],a=p.c[t],b=q.c[k];if(!a||(a.v==null&&b.v!=null))p.c[t]=b});
+  for(var d in q.o)p.o[d]=1;
+  q.py.forEach(function(x){if(!p.py.some(function(y){return y.u===x.u}))p.py.push(x)});
+  return p;
+}
+function dow(d){return new Date(d+'T00:00:00').getDay()}
+function dayAdd(d,k){var x=new Date(d+'T00:00:00');x.setDate(x.getDate()+k);return ymd(x)}
+function ckHalf(a){return Math.floor(a/20)*10}
+function ckIt(i){return D.ck.it.filter(function(x){return x.i===i})[0]}
+function ckLive(){return D.ck?D.ck.it.filter(function(x){return !x.x}):[]}
+function ckHas(x){return Object.keys(D.ck.c).some(function(k){return k.slice(11)===x.i})}
+function ckSkip(x,d){return x.w.indexOf(dow(d))>=0} // 빼는 요일
+function ckRest(x,d){return x.m!=='f'&&ckSkip(x,d)} // 그날은 안 해도 됨
+/* 그날의 약속: 시작한 뒤이고 지우지 않았거나, 그날 적은 칸이 있는 것 */
+function ckOf(d){var K=D.ck;return K.it.filter(function(x){return K.c[d+'|'+x.i]||(d>=K.s&&d>=x.s&&(!x.x||d<x.x))})}
+function ckWait(){var o={};if(!D.ck)return[];D.ck.it.forEach(function(x,i){o[x.i]=i});return Object.keys(D.ck.c).filter(function(k){return D.ck.c[k].v==null}).sort(function(a,b){var p=a.slice(0,10),q=b.slice(0,10);return p<q?-1:p>q?1:o[a.slice(11)]-o[b.slice(11)]})}
+function ckSum(mo){var s={p:0,f:0};if(D.ck)for(var k in D.ck.c){var v=D.ck.c[k].v;if(v!=null&&(!mo||ym(k)===mo))v<0?s.f-=v:s.p+=v}return s}
+function ckDue(to){if(!D.ck)return 0;var s=0,k;for(k in D.ck.c)if(D.ck.c[k].v!=null&&(!to||k.slice(0,10)<=to))s+=D.ck.c[k].v;return D.ck.py.reduce(function(n,x){return n-x.a},s)}
+function dayName(d){return (+d.slice(5,7))+'월 '+(+d.slice(8))+'일 '+WK.charAt(dow(d))+'요일'}
+function dayS(d){return mdy(d)+' ('+WK.charAt(dow(d))+')'}
+
+/* 아이가 보는 탭 */
+function ckRow(x,d){
+  var c=D.ck.c[d+'|'+x.i],fine=x.k==='f',a=c?c.a:x.a,skip=ckSkip(x,d),sub=[],r;
+  if(x.t)sub.push(skip&&x.m==='f'?"'"+esc(x.t)+"' 아니어도 돼요":esc(x.t));
+  sub.push(fine?'못 지키면 −'+won(a):won(a)+(x.h?', 반만 하면 '+won(ckHalf(a)):''));
+  if(c&&c.v!=null)r='<em class="'+(c.v>0?'g':c.v<0?'m':'')+'">'+(c.v>0?'⭐ '+won(c.v):c.v<0?'−'+won(-c.v):fine?'👍 지켰어요':'0원')+'</em>';
+  else if(!c&&skip&&x.m!=='f')r='<em>쉬는 날</em>';
+  else{if(c)sub=['<u>허락을 기다려요</u>'];
+    r='<span class="ckb">'+(fine?[[3,'못 지켰어요'],[1,'지켰어요']]:x.h?[[2,'반만'],[1,'했어요']]:[[1,'했어요']]).map(function(o){return '<button type="button" data-ckv="'+o[0]+'" data-cki="'+x.i+'" aria-pressed="'+!!(c&&c.k===o[0])+'" aria-label="'+esc(x.n)+' '+o[1]+'">'+o[1]+'</button>'}).join('')+'</span>'}
+  return '<div class="ckr"><span class="t"><b>'+esc(x.n)+'</b><small>'+sub.join(' · ')+'</small></span>'+r+'</div>';
+}
+function ckGroup(l,d){return [['p','🌟 하면 상금'],['f','🤝 지키기로 한 약속']].map(function(g){var q=l.filter(function(x){return x.k===g[0]});return q.length?'<div class="ckg">'+g[1]+'</div>'+q.map(function(x){return ckRow(x,d)}).join(''):''}).join('')}
+/* 날짜 단추 아래의 표시: 다 허락받음, 기다리는 중, 빈칸 있음 */
+function ckMark(d){var l=ckOf(d),w=0,e=0,y=0;l.forEach(function(x){var c=D.ck.c[d+'|'+x.i];if(c)c.v!=null?y++:w++;else if(!ckRest(x,d))e++});return w?['w','허락을 기다려요']:e?['e','빈칸이 있어요']:y?['y','다 확인했어요']:['','']}
+function renderChk(){
+  var K=D.ck,t=today(),h='',l,s,due,mo,i,d,m,w=ckWait().length;
+  $('ckPar').innerHTML='👪 부모님 확인'+(w?'<b>'+w+'</b>':'');$('ckRule').hidden=!(K&&K.nt);
+  if(!ckLive().length&&!(K&&Object.keys(K.c).length)){$('ck').className='';$('ck').innerHTML='<div class="card empty">아직 정한 약속이 없어요.<br>부모님과 함께 약속과 상금을 정하면<br>여기에서 매일 체크할 수 있어요.<button class="go" type="button" id="ckNew">부모님과 약속 정하기</button></div>';return}
+  if(K.s>t){$('ck').innerHTML='<div class="card"><b>'+dayName(K.s)+'부터 시작해요</b><p class="note" style="margin-top:4px">그날부터 여기에서 체크할 수 있어요.</p>'+ckLive().map(function(x){return '<div class="ckr"><span class="t"><b>'+esc(x.n)+'</b><small>'+(x.t?esc(x.t)+' · ':'')+(x.k==='f'?'못 지키면 −':'')+won(x.a)+'</small></span></div>'}).join('')+'</div>';return}
+  if(!ckDay||ckNow!==t)ckDay=t;ckNow=t;
+  for(i=6;i>=0;i--){d=dayAdd(t,-i);m=ckMark(d);h+='<button type="button" data-ckd="'+d+'" aria-pressed="'+(d===ckDay)+'"'+(ckOf(d).length?'':' disabled')+' aria-label="'+dayName(d)+(m[1]?', '+m[1]:'')+'"><small>'+(i?WK.charAt(dow(d)):'오늘')+'</small><b>'+(+d.slice(8))+'</b><i class="'+m[0]+'"></i></button>'}
+  l=ckOf(ckDay);mo=ym(ckDay);s=ckSum(mo);due=ckDue();
+  $('ck').innerHTML='<div class="ckw">'+h+'</div><div class="card"><div class="khr"><b>'+(ckDay===t?'오늘 ':'')+dayName(ckDay)+'</b>'+(K.nt?'<button type="button" class="chip cko" data-cko="1" aria-pressed="'+!!K.o[ckDay]+'">🚗 외출했어요</button>':'')+'</div>'+ckGroup(l,ckDay)+'</div>'+
+    '<div class="card cks"><div class="row"><b>'+(+mo.slice(5))+'월에 허락받은 돈</b><b class="num">'+won(s.p-s.f)+'</b></div><div class="row sub"><span>상금 '+won(s.p)+(s.f?' · 벌금 '+won(s.f):'')+'</span><button type="button" class="kmore" id="ckTbl">한 달 표 ›</button></div>'+
+    '<div class="row sub"><span>'+(due<0?'벌금이 더 많아서, 다음 상금에서 '+won(-due)+'을 빼요':'아직 안 받은 돈')+'</span>'+(due<0?'':'<b class="num">'+won(due)+'</b>')+'</div></div>';
+  $('ck').className='';if(overflows())$('ck').className='ckt';
+}
+function ckTap(i,v){
+  var k=ckDay+'|'+i,x=ckIt(i),c=D.ck.c[k];if(!x||(c&&c.v!=null))return;
+  if(c&&c.k===v)delete D.ck.c[k];else{D.ck.c[k]={k:v,a:x.a};toast(v===3?'솔직하게 적어 줘서 고마워요. 내일 다시 해 봐요':'적었어요. 부모님이 허락하면 정해져요')}
+  store();render();
+}
+function ckRuleSheet(){sheet('<h3>우리 집 규칙</h3><p class="cknt">'+esc(D.ck.nt)+'</p><button class="ghost" type="button" id="kwC">닫기</button>');$('kwC').onclick=closeSheet}
+
+/* 한 달 표(종이 표와 같은 모양). ed면 부모님이 칸을 눌러 고침 */
+function ckTable(mo,ed){
+  if(ed&&!pOpen){closeSheet();return}
+  var K=D.ck,cm=ym(today()),first=Object.keys(K.c).map(ym).concat(ym(K.s)<cm?ym(K.s):cm).sort()[0],end=mo===cm?+today().slice(8):lastDay(+mo.slice(0,4),+mo.slice(5)),s=ckSum(mo),d,i,b='';
+  var it=K.it.filter(function(x){return Object.keys(K.c).some(function(k){return ym(k)===mo&&k.slice(11)===x.i})||!x.x});it=it.filter(function(x){return x.k==='p'}).concat(it.filter(function(x){return x.k==='f'}));
+  var sum=it.map(function(x){var n=0;for(var k in K.c)if(ym(k)===mo&&k.slice(11)===x.i&&K.c[k].v!=null)n+=K.c[k].v;return n}),nm=function(v){return (v<0?'−':'')+Math.abs(v).toLocaleString('ko-KR')};
+  for(i=1;i<=end;i++){d=mo+'-'+pad(i);b+='<tr'+(dow(d)===0?' class="su"':'')+'><th>'+i+'<small>'+WK.charAt(dow(d))+'</small></th>'+it.map(function(x){
+      var c=K.c[d+'|'+x.i],on=ckOf(d).indexOf(x)>=0,v=c?(c.v==null?'<i>기다림</i>':c.v===0?(x.k==='f'?'👍':'0'):'<b class="'+(c.v<0?'m':'')+'">'+nm(c.v)+'</b>'):on&&ckRest(x,d)?'<i>쉼</i>':ed?'<i>+</i>':'';
+      return '<td>'+(ed?'<button type="button" data-ckc="'+d+'|'+x.i+'" aria-label="'+mdy(d)+' '+esc(x.n)+'">'+v+'</button>':v)+'</td>'}).join('')+'</tr>'}
+  sheet('<div class="khr"><h3>'+(ed?'한 달 표 고치기':'한 달 표')+'</h3><button class="x" type="button" id="kwC" aria-label="닫기">✕</button></div><div class="mnav"><button type="button" data-ckm="-1" aria-label="이전 달"'+(mo<=first&&!ed?' disabled':'')+'>‹</button><b>'+(+mo.slice(0,4))+'년 '+(+mo.slice(5))+'월</b><button type="button" data-ckm="1" aria-label="다음 달"'+(mo>=cm?' disabled':'')+'>›</button></div>'+
+    '<div class="rwb ckq"><div class="row"><span>상금</span><b class="num">'+won(s.p)+'</b></div><div class="row"><span>벌금</span><b class="num">'+(s.f?'−':'')+won(s.f)+'</b></div><div class="row"><b>모두</b><b class="num">'+won(s.p-s.f)+'</b></div></div>'+
+    (ed?'<p class="note">칸을 누르면 고칠 수 있어요. 이미 준 날을 고치면 차이만큼 다음에 줄 돈에서 맞춰요.</p>':'')+
+    '<div class="ckx"><table class="ckm'+(ed?' ed':'')+'" style="min-width:'+(40+it.length*56)+'px"><thead><tr><th></th>'+it.map(function(x){return '<th class="'+x.k+'">'+esc(x.n)+'<small>'+(x.k==='f'?'벌금 ':'')+x.a.toLocaleString('ko-KR')+'</small></th>'}).join('')+'</tr></thead><tbody>'+b+'</tbody><tfoot><tr><th>합계</th>'+sum.map(function(v){return '<td><b class="'+(v<0?'m':'')+'">'+nm(v)+'</b></td>'}).join('')+'</tr></tfoot></table></div>'+(ed?'<button class="ghost" type="button" id="ckB">돌아가기</button>':''));
+  $('kwC').onclick=closeSheet;if(ed)$('ckB').onclick=ckParent;
+  $('sbox').onclick=function(e){var x=e.target.closest('button');if(!x)return;if(x.dataset.ckm)ckTable(addMonth(mo,+x.dataset.ckm),ed);else if(ed&&x.dataset.ckc)ckCell(x.dataset.ckc,function(){ckTable(mo,true)})};
+}
+
+/* 부모님: 번호를 넣은 뒤에만 열림(pOpen) */
+function ckGate(){pOpen=false;if(!D.par.pin)pinNew(ckParent);else pinAsk('부모님 번호를 눌러 주세요',ckParent)}
+function ckOpts(x,c){return x.k==='f'?[[0,'지킴'],[-c.a,'벌금 '+won(c.a)]]:[[c.a,won(c.a)]].concat((x.h||c.k===2)&&ckHalf(c.a)?[[ckHalf(c.a),won(ckHalf(c.a))]]:[],[[0,'안 됨']])}
+function ckWant(x,c){return x.k==='f'?(c.k===3?-c.a:0):c.k===2?ckHalf(c.a):c.k===1?c.a:0} // 아이가 적은 대로
+function ckParent(){
+  if(!pOpen){closeSheet();return}if(!ckLive().length&&!(D.ck&&Object.keys(D.ck.c).length)){ckSetup();return}
+  var K=D.ck,w=ckWait(),h='<div class="khr"><h3>매일 체크 · 부모님</h3><button class="x" type="button" id="kwC" aria-label="닫기">✕</button></div>',day='',sel={},n,due,ms={},a,rst=D.par.log.filter(function(x){return x.k==='p'}).map(function(x){return x.d}).sort().pop();
+  if(rst&&daysBetween(rst,today())<=31)h+='<p class="warn">'+dayS(rst)+'에 부모님 번호를 새로 정했어요. 직접 하신 것이 아니면 아이와 이야기해 주세요.</p>';
+  h+='<div class="rwb"><b>확인할 것</b>'+(w.length?'<p class="note">아이가 적은 대로 골라 두었어요. 다른 것만 바꾸고 맨 아래를 눌러 주세요.</p>':'<p class="note">지금은 없어요. 빈칸은 한 달 표에서 직접 적을 수 있어요.</p>');
+  w.forEach(function(k){var d=k.slice(0,10),x=ckIt(k.slice(11)),c=K.c[k],e;sel[k]=ckSel[k]!=null?ckSel[k]:ckWant(x,c);
+    if(d!==day){day=d;e=ckOf(d).filter(function(y){return !K.c[d+'|'+y.i]&&!ckRest(y,d)});h+='<div class="ckd"><b>'+dayS(d)+(K.o[d]?' · 🚗 외출한 날':'')+'</b>'+(e.length?'<small>빈칸 (눌러서 직접 적기): '+e.map(function(y){return '<button type="button" data-ckc="'+d+'|'+y.i+'">'+esc(y.n)+'</button>'}).join(' ')+'</small>':'')+'</div>'}
+    h+='<div class="cka"><span class="t"><b>'+esc(x.n)+'</b><small>'+(x.k==='f'?(c.k===3?'못 지켰어요':'지켰어요'):c.k===2?'반만':'했어요')+(x.t&&!(x.m==='f'&&ckSkip(x,d))?' · '+esc(x.t):'')+'</small></span><span class="ckb">'+ckOpts(x,c).map(function(o){return '<button type="button" data-ckk="'+k+'" data-n="'+o[0]+'" aria-pressed="'+(o[0]===sel[k])+'">'+o[1]+'</button>'}).join('')+'</span></div>'});
+  h+=(w.length?(Object.keys(K.o).some(function(d){return w.some(function(k){return k.slice(0,10)===d})})&&K.nt?'<p class="cknt sm">'+esc(K.nt)+'</p>':'')+'<button class="go" type="button" id="ckY">고른 대로 '+w.length+'칸 허락하기</button>':'')+'</div>';
+  /* 줄 돈: 아직 안 준 것이 두 달에 걸쳐 있으면 지난달까지만 줄 수도 있음 */
+  n=ym(today());for(var k in K.c)if(K.c[k].v!=null)ms[ym(k)]=1;due=ckDue();
+  var pm=addMonth(n,-1),pe=pm+'-'+pad(lastDay(+pm.slice(0,4),+pm.slice(5))),two=ms[n]&&ckDue(pe)>0&&ckDue(pe)!==due;if(!two)ckTo='';a=ckTo?ckDue(pe):due;
+  h+='<div class="rwb"><b>💰 줄 돈</b><div class="cp'+(a>0?' asked':'')+'"><span class="t"><b>'+(a<0?'지금은 없어요':won(a))+'</b><small>'+(a<0?'벌금이 '+won(-a)+' 더 많아요. 다음 상금에서 빼고, 이미 받은 용돈에서는 빼지 않아요.':'허락한 상금에서 벌금과 이미 준 돈을 뺀 금액이에요. 직접 주신 뒤에 눌러 주세요.')+'</small></span>'+(a>0?'<button class="chip y" type="button" id="ckG">줬어요</button>':'')+'</div>'+
+    (two?'<div class="chips">'+[['1',(+pm.slice(5))+'월까지 '+won(ckDue(pe))],['','오늘까지 '+won(due)]].map(function(o){return '<button type="button" class="chip" data-ckto="'+o[0]+'" aria-pressed="'+(ckTo===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>':'')+(K.py.length?'<button class="kmore ckp" type="button" id="ckL">준 돈 보기 ('+K.py.length+'번) ›</button>':'')+'</div>';
+  h+='<div class="rowb"><button class="ghost" type="button" id="ckE">한 달 표 고치기</button><button class="ghost" type="button" id="ckS">약속과 금액 정하기</button></div>';
+  sheet(h);$('kwC').onclick=closeSheet;$('ckE').onclick=function(){ckTable(ym(today()),true)};$('ckS').onclick=ckSetup;if($('ckL'))$('ckL').onclick=ckPays;
+  $('sbox').onclick=function(e){var b=e.target.closest('button');if(!b||!pOpen)return;
+    if(b.dataset.ckk){ckSel[b.dataset.ckk]=sel[b.dataset.ckk]=+b.dataset.n;[].forEach.call(b.parentNode.children,function(y){y.setAttribute('aria-pressed',y===b)})}
+    else if(b.dataset.ckc)ckCell(b.dataset.ckc,ckParent);
+    else if(b.dataset.ckto!=null){ckTo=b.dataset.ckto;var y=$('sbox').scrollTop;ckParent();$('sbox').scrollTop=y}};
+  if($('ckY'))$('ckY').onclick=function(){if(!pOpen)return;w.forEach(function(k){var c=D.ck.c[k];if(c&&c.v==null)c.v=sel[k]});ckSel={};store();render();ckParent();$('sbox').scrollTop=0;toast('허락했어요')};
+  if($('ckG'))$('ckG').onclick=function(){pAsk(won(a)+jo(won(a),'을','를')+' 실제로 주셨나요?<br><small class="sub">네를 누르면 받은 돈으로 적고, 정해 둔 비율대로 쓸 돈과 모을 돈에 나눠 넣어요. 적기에서 또 적지 않아도 돼요.</small>','네, 줬어요',function(){var g=ckPay(ckTo?pe:'');render();toast('받은 돈 '+won(g)+jo(won(g),'을','를')+' 적었어요')},ckParent)};
+}
+function ckPay(to){
+  var a=ckDue(to),t=to||today(),r;if(!(a>0))return 0;r={id:nid(),t:'in',a:a,c:'check',m:'매일 체크 ('+mdy(t)+'까지)',d:today(),sp:splitOf(a)};
+  D.recs.push(r);D.ck.py.push({u:uid(),a:a,d:today(),t:t,r:r.id});ckTo='';store();return a;
+}
+/* 잘못 누른 '줬어요'는 여기서 되돌림: 받은 돈 기록도 함께 뺌 */
+function ckPays(){
+  if(!pOpen){closeSheet();return}
+  sheet('<h3>준 돈</h3><p class="note">잘못 누른 것은 취소하면 받은 돈 기록도 함께 지워지고, 다시 줄 돈으로 돌아와요.</p>'+(D.ck.py.length?'<div class="list ksl">'+D.ck.py.slice().reverse().map(function(x){return '<div class="li"><span class="t">'+won(x.a)+'<small>'+mdy(x.d)+'에 줌 · '+mdy(x.t)+'까지 체크한 것</small></span><button class="chip" type="button" data-ckx="'+esc(x.u)+'">취소</button></div>'}).join('')+'</div>':'<p class="note">아직 없어요.</p>')+'<button class="ghost" type="button" id="ckB">돌아가기</button>');
+  $('ckB').onclick=ckParent;
+  $('sbox').onclick=function(e){var b=e.target.closest('[data-ckx]');if(!b||!pOpen)return;var x=D.ck.py.filter(function(z){return z.u===b.dataset.ckx})[0];if(!x)return;
+    pAsk(mdy(x.d)+'에 준 '+won(x.a)+jo(won(x.a),'을','를')+' 취소할까요?','취소하기',function(){
+      var q=D.recs.filter(function(r){return r.c==='check'&&r.t==='in'&&r.a===x.a}),r=q.filter(function(r){return r.id===x.r})[0]||q.filter(function(r){return r.d===x.d})[0];
+      D.ck.py=D.ck.py.filter(function(z){return z!==x});if(r)D.recs=D.recs.filter(function(z){return z!==r});store();render();toast('취소했어요')},ckPays)};
+}
+/* 부모님이 한 칸을 고침 */
+function ckCell(k,back){
+  if(!pOpen){closeSheet();return}
+  var d=k.slice(0,10),x=ckIt(k.slice(11)),c=D.ck.c[k],top=$('sbox').scrollTop,a=c?c.a:x.a,q={k:0,a:a},v=c?(c.v!=null?c.v:ckWant(x,c)):null,fine=x.k==='f';
+  sheet('<h3>'+dayS(d)+' '+esc(x.n)+'</h3><p class="note">'+(c&&c.v==null?'아이가 적은 것: '+(fine?(c.k===3?'못 지켰어요':'지켰어요'):c.k===2?'반만':'했어요')+'. 아직 허락하지 않았어요.':c?'허락한 칸이에요.':'빈칸이에요.')+'</p><div class="chips" id="ccQ">'+ckOpts(x,{k:2,a:a}).map(function(o){return '<button type="button" class="chip" data-n="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div><span class="lbl">다른 금액 ('+(fine?'벌금':'상금')+', 원)</span><input class="inp" id="ccA" inputmode="numeric" placeholder="직접 적기" value="'+(v?Math.abs(v).toLocaleString('ko-KR'):'')+'">'+
+    '<div class="rowb"><button class="ghost" type="button" id="ccC">그만두기</button><button class="go" type="button" id="ccS">저장</button></div>'+(c?'<button class="kmore pf" type="button" id="ccD">이 칸 비우기</button>':''));
+  function done(){back();$('sbox').scrollTop=top}
+  function draw(){[].forEach.call($('ccQ').children,function(b){b.setAttribute('aria-pressed',v!=null&&+b.dataset.n===v)});$('ccS').disabled=v==null}
+  $('ccQ').onclick=function(e){var b=e.target.closest('button');if(!b)return;v=+b.dataset.n;$('ccA').value=v?Math.abs(v).toLocaleString('ko-KR'):'';draw()};
+  moneyInput($('ccA'),function(){var n=Math.min(1e6,num($('ccA').value));v=$('ccA').value?(fine?-n:n):null;draw()});draw();
+  $('ccC').onclick=done;
+  $('ccS').onclick=function(){if(!pOpen||v==null)return;D.ck.c[k]={k:c?c.k:0,a:a,v:v||0};delete ckSel[k];store();render();done()};
+  if($('ccD'))$('ccD').onclick=function(){if(!pOpen)return;delete D.ck.c[k];delete ckSel[k];store();render();done()};
+}
+/* 약속과 금액 정하기. '예시'는 종이 표의 다섯 가지이고, 아이마다 다른 것은 고쳐서 씀 */
+var CKEX=[['유산균·비타민',300,'p',0,''],['양치질',400,'p',1,''],['샤워·로션·드라이',500,'p',0,'저녁 먹기 전'],['핸드폰 인증',200,'f',0,''],['9시 30분 취침',500,'f',0,'']],
+  CKNT='저녁 먹을 때 집에 없었으면, 들어와서 바로 샤워·로션·머리 말리기를 하면 인정.\n밖에서 9시 30분이 넘었으면, 집에 와서 바로 자면 인정 (샤워와 양치도 인정).';
+function ckSub(x){return [(x.k==='f'?'벌금 ':'상금 ')+won(x.a)+(x.h?' (반만 하면 '+won(ckHalf(x.a))+')':''),x.t,x.w.length?x.w.slice().sort(function(a,b){return (a+6)%7-(b+6)%7}).map(function(d){return WK.charAt(d)}).join('·')+(x.m==='f'?'은 조건 안 봄':' 제외'):''].filter(Boolean).map(esc).join(' · ')}
+function ckNew(n,a,k,h,t){return{i:ckId(),n:n,a:a,k:k,h:h,t:t,w:[],m:'o',s:D.ck&&D.ck.s<today()?today():'',x:''}}
+function ckMake(){if(!D.ck)D.ck={s:today(),it:[],nt:'',c:{},o:{},py:[]}}
+function ckSetup(){
+  if(!pOpen){closeSheet();return}var l=ckLive(),K=D.ck,used=!!(K&&K.it.length);
+  sheet('<div class="khr"><h3>약속과 금액 정하기</h3><button class="x" type="button" id="kwC" aria-label="닫기">✕</button></div>'+
+    (l.length?['p','f'].map(function(k){return l.filter(function(x){return x.k===k}).map(function(x){return '<div class="cp"><span class="t"><b>'+esc(x.n)+'</b><small>'+ckSub(x)+'</small></span><button class="chip" type="button" data-cke="'+x.i+'">고치기</button></div>'}).join('')}).join('')
+      :'<p class="note">아이가 매일 체크할 약속과 금액을 정해요. 아이가 체크해도 부모님이 번호를 넣고 허락하기 전에는 세지 않아요.</p><button class="go" type="button" id="ckT">종이 표에 있던 다섯 가지로 시작하기</button>')+
+    '<div class="rowb"><button class="ghost" type="button" data-cka="p">+ 상금 약속</button><button class="ghost" type="button" data-cka="f">+ 벌금 약속</button></div>'+
+    (used?'<span class="lbl">시작하는 날</span><input class="inp" id="ckD" type="date" value="'+K.s+'" aria-label="시작하는 날"><span class="lbl">우리 집 규칙 (아이에게 보여요)</span><textarea class="inp" id="ckN" rows="4" maxlength="400" placeholder="예: 저녁에 외출했으면 들어와서 바로 하면 인정">'+esc(K.nt)+'</textarea><button class="go" type="button" id="ckZ">저장하고 돌아가기</button>':''));
+  function keep(){if(!used||!pOpen)return;K=D.ck;var s=$('ckD').value;K.nt=$('ckN').value.trim().slice(0,400);if(/^\d{4}-\d\d-\d\d$/.test(s))K.s=s;store();render()}
+  if(used){$('ckN').oninput=function(){D.ck.nt=this.value.slice(0,400);store()};$('ckD').onchange=function(){if(/^\d{4}-\d\d-\d\d$/.test(this.value)){D.ck.s=this.value;store()}}}/* 적다가 다른 앱에 다녀와도 남게 바로 저장 */
+  $('kwC').onclick=function(){keep();closeSheet()};if($('ckZ'))$('ckZ').onclick=function(){keep();ckParent();toast('저장했어요')};
+  if($('ckT'))$('ckT').onclick=function(){if(!pOpen)return;ckMake();CKEX.forEach(function(e){D.ck.it.push(ckNew.apply(null,e))});if(!D.ck.nt)D.ck.nt=CKNT;store();render();ckSetup();toast('넣었어요. 아이에게 맞게 고쳐 주세요')};
+  $('sbox').onclick=function(e){var b=e.target.closest('button');if(!b||!pOpen)return;if(b.dataset.cke){keep();ckEdit(ckIt(b.dataset.cke))}else if(b.dataset.cka){keep();ckEdit(null,b.dataset.cka)}};
+}
+function ckEdit(x,k){
+  k=x?x.k:k;var w=x?x.w.slice():[],m=x?x.m:'',h=x?x.h:0,p=k==='p';
+  sheet('<h3>'+(x?(p?'상금 약속 고치기':'벌금 약속 고치기'):(p?'새 상금 약속':'새 벌금 약속'))+'</h3><div class="f2"><div><span class="lbl">이름</span><input class="inp" id="cN1" maxlength="20" placeholder="'+(p?'예: 양치질':'예: 9시 30분 취침')+'" value="'+(x?esc(x.n):'')+'"></div><div><span class="lbl">'+(p?'상금':'못 지켰을 때 벌금')+' (원)</span><input class="inp" id="cA1" inputmode="numeric" placeholder="예: 400" value="'+(x?x.a.toLocaleString('ko-KR'):'')+'"></div></div>'+
+    '<span class="lbl">조건 (없으면 비워 두세요)</span><input class="inp" id="cT1" maxlength="20" placeholder="예: 저녁 먹기 전" value="'+(x?esc(x.t):'')+'">'+
+    (p?'<div class="chips"><button type="button" class="chip" id="cH1">반만 해도 절반 인정</button></div>':'')+
+    '<span class="lbl">평소대로 하는 요일</span><div class="ckdw" id="cW1">'+[1,2,3,4,5,6,0].map(function(d){return '<button type="button" class="chip" data-d="'+d+'">'+WK.charAt(d)+'</button>'}).join('')+'</div>'+
+    '<div id="cM1"><span class="lbl">뺀 요일에는?</span><div class="chips"><button type="button" class="chip" data-m="o">안 해도 돼요</button><button type="button" class="chip" data-m="f">하되 조건은 안 봐요</button></div></div><p class="warn" id="cE1" hidden></p>'+
+    '<div class="rowb"><button class="ghost" type="button" id="cC1">그만두기</button><button class="go" type="button" id="cS1">저장</button></div>'+(x?'<p class="note">금액을 고치면 앞으로 체크하는 것부터 바뀌어요.</p><button class="kmore pf" type="button" id="cD1">이 약속 지우기</button>':''));
+  function draw(){if($('cH1'))$('cH1').setAttribute('aria-pressed',!!h);[].forEach.call($('cW1').children,function(b){b.setAttribute('aria-pressed',w.indexOf(+b.dataset.d)<0)});$('cM1').hidden=!w.length;[].forEach.call($('cM1').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.m===m)})}
+  function warn(t){$('cE1').textContent=t;$('cE1').hidden=false}
+  moneyInput($('cA1'));if(!w.length)m='';draw();if($('cH1'))$('cH1').onclick=function(){h=h?0:1;draw()};
+  $('cW1').onclick=function(e){var b=e.target.closest('button');if(!b)return;var d=+b.dataset.d,i=w.indexOf(d);if(i<0)w.push(d);else w.splice(i,1);draw()};
+  $('cM1').onclick=function(e){var b=e.target.closest('button');if(b){m=b.dataset.m;draw()}};
+  $('cC1').onclick=ckSetup;
+  $('cS1').onclick=function(){if(!pOpen)return;var n=$('cN1').value.trim(),a=num($('cA1').value),t=$('cT1').value.trim();
+    if(!n||!(a>=10&&a<=1e6)){warn('이름을 적고, 금액은 10원부터 1,000,000원까지로 적어 주세요.');return}if(w.length>6){warn('하는 요일을 하루는 남겨 주세요.');return}if(w.length&&!m){warn('뺀 요일에 안 해도 되는지, 조건만 안 보는지 골라 주세요.');return}if(m==='f'&&w.length&&!t){warn('조건이 비어 있어요. 조건을 적거나 안 해도 돼요를 골라 주세요.');return}
+    ckMake();if(!x){x=ckNew(n,a,k,0,'');D.ck.it.push(x)}x.n=n;x.a=a;x.t=t;x.h=p&&h&&a>=20?1:0;x.w=w.sort();x.m=w.length?m:'o';store();render();ckSetup();toast('저장했어요')};
+  if($('cD1'))$('cD1').onclick=function(){pAsk('"'+esc(x.n)+'" 약속을 지울까요?<br><small class="sub">지금까지 체크한 것과 허락한 금액은 그대로 남아요.</small>','지우기',function(){if(ckHas(x))x.x=today();else D.ck.it=D.ck.it.filter(function(z){return z!==x});store();render()},ckSetup)};
+}
+
 /* ── 창(sheet) ── */
 function sheet(html){$('sbox').onclick=null;$('sbox').innerHTML=html;$('sheet').hidden=false}
-function closeSheet(){pOpen=false;$('sheet').hidden=true;$('sbox').innerHTML='';$('sbox').onclick=null}
+function closeSheet(){pOpen=false;ckSel={};ckTo='';$('sheet').hidden=true;$('sbox').innerHTML='';$('sbox').onclick=null}
 function confirmSheet(msg,btn,fn){sheet('<h3>'+msg+'</h3><div class="rowb"><button class="ghost" type="button" id="cN">아니요</button><button class="go" type="button" id="cY">'+btn+'</button></div>');$('cN').onclick=closeSheet;$('cY').onclick=function(){closeSheet();fn()}}
 function moneyInput(el,cb){el.oninput=function(){var n=num(this.value);this.value=n?n.toLocaleString('ko-KR'):'';if(cb)cb()}}
 
@@ -749,6 +945,12 @@ function bind(){
     else if(ds.ac&&(x.classList.contains('ac')||x.classList.contains('ktop')))moveSheet(ds.ac);
     else if(ds.fill){var b=bals(),need=-b[ds.fill],av=function(id){return id==='save'?freeSave(b):b[id]},from=acList().filter(function(a){return a.id!==ds.fill}).sort(function(p,q){return av(q.id)-av(p.id)})[0];if(!from||av(from.id)<=0){toast('채울 돈이 있는 '+(KID?'통':'통장')+'이 없어요. 빠진 기록이 있는지 확인해 보세요.');return}moveSheet(from.id,ds.fill,Math.min(need,av(from.id)))}
     else if(x.id==='recAll')allRecSheet();
+    else if(ds.ckv)ckTap(ds.cki,+ds.ckv);
+    else if(ds.ckd){ckDay=ds.ckd;renderChk()}
+    else if(ds.cko){if(D.ck.o[ckDay])delete D.ck.o[ckDay];else D.ck.o[ckDay]=1;store();renderChk()}
+    else if(x.id==='ckPar'||x.id==='ckNew')ckGate();
+    else if(x.id==='ckRule')ckRuleSheet();
+    else if(x.id==='ckTbl')ckTable(ym(ckDay),false);
     else if(x.id==='rwKid')kidReward();
     else if(x.id==='rwPar')parentReward();
     else if(ds.gall){goalsAll=ds.gall==='1';renderGoals()}
@@ -773,7 +975,7 @@ function bind(){
   $('rs').onclick=function(){$('rsF').value='';$('rsF').click()};
   $('rsF').onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();
     rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||!Array.isArray(d.recs)||(d.mode&&d.mode!==MODE))throw 0;
-      confirmSheet('파일의 기록 '+d.recs.length+'개로 바꿀까요?<br><small class="sub">지금 휴대폰의 기록은 없어져요.</small>','바꾸기',function(){if(SY)SY.hold('기록 파일 되살리기');var pr=D.par;delete d.game;/* 3.0·3.1 파일에 든 장날 게임 기록은 쓰지 않음 */if(KID){var fp=d.par;d.par=null;D=migrate(d);if(fp)D.par=mergePar(pr,fp);else{D.par=fixPar(pr);D.par.lvl=Math.max(D.par.lvl,tagged())}if(D.par.sv.on&&!(fp&&fp.sv&&fp.sv.on))D.par.sv.lvl=Math.max(D.par.sv.lvl,tagged());/* 되살리기만으로 쿠폰이 생기지 않게 */}else D=migrate(d);store();render();toast('기록을 되살렸어요')})
+      confirmSheet('파일의 기록 '+d.recs.length+'개로 바꿀까요?<br><small class="sub">지금 휴대폰의 기록은 없어져요.</small>','바꾸기',function(){if(SY)SY.hold('기록 파일 되살리기');var pr=D.par,pk=D.ck;delete d.game;/* 3.0·3.1 파일에 든 장날 게임 기록은 쓰지 않음 */if(KID){var fp=d.par;d.par=null;D=migrate(d);if(fp)D.par=mergePar(pr,fp);else{D.par=fixPar(pr);D.par.lvl=Math.max(D.par.lvl,tagged())}if(D.par.sv.on&&!(fp&&fp.sv&&fp.sv.on))D.par.sv.lvl=Math.max(D.par.sv.lvl,tagged());/* 되살리기만으로 쿠폰이 생기지 않게 */pk=pr.pin?mergeCk(pk,D.ck):mergeCk(D.ck,pk);if(pk)D.ck=pk}else D=migrate(d);store();render();toast('기록을 되살렸어요')})
     }catch(e){toast(M.title+' 기록 파일이 아니에요')}};rd.readAsText(f)};
   function wipe(){confirmSheet('모든 기록을 지울까요?','모두 지우기',function(){confirmSheet('정말 지울까요? 되돌릴 수 없어요.','네, 지워요',function(){if(SY)SY.hold('모두 지우기');D=blank();if(KID)try{localStorage.removeItem('ydn-kids-game-v1');/* 3.1까지 있던 장날 게임 기록 */localStorage.removeItem(GKEY)}catch(e){}store();render();toast('처음 상태로 돌렸어요')})})}
   /* 부모님 번호가 있으면 번호를 넣어야 모두 지울 수 있음(지우고 번호를 새로 정하는 것을 막음) */
@@ -793,7 +995,7 @@ function bind(){
   }
   if(KID)$('kidChart').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;if(x.dataset.kv)kidView=x.dataset.kv;else if(x.dataset.kmore)kidMore=!kidMore;else return;$('kidChart').innerHTML=kidChartHtml();fitRecent()});
   /* 2.6: 화면 크기가 바뀌면(돌리기 등) 다시 맞춤. 글자를 적는 중(키보드가 올라온 때)에는 그대로 둠 */
-  if(KID){var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'))return;if(cur==='home'||cur==='goal')render()},150)});
+  if(KID){var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'))return;if(cur==='home'||cur==='goal'||cur==='chk')render()},150)});
     $('memo').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();this.blur()}})}
   $('nav').onclick=function(e){var x=e.target.closest('button');if(x)go(x.dataset.v)};
   document.addEventListener('visibilitychange',function(){if(document.hidden){if(pOpen)closeSheet()}else render()});
@@ -805,7 +1007,7 @@ function wdSet(){var w=REG&&!!PCQ&&PCQ.matches;if(w===WD)return;WD=w;document.do
 function go(v){cur=v;M.tabs.forEach(function(t){$('v-'+t[0]).hidden=!(t[0]===v||WD&&duo(v)&&duo(t[0]))});$('main').className=WD&&duo(v)?'two':'';
   [].forEach.call($('nav').children,function(x){if(x.dataset.v===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
   $('main').scrollTop=0;render()}
-function render(){postFixed();rewardBadges();dayTick();if(WD&&duo(cur)){renderHome();renderAdd()}else if(cur==='home')renderHome();else if(cur==='add')renderAdd();else if(cur==='look')renderLook();else if(cur==='goal')renderGoals();else renderSet()}
+function render(){postFixed();rewardBadges();dayTick();if(WD&&duo(cur)){renderHome();renderAdd()}else if(cur==='home')renderHome();else if(cur==='add')renderAdd();else if(cur==='look')renderLook();else if(cur==='goal')renderGoals();else if(cur==='chk')renderChk();else renderSet()}
 
 /* ── 시작 ── */
 D=load();build();bind();
@@ -819,7 +1021,7 @@ var UA=navigator.userAgent,PCU=!/Android|iPhone|iPad|iPod/i.test(UA)&&!(navigato
 function syB(){return{$:$,esc:esc,won:won,toast:toast,sheet:sheet,closeSheet:closeSheet,confirm:confirmSheet,render:render,key:KEY,app:MODE,sb:SB,pc:PCU,pu:CFG.pu||'https://yudonomi-push.yudonomi.workers.dev',norm:migrate,
   get D(){return D},set:function(d){D=d},ok:function(){return canSave},get reg(){return REG},setReg:function(){REG=regOn();wdSet()},
   tick:function(){if(!KID)return;var n=D.par.cps.length;saveTick();if(D.par.cps.length>n){store();render()}},
-  own:function(){var p=D.par;return !!(D.recs.length||D.goals.length||D.fixed.length||D.allow.a>0||p&&(p.pin||p.on||p.cps.length))},
+  ckj:mergeCk,own:function(){var p=D.par;return !!(D.ck||D.recs.length||D.goals.length||D.fixed.length||D.allow.a>0||p&&(p.pin||p.on||p.cps.length))},
   /* 등록을 끊은 뒤에는 다시 1씩 올라가는 번호를 씀. 지금 있는 번호보다 뒤에서 시작 */
   setSeq:function(){D.recs.concat(D.goals,D.fixed).forEach(function(x){if(x.id>=D.seq)D.seq=x.id+1});try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}},
   line:function(r){return mdy(r.d)+' '+(r.m||(r.t==='in'?find(INA,r.c)[2]:r.t==='out'?find(OUT,r.c)[2]:'옮긴 돈'))+' '+won(Math.abs(r.a))}}}
@@ -827,5 +1029,5 @@ function syLoad(ok){if(SY){if(ok)ok(SY);return}var s=document.createElement('scr
 if(SRC){(function(){var n=0,t=0;$('verN').addEventListener('click',function(){var w=Date.now();n=w-t<900?n+1:1;t=w;if(n===7){n=0;syLoad(function(y){y.register()})}})})()}
 if(PCQ&&PCQ.addEventListener)PCQ.addEventListener('change',wdSet);
 if(REG){wdSet();if(SRC)syLoad()}
-window.__ydn={SY:function(){return SY},D:function(){return D},bals:bals,monthStat:monthStat,tagged:tagged,matchNow:matchNow,saveNow:saveNow,spendable:spendable,render:render,freeSave:function(){return freeSave()},goalSaved:goalSaved,mode:MODE};
+window.__ydn={SY:function(){return SY},D:function(){return D},bals:bals,monthStat:monthStat,tagged:tagged,matchNow:matchNow,saveNow:saveNow,ckDue:ckDue,ckSum:ckSum,mergeCk:mergeCk,fixCk:fixCk,spendable:spendable,render:render,freeSave:function(){return freeSave()},goalSaved:goalSaved,mode:MODE};
 })();

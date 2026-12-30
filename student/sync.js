@@ -79,8 +79,9 @@ function merge3(B,L,R,w,log=[]){
  d.acs=map(b.acs,l.acs,r.acs,(x,y,z,k)=>isO(y)&&isO(z)?map(x,y,z,(p,q,s,f)=>three(p,q,s,fld('ac_'+f,k))):three(x,y,z));
  d.split=three(b.split,l.split,r.split,fld('split'));d.allow=three(b.allow,l.allow,r.allow,fld('allow'));
  if(l.par||r.par)d.par=par(b.par||{},l.par||{},r.par||{},three,fld,[b,l,r].map(x=>(x.recs||[]).reduce((n,y)=>n+gp(y),0)));
+ if(l.ck||r.ck){const c=ck(b.ck,l.ck,r.ck,three,map,w,log);if(c)d.ck=c}
  /* 모르는 칸(뒤에 생긴 것)은 통째로 한쪽 */
- for(const k of new Set([...Object.keys(r),...Object.keys(l)]))if(!(k in d)&&k!=='seq'){const v=three(b[k],l[k],r[k]);if(v!==undefined)d[k]=v}
+ for(const k of new Set([...Object.keys(r),...Object.keys(l)]))if(!(k in d)&&k!=='seq'&&k!=='ck'){const v=three(b[k],l[k],r[k]);if(v!==undefined)d[k]=v}
  d.seq=Math.max(+l.seq||1,+r.seq||1);
  return mine({d},L)}
 /* 이미 셈한 저금통 금액(lvl)을 두 기기에서 저마다 올렸을 때: 올린 만큼을 더하되, 바탕에서 이미 기다리던 돈을 둘 다 셈한 만큼(over)은 한 번만. tg는 저금통에 넣어 둔 돈 [바탕, 이 기기, 서버] */
@@ -101,9 +102,24 @@ function par(b,l,r,three,fld,tg){const o={};
  for(const k of new Set([...Object.keys(r),...Object.keys(l)]))if(!(k in o)&&k!=='bad')o[k]=three(b[k],l[k],r[k]);
  return o}
 
+/* 어린이: 매일 체크(3.6, app.js의 D.ck). 약속은 칸마다, 체크한 것은 날짜와 약속마다 합침. 한쪽에서 허락했으면 허락한 것. 줄 돈은 '허락한 것 − 준 돈'으로 셈하므로 준 돈(py)은 양쪽 것을 모두 남기되, 같은 날 같은 금액을 두 기기에서 저마다 눌렀으면 한 번만 */
+function ck(b,l,r,three,map,w,log){
+ if(!l||!r){const e=l||r;return b&&cj(b)===cj(e)?undefined:e}b=b||{};const o={s:three(b.s,l.s,r.s),nt:three(b.nt,l.nt,r.nt),it:[]};
+ const I=x=>new Map((x||[]).map(e=>[e.i,e])),X=I(b.it),Y=I(l.it),Z=I(r.it),used=(q,i)=>Object.keys(q.c||{}).some(k=>k.slice(11)===i);
+ for(const i of new Set([...Z.keys(),...Y.keys()])){const x=X.get(i),y=Y.get(i),z=Z.get(i);if(y&&z)o.it.push(map(x,y,z,(p,q,s)=>three(p,q,s)));else if(!x||cj(x)!==cj(y||z)||used(y?l:r,i))o.it.push(y||z)}
+ const H=I(o.it),D=v=>v&&v.v!=null;
+ o.c=map(b.c,l.c,r.c,(x,y,z,k)=>{if(!H.has(k.slice(11)))return;const c=x&&cj(x);if(!y||!z){const e=y||z;return c===cj(e)?undefined:e}
+  if(cj(y)===cj(z)||c===cj(y))return z;if(c===cj(z))return y;if(!D(y)!==!D(z))return D(y)?y:z;const e=w==='L'?y:z,f=e===y?z:y;if(D(y)&&y.v!==z.v)log.push({k:'edit',f:'ck',n:`${+k.slice(5,7)}/${+k.slice(8,10)} ${H.get(k.slice(11)).n}`,a:e.v,c:f.v});return e});
+ o.o=map(b.o,l.o,r.o,(x,y,z)=>three(x,y,z));
+ const P=x=>new Map((x||[]).map(e=>[e.u,e])),bp=P(b.py),lp=P(l.py),rp=P(r.py),nw=[...rp.values()].filter(e=>!bp.has(e.u));o.py=[];
+ for(const u of new Set([...rp.keys(),...lp.keys()])){const y=lp.get(u),z=rp.get(u);if(y&&z){o.py.push(z);continue}if(bp.has(u))continue;if(z){o.py.push(z);continue}
+  const i=nw.findIndex(e=>!lp.has(e.u)&&e.a===y.a&&e.d===y.d&&e.t===y.t);if(i>=0)nw.splice(i,1);else o.py.push(y)}
+ for(const k of new Set([...Object.keys(r),...Object.keys(l)]))if(!(k in o)){const v=three(b[k],l[k],r[k]);if(v!==undefined)o[k]=v}
+ return o}
+
 /* 바탕 없이 처음 합칠 때(양쪽에 따로 적던 기록이 있을 때): 설정은 R의 것을 쓰고 L의 기록·저금통·매달 나가는 돈을 더함.
    등록하기 전의 번호는 1, 2, 3…이라 서로 다른 기록이 같은 번호를 가짐. 그래서 번호를 보지 않고 내용이 모두 같은 것만 하나로 세고, 더하는 것에는 새 번호를 줌 */
-function join(L,R){const T=cp({d:R.d}),d=T.d,l=cp(L.d),o={add:0,dup:0},G=new Map(),F=new Map();
+function join(L,R,ckj){const T=cp({d:R.d}),d=T.d,l=cp(L.d),o={add:0,dup:0},G=new Map(),F=new Map();
  const link=(a,z,M,k)=>{const left=[...z];a.forEach(x=>{const i=left.findIndex(y=>k(y)===k(x));if(i>=0)M.set(x.id,left.splice(i,1)[0].id);else{const id=fresh();M.set(x.id,id);z.push({...x,id})}})};
  d.goals=d.goals||[];d.fixed=d.fixed||[];link(l.goals||[],d.goals,G,x=>cj([x.name,x.target]));link(l.fixed||[],d.fixed,F,x=>cj([x.name,x.a,x.day]));
  const t0=(d.recs||[]).reduce((n,x)=>n+gp(x),0),C=new Map(),big=new Set((d.recs||[]).filter(x=>x.id>1e14).map(x=>x.id));(d.recs||[]).forEach(x=>{const k=txt(x);C.set(k,(C.get(k)||0)+1)});
@@ -116,11 +132,12 @@ function join(L,R){const T=cp({d:R.d}),d=T.d,l=cp(L.d),o={add:0,dup:0},G=new Map
  if(d.par&&l.par){const p=d.par,q=l.par,us=new Set((p.log||[]).map(x=>x.u));(q.log||[]).forEach(x=>{if(!us.has(x.u))p.log.push(x)});
   (q.cps||[]).forEach(x=>{const y=(p.cps||[]).find(z=>z.u===x.u);if(!y)p.cps.push(x);else if(ST[x.s]>ST[y.s]){y.s=x.s;y.e=x.e}});
   /* 더해진 저금통 돈은 이미 셈한 것으로 봄(합치기만으로 보탤 돈이 생기지 않게) */const more=Math.max(0,d.recs.reduce((n,x)=>n+gp(x),0)-t0);p.lvl=(p.lvl||0)+more;if(p.sv)p.sv.lvl=(p.sv.lvl||0)+more}
+ if(l.ck)d.ck=d.ck&&ckj?ckj(d.ck,l.ck):d.ck||l.ck;
  return{T,...o}}
 
 /* a에서 b로 바뀔 때 없어지는 항목 수. isBulk = 하나씩 지우는 일로는 나오지 않을 만큼 한꺼번에 많이 없어짐(가계부와 같은 기준) */
 const ids=T=>[...(T.d.recs||[]).map(x=>'r'+x.id),...(T.d.goals||[]).map(x=>'g'+x.id),...(T.d.fixed||[]).map(x=>'f'+x.id),...((T.d.par||{}).cps||[]).map(x=>'c'+x.u)];
-const gone=(a,b)=>{const z=new Set(ids(b)),q=ids(a);return{n:q.filter(k=>!z.has(k)).length,t:q.length}},isBulk=g=>g.n>=20||g.n>=5&&g.n>=g.t*.3;
+const gone=(a,b)=>{const z=new Set(ids(b)),q=ids(a);const v=T=>Object.entries((T.d.ck||{}).c||{}).filter(x=>x[1].v!=null).map(x=>x[0]),y=new Set(v(b));return{n:q.filter(k=>!z.has(k)).length,t:q.length,c:v(a).filter(k=>!y.has(k)).length}},isBulk=g=>g.c>=20||g.n>=20||g.n>=5&&g.n>=g.t*.3;
 /* 서버의 거절(401)을 등록이 끊긴 것으로 볼지. 서버를 새로 올린 뒤 몇 분은 옛 판이 섞여 답할 수 있어, 10분 넘게 세 번 넘게 이어질 때만(가계부 12.20-336과 같음) */
 const isCut=(a,n,now)=>n>=3&&now-a>=600000;
 
@@ -194,7 +211,7 @@ async function step(){if(held())return;let b0=base();const r=await post('get',{v
   if(same(L,R.j)){setOk(q.v,R);done();return}return halt('ask')}
  const log=[],w=(st().lt||0)>=(R.t||0)?'L':'R',M=merge3(b0.j,L,R.j,w,log);
  if(isBulk(gone(R.j,M))&&!st().bk)return halt('bulk');
- const g=gone(L,M),al=(R.w||0)>b0.v;if(isBulk(g)||al&&!same(M,L)){keep(L,'다른 기기의 변경 받기');say((al?`${R.n||'다른 기기'}에서 고르신 대로 이 기기의 기록도 그 기기의 기록으로 바뀌었습니다.`:`다른 기기에서 기록 ${g.n}건을 한꺼번에 지워 이 기기에서도 빠졌습니다.`)+" 잘못된 일이면 이 창의 '바뀌기 전 기록'에서 30일 안에 되돌릴 수 있습니다.")}
+ const g=gone(L,M),al=(R.w||0)>b0.v;if(isBulk(g)||al&&!same(M,L)){keep(L,'다른 기기의 변경 받기');say((al?`${R.n||'다른 기기'}에서 고르신 대로 이 기기의 기록도 그 기기의 기록으로 바뀌었습니다.`:`다른 기기에서 기록 ${g.n||g.c}건을 한꺼번에 지워 이 기기에서도 빠졌습니다.`)+" 잘못된 일이면 이 창의 '바뀌기 전 기록'에서 30일 안에 되돌릴 수 있습니다.")}
  if(!same(M,L))putIn(M,q.v,R);else setOk(q.v,R);/* 두 기기의 돈이 합쳐져 정한 금액이 되었으면 모으기 쿠폰을 바로 */if(!same(M,R.j))B.tick();if(log.length)note(log);if(st().pz==='old')up({pz:undefined});return push(q.v)}
 /* 받은 판을 바탕으로 적음. ★ 기록이 저장된 뒤에만 */
 const setOk=(v,R)=>{if(!B.ok()||!setB(v,R.j,R.h,R.w,R.li))throw Error('quota');offP();up({rt:R.t||0})},
@@ -215,8 +232,8 @@ const keep=(T,why)=>{if(!B.own())return;const n=Date.now(),o=[{t:n,w:why,j:T},..
 
 /* ── 알림 줄 ── */
 const say=t=>{const o=lg();o.unshift({t:Date.now(),x:t});wr(kL,o.slice(0,40));B.toast(t.split('. ')[0]);view(1)};
-const FN={name:'이름',target:'목표 금액',monthly:'매달 모을 돈',emo:'그림',split:'용돈 나누는 비율',allow:'매달 받는 용돈',match:'저금통에 보태기 설정',sv:'모으기 쿠폰 설정',pin:'부모님 번호',ac_name:'통장 이름',ac_off:'통장 켜고 끄기'};
-const vl=(f,v)=>v==null||v===''?'없음':f==='target'||f==='monthly'?B.won(v):f==='split'?Object.values(v).join(' · '):f==='allow'?`${B.won(v.a)}${v.day?`, ${v.day}일`:''}`:f==='match'?v[0]?`${v[1]}%, ${B.won(v[2])}까지`:'끔':f==='sv'?v[0]?`${B.won(v[1])}마다 ${v[3]}, 한 달 ${v[2]}장`:'끔':f==='ac_off'?v?'끔':'켬':String(v);
+const FN={name:'이름',target:'목표 금액',monthly:'매달 모을 돈',emo:'그림',split:'용돈 나누는 비율',allow:'매달 받는 용돈',match:'저금통에 보태기 설정',sv:'모으기 쿠폰 설정',pin:'부모님 번호',ck:'매일 체크',ac_name:'통장 이름',ac_off:'통장 켜고 끄기'};
+const vl=(f,v)=>v==null||v===''?'없음':f==='target'||f==='monthly'||f==='ck'?B.won(v):f==='split'?Object.values(v).join(' · '):f==='allow'?`${B.won(v.a)}${v.day?`, ${v.day}일`:''}`:f==='match'?v[0]?`${v[1]}%, ${B.won(v[2])}까지`:'끔':f==='sv'?v[0]?`${B.won(v[1])}마다 ${v[3]}, 한 달 ${v[2]}장`:'끔':f==='ac_off'?v?'끔':'켬':String(v);
 const note=log=>{const o=lg();log.forEach(e=>{const x=e.k==='edit'?e.f==='pin'?'부모님 번호를 두 기기에서 다르게 정해, 나중에 정한 번호를 남겼습니다.':`${e.n&&!e.f.startsWith('ac_')?`'${e.n}'의 `:''}${FN[e.f]||'설정'}: 두 기기에서 다르게 고쳐 나중에 고친 '${vl(e.f,e.a)}' 쪽을 남겼습니다. 다른 쪽은 '${vl(e.f,e.c)}'였습니다.`:
   e.k==='keep'?`'${e.n}': 한쪽에서 지웠지만 다른 쪽에서 고치거나 돈을 넣어서 남겨 두었습니다. 지우시려면 한 번 더 지워 주세요.`:`${B.line(e.r)}: 두 기기에 똑같이 적혀 있습니다. 한 번만 있었던 일이면 하나를 지워 주세요.`;o.unshift({t:Date.now(),x})});wr(kL,o.slice(0,40));view(1)};
 
@@ -263,7 +280,7 @@ async function pick(k){const r=await post('get',{v:-1}),q=r.j;if(idle())return''
  if(R&&R.dv>DV)return'다른 기기가 더 새 버전을 씁니다. 앱을 닫았다가 다시 열어 주세요';
  if(k==='mine'){if(R){if(!setB(q.v,R.j,R.h,R.w,R.li))throw Error('quota')}else offB();offP();hj=null;up({pz:undefined,bk:1,lt:Date.now()});B.closeSheet();if(!R)await push(q.v||0,1);return'이 기기의 기록을 올립니다'}
  if(!has)return'서버에 받을 기록이 없습니다';if(!R)return'서버의 기록을 열지 못했습니다';
- const L=cur();keep(L,k==='join'?'두 기록 합치기':'서버의 기록으로 바꾸기');const J=k==='join'?join(L,R.j):null;B.closeSheet();putIn(J?J.T:R.j,q.v,R);hj=null;up({pz:undefined,...(J?{lt:Date.now()}:{})});if(!J)return'서버의 기록으로 바꿨습니다';
+ const L=cur();keep(L,k==='join'?'두 기록 합치기':'서버의 기록으로 바꾸기');const J=k==='join'?join(L,R.j,B.ckj):null;B.closeSheet();putIn(J?J.T:R.j,q.v,R);hj=null;up({pz:undefined,...(J?{lt:Date.now()}:{})});if(!J)return'서버의 기록으로 바꿨습니다';
  return`기록 ${J.add}개를 더했습니다${J.dup?`. 똑같은 ${J.dup}개는 하나로 셌습니다`:''}`}
 
 /* ── 등록 ── 버전 줄을 일곱 번 누르면(app.js). 이미 등록된 기기면 동기화 창을 엶 */
