@@ -1,4 +1,4 @@
-/* 유돈노미 학생판 공통 코드 (student-3.7)
+/* 유돈노미 학생판 공통 코드 (student-3.8)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
@@ -10,11 +10,12 @@
    - 3.4 어린이: 게임 '숨 한 번'(student/games/, 저금통 탭의 🎮 게임). 용돈 기록과 섞이지 않게 최고 기록만 GKEY에 따로 둠
    - 3.5 어린이: 게임 '내려간다'(둘이 겨루기 포함)와 '식기 전에'를 더하고, 🎮 게임을 누르면 고르는 화면이 먼저 나옴
    - 3.6 어린이: '매일 체크' 탭. 아이가 체크한 상금·벌금은 부모님이 번호를 넣고 허락해야 셈하고, '줬어요'를 눌러야 받은 돈이 됨(D.ck)
-   - 3.7 어린이: 양치질에서 '반만'을 빼고, 매일 체크 탭을 맨 왼쪽으로(여는 화면은 그대로 '내 돈') */
+   - 3.7 어린이: 양치질에서 '반만'을 빼고, 매일 체크 탭을 맨 왼쪽으로(여는 화면은 그대로 '내 돈')
+   - 3.8 어린이: 돈을 모으면 자라는 생물(student/pet/, 저금통 탭의 작은 창). 저금통에서 꺼내면 잠깐 시들고, 목표를 다 모아 꺼내면 시들지 않음(D.pet) */
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-3.7',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-3.8',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -42,7 +43,7 @@ var REG=regOn(),PCQ=window.matchMedia?window.matchMedia('(min-width:1000px)'):nu
 
 /* ── 저장 ── */
 function blank(){var b={v:2,mode:MODE,recs:[],goals:[],acs:{},split:M.split||{},fixed:[],posted:{},allow:{a:0,day:0},plans:{},seq:1};if(KID)b.par=blankPar();return b}
-function fill(d){var b=blank();for(var k in b)if(d[k]==null)d[k]=b[k];if(KID){d.par=fixPar(d.par);if(d.ck!=null){var c=fixCk(d.ck);if(c)d.ck=c;else delete d.ck}}return d}
+function fill(d){var b=blank();for(var k in b)if(d[k]==null)d[k]=b[k];if(KID){d.par=fixPar(d.par);if(d.ck!=null){var c=fixCk(d.ck);if(c)d.ck=c;else delete d.ck}if(d.pet!=null){var q=fixPet(d.pet);if(q)d.pet=q;else delete d.pet}}return d}
 /* 1.0판(통장 없음) 기록을 2.0판으로: 들어온 돈·나간 돈은 쓸 돈(쓰는 통장)에, 저금통에 넣고 뺀 돈은 쓸 돈 ↔ 모을 돈 옮기기로. 숫자는 그대로 */
 function migrate(d){
   if(d.v===2)return dropGive(fill(d));
@@ -83,7 +84,7 @@ function load(){
     if(s){var d=JSON.parse(s);if(d&&Array.isArray(d.recs)){var before=s,m=migrate(d),after=JSON.stringify(m);if(after!==before)localStorage.setItem(KEY,after);return m}}}catch(e){canSave=false}
   return blank();
 }
-function store(){matchTick();saveTick();if(!canSave)return;try{if(SY)SY.save();else localStorage.setItem(KEY,JSON.stringify(D))}catch(e){canSave=false;$('nos').hidden=false}}
+function store(){matchTick();saveTick();petTick();if(!canSave)return;try{if(SY)SY.save();else localStorage.setItem(KEY,JSON.stringify(D))}catch(e){canSave=false;$('nos').hidden=false}}
 
 /* ── 작은 도구 ── */
 function $(id){return document.getElementById(id)}
@@ -238,7 +239,7 @@ function build(){
     /* 2.6: 한 화면에 들어가게 비율 칸과 저장 버튼, 파일 버튼 두 개를 한 줄로 */
     '<div class="f3 ksp">'+M.acs.map(function(a){return '<div><label for="sp_'+a.id+'">'+a.ic+' '+a.name+' %</label><input class="inp" id="sp_'+a.id+'" inputmode="numeric"></div>'}).join('')+'<button class="ghost" id="spS" type="button">비율 저장</button></div></div>'+
     '<div class="card"><b>기록 지키기</b><p class="note" id="bkN" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸거나 앱을 지우기 전에 파일로 저장해 두세요.</p><div class="rowb"><button class="ghost" id="bk" type="button">기록 파일로 저장하기</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button></div></div>'+
-    '<div class="card"><div class="khr"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모두 지우기</button></div><p class="note" style="margin-top:4px">기록, 저금통, 매일 체크, 보상, 게임을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p></div>'
+    '<div class="card"><div class="khr"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모두 지우기</button></div><p class="note" style="margin-top:4px">기록, 저금통, 생물, 매일 체크, 보상, 게임을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p></div>'
    :'<h2>설정</h2><div class="card"><b>매달 받는 용돈</b><div class="f2"><input class="inp" id="alA" inputmode="numeric" placeholder="금액 (예: 100,000)"><input class="inp" id="alD" inputmode="numeric" placeholder="받는 날 (1~31)"></div><button class="ghost" id="alS" type="button">저장</button>'+
     '<p class="note">용돈은 📥 받는 통장으로 들어와요. 받는 날을 정하면 그날 옮길 돈을 알려 드리고, \'다음 용돈까지 하루 얼마\'로 보여 드려요.</p></div>'+
     '<div class="card"><b>내 통장</b><p class="note" style="margin-top:4px">통장이 실제로 따로 없어도 돼요. 앱 안에서 돈을 나눠 두는 칸으로 써도 됩니다. 이름을 실제 통장 이름으로 바꿔도 좋아요.</p><div id="acSet" style="margin-top:6px"></div></div>'+
@@ -416,7 +417,7 @@ function renderLook(){
 /* ── 저금통·목표 ── */
 function renderGoals(){
   var b=bals(),fs=freeSave(b),tg=tagged(),cm=ym(today());
-  $('saveHead').innerHTML='<div class="row"><b>'+acDef('save').ic+' '+esc(acName('save'))+'</b><b class="num">'+won(b.save)+'</b></div><div class="row sub"><span>'+(KID?'저금통에 넣은 돈':'목표에 넣은 돈')+'</span><span class="num">'+won(tg)+'</span></div><div class="row sub"><span>아직 정하지 않은 돈</span><span class="num">'+won(fs)+'</span></div>';
+  $('saveHead').innerHTML=(KID?petWin():'')+'<div class="row"><b>'+acDef('save').ic+' '+esc(acName('save'))+'</b><b class="num">'+won(b.save)+'</b></div><div class="row sub"><span>'+(KID?'저금통에 넣은 돈':'목표에 넣은 돈')+'</span><span class="num">'+won(tg)+'</span></div><div class="row sub"><span>아직 정하지 않은 돈</span><span class="num">'+won(fs)+'</span></div>'+(KID?'</div>':'');if(KID)petDraw();
   if(!D.goals.length){$('goals').innerHTML='<div class="card empty">'+(KID?'갖고 싶은 것이 있나요?<br>저금통을 만들고 조금씩 모아 보세요.':'사고 싶은 것, 모으고 싶은 돈이 있나요?<br>목표를 만들고 매달 조금씩 떼어 두세요.')+'</div>';return}
   if(KID){fitGoals(cm);return}
   $('goals').innerHTML=D.goals.map(function(g){
@@ -465,6 +466,84 @@ function openGame(){
   if(/Android/i.test(navigator.userAgent))try{history.pushState({g:1},'')}catch(e){}
 }
 function closeGame(pop){if(!game)return;game.end();game=null;var b=$('game');if(b)b.remove();$('main').inert=$('nav').inert=false;if(pop!==true&&history.state&&history.state.g)try{history.back()}catch(e){}render()}
+
+/* ── 어린이: 돈을 모으면 자라는 생물 (3.8, 12-30 Brian "돈을 모으면 생물이 커가는 장치", "잠깐 시들기, 넷다 넣습니다") ── 그림과 화면은 student/pet/, 셈과 저장은 여기
+   D.pet(고르기 전에는 없음): k 지금 키우는 생물, s 무늬 씨앗(처음 고를 때 정함), t0 처음 고른 날,
+     f['날짜'] 그날 저금으로 생긴 먹이. '' 아직 안 준 것, 생물 이름이면 그 생물이 먹은 것. 'start'는 처음 고를 때 하나 주는 것. ★ 생물이 자란 정도 = 그 생물이 먹은 수. 시들어도 바꿔도 줄지 않음
+     wt 마지막으로 시든 때(wr 그때의 꺼낸 기록), rt 그 뒤 다시 저금한 때, ht 마지막으로 살아난 때 (밀리초)
+   먹이(자라기): 저금통에 넣은 날, 저금통에 든 돈이 지난 일주일 가운데 가장 많았던 때보다 많으면 하나. 금액은 안 봄. 한 주(월~일)에 셋까지. 부모님 보태기만 들어온 날은 세지 않음
+   시들기: 저금통에서 꺼내거나 돈이 든 저금통을 지우면. 목표를 다 모은 저금통이면 시들지 않음(12-30 Brian "네, 그렇게 합니다")
+   살아나기: 시든 뒤 얼마라도 다시 넣으면 살리는 물이 생기고, 그것을 주면 바로. 자라는 것과 따로라서 뺐다 넣기를 되풀이해도 자라지 않음
+   기록의 w: 목표를 다 모아 꺼낸 돈. 1이면 일주일 넘게 모은 것이라 '가장 많았던 때'에서도 빼 주어 다음 저금부터 바로 자람, 2는 일주일 안에 다 모은 것(작은 목표를 되풀이해 먹이를 얻지 못하게 빼 주지 않음) */
+var PETNM={tree:'나무',jelly:'해파리',moth:'나방',deer:'사슴'},PETID=/^[a-z]{1,12}$/,pet=null,petNew=false,petPic={k:'',c:null},PETW=3;
+function fixPet(p){
+  if(!p||typeof p!=='object'||Array.isArray(p))return null;var o={},k,f=p.f&&typeof p.f==='object'?p.f:{},n=function(v){v=+v;return v>0&&v<1e14?Math.floor(v):0};
+  for(k in p)o[k]=p[k];o.k=PETID.test(p.k)?p.k:'';o.s=n(p.s)%1e7||7;o.t0=/^\d{4}-\d\d-\d\d$/.test(p.t0)?p.t0:'';o.f={};
+  for(k in f)if((k==='start'||/^\d{4}-\d\d-\d\d$/.test(k))&&(f[k]===''||PETID.test(f[k])))o.f[k]=f[k];
+  o.wt=n(p.wt);o.rt=n(p.rt);o.ht=n(p.ht);o.wr=+p.wr||0;return o.k||Object.keys(o.f).length?o:null;
+}
+/* 두 기록(되살린 파일, 처음 합치는 기기)을 하나로: 먹은 것은 모두 남기고, 지금 키우는 생물과 무늬는 앞의 것 */
+function mergePet(a,b){
+  a=fixPet(a);b=fixPet(b);if(!a||!b)return a||b;var k;for(k in b.f)if(!a.f[k])a.f[k]=b.f[k];
+  if(!a.k)a.k=b.k;if(b.t0&&(!a.t0||b.t0<a.t0))a.t0=b.t0;if(b.wt>a.wt){a.wt=b.wt;a.wr=b.wr}a.rt=Math.max(a.rt,b.rt);a.ht=Math.max(a.ht,b.ht);return a;
+}
+function petSick(){var p=D.pet;return !!(p&&p.k&&p.wt>p.ht&&D.recs.some(function(r){return r.id===p.wr}))}
+function petCount(){var o={},f=D.pet?D.pet.f:{},n=0,k;for(k in f)if(f[k])o[f[k]]=(o[f[k]]||0)+1;else n++;return{all:o,food:n}}
+/* 이 저금통이 목표를 다 모은 것인지: 0 아님, 1 일주일 넘게 모음, 2 일주일 안에 모음. 다 모은 뒤 나눠서 꺼내는 동안에도 다 모은 것으로 봄 */
+function petWon(g){
+  var run=0,ok=false,first='';D.recs.forEach(function(r){if(r.g!==g.id)return;var p=gPart(r);if(!p)return;if(p>0&&run<=0)first=r.d;run+=p;if(p>0)ok=run>=g.target});
+  if(run>=g.target)ok=true;return !(run>0&&ok)?0:daysBetween(first,today())>=7?1:2;
+}
+/* 오늘 새로 모았는지 */
+function petGrew(){
+  var t=today(),w=dayAdd(t,-6),T=0,top=null,day='',dep=false,rs=D.recs.map(function(r,i){return[r.d>t?t:r.d,i,r]}).filter(function(x){return gPart(x[2])}).sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]});
+  rs.forEach(function(x){var r=x[2],p=gPart(r);if(top===null&&x[0]>=w)top=T;if(r.w===1&&top!==null)top=Math.max(0,top+p);T+=p;if(top!==null&&x[0]<t)top=Math.max(top,T);if(x[0]===t&&p>0&&r.t!=='in')dep=true});
+  if(top===null)top=T;return{dep:dep,ok:dep&&T>top};
+}
+function petWeek(t){var k=(new Date(t+'T00:00:00').getDay()+6)%7,a=dayAdd(t,-k),b=dayAdd(a,6),n=0,d;for(d in D.pet.f)if(d>=a&&d<=b&&d!==t)n++;return n}
+function petTick(){
+  petNew=false;if(!KID||!D||!D.pet||!D.pet.k)return;var t=today(),f=D.pet.f,ok=petGrew().ok;
+  if(f[t]===undefined){if(ok&&petWeek(t)<PETW){f[t]='';petNew=true}}else if(f[t]===''&&!ok)delete f[t];
+}
+/* 저금통에 넣거나 꺼낸 바로 뒤(store 전)에 부름. 마지막 기록이 그 기록임 */
+function petMoved(isIn,won){
+  var p=D.pet,r=D.recs[D.recs.length-1],s=petSick(),t=now().getTime();if(!KID)return'';
+  if(!isIn){if(won)r.w=won;if(!p||!p.k)return'';if(won)return s?'':'won';p.wt=Math.max(t,p.wt+1,p.ht+1);p.wr=r.id;return'sick'}
+  if(s&&p.rt<=p.wt){p.rt=Math.max(t,p.wt+1);return'heal'}return'';
+}
+function petSay(m){if(!KID||!D.pet||!D.pet.k)return'';var n=PETNM[D.pet.k]||'생물';return m==='sick'?'. '+n+jo(n,'이','가')+' 시들었어요':m==='heal'?'. 살리는 물이 생겼어요!':petNew?'. '+petFood()+jo(petFood(),'이','가')+' 하나 생겼어요!':''}
+function petFood(){return window.YDNPET&&YDNPET.has(D.pet.k)?YDNPET.foodOf(D.pet.k,petCount().all[D.pet.k]||0):'먹이'}
+function petWarn(g){if(!KID||!D.pet||!D.pet.k||!(goalSaved(g.id)>0))return'';var n=PETNM[D.pet.k]||'생물';return petWon(g)?' 목표를 다 모아서 꺼내도 '+n+jo(n,'은','는')+' 시들지 않아요.':petSick()?'':' <b class="ptn">꺼내면 '+n+jo(n,'이','가')+' 잠깐 시들어요.</b> 다시 저금하면 살아나요.'}
+function petGet(){
+  var p=D.pet||{},c=petCount(),d=now(),t=today(),s=petSick(),w='',g;
+  if(p.k){if(s)w='저금통에서 돈을 꺼내서 시들었어요. 얼마라도 다시 넣으면 살리는 물이 생겨요.';
+    else if(p.f[t])w='오늘 먹이는 줬어요. 다음에 저금통에 새로 넣는 날 또 생겨요.';
+    else if(petWeek(t)>=PETW)w='이번 주 먹이 '+PETW+'개를 다 받았어요. 월요일부터 다시 생겨요.';
+    else{g=petGrew();w=g.dep&&!g.ok?'뺐다가 다시 넣은 돈은 먹이가 되지 않아요. 새로 더 모으면 생겨요.':'저금통에 돈을 넣으면 그날 먹이가 하나 생겨요.'}}
+  return{k:p.k||'',s:p.s||7,n:c.all[p.k]||0,all:c.all,food:c.food,wilt:s,heal:s&&p.rt>p.wt,why:w,mo:d.getMonth()+(d.getDate()-1)/31};
+}
+var petB={get:petGet,exit:function(){closePet()},
+  feed:function(){var f=D.pet&&D.pet.f,k=f&&!petSick()&&Object.keys(f).filter(function(x){return f[x]===''}).sort(function(a,b){return a==='start'?-1:b==='start'?1:a<b?-1:1})[0];if(!k)return false;f[k]=D.pet.k;store();return true},
+  heal:function(){var p=D.pet;if(!petSick()||!(p.rt>p.wt))return false;p.ht=Math.max(now().getTime(),p.rt);store();return true},
+  pick:function(id){if(!D.pet)D.pet={k:id,s:1+Math.floor(Math.random()*999999),t0:today(),f:{start:''},wt:0,rt:0,ht:0,wr:0};else D.pet.k=id;store()}};
+function openPet(){
+  if(pet||game)return;if(!window.YDNPET){toast('생물을 받지 못했어요. 인터넷에 연결하고 앱을 다시 열어 주세요');return}
+  var box=document.createElement('div');box.id='pet';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','키우는 생물');$('app').appendChild(box);$('main').inert=$('nav').inert=true;
+  pet=window.YDNPET.open(box,petB);if(/Android/i.test(navigator.userAgent))try{history.pushState({p:1},'')}catch(e){}
+}
+function closePet(pop){if(!pet)return;pet.end();pet=null;var b=$('pet');if(b)b.remove();$('main').inert=$('nav').inert=false;if(pop!==true&&history.state&&history.state.p)try{history.back()}catch(e){}render();b=$('ptOpen');if(b&&b.focus)b.focus({preventScroll:true})}
+/* 저금통 탭의 작은 창 */
+function petWin(){
+  var g=petGet(),n=PETNM[g.k]||'생물',b=g.heal?'💧':g.wilt?'':g.food||'';
+  return '<button type="button" class="ptw'+(g.wilt?' w':'')+'" id="ptOpen" aria-label="'+(g.k?n+' 보러 가기'+(g.heal?', 살리는 물이 있어요':g.wilt?', 시들었어요':g.food?', 먹이 '+g.food+'개':''):'생물 키우기')+'">'+(g.k?'<canvas id="ptC" width="198" height="198" aria-hidden="true"></canvas>':'<i>🌱</i><small>키우기</small>')+(b?'<b>'+b+'</b>':'')+'</button><div class="ptx">';
+}
+/* 창 그림은 탭이 열린 뒤에 그리고, 달라진 것이 없으면 그려 둔 것을 씀 */
+function petDraw(){
+  var c=$('ptC'),g=petGet();if(!c||!window.YDNPET||!YDNPET.has(g.k))return;var k=[g.k,g.n,g.wilt,g.s,g.mo.toFixed(1)].join();
+  function put(){var x=$('ptC');if(x&&petPic.k===k)x.getContext('2d').drawImage(petPic.c,0,0)}
+  if(petPic.k===k){put();return}
+  setTimeout(function(){try{var m=document.createElement('canvas');m.width=m.height=198;YDNPET.thumb(m,g.k,g.n,g);petPic={k:k,c:m};put()}catch(e){}},30);
+}
 
 /* ── 어린이: 부모님 보상(보태기·쿠폰) (3.0, 12-30 Brian. 3.2에서 모으기 쿠폰을 더함) ──
    D.par 안에만 둠: pin 부모님 번호(그대로 적지 않고 바꿔서 둠), on·rate·cap 보태기 켬·비율(%)·한 달 한도(원),
@@ -870,8 +949,8 @@ function goalSheet(g){
     '<div class="rowb"><button class="ghost" type="button" id="gC">'+(g?'지우기':'그만두기')+'</button><button class="go" type="button" id="gS">'+(g?'저장':'만들기')+'</button></div>');
   $('gE').onclick=function(e){var x=e.target.closest('button');if(!x)return;emo=x.dataset.e;[].forEach.call($('gE').children,function(y){y.setAttribute('aria-pressed',y===x)})};
   moneyInput($('gT'));if($('gM'))moneyInput($('gM'));
-  $('gC').onclick=g?function(){var s=goalSaved(g.id);confirmSheet(esc(g.name)+(KID?' 저금통':' 목표')+jo(KID?' 저금통':' 목표','을','를')+' 지울까요?'+(s>0?'<br><small class="sub">넣어 둔 '+won(s)+'은 '+esc(acName('save'))+' 안에 그대로 남아요.</small>':''),'지우기',function(){
-      if(s!==0)D.recs.push({id:nid(),t:'tag',g:g.id,a:-s,d:today(),gn:g.name});
+  $('gC').onclick=g?function(){var s=goalSaved(g.id);confirmSheet(esc(g.name)+(KID?' 저금통':' 목표')+jo(KID?' 저금통':' 목표','을','를')+' 지울까요?'+(s>0?'<br><small class="sub">넣어 둔 '+won(s)+'은 '+esc(acName('save'))+' 안에 그대로 남아요.'+(petWarn(g)&&'<br>')+petWarn(g)+'</small>':''),'지우기',function(){
+      if(s!==0){var w=petWon(g);D.recs.push({id:nid(),t:'tag',g:g.id,a:-s,d:today(),gn:g.name});if(s>0)petMoved(false,w)}
       D.recs.forEach(function(r){if(r.g===g.id)r.gn=g.name});D.goals=D.goals.filter(function(x){return x.id!==g.id});store();render();toast('지웠어요')})}:closeSheet;
   $('gS').onclick=function(){
     var n=$('gN').value.trim(),t=num($('gT').value),m=$('gM')?num($('gM').value):0;
@@ -890,7 +969,7 @@ function goalMoveSheet(gid,isIn){
   function draw(v){
     var pick=isIn?src:dst;
     sheet('<h3>'+g.emo+' '+esc(g.name)+(isIn?(KID?'에 넣기':' 모으기'):(KID?'에서 꺼내기':' 꺼내 쓰기'))+'</h3><span class="lbl">'+(isIn?'어디에 있는 돈으로?':'꺼낸 돈은 어디로?')+'</span><div class="chips" id="gsC">'+srcs.map(function(id){return '<button type="button" class="chip" data-s="'+id+'" aria-pressed="'+(id===pick)+'">'+acDef(id).ic+' '+esc(lab(id))+'</button>'}).join('')+'</div>'+
-      '<p class="note">'+(isIn?esc(lab(src))+'에 '+won(have())+' 있어요.':'이 목표에 '+won(have())+' 모여 있어요.')+'</p><input class="amt" id="mA" inputmode="numeric" placeholder="0원" value="'+(v||'')+'">'+
+      '<p class="note">'+(isIn?esc(lab(src))+'에 '+won(have())+' 있어요.':'이 목표에 '+won(have())+' 모여 있어요.')+(isIn?'':petWarn(g))+'</p><input class="amt" id="mA" inputmode="numeric" placeholder="0원" value="'+(v||'')+'">'+
       '<div class="qk" id="mQ"><button type="button" data-v="500">+500</button><button type="button" data-v="1000">+1,000</button><button type="button" data-v="all">전부</button></div>'+
       '<p class="warn" id="mW" hidden></p><div class="rowb"><button class="ghost" type="button" id="mC">그만두기</button><button class="go" type="button" id="mS">'+(isIn?'넣기':'꺼내기')+'</button></div>');
     function sv(n){$('mA').value=n>0?n.toLocaleString('ko-KR'):'';chk()}
@@ -899,11 +978,11 @@ function goalMoveSheet(gid,isIn){
     $('gsC').onclick=function(e){var x=e.target.closest('button');if(!x)return;if(isIn)src=x.dataset.s;else dst=x.dataset.s;draw($('mA').value)};
     $('mQ').onclick=function(e){var x=e.target.closest('button');if(!x)return;sv(x.dataset.v==='all'?Math.max(0,have()):num($('mA').value)+(+x.dataset.v))};
     $('mC').onclick=closeSheet;
-    $('mS').onclick=function(){var a=num($('mA').value);if(!(a>0&&a<=have()))return;var before=goalSaved(gid),t=today();
+    $('mS').onclick=function(){var a=num($('mA').value);if(!(a>0&&a<=have()))return;var before=goalSaved(gid),t=today(),w=petWon(g);
       if(isIn){if(src==='save')D.recs.push({id:nid(),t:'tag',g:gid,a:a,d:t});else D.recs.push({id:nid(),t:'move',from:src,to:'save',g:gid,a:a,d:t})}
       else{if(dst==='save')D.recs.push({id:nid(),t:'tag',g:gid,a:-a,d:t});else D.recs.push({id:nid(),t:'move',from:'save',to:dst,g:gid,a:a,d:t})}
-      store();closeSheet();render();
-      if(isIn&&svNew){party();toast(before<g.target&&before+a>=g.target?'목표도 다 모으고 쿠폰도 생겼어요!':'쿠폰이 생겼어요! 부모님이 확인하면 쓸 수 있어요')}else if(isIn&&before<g.target&&before+a>=g.target){party();toast('목표를 다 모았어요! 정말 잘했어요')}else toast(isIn?won(a)+(KID?'을 넣었어요':' 모았어요'):won(a)+' 꺼냈어요');
+      var pm=petMoved(isIn,w);store();pm=petSay(pm);closeSheet();render();
+      if(isIn&&svNew){party();toast(before<g.target&&before+a>=g.target?'목표도 다 모으고 쿠폰도 생겼어요!':'쿠폰이 생겼어요! 부모님이 확인하면 쓸 수 있어요')}else if(isIn&&before<g.target&&before+a>=g.target){party();toast('목표를 다 모았어요! 정말 잘했어요'+pm)}else toast((isIn?won(a)+(KID?'을 넣었어요':' 모았어요'):won(a)+' 꺼냈어요')+pm);
     };
   }
   if(!isIn&&KID)dst='spend';
@@ -952,6 +1031,7 @@ function bind(){
     else if(x.id==='ckPar'||x.id==='ckNew')ckGate();
     else if(x.id==='ckRule')ckRuleSheet();
     else if(x.id==='ckTbl')ckTable(ym(ckDay),false);
+    else if(x.id==='ptOpen')openPet();
     else if(x.id==='rwKid')kidReward();
     else if(x.id==='rwPar')parentReward();
     else if(ds.gall){goalsAll=ds.gall==='1';renderGoals()}
@@ -976,13 +1056,13 @@ function bind(){
   $('rs').onclick=function(){$('rsF').value='';$('rsF').click()};
   $('rsF').onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();
     rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||!Array.isArray(d.recs)||(d.mode&&d.mode!==MODE))throw 0;
-      confirmSheet('파일의 기록 '+d.recs.length+'개로 바꿀까요?<br><small class="sub">지금 휴대폰의 기록은 없어져요.</small>','바꾸기',function(){if(SY)SY.hold('기록 파일 되살리기');var pr=D.par,pk=D.ck;delete d.game;/* 3.0·3.1 파일에 든 장날 게임 기록은 쓰지 않음 */if(KID){var fp=d.par;d.par=null;D=migrate(d);if(fp)D.par=mergePar(pr,fp);else{D.par=fixPar(pr);D.par.lvl=Math.max(D.par.lvl,tagged())}if(D.par.sv.on&&!(fp&&fp.sv&&fp.sv.on))D.par.sv.lvl=Math.max(D.par.sv.lvl,tagged());/* 되살리기만으로 쿠폰이 생기지 않게 */pk=pr.pin?mergeCk(pk,D.ck):mergeCk(D.ck,pk);if(pk)D.ck=pk}else D=migrate(d);store();render();toast('기록을 되살렸어요')})
+      confirmSheet('파일의 기록 '+d.recs.length+'개로 바꿀까요?<br><small class="sub">지금 휴대폰의 기록은 없어져요.</small>','바꾸기',function(){if(SY)SY.hold('기록 파일 되살리기');var pr=D.par,pk=D.ck,pp=D.pet;delete d.game;/* 3.0·3.1 파일에 든 장날 게임 기록은 쓰지 않음 */if(KID){var fp=d.par;d.par=null;D=migrate(d);if(fp)D.par=mergePar(pr,fp);else{D.par=fixPar(pr);D.par.lvl=Math.max(D.par.lvl,tagged())}if(D.par.sv.on&&!(fp&&fp.sv&&fp.sv.on))D.par.sv.lvl=Math.max(D.par.sv.lvl,tagged());/* 되살리기만으로 쿠폰이 생기지 않게 */pk=pr.pin?mergeCk(pk,D.ck):mergeCk(D.ck,pk);if(pk)D.ck=pk;pp=mergePet(pp,D.pet);if(pp)D.pet=pp}else D=migrate(d);store();render();toast('기록을 되살렸어요')})
     }catch(e){toast(M.title+' 기록 파일이 아니에요')}};rd.readAsText(f)};
   function wipe(){confirmSheet('모든 기록을 지울까요?','모두 지우기',function(){confirmSheet('정말 지울까요? 되돌릴 수 없어요.','네, 지워요',function(){if(SY)SY.hold('모두 지우기');D=blank();if(KID)try{localStorage.removeItem('ydn-kids-game-v1');/* 3.1까지 있던 장날 게임 기록 */localStorage.removeItem(GKEY)}catch(e){}store();render();toast('처음 상태로 돌렸어요')})})}
   /* 부모님 번호가 있으면 번호를 넣어야 모두 지울 수 있음(지우고 번호를 새로 정하는 것을 막음) */
   $('wipe').onclick=function(){if(KID&&D.par.pin)pinAsk('모두 지우려면 부모님 번호가 필요해요',wipe);else wipe()};
   if(KID){
-    $('gmOpen').onclick=openGame;window.addEventListener('popstate',function(){if(game&&game.back()){try{history.pushState({g:1},'')}catch(e){}return}closeGame(true)});
+    $('gmOpen').onclick=openGame;window.addEventListener('popstate',function(){if(pet){if(pet.back())try{history.pushState({p:1},'')}catch(e){}else closePet(true);return}if(game&&game.back()){try{history.pushState({g:1},'')}catch(e){}return}closeGame(true)});
     $('spS').onclick=function(){var s={},t=0;M.acs.forEach(function(a){s[a.id]=num($('sp_'+a.id).value);t+=s[a.id]});if(t!==100){toast('더해서 100이 되게 해 주세요 (지금 '+t+')');return}D.split=s;store();toast('비율을 저장했어요')};
   }else{
     $('allowBtn').onclick=function(){var cs=cycleStartOf(D);D.recs.push({id:nid(),t:'in',a:D.allow.a,c:'allow',m:'',d:cs,ac:'inbox'});store();render();toast('용돈 '+won(D.allow.a)+' 기록했어요')};
@@ -1008,7 +1088,7 @@ function wdSet(){var w=REG&&!!PCQ&&PCQ.matches;if(w===WD)return;WD=w;document.do
 function go(v){cur=v;M.tabs.forEach(function(t){$('v-'+t[0]).hidden=!(t[0]===v||WD&&duo(v)&&duo(t[0]))});$('main').className=WD&&duo(v)?'two':'';
   [].forEach.call($('nav').children,function(x){if(x.dataset.v===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
   $('main').scrollTop=0;render()}
-function render(){postFixed();rewardBadges();dayTick();if(WD&&duo(cur)){renderHome();renderAdd()}else if(cur==='home')renderHome();else if(cur==='add')renderAdd();else if(cur==='look')renderLook();else if(cur==='goal')renderGoals();else if(cur==='chk')renderChk();else renderSet()}
+function render(){postFixed();rewardBadges();dayTick();if(WD&&duo(cur)){renderHome();renderAdd()}else if(cur==='home')renderHome();else if(cur==='add')renderAdd();else if(cur==='look')renderLook();else if(cur==='goal')renderGoals();else if(cur==='chk')renderChk();else renderSet();if(pet)pet.sync()}
 
 /* ── 시작 ── */
 D=load();build();bind();
@@ -1021,8 +1101,8 @@ render();
 var UA=navigator.userAgent,PCU=!/Android|iPhone|iPad|iPod/i.test(UA)&&!(navigator.maxTouchPoints>1&&/Macintosh/.test(UA));
 function syB(){return{$:$,esc:esc,won:won,toast:toast,sheet:sheet,closeSheet:closeSheet,confirm:confirmSheet,render:render,key:KEY,app:MODE,sb:SB,pc:PCU,pu:CFG.pu||'https://yudonomi-push.yudonomi.workers.dev',norm:migrate,
   get D(){return D},set:function(d){D=d},ok:function(){return canSave},get reg(){return REG},setReg:function(){REG=regOn();wdSet()},
-  tick:function(){if(!KID)return;var n=D.par.cps.length;saveTick();if(D.par.cps.length>n){store();render()}},
-  ckj:mergeCk,own:function(){var p=D.par;return !!(D.ck||D.recs.length||D.goals.length||D.fixed.length||D.allow.a>0||p&&(p.pin||p.on||p.cps.length))},
+  tick:function(){if(!KID)return;var n=D.par.cps.length,p=JSON.stringify(D.pet);saveTick();petTick();if(D.par.cps.length>n||JSON.stringify(D.pet)!==p){store();render()}},
+  ckj:mergeCk,ptj:mergePet,own:function(){var p=D.par;return !!(D.ck||D.pet||D.recs.length||D.goals.length||D.fixed.length||D.allow.a>0||p&&(p.pin||p.on||p.cps.length))},
   /* 등록을 끊은 뒤에는 다시 1씩 올라가는 번호를 씀. 지금 있는 번호보다 뒤에서 시작 */
   setSeq:function(){D.recs.concat(D.goals,D.fixed).forEach(function(x){if(x.id>=D.seq)D.seq=x.id+1});try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}},
   line:function(r){return mdy(r.d)+' '+(r.m||(r.t==='in'?find(INA,r.c)[2]:r.t==='out'?find(OUT,r.c)[2]:'옮긴 돈'))+' '+won(Math.abs(r.a))}}}
@@ -1030,5 +1110,5 @@ function syLoad(ok){if(SY){if(ok)ok(SY);return}var s=document.createElement('scr
 if(SRC){(function(){var n=0,t=0;$('verN').addEventListener('click',function(){var w=Date.now();n=w-t<900?n+1:1;t=w;if(n===7){n=0;syLoad(function(y){y.register()})}})})()}
 if(PCQ&&PCQ.addEventListener)PCQ.addEventListener('change',wdSet);
 if(REG){wdSet();if(SRC)syLoad()}
-window.__ydn={SY:function(){return SY},D:function(){return D},bals:bals,monthStat:monthStat,tagged:tagged,matchNow:matchNow,saveNow:saveNow,ckDue:ckDue,ckSum:ckSum,mergeCk:mergeCk,fixCk:fixCk,spendable:spendable,render:render,freeSave:function(){return freeSave()},goalSaved:goalSaved,mode:MODE};
+window.__ydn={SY:function(){return SY},D:function(){return D},bals:bals,monthStat:monthStat,tagged:tagged,matchNow:matchNow,saveNow:saveNow,ckDue:ckDue,ckSum:ckSum,mergeCk:mergeCk,fixCk:fixCk,mergePet:mergePet,fixPet:fixPet,petGet:petGet,pet:function(){return pet},spendable:spendable,render:render,freeSave:function(){return freeSave()},goalSaved:goalSaved,mode:MODE};
 })();

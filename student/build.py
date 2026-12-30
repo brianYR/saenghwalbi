@@ -5,14 +5,15 @@
 # 인자로 폴더를 주면 그 폴더에 css·js를 안에 넣은 한 파일짜리(미리 보기용)도 만듭니다: python3 student/build.py /tmp/out
 import os, sys, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = 'student-3.7'
+VER = 'student-3.8'
 APPS = {
-    'kids': ('유돈노미 어린이', '12세 이하 어린이용 용돈 기록 앱입니다. 받은 용돈을 쓸 돈과 모을 돈 두 통에 나눠 넣고, 저금통 목표에 모읍니다. 매일 체크하고 부모님이 허락하는 상금·벌금 표, 부모님 보태기와 쿠폰, 짧은 게임이 있습니다.'),
+    'kids': ('유돈노미 어린이', '12세 이하 어린이용 용돈 기록 앱입니다. 받은 용돈을 쓸 돈과 모을 돈 두 통에 나눠 넣고, 저금통 목표에 모읍니다. 매일 체크하고 부모님이 허락하는 상금·벌금 표, 부모님 보태기와 쿠폰, 짧은 게임, 돈을 모으면 자라는 생물이 있습니다.'),
     'teen': ('유돈노미 청소년', '18세 이하 청소년용 통장 쪼개기 가계부입니다. 받는·쓰는·고정 소비·모으는 통장으로 용돈을 나누고, 더 쓸 수 있는 돈과 하루 금액을 봅니다.'),
 }
-EXTRA = {'kids': ['game'], 'teen': []}  # 판마다 더 부르는 파일(.css와 .js 한 쌍)
-# student/game.js·game.css는 student/games/의 파일을 이 순서로 묶어 만듦(직접 고치지 말 것). 게임의 글을 고치면 games/font.py도 다시 실행
-GAME = {'game.js': ['play.js', 'dive.js', 'bid.js', 'ride.js', 'open.js'], 'game.css': ['font.css', 'game.css']}
+EXTRA = {'kids': ['game', 'pet'], 'teen': []}  # 판마다 더 부르는 파일(.css와 .js 한 쌍)
+# student/game.js·game.css는 student/games/의, pet.js·pet.css는 student/pet/의 파일을 이 순서로 묶어 만듦(직접 고치지 말 것). 게임의 글을 고치면 games/font.py도 다시 실행
+PACK = {'game.js': ('games', ['play.js', 'dive.js', 'bid.js', 'ride.js', 'open.js']), 'game.css': ('games', ['font.css', 'game.css']),
+        'pet.js': ('pet', ['core.js', 'tree.js', 'jelly.js', 'moth.js', 'deer.js', 'open.js']), 'pet.css': ('pet', ['pet.css'])}
 HEAD = '''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -63,8 +64,8 @@ self.addEventListener('fetch',e=>{{
 '''
 def main():
     read = lambda f: open(os.path.join(ROOT, 'student', f), encoding='utf-8').read()
-    for f, parts in GAME.items():
-        open(os.path.join(ROOT, 'student', f), 'w', encoding='utf-8').write('/* student/build.py가 student/games/에서 묶음 */\n' + '\n'.join(read(os.path.join('games', p)) for p in parts))
+    for f, (d, parts) in PACK.items():
+        open(os.path.join(ROOT, 'student', f), 'w', encoding='utf-8').write('/* student/build.py가 student/%s/에서 묶음 */\n' % d + '\n'.join(read(os.path.join(d, p)) for p in parts))
     out = sys.argv[1] if len(sys.argv) > 1 else None
     for mode, (title, desc) in APPS.items():
         q = '?v=' + VER

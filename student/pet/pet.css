@@ -1,0 +1,52 @@
+/* 어린이판 생물 화면(#pet): 키우는 화면, 고르는 화면(.pmn), 만난 것·도감(.pbk). 생물 그림은 canvas가 그림. 저금통 탭의 작은 창(.ptw)은 app.css에 */
+#pet{position:absolute;inset:0;z-index:6;background:#17473a;color:#fff;transition:background .4s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;word-break:keep-all;--po:#ffd27a}
+#pet .pbody,#pet .pmw{position:absolute;top:env(safe-area-inset-top,0px);bottom:calc(env(safe-area-inset-bottom,0px)*.6);left:0;right:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto;padding:6px 12px 10px}
+#pet .pmn{position:absolute;inset:0;background:#1b1526;z-index:2}
+#pet button{border:0;cursor:pointer;color:inherit;font-weight:700;touch-action:manipulation}
+#pet .ptp{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:6px;flex:none}
+#pet .ptp b{flex:1;font-size:20px;line-height:1.25}
+#pet .ptp button{min-height:44px;border-radius:99px;background:#ffffff24;font-size:15px;padding:0 15px}
+#pet .ptp .pcl{width:44px;padding:0;font-size:18px;flex:none}
+#pet .pst{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#pet .psg{position:relative;flex:none;border-radius:22px;overflow:hidden;background:#0006}
+#pet .psg>canvas{display:block;width:100%;height:100%}
+#pet .ptg{position:absolute;top:10px;left:10px;background:#0b1220b8;border-radius:13px;padding:5px 11px;font-size:14.5px;line-height:1.35;font-weight:700;pointer-events:none}
+#pet .ptg small{display:block;font-size:13px;font-weight:500}
+#pet .psy{position:absolute;left:10px;right:10px;top:62px;text-align:center;pointer-events:none}
+#pet .psy span{display:inline-block;background:#0b1220cc;border-radius:13px;padding:7px 13px;font-size:15px;line-height:1.4;font-weight:600}
+#pet .pfd{position:absolute;right:12px;bottom:12px;width:78px;height:78px;border-radius:50%;background:#0b1220a8;border:2.5px solid #fff;padding:0;touch-action:none}
+#pet .pfd.h{border-color:var(--po);box-shadow:0 0 0 5px #ffe08a55}
+#pet .pfd canvas{display:block;width:100%;height:100%;pointer-events:none;animation:pbob 1.3s ease-in-out infinite}/* 누를 단추는 가만히 있고 그림만 움직임 */
+#pet .pfd b{position:absolute;right:-3px;top:-5px;min-width:26px;border-radius:13px;background:var(--po);color:#1b1420;font-size:14.5px;line-height:26px;padding:0 6px}
+@keyframes pbob{50%{transform:translateY(-5px) scale(1.05)}}
+#pet .pbt{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:9px 4px 0;min-height:66px}
+#pet .pbt p{margin:0;grid-column:1}
+#pet .pnx{font-size:16px;font-weight:700;line-height:1.35}
+#pet .pwy{font-size:13.5px;line-height:1.4;color:#fffc}
+#pet .pwy:empty{display:none}
+#pet .pbt button{grid-column:2;grid-row:1/3;min-height:48px;border-radius:14px;background:#ffffff24;font-size:14.5px;padding:0 13px}
+/* 고르는 화면 */
+#pet .pgr{flex:0 1 620px;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px}
+#pet .pcd{position:relative;overflow:hidden;border-radius:20px;padding:0;background:var(--c);text-align:left}
+#pet .pcd[aria-current]{box-shadow:0 0 0 3px #ffd27a}
+#pet .pcd canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pet .pcd i{position:absolute;top:9px;left:9px;font-style:normal;font-size:13px;line-height:1.3;background:#0b1220c8;border-radius:99px;padding:4px 10px}
+#pet .pcd span{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 11px;background:linear-gradient(transparent,var(--c) 52%);pointer-events:none}
+#pet .pcd b{display:block;font-size:17.5px;line-height:1.25}
+#pet .pcd small{display:block;font-size:13px;line-height:1.35;font-weight:500;margin-top:2px}
+#pet .pnt{margin:10px 0 0;text-align:center;font-size:13.5px;color:#e3d8ec;flex:none}
+/* 만난 것·도감 */
+#pet .pbk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#0009;z-index:3}
+#pet .pbx{width:100%;max-width:360px;max-height:92%;overflow-y:auto;background:#fff;color:#1d1a24;border-radius:24px;padding:18px 18px 14px}
+#pet .pbx h3{margin:0 0 8px;color:inherit;font-size:19px}
+#pet .pbx p{margin:0;font-size:15px}
+#pet .pbx ul{list-style:none;margin:0;padding:0}
+#pet .pbx li{display:flex;gap:10px;border-top:1px solid #e4e0ea;padding:8px 0;font-size:15.5px;line-height:1.35}
+#pet .pbx li b{flex:none;min-width:46px;color:#5a5462;font-variant-numeric:tabular-nums}
+#pet .pbx li.no{color:#6d6776}
+#pet .pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#pet .pal canvas{width:100%;aspect-ratio:1;border-radius:14px;background:#2a1840}
+#pet .pbx button{width:100%;min-height:48px;border-radius:14px;background:#1d1a24;color:#fff;font-size:16px;margin-top:14px}
+#pet button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#pet [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#pet,#pet .pfd canvas{animation:none;transition:none}}

@@ -66,6 +66,10 @@ const out = (id, a = 10, x = {}) => ({ id, t: 'out', a, c: 'snack', m: 'r' + id,
   T('처음 합치기: 같은 이름의 저금통은 하나로', () => { const J = S.join(ed(d => { d.goals = [{ id: 70, name: '자전거', emo: '🚲', target: 9000, monthly: 0 }]; d.recs = [{ id: 71, t: 'tag', g: 70, a: 11, d: '2026-12-09' }] }), base()); assert.equal(J.T.d.goals.length, 2); assert.equal(saved(J.T.d, 7), 311) });
   T('한꺼번에 지운 것 알아보기', () => { const a = base(); a.d.recs = Array.from({ length: 50 }, (_, i) => out(i + 100)); const b = cp(a); b.d.recs.length = 47; assert(!S.isBulk(S.gone(a, b))); b.d.recs.length = 28; assert(S.isBulk(S.gone(a, b))) });
   T('거절 한두 번으로는 끊긴 것으로 보지 않음', () => { assert(!S.isCut(0, 2, 9e6)); assert(!S.isCut(0, 5, 5e5)); assert(S.isCut(0, 3, 6e5)) });
+  T('생물: 먹은 것은 줄지 않고, 시듦과 살아남은 늦은 것, 한쪽에만 있으면 남음', () => { const P = (f, o) => ({ k: 'tree', s: 5, t0: '2027-01-01', f, wt: 0, wr: 0, rt: 0, ht: 0, ...o }), g = (b, l, r) => { const q = x => { const y = base(); if (x) y.d.pet = x; return y }; return S.merge3(q(b), q(l), q(r), 'L').d.pet };
+    const b = P({ start: 'tree', '2027-01-02': '' }); assert.deepEqual(g(b, P({ start: 'tree', '2027-01-02': 'tree' }), P({ start: 'tree', '2027-01-03': '' }, { wt: 9, wr: 4 })), P({ start: 'tree', '2027-01-02': 'tree', '2027-01-03': '' }, { wt: 9, wr: 4 }));
+    assert.equal(g(b, P({ start: 'tree' }, { wt: 9, wr: 4 }), P({ start: 'tree', '2027-01-02': 'tree' })).f['2027-01-02'], 'tree'); assert.equal(g(b, P({ start: 'tree' }, { wt: 9, wr: 4 }), b).f['2027-01-02'], undefined);
+    assert.equal(g(b, P(b.f, { wt: 9, rt: 10, ht: 11 }), P(b.f, { k: 'deer' })).ht, 11); assert.equal(g(b, P(b.f, { wt: 9 }), P(b.f, { k: 'deer' })).k, 'deer'); assert.deepEqual(g(null, null, b), b); assert.deepEqual(g(null, b, null), b); assert.equal(g(b, null, b), undefined) });
   /* 아무렇게나: 기기 셋이 섞어서 적고 지우고 저금통을 만들고 지우며 맞춤. 끝에는 셋이 똑같고, 적은 것은 모두 있고, 지운 것은 없고, 지운 저금통에 묶인 돈이 없어야 함 */
   T('기기 셋, 아무 순서로 6,000번', () => {
     let sd = 11; const R = k => (sd = (sd * 1103515245 + 12345) % 2147483648, (sd >>> 9) % k);

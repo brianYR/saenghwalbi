@@ -308,6 +308,16 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .ckm tbody th small{display:inline;margin-left:2px}.ckm .su th{color:var(--inc)}
 .ckm i{font-style:normal;color:var(--mut);font-size:12px}.ckm b{color:var(--teal)}.ckm b.m{color:var(--neg)}
 .ckm.ed td{padding:0}.ckm.ed button{width:100%;min-height:44px;border:0;background:none;color:inherit;font:inherit}
+/* 3.8 어린이: 저금통 탭의 생물 창. 카드 높이는 3.7과 같음 */
+.kid #saveHead{display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px;align-items:center}
+.ptx{min-width:0}
+.ptw{position:relative;width:66px;height:66px;border:2px solid var(--btt);border-radius:18px;background:var(--alt);color:var(--ink);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ptw canvas{display:block;width:100%;height:100%;border-radius:15px}
+.ptw i{font-style:normal;font-size:26px;line-height:1.15}.ptw small{font-size:12.5px;font-weight:700;line-height:1.2}
+.ptw b{position:absolute;right:-8px;top:-8px;min-width:25px;height:25px;border-radius:13px;background:var(--inc);color:var(--bg);font-size:13.5px;line-height:25px;padding:0 5px;text-align:center}
+.ptw.w{border-color:var(--mut)}
+.ptn{color:var(--gold)}
+@media(max-width:350px){.kid #saveHead{grid-template-columns:52px minmax(0,1fr);gap:8px}.ptw{width:52px;height:52px}.ptw i{font-size:20px}.ptw small{font-size:11.5px}}
 /* ── 주인이 등록한 PC의 넓은 화면(.pcw, app.js의 wdSet) ── 등록하지 않은 기기에는 이 이름이 붙지 않아 아무것도 바뀌지 않음 */
 .pcw button{cursor:pointer}
 .pcw .app{display:grid;grid-template:"nav nos" auto "nav main" minmax(0,1fr) "sync main" auto/216px minmax(0,1fr);max-width:none;height:100vh;margin:0;border:0;border-radius:0;flex:none;background:linear-gradient(90deg,var(--nav) 215px,var(--line) 215px 216px,var(--bg) 216px)}
