@@ -1,4 +1,4 @@
-/* 유돈노미 학생판 공통 코드 (student-3.4)
+/* 유돈노미 학생판 공통 코드 (student-3.5)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
@@ -7,11 +7,12 @@
    ★ 앱 주인이 등록한 기기에서만 PC의 넓은 화면과 기기 간 동기화가 나옴(REG·WD, student/sync.js). 등록하지 않은 기기에서는 아무것도 바뀌지 않고 그 말도 나오지 않음
    기록은 휴대폰 안 localStorage에만 둡니다(어린이 'ydn-kids-v1', 청소년 'ydn-teen-v1'. 안의 v가 판 번호).
    - 3.0 어린이: 부모님 보상(보태기·쿠폰). 3.2: 장날 게임을 빼고(12-30 Brian), 정한 금액을 모으면 생기는 쿠폰을 더함
-   - 3.4 어린이: 게임 '숨 한 번'(student/games/, 저금통 탭의 🎮 게임). 용돈 기록과 섞이지 않게 최고 기록만 GKEY에 따로 둠 */
+   - 3.4 어린이: 게임 '숨 한 번'(student/games/, 저금통 탭의 🎮 게임). 용돈 기록과 섞이지 않게 최고 기록만 GKEY에 따로 둠
+   - 3.5 어린이: 게임 '내려간다'(둘이 겨루기 포함)와 '식기 전에'를 더하고, 🎮 게임을 누르면 고르는 화면이 먼저 나옴 */
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-3.4',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-3.5',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -451,13 +452,13 @@ function renderSet(){
 }
 function planRowsPreview(){var fx=fixedAc()==='fixed'?D.fixed.reduce(function(s,f){return s+f.a},0):0,rows=[];if(fx)rows.push({to:'fixed',want:fx});var gs=0;D.goals.forEach(function(g){if(g.monthly>0&&g.target>goalSaved(g.id)){rows.push({to:'save',g:g.id,want:g.monthly});gs+=g.monthly}});rows.push({to:'spend',want:Math.max(0,D.allow.a-fx-gs)});return rows}
 
-/* ── 어린이: 게임 (3.4, 12-30 Brian이 '숨 한 번'을 고름) ── 게임은 student/games/, 여는 코드는 games/open.js. 용돈 기록(D)은 넘기지 않음 */
+/* ── 어린이: 게임 (3.4 '숨 한 번', 3.5 '내려간다'·'식기 전에', 12-30 Brian이 고름) ── 게임은 student/games/, 여는 코드는 games/open.js. 용돈 기록(D)은 넘기지 않음 */
 var GKEY=CFG.key?CFG.key+'-play':'ydn-kids-play-v1',game=null;
 function openGame(){
   if(game)return;if(typeof window.YDNGAME!=='function'){toast('게임을 받지 못했어요. 인터넷에 연결하고 앱을 다시 열어 주세요');return}
   var box=document.createElement('div');box.id='game';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','게임');$('app').appendChild(box);$('main').inert=$('nav').inert=true;
   game=window.YDNGAME(box,{key:GKEY,exit:closeGame});
-  /* 안드로이드의 뒤로 가기는 앱을 닫지 않고 게임만 닫게 함. 아이폰은 화면 끝을 미는 동작이 게임 조작과 겹쳐 쓰지 않음 */
+  /* 안드로이드의 뒤로 가기는 앱을 닫지 않고, 한 판 하던 중이면 고르는 화면으로, 고르는 화면이면 게임을 닫게 함. 아이폰은 화면 끝을 미는 동작이 게임 조작과 겹쳐 쓰지 않음 */
   if(/Android/i.test(navigator.userAgent))try{history.pushState({g:1},'')}catch(e){}
 }
 function closeGame(pop){if(!game)return;game.end();game=null;var b=$('game');if(b)b.remove();$('main').inert=$('nav').inert=false;if(pop!==true&&history.state&&history.state.g)try{history.back()}catch(e){}render()}
@@ -778,7 +779,7 @@ function bind(){
   /* 부모님 번호가 있으면 번호를 넣어야 모두 지울 수 있음(지우고 번호를 새로 정하는 것을 막음) */
   $('wipe').onclick=function(){if(KID&&D.par.pin)pinAsk('모두 지우려면 부모님 번호가 필요해요',wipe);else wipe()};
   if(KID){
-    $('gmOpen').onclick=openGame;window.addEventListener('popstate',function(){closeGame(true)});
+    $('gmOpen').onclick=openGame;window.addEventListener('popstate',function(){if(game&&game.back()){try{history.pushState({g:1},'')}catch(e){}return}closeGame(true)});
     $('spS').onclick=function(){var s={},t=0;M.acs.forEach(function(a){s[a.id]=num($('sp_'+a.id).value);t+=s[a.id]});if(t!==100){toast('더해서 100이 되게 해 주세요 (지금 '+t+')');return}D.split=s;store();toast('비율을 저장했어요')};
   }else{
     $('allowBtn').onclick=function(){var cs=cycleStartOf(D);D.recs.push({id:nid(),t:'in',a:D.allow.a,c:'allow',m:'',d:cs,ac:'inbox'});store();render();toast('용돈 '+won(D.allow.a)+' 기록했어요')};

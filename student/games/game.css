@@ -1,5 +1,5 @@
-/* 어린이판 게임 화면(#game). 게임 그림은 canvas가 그림 */
-#game{position:absolute;inset:0;z-index:6;background:#07233a;display:flex;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;padding:env(safe-area-inset-top,0px) 0 calc(env(safe-area-inset-bottom,0px)*.6)}
+/* 어린이판 게임 화면(#game): 고르는 화면(.gmn)과 한 판(.gst). 게임 그림은 canvas가 그림 */
+#game{position:absolute;inset:0;z-index:6;background:#1b1526;display:flex;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;padding:env(safe-area-inset-top,0px) 0 calc(env(safe-area-inset-bottom,0px)*.6)}
 #game .gst{position:relative;width:100%;height:100%}
 #game .pl-cv{display:block;touch-action:none;outline:0}
 #game button{border:0;cursor:pointer;color:inherit}
@@ -17,3 +17,21 @@
 #game .gbt button:last-child{background:#ffd23f;font-size:25px}
 #game .gsn{min-height:44px;background:none;color:#5b5165;font-size:14px;font-weight:600;padding:0 14px;margin-top:4px}
 #game button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+#game .gwn{font-size:34px;margin:8px 0}
+#game .gmn{position:absolute;top:env(safe-area-inset-top,0px);bottom:calc(env(safe-area-inset-bottom,0px)*.6);left:0;right:0;margin:0 auto;background:#1b1526;color:#fff;display:flex;flex-direction:column;padding:10px 14px 8px;z-index:1}
+#game .ght{display:flex;align-items:center;gap:6px;min-height:44px;margin-bottom:8px}
+#game .ght b{flex:1;font:400 30px/1 "Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#game .ght .gsn{color:#cfc6dc;margin:0;padding:0 8px;white-space:nowrap}
+#game .gcl{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);font-size:18px;font-weight:700;padding:0;flex:none}
+#game .ggr{flex:0 1 640px;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:14px 12px}
+#game .gcd{position:relative;overflow:hidden;border-radius:22px;padding:0;background:var(--c);color:#fff;text-align:left;box-shadow:0 5px 0 rgba(0,0,0,.45);touch-action:manipulation}
+#game .gcd:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+#game .gcd canvas{position:absolute;inset:0;width:100%;height:100%}
+#game .gcd i{position:absolute;top:9px;left:9px;font:400 15px/1 "Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#1a1420;color:#ffd23f;border-radius:99px;padding:6px 10px}
+#game .gcd i:empty{display:none}
+#game .gcd span{position:absolute;left:0;right:0;bottom:0;padding:40px 13px 11px;background:linear-gradient(transparent,var(--c) 58%);word-break:keep-all;pointer-events:none}
+#game .gcd b{display:block;font:400 clamp(23px,7vw,28px)/1.05 "Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#game .gcd small{display:block;font-size:13px;line-height:1.3;font-weight:600;margin-top:3px}
+#game .gnt{color:#a99fba;text-align:center;font-size:13px;padding-top:6px;margin-top:6px}
+@media(prefers-reduced-motion:reduce){#game .gcd:active{transform:none}}
+#game [hidden]{display:none}
