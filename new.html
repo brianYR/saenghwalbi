@@ -274,7 +274,7 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .kid .cpx .chip{min-height:38px;font-size:14px;padding:4px 10px}
 /* ── 주인이 등록한 PC의 넓은 화면(.pcw, app.js의 wdSet) ── 등록하지 않은 기기에는 이 이름이 붙지 않아 아무것도 바뀌지 않음 */
 .pcw button{cursor:pointer}
-.pcw .app{display:grid;grid-template:"nav main" minmax(0,1fr) "sync main" auto "sync nos" auto/216px minmax(0,1fr);max-width:none;height:100vh;margin:0;border:0;border-radius:0;flex:none;background:linear-gradient(90deg,var(--nav) 215px,var(--line) 215px 216px,var(--bg) 216px)}
+.pcw .app{display:grid;grid-template:"nav nos" auto "nav main" minmax(0,1fr) "sync main" auto/216px minmax(0,1fr);max-width:none;height:100vh;margin:0;border:0;border-radius:0;flex:none;background:linear-gradient(90deg,var(--nav) 215px,var(--line) 215px 216px,var(--bg) 216px)}
 .pcw nav{grid-area:nav;display:flex;flex-direction:column;gap:4px;border:0;background:none;padding:18px 12px}
 .pcw nav:before{content:attr(data-t);font-weight:700;font-size:17px;padding:2px 12px 14px}
 .pcw nav button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;font-size:16px;padding:8px 14px;border-radius:12px;color:var(--ink)}
@@ -397,10 +397,11 @@ function seed(mode,kind){var t=new Date(),z=function(n){return String(n).padStar
  if(K)d.par={pin:null,on:true,rate:20,cap:3000,lvl:36000,log:[],cps:[{u:'c1',p:'사고 싶은 것 하루 기다리기',r:'같이 축구하기',s:'open',d:ds(3),e:''}],req:null,plays:2,bad:{n:0,t:0}};return d}
 
 var Q=new URLSearchParams(location.search),MODE=Q.get('m')||'kids',KEY='try-'+MODE,st=Q.get('s')||'on',kind=Q.get('k')||'full';
-if(!Q.get('keep')){Object.keys(localStorage).forEach(function(k){if(k.indexOf('try-')===0)localStorage.removeItem(k)});localStorage.setItem(KEY,JSON.stringify(seed(MODE,kind)));
+KEY+='-'+Math.random().toString(36).slice(2,7);if(!Q.get('keep')){Object.keys(localStorage).forEach(function(k){if(k.indexOf('try-')===0&&window===top)localStorage.removeItem(k)});localStorage.setItem(KEY,JSON.stringify(seed(MODE,kind)));
 if(st!=='none')localStorage.setItem('try-sb',JSON.stringify({d:'d',k:'k',e:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',n:'PC'}));
 if(st!=='none'&&st!=='ch')localStorage.setItem(KEY+'-sy',JSON.stringify({m:'on',at:Date.now()-120000,pz:st==='ask'?'ask':undefined}));
 if(st==='log')localStorage.setItem(KEY+'-syl',JSON.stringify([{t:Date.now(),x:"'자전거': 한쪽에서 지웠지만 다른 쪽에서 고치거나 돈을 넣어서 남겨 두었습니다. 지우시려면 한 번 더 지워 주세요."}]))}
+addEventListener('load',function(){setTimeout(function(){var t=Q.get('t');if(t)document.querySelector('#nav [data-v='+t+']').click();(Q.get('c')||'').split(',').forEach(function(s){if(s)document.querySelector(s).click()});var y=+Q.get('y');if(y)document.getElementById('main').scrollTop=y},400)});
 window.YDN_CFG={mode:MODE,key:KEY,sb:'try-sb',pu:'mock'};
 var V=0;window.fetch=function(u,o){var p=u.split('/').pop();return Promise.resolve({ok:true,status:200,json:function(){return Promise.resolve(p==='put'?{v:++V}:{v:V})}})};
 
