@@ -369,11 +369,11 @@ function seed(mode,kind){var t=new Date(),z=function(n){return String(n).padStar
 
 var Q=new URLSearchParams(location.search),MODE=Q.get('m')||'kids',KEY='try-'+MODE,st=Q.get('s')||'on',kind=Q.get('k')||'full';
 KEY+='-'+Math.random().toString(36).slice(2,7);if(!Q.get('keep')){Object.keys(localStorage).forEach(function(k){if(k.indexOf('try-')===0&&window===top)localStorage.removeItem(k)});localStorage.setItem(KEY,JSON.stringify(seed(MODE,kind)));
-if(st!=='none')localStorage.setItem('try-sb',JSON.stringify({d:'d',k:'k',e:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',n:'PC'}));
+if(st!=='none')localStorage.setItem(KEY+'-sb',JSON.stringify({d:'d',k:'k',e:'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',n:'PC'}));
 if(st!=='none'&&st!=='ch')localStorage.setItem(KEY+'-sy',JSON.stringify({m:'on',at:Date.now()-120000,pz:st==='ask'?'ask':undefined}));
 if(st==='log')localStorage.setItem(KEY+'-syl',JSON.stringify([{t:Date.now(),x:"'자전거': 한쪽에서 지웠지만 다른 쪽에서 고치거나 돈을 넣어서 남겨 두었습니다. 지우시려면 한 번 더 지워 주세요."}]))}
 addEventListener('load',function(){setTimeout(function(){var t=Q.get('t');if(t)document.querySelector('#nav [data-v='+t+']').click();(Q.get('c')||'').split(',').forEach(function(s){if(s)document.querySelector(s).click()});var y=+Q.get('y');if(y)document.getElementById('main').scrollTop=y},400)});
-window.YDN_CFG={mode:MODE,key:KEY,sb:'try-sb',pu:'mock'};
+window.YDN_CFG={mode:MODE,key:KEY,sb:KEY+'-sb',pu:'mock'};
 var V=0;window.fetch=function(u,o){var p=u.split('/').pop();return Promise.resolve({ok:true,status:200,json:function(){return Promise.resolve(p==='put'?{v:++V}:{v:V})}})};
 
 </script><script>
