@@ -3,6 +3,7 @@
       저장하는 것: 알림을 보낼 주소와 암호 열쇠(휴대폰의 브라우저가 만들어 줌), 받을 시각. 가계부 기록과 금액은 받지도 저장하지도 않음.
    ② 주인의 기기끼리 기록 맞추기(/s/, 12.20-335): 앱 주인 한 사람의 등록한 기기만 씀. 변수 OWNER가 없으면 이 길은 모두 닫혀 있음(404).
       저장하는 것: 기기가 잠가서(암호화해서) 올린 덩어리 하나, 등록한 기기 목록(표의 지문, 잠근 이름, 때). 여는 열쇠는 서버로 오지 않으므로 서버도 내용을 읽지 못함.
+      학생판(어린이 kids · 청소년 teen)은 길(/s/kids/, /s/teen/)과 보관함이 따로라 가계부의 덩어리와 섞이지 않음(학생판 동기화, 12-30).
    준비(README의 '알림 서버'): 변수 이름이 DB인 D1 데이터베이스를 연결하고, 크론(Cron Triggers)을 * * * * * 로 둠.
    배포: push 폴더를 고쳐 main에 합치면 Cloudflare가 저절로 배포함(설정은 push/wrangler.jsonc). 'Edit code'에서 직접 고친 것은 다음 배포 때 이 파일의 내용으로 덮임.
    비밀 열쇠: 처음 한 번 스스로 만들어 D1에 넣어 둠. 이 파일과 저장소에는 비밀이 없음. DB를 지우면 열쇠가 바뀌고, 앱이 다음에 열릴 때 저절로 다시 등록함.
@@ -120,41 +121,47 @@ async function tick(env, ms) {
 
 /* ── 주인의 기기끼리 기록 맞추기 (12.20-335) ── 모두 POST. 주인(o) = 변수 OWNER = 등록 열쇠에서 만든 값의 지문(SHA-256)이라 이 값을 알아도 등록할 수 없음. 변수를 바꾸면 옛 기기와 옛 기록은 모두 쓸 수 없게 됨.
    /s/reg {r 등록 값, id 기기 번호, h 기기 표의 지문, n 잠근 이름} 등록. 나머지는 모두 {d 기기 번호, k 기기 표}가 맞아야 함(아니면 401)
+   보관함(svt)과 기기(sdev)의 이름표 o = 주인(가계부) 또는 주인.kids · 주인.teen(학생판). 길에 판 이름이 있으면(/s/kids/get) 그 판의 보관함만 다룸. 옛 서버에는 이 길이 없어 404가 나오므로, 새 앱이 옛 서버를 만나도 가계부 보관함을 건드리지 않음.
+   가계부에서 등록한 기기(o = 주인)는 세 보관함을 모두 쓰고, 학생판에서 등록한 기기(o = 주인.kids)는 그 판의 보관함과 제 등록만 다룸(다른 보관함은 403).
    /s/get {v 아는 판} 새 판이 있으면 받기 · /s/put {v 바탕 판, b 덩어리} 바탕이 지금 판일 때만 올리기(아니면 409, 덮어쓰지 않음) · /s/del 서버 기록 지우기(지웠다는 표시 g만 남김) · /s/dev 기기 목록 · /s/cut {id} 기기 등록 끊기 */
 const sha = async s => b64(await crypto.subtle.digest('SHA-256', enc.encode(s)));
 const same = (a, b) => { if (a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0 };
 const tok = (s, a, z) => typeof s === 'string' && s.length >= a && s.length <= z && /^[\w-]+$/.test(s);
+const MINE = 'substr(o,1,43)=?';                          // 이 주인의 것(가계부와 학생판 모두)
 async function sync(path, b, env) {
   const O = String(env.OWNER || '').trim(), DB = env.DB, now = Date.now();
   if (!tok(O, 43, 43)) return [404, {}];
   if (!b || typeof b !== 'object') return [400, {}];
-  if (path === '/s/reg') {
+  const [, app = '', act = ''] = /^\/s\/(?:(kids|teen)\/)?([a-z]+)$/.exec(path) || [], V = app ? O + '.' + app : O;   // V = 이 길이 다루는 보관함
+  if (act === 'reg') {
     if (!tok(b.r, 43, 43) || !same(await sha(b.r), O)) return [403, {}];
     if (!tok(b.id, 16, 40) || !tok(b.h, 43, 43) || !tok(b.n, 1, 400)) return [400, {}];
     await init(env);
-    await DB.batch([DB.prepare('DELETE FROM sdev WHERE o<>?').bind(O), DB.prepare('DELETE FROM svt WHERE o<>?').bind(O)]);
-    const q = await DB.prepare(`INSERT INTO sdev(id,o,h,n,c,l) SELECT ?1,?2,?3,?4,?5,?5 WHERE (SELECT count(*) FROM sdev)<${MAXG}`).bind(b.id, O, b.h, b.n, now).run();
+    await DB.batch(['sdev', 'svt'].map(t => DB.prepare(`DELETE FROM ${t} WHERE NOT ${MINE}`).bind(O)));   // 열쇠를 바꾸기 전의 것만 지움
+    const q = await DB.prepare(`INSERT INTO sdev(id,o,h,n,c,l) SELECT ?1,?2,?3,?4,?5,?5 WHERE (SELECT count(*) FROM sdev)<${MAXG}`).bind(b.id, V, b.h, b.n, now).run();
     return q.meta.changes ? [200, { ok: 1 }] : [507, {}];
   }
   if (!tok(b.d, 16, 40) || !tok(b.k, 43, 43)) return [401, {}];
   await init(env);
-  const me = await DB.prepare('SELECT h,l FROM sdev WHERE id=? AND o=?').bind(b.d, O).first();
+  const me = await DB.prepare(`SELECT h,l,o FROM sdev WHERE id=? AND ${MINE}`).bind(b.d, O).first();
   if (!me || !same(await sha(b.k), me.h)) return [401, {}];
+  if (me.o !== O && me.o !== V) return [403, {}];                                   // 학생판에서 등록한 기기가 다른 보관함을 물음
   if (now - me.l > 600000) await DB.prepare('UPDATE sdev SET l=? WHERE id=?').bind(now, b.d).run();
-  if (path === '/s/get') {
-    const r = await DB.prepare('SELECT v,b,t,d,g FROM svt WHERE o=?').bind(O).first();
+  if (act === 'get') {
+    const r = await DB.prepare('SELECT v,b,t,d,g FROM svt WHERE o=?').bind(V).first();
     if (!r) return [200, { v: 0 }];
     return [200, r.v === b.v ? { v: r.v, g: r.g, same: 1 } : r];
   }
-  if (path === '/s/put') {
+  if (act === 'put') {
     if (!tok(b.b, 20, MAXB) || !Number.isInteger(b.v) || b.v < 0) return [400, {}];
-    const q = b.v ? await DB.prepare('UPDATE svt SET v=v+1,b=?,t=?,d=?,g=0 WHERE o=? AND v=?').bind(b.b, now, b.d, O, b.v).run()
-      : await DB.prepare('INSERT OR IGNORE INTO svt(o,v,b,t,d,g) VALUES(?,1,?,?,?,0)').bind(O, b.b, now, b.d).run();
+    const q = b.v ? await DB.prepare('UPDATE svt SET v=v+1,b=?,t=?,d=?,g=0 WHERE o=? AND v=?').bind(b.b, now, b.d, V, b.v).run()
+      : await DB.prepare('INSERT OR IGNORE INTO svt(o,v,b,t,d,g) VALUES(?,1,?,?,?,0)').bind(V, b.b, now, b.d).run();
     return q.meta.changes ? [200, { v: b.v + 1 }] : [409, {}];
   }
-  if (path === '/s/del') { await DB.prepare("UPDATE svt SET v=v+1,b='',t=?,d=?,g=1 WHERE o=? AND g=0").bind(now, b.d, O).run(); return [200, { ok: 1 }] }
-  if (path === '/s/dev') return [200, { L: (await DB.prepare('SELECT id,n,c,l FROM sdev WHERE o=? ORDER BY c').bind(O).all()).results }];
-  if (path === '/s/cut') { if (!tok(b.id, 16, 40)) return [400, {}]; await DB.prepare('DELETE FROM sdev WHERE id=? AND o=?').bind(b.id, O).run(); return [200, { ok: 1 }] }
+  if (act === 'del') { await DB.prepare("UPDATE svt SET v=v+1,b='',t=?,d=?,g=1 WHERE o=? AND g=0").bind(now, b.d, V).run(); return [200, { ok: 1 }] }
+  const all = me.o === O;                                                           // 가계부에서 등록한 기기만 다른 기기의 목록을 보고 끊음. 학생판 기기는 제 것만
+  if (act === 'dev') return [200, { L: (await DB.prepare(`SELECT id,n,c,l FROM sdev WHERE ${MINE} AND (?=1 OR id=?) ORDER BY c`).bind(O, +all, b.d).all()).results }];
+  if (act === 'cut') { if (!tok(b.id, 16, 40)) return [400, {}]; if (!all && b.id !== b.d) return [403, {}]; await DB.prepare(`DELETE FROM sdev WHERE id=? AND ${MINE}`).bind(b.id, O).run(); return [200, { ok: 1 }] }
   return [404, {}];
 }
 
