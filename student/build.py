@@ -5,7 +5,7 @@
 # 인자로 폴더를 주면 그 폴더에 css·js를 안에 넣은 한 파일짜리(미리 보기용)도 만듭니다: python3 student/build.py /tmp/out
 import os, sys, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = 'student-3.0'
+VER = 'student-3.1'
 APPS = {
     'kids': ('유돈노미 어린이', '12세 이하 어린이용 용돈 기록 앱입니다. 받은 용돈을 쓸 돈과 모을 돈 두 통에 나눠 넣고, 저금통 목표에 모읍니다. 부모님 보상과 장날 게임이 있습니다.'),
     'teen': ('유돈노미 청소년', '18세 이하 청소년용 통장 쪼개기 가계부입니다. 받는·쓰는·고정 소비·모으는 통장으로 용돈을 나누고, 더 쓸 수 있는 돈과 하루 금액을 봅니다.'),

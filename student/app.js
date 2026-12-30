@@ -1,4 +1,4 @@
-/* 유돈노미 학생판 공통 코드 (student-3.0)
+/* 유돈노미 학생판 공통 코드 (student-3.1)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
@@ -9,7 +9,7 @@
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-3.0',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-3.1',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -18,7 +18,7 @@ var MODES={
     GEMO:['🎮','🧸','📚','⚽','🎨','🚲','🎧','👟','🎁','🐶'],
     tabs:[['home','🏠','내 돈'],['add','✏️','적기'],['goal','🐷','저금통'],['set','👪','부모님']],
     kinds:[['in','💰 받았어요'],['out','🛒 썼어요']],quick:[100,500,1000,5000,10000]},
-  teen:{key:'ydn-teen-v1',ver:'teen-2.3',title:'유돈노미 청소년',kid:false,file:'유돈노미청소년',
+  teen:{key:'ydn-teen-v1',ver:'teen-2.4',title:'유돈노미 청소년',kid:false,file:'유돈노미청소년',
     acs:[{id:'inbox',ic:'📥',name:'받는 통장',role:'용돈·알바가 들어오는 곳'},{id:'spend',ic:'💳',name:'쓰는 통장',role:'체크카드로 매일 쓰는 돈'},{id:'fixed',ic:'📱',name:'고정 소비 통장',role:'휴대폰·구독이 빠지는 곳',opt:true},{id:'save',ic:'🎯',name:'모으는 통장',role:'목표를 위해 모으는 돈'}],
     OUT:[['food','🍔','식비·간식'],['move','🚌','교통'],['study','📚','학용품·책'],['look','👕','옷·꾸미기'],['fun','🎬','놀이·문화'],['game','🎮','게임·앱'],['gift','🎁','선물·경조'],['sub','📱','통신·구독'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['job','💼','아르바이트'],['got','🧧','받은 돈'],['etc','📦','기타']],
@@ -361,12 +361,15 @@ function checkAdd(){
   if(!msg&&a>(KID?1000000:3000000))msg='금액이 아주 커요. 0이 하나 더 들어가지 않았는지 봐 주세요.';
   if(msg){m.hidden=false;m.textContent=msg}
 }
+/* 적기의 날짜(3.1): 앱을 켜 둔 채 날이 바뀌면 오늘로 바꿈. 직접 고른 날짜(dayPick)는 그대로 두고, 금액·메모·분류는 건드리지 않음 */
+var dayPick=false;
+function dayTick(){var e=$('day'),t=today();if(e.max!==t)e.max=t;if(!dayPick&&e.value!==t)e.value=t}
 function saveRec(){
   var a=amtVal();if(!(a>0))return;var d=$('day').value||today(),r={id:nid(),t:kind,a:a,m:$('memo').value.trim(),d:d};
   if(kind==='move'){r.from=acSel;r.to=acTo;delete r.m;if($('memo').value.trim())r.m=$('memo').value.trim()}
   else{r.c=cat;if(kind==='in'&&KID&&splitMode==='rule')r.sp=splitOf(a);else r.ac=kind==='in'&&KID?splitMode:acSel}
   D.recs.push(r);store();
-  $('amt').value='';$('memo').value='';$('day').value=today();acTouched=false;
+  $('amt').value='';$('memo').value='';dayPick=false;dayTick();acTouched=false;
   toast(kind==='in'?(KID?'받은 돈 '+won(a)+'을 적었어요 👍':'들어온 돈 '+won(a)+' 기록했어요'):kind==='out'?(KID?'쓴 돈 '+won(a)+'을 적었어요':'나간 돈 '+won(a)+' 기록했어요'):won(a)+' 옮긴 것을 기록했어요');
   go('home');
 }
@@ -738,6 +741,8 @@ function bind(){
   $('quick').onclick=function(e){var x=e.target.closest('button');if(!x)return;var v=+x.dataset.v;setAmt(v?amtVal()+v:0)};
   $('amt').oninput=function(){setAmt(amtVal())};
   $('save').onclick=saveRec;
+  $('day').addEventListener('change',function(){dayPick=!!this.value});$('day').addEventListener('blur',dayTick);
+  setInterval(function(){if(document.activeElement!==$('day'))dayTick()},30000); /* 화면을 켜 둔 채 자정이 지날 때. 날짜를 고르는 중에는 기다림 */
   $('newGoal').onclick=function(){goalSheet(null)};
   $('bk').onclick=function(){saveFile(M.file+'-기록-'+today()+'.json',JSON.stringify(fileData(),null,1),'application/json','기록 파일을 저장했어요')};
   $('rs').onclick=function(){$('rsF').value='';$('rsF').click()};
@@ -771,11 +776,11 @@ var cur='home';
 function go(v){cur=v;M.tabs.forEach(function(t){$('v-'+t[0]).hidden=t[0]!==v});
   [].forEach.call($('nav').children,function(x){if(x.dataset.v===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
   $('main').scrollTop=0;render()}
-function render(){postFixed();rewardBadges();if(cur==='home')renderHome();else if(cur==='add')renderAdd();else if(cur==='look')renderLook();else if(cur==='goal')renderGoals();else renderSet()}
+function render(){postFixed();rewardBadges();dayTick();if(cur==='home')renderHome();else if(cur==='add')renderAdd();else if(cur==='look')renderLook();else if(cur==='goal')renderGoals();else renderSet()}
 
 /* ── 시작 ── */
 D=load();build();bind();
-$('day').value=today();$('day').max=today();
+dayTick();
 var framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
 if(framed&&canSave){$('nos').textContent='미리 보기 화면이에요. 기록이 오래 남지 않을 수 있고, 파일 저장은 막힐 수 있어요.';$('nos').hidden=false}
 if(!canSave)$('nos').hidden=false;
