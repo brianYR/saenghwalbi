@@ -20,7 +20,9 @@
    ★ 지킬 것: ① 기록을 먼저 저장하고 바탕을 나중에 ② 창(sheet)이 열려 있거나 적는 중이면 받은 기록을 넣지 않고 기다림 ③ 한꺼번에 많이 없어지는 일, 모두 지우기, 파일 되살리기는 묻기 전에 퍼뜨리지 않음 */
 (root=>{'use strict';
 /* 자료의 모양이 바뀌면 하나 올림: 더 큰 수를 받은 기기는 멈추고 새 버전을 받게 함 */
-const DV=1;
+const DV=2;
+/* 올리는 기록의 모양 번호. 2는 부모님이 '반만'을 켠 것(3.7의 h:2)이 있을 때만: 3.6은 그것을 1로 바꿔 적어 켠 것이 사라지게 하므로 멈추고 새 버전을 받게 함. 그 밖에는 1이라 옛 버전도 그대로 맞춤 */
+const dvOf=T=>((T.d.ck||{}).it||[]).some(x=>x.h===2)?2:1;
 /* ══ 1. 합치기(화면과 상관없는 셈) ══ T = {d 기록(app.js의 D)} */
 const isO=v=>!!v&&typeof v==='object'&&!Array.isArray(v),A=Array.isArray,cp=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 const cj=v=>v===undefined?'u':v===null||typeof v!=='object'?JSON.stringify(v):A(v)?'['+v.map(cj).join()+']':'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+cj(v[k])).join()+'}';
@@ -106,7 +108,7 @@ function par(b,l,r,three,fld,tg){const o={};
 function ck(b,l,r,three,map,w,log){
  if(!l||!r){const e=l||r;return b&&cj(b)===cj(e)?undefined:e}b=b||{};const o={s:three(b.s,l.s,r.s),nt:three(b.nt,l.nt,r.nt),it:[]};
  const I=x=>new Map((x||[]).map(e=>[e.i,e])),X=I(b.it),Y=I(l.it),Z=I(r.it),used=(q,i)=>Object.keys(q.c||{}).some(k=>k.slice(11)===i);
- for(const i of new Set([...Z.keys(),...Y.keys()])){const x=X.get(i),y=Y.get(i),z=Z.get(i);if(y&&z)o.it.push(map(x,y,z,(p,q,s)=>three(p,q,s)));else if(!x||cj(x)!==cj(y||z)||used(y?l:r,i))o.it.push(y||z)}
+ for(const i of new Set([...Z.keys(),...Y.keys()])){const x=X.get(i),y=Y.get(i),z=Z.get(i);if(y&&z)o.it.push(map(x,y,z,(p,q,s,f)=>/* 3.6의 '반만'(1)이 저절로 꺼진 것보다 부모님이 켠 것(2)을 남김 */f==='h'&&p===1&&(q===2||s===2)?2:three(p,q,s)));else if(!x||cj(x)!==cj(y||z)||used(y?l:r,i))o.it.push(y||z)}
  const H=I(o.it),D=v=>v&&v.v!=null;
  o.c=map(b.c,l.c,r.c,(x,y,z,k)=>{if(!H.has(k.slice(11)))return;const c=x&&cj(x);if(!y||!z){const e=y||z;return c===cj(e)?undefined:e}
   if(cj(y)===cj(z)||c===cj(y))return z;if(c===cj(z))return y;if(!D(y)!==!D(z))return D(y)?y:z;const e=w==='L'?y:z,f=e===y?z:y;if(D(y)&&y.v!==z.v)log.push({k:'edit',f:'ck',n:`${+k.slice(5,7)}/${+k.slice(8,10)} ${H.get(k.slice(11)).n}`,a:e.v,c:f.v});return e});
@@ -156,7 +158,7 @@ async function seal(e,o,ad){let u=te.encode(JSON.stringify(o)),z=0;if(root.Compr
  const iv=rnd(12),p=new Uint8Array(u.length+1);p[0]=z;p.set(u,1);const c=new Uint8Array(await sub().encrypt({name:'AES-GCM',iv,additionalData:te.encode(ad)},await aes(e),p)),r=new Uint8Array(12+c.length);r.set(iv);r.set(c,12);return b64(r)}
 async function unseal(e,s,ad){const r=unb(s),p=new Uint8Array(await sub().decrypt({name:'AES-GCM',iv:r.slice(0,12),additionalData:te.encode(ad)},await aes(e),r.slice(12)));let u=p.slice(1);if(p[0]===1)u=await pipe(u,new DecompressionStream('gzip'));return JSON.parse(td.decode(u))}
 
-const core={cj,cp,same,merge3,join,gone,isBulk,isCut,gp,keyFix,derive,appKey,seal,unseal,sha,b64,rnd,DV};
+const core={cj,cp,same,merge3,join,gone,isBulk,isCut,gp,keyFix,derive,appKey,seal,unseal,sha,b64,rnd,DV,dvOf};
 if(typeof module!=='undefined'&&module.exports){module.exports=core;return}
 
 /* ══ 3. 맞추기 ══ B = app.js가 넘겨주는 다리 */
@@ -219,7 +221,7 @@ const setOk=(v,R)=>{if(!B.ok()||!setB(v,R.j,R.h,R.w,R.li))throw Error('quota');o
  take=M=>{mute=1;try{const m=mine(M,{d:B.D});B.set(B.norm(m.d));const t=JSON.stringify(B.D);LS.setItem(KEY,t);raw=t}catch(e){throw Error('quota')}finally{mute=0}B.render()};
 function first(v){if(!B.own()){wt=1;return}wt=0;return push(v,1)}
 async function push(v,f,ka){if(held())return;const L=cur(),b=base();if(!f&&b&&same(L,b.j)){done();return}if(b&&!f&&!st().bk&&isBulk(gone(b.j,L)))return halt('bulk');
- const s=st(),o=b64(rnd(6)),h=[...(b&&b.h||[]),o].slice(-30),w=s.bk?v+1:b&&b.w||0,li=b&&b.li||b64(rnd(9)),tt=Math.max(s.lt||0,s.rt||0)||Date.now(),t=await seal(await key(),{a:'ydn-student',dv:DV,t:tt,n:(cred()||{}).n||'',h,w,li,j:L},ad(v+1));if(t.length>1400000)throw Error('big');if(idle())return;
+ const s=st(),o=b64(rnd(6)),h=[...(b&&b.h||[]),o].slice(-30),w=s.bk?v+1:b&&b.w||0,li=b&&b.li||b64(rnd(9)),tt=Math.max(s.lt||0,s.rt||0)||Date.now(),t=await seal(await key(),{a:'ydn-student',dv:dvOf(L),t:tt,n:(cred()||{}).n||'',h,w,li,j:L},ad(v+1));if(t.length>1400000)throw Error('big');if(idle())return;
  if(!wr(kP,{v:v+1,o,j:L}))throw Error('quota');const r=await post('put',{v,b:t},ka);/* 500대는 올라갔는지 알 수 없으므로 kP를 남겨 둠 */if(r.s!==200&&r.s<500)offP();if(idle())return;if(r.s===401){deny(r.d);return}if(r.s===409)return 200+Math.random()*600;if(r.s===413||r.s===400)throw Error('big');if(r.s!==200)throw Error(r.s===404?'closed':'srv');
  if(!setB(r.j.v,L,h,w,li))throw Error('quota');offP();up({rt:tt});done();if(!same(cur(),L))return 500}
 const done=()=>{wt=0;up({at:Date.now(),bk:undefined})},halt=k=>{up({pz:k});view(1)};
