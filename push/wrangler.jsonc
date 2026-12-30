@@ -1,0 +1,26 @@
+/* 유돈노미 서버(worker.js)를 Cloudflare에 저절로 배포할 때 쓰는 설정.
+   ★ 여기에서 줄을 빼면 다음 배포 때 실제 서버에서도 빠짐:
+     keep_vars → 대시보드에 넣은 변수 OWNER가 지워져 기기 간 동기화가 모두 닫힘
+     d1_databases → 데이터베이스 연결이 끊겨 알림과 동기화가 모두 멈춤
+     crons를 []로 비움 → 1분마다 도는 일이 없어져 모든 사용자의 알림이 멈춤
+     observability → 서버 기록(로그)이 꺼짐
+   OWNER의 값, 열쇠, 비밀번호는 여기에 적지 않음(누구나 볼 수 있는 저장소). database_id는 비밀이 아닌 번호이고, Cloudflare 계정 없이는 이 번호로 아무것도 열 수 없음. */
+{
+  "name": "yudonomi-push",
+  "main": "worker.js",
+  "no_bundle": true,                       // worker.js를 한 글자도 바꾸지 않고 그대로 올림
+  "compatibility_date": "2026-12-27",
+  "keep_vars": true,
+  "workers_dev": true,                     // 앱이 부르는 주소 yudonomi-push.yudonomi.workers.dev
+  "preview_urls": false,
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "yudonomi-push", "database_id": "9fc60a2c-5ef3-403b-8f76-7397a748e6d0" }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": { "enabled": true, "head_sampling_rate": 1, "persist": true, "invocation_logs": true },
+    "traces": { "enabled": false, "head_sampling_rate": 1, "persist": true }
+  }
+}
