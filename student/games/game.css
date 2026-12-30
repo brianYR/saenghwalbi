@@ -1,0 +1,19 @@
+/* 어린이판 게임 화면(#game). 게임 그림은 canvas가 그림 */
+#game{position:absolute;inset:0;z-index:6;background:#07233a;display:flex;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;padding:env(safe-area-inset-top,0px) 0 calc(env(safe-area-inset-bottom,0px)*.6)}
+#game .gst{position:relative;width:100%;height:100%}
+#game .pl-cv{display:block;touch-action:none;outline:0}
+#game button{border:0;cursor:pointer;color:inherit}
+#game .gex{position:absolute;right:9px;top:10px;width:44px;height:44px;border-radius:50%;background:rgba(10,8,20,.5);color:#fff;font-size:19px;font-weight:700;padding:0;z-index:3}
+#game .grs{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,8,22,.55);z-index:2;overflow:auto}
+#game .gpn{width:100%;max-width:340px;background:#fff;color:#1a1420;border-radius:28px;padding:20px 20px 10px;text-align:center;animation:gup .28s cubic-bezier(.2,1.4,.4,1)}
+@keyframes gup{from{transform:translateY(40px) scale(.94);opacity:0}}
+@media(prefers-reduced-motion:reduce){#game .gpn{animation:none}}
+#game .gbg{display:block;font:400 54px/1.1 "Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:2px 0}
+#game .gtg{display:inline-block;background:#e8442e;color:#fff;border-radius:99px;padding:4px 14px;font-weight:700;font-size:15px}
+#game p{margin:4px 0 0;font-size:15px;font-weight:600}#game .gb{color:#5b5165}
+#game svg{display:block;width:100%;margin:12px 0 4px}
+#game .gbt{display:grid;grid-template-columns:1fr 1.5fr;gap:9px;margin-top:14px}
+#game .gbt button{min-height:56px;border-radius:18px;font:400 21px/1 "Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#ece8f0;color:#1a1420}
+#game .gbt button:last-child{background:#ffd23f;font-size:25px}
+#game .gsn{min-height:44px;background:none;color:#5b5165;font-size:14px;font-weight:600;padding:0 14px;margin-top:4px}
+#game button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}

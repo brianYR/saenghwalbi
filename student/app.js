@@ -1,4 +1,4 @@
-/* 유돈노미 학생판 공통 코드 (student-3.3)
+/* 유돈노미 학생판 공통 코드 (student-3.4)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
@@ -6,11 +6,12 @@
    - 청소년: 통장 4개(받는 · 쓰는 · 고정 · 모으는). 용돈 날에 '옮길 돈'을 알려 주고, 쓸 돈 한 숫자를 보여 줌
    ★ 앱 주인이 등록한 기기에서만 PC의 넓은 화면과 기기 간 동기화가 나옴(REG·WD, student/sync.js). 등록하지 않은 기기에서는 아무것도 바뀌지 않고 그 말도 나오지 않음
    기록은 휴대폰 안 localStorage에만 둡니다(어린이 'ydn-kids-v1', 청소년 'ydn-teen-v1'. 안의 v가 판 번호).
-   - 3.0 어린이: 부모님 보상(보태기·쿠폰). 3.2: 장날 게임을 빼고(12-30 Brian), 정한 금액을 모으면 생기는 쿠폰을 더함 */
+   - 3.0 어린이: 부모님 보상(보태기·쿠폰). 3.2: 장날 게임을 빼고(12-30 Brian), 정한 금액을 모으면 생기는 쿠폰을 더함
+   - 3.4 어린이: 게임 '숨 한 번'(student/games/, 저금통 탭의 🎮 게임). 용돈 기록과 섞이지 않게 최고 기록만 GKEY에 따로 둠 */
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-3.3',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-3.4',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -225,7 +226,7 @@ function build(){
   sec.look='<div class="mnav"><button type="button" id="mPrev" aria-label="이전 달">‹</button><h2 id="mTitle"></h2><button type="button" id="mNext" aria-label="다음 달">›</button></div>'+
     '<div class="card"><div class="row"><span>들어온 돈</span><b class="num plus" id="lkIn"></b></div><div class="row"><span>나간 돈</span><b class="num minus" id="lkOut"></b></div><div class="row"><span>목표에 모은 돈</span><b class="num" id="lkSave"></b></div></div>'+
     '<h3>최근 6개월 흐름</h3><div class="card" id="lkTrend"></div><h3>분류별 들어온 돈 <small class="sub" style="font-weight:500">(괄호는 지난달과 차이)</small></h3><div class="card" id="lkInCats"></div><h3>분류별 나간 돈 <small class="sub" style="font-weight:500">(괄호는 지난달과 차이)</small></h3><div class="card" id="lkCats"></div><h3>이 달의 기록</h3><div class="list" id="lkList"></div>';
-  sec.goal=(KID?'<div class="kht"><h2>저금통</h2><button type="button" class="kpl" id="rwKid">🎁 보상</button></div>':'<h2>모으기 목표</h2>')+'<div class="card" id="saveHead"></div><div id="goals" style="margin-top:12px"></div>'+
+  sec.goal=(KID?'<div class="kht"><h2>저금통</h2><button type="button" class="kpl" id="rwKid">🎁 보상</button><button type="button" class="kpl" id="gmOpen">🎮 게임</button></div>':'<h2>모으기 목표</h2>')+'<div class="card" id="saveHead"></div><div id="goals" style="margin-top:12px"></div>'+
     '<button class="ghost" id="newGoal" type="button">+ '+(KID?'새 저금통 만들기':'새 목표 만들기')+'</button>'+
     (KID?'<details class="kdet"><summary>ⓘ 저금통은 이렇게 써요</summary>':'')+'<p class="note">'+(KID?'저금통에 넣은 돈은 🐷 모을 돈 안에 이름표를 붙여 두는 거예요. 꺼내면 모을 돈이나 쓸 돈으로 돌아와요.<br>🎁 선물을 사고 싶으면 \'친구 생일 선물\' 같은 저금통을 만들어 모은 뒤, 꺼내기로 쓸 돈에 옮겨서 쓰면 돼요.':'목표에 \'매달 모을 돈\'을 정하면, 용돈 날 옮길 돈에 들어가고, 이번 달에 아직 못 모은 만큼은 더 쓸 수 있는 돈에서 미리 빼고 보여 드려요.')+'</p>'+(KID?'</details>':'');
   sec.set=KID?
@@ -233,7 +234,7 @@ function build(){
     /* 2.6: 한 화면에 들어가게 비율 칸과 저장 버튼, 파일 버튼 두 개를 한 줄로 */
     '<div class="f3 ksp">'+M.acs.map(function(a){return '<div><label for="sp_'+a.id+'">'+a.ic+' '+a.name+' %</label><input class="inp" id="sp_'+a.id+'" inputmode="numeric"></div>'}).join('')+'<button class="ghost" id="spS" type="button">비율 저장</button></div></div>'+
     '<div class="card"><b>기록 지키기</b><p class="note" id="bkN" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸거나 앱을 지우기 전에 파일로 저장해 두세요.</p><div class="rowb"><button class="ghost" id="bk" type="button">기록 파일로 저장하기</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button></div></div>'+
-    '<div class="card"><div class="khr"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모두 지우기</button></div><p class="note" style="margin-top:4px">기록, 저금통, 보상을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p></div>'
+    '<div class="card"><div class="khr"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모두 지우기</button></div><p class="note" style="margin-top:4px">기록, 저금통, 보상, 게임을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p></div>'
    :'<h2>설정</h2><div class="card"><b>매달 받는 용돈</b><div class="f2"><input class="inp" id="alA" inputmode="numeric" placeholder="금액 (예: 100,000)"><input class="inp" id="alD" inputmode="numeric" placeholder="받는 날 (1~31)"></div><button class="ghost" id="alS" type="button">저장</button>'+
     '<p class="note">용돈은 📥 받는 통장으로 들어와요. 받는 날을 정하면 그날 옮길 돈을 알려 드리고, \'다음 용돈까지 하루 얼마\'로 보여 드려요.</p></div>'+
     '<div class="card"><b>내 통장</b><p class="note" style="margin-top:4px">통장이 실제로 따로 없어도 돼요. 앱 안에서 돈을 나눠 두는 칸으로 써도 됩니다. 이름을 실제 통장 이름으로 바꿔도 좋아요.</p><div id="acSet" style="margin-top:6px"></div></div>'+
@@ -449,6 +450,17 @@ function renderSet(){
   $('fxList').innerHTML=D.fixed.length?D.fixed.map(function(f){return '<div class="er"><span class="t">'+esc(f.name)+'<small class="sub" style="display:block">매달 '+f.day+'일 · '+esc(acName(fixedAc()))+'에서</small></span><b class="num">'+won(f.a)+'</b><button class="x" type="button" data-fdel="'+f.id+'" aria-label="지우기">✕</button></div>'}).join(''):'<div class="sub">아직 없어요.</div>';
 }
 function planRowsPreview(){var fx=fixedAc()==='fixed'?D.fixed.reduce(function(s,f){return s+f.a},0):0,rows=[];if(fx)rows.push({to:'fixed',want:fx});var gs=0;D.goals.forEach(function(g){if(g.monthly>0&&g.target>goalSaved(g.id)){rows.push({to:'save',g:g.id,want:g.monthly});gs+=g.monthly}});rows.push({to:'spend',want:Math.max(0,D.allow.a-fx-gs)});return rows}
+
+/* ── 어린이: 게임 (3.4, 12-30 Brian이 '숨 한 번'을 고름) ── 게임은 student/games/, 여는 코드는 games/open.js. 용돈 기록(D)은 넘기지 않음 */
+var GKEY=CFG.key?CFG.key+'-play':'ydn-kids-play-v1',game=null;
+function openGame(){
+  if(game)return;if(typeof window.YDNGAME!=='function'){toast('게임을 받지 못했어요. 인터넷에 연결하고 앱을 다시 열어 주세요');return}
+  var box=document.createElement('div');box.id='game';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','게임');$('app').appendChild(box);$('main').inert=$('nav').inert=true;
+  game=window.YDNGAME(box,{key:GKEY,exit:closeGame});
+  /* 안드로이드의 뒤로 가기는 앱을 닫지 않고 게임만 닫게 함. 아이폰은 화면 끝을 미는 동작이 게임 조작과 겹쳐 쓰지 않음 */
+  if(/Android/i.test(navigator.userAgent))try{history.pushState({g:1},'')}catch(e){}
+}
+function closeGame(pop){if(!game)return;game.end();game=null;var b=$('game');if(b)b.remove();$('main').inert=$('nav').inert=false;if(pop!==true&&history.state&&history.state.g)try{history.back()}catch(e){}render()}
 
 /* ── 어린이: 부모님 보상(보태기·쿠폰) (3.0, 12-30 Brian. 3.2에서 모으기 쿠폰을 더함) ──
    D.par 안에만 둠: pin 부모님 번호(그대로 적지 않고 바꿔서 둠), on·rate·cap 보태기 켬·비율(%)·한 달 한도(원),
@@ -762,10 +774,11 @@ function bind(){
     rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||!Array.isArray(d.recs)||(d.mode&&d.mode!==MODE))throw 0;
       confirmSheet('파일의 기록 '+d.recs.length+'개로 바꿀까요?<br><small class="sub">지금 휴대폰의 기록은 없어져요.</small>','바꾸기',function(){if(SY)SY.hold('기록 파일 되살리기');var pr=D.par;delete d.game;/* 3.0·3.1 파일에 든 장날 게임 기록은 쓰지 않음 */if(KID){var fp=d.par;d.par=null;D=migrate(d);if(fp)D.par=mergePar(pr,fp);else{D.par=fixPar(pr);D.par.lvl=Math.max(D.par.lvl,tagged())}if(D.par.sv.on&&!(fp&&fp.sv&&fp.sv.on))D.par.sv.lvl=Math.max(D.par.sv.lvl,tagged());/* 되살리기만으로 쿠폰이 생기지 않게 */}else D=migrate(d);store();render();toast('기록을 되살렸어요')})
     }catch(e){toast(M.title+' 기록 파일이 아니에요')}};rd.readAsText(f)};
-  function wipe(){confirmSheet('모든 기록을 지울까요?','모두 지우기',function(){confirmSheet('정말 지울까요? 되돌릴 수 없어요.','네, 지워요',function(){if(SY)SY.hold('모두 지우기');D=blank();if(KID)try{localStorage.removeItem('ydn-kids-game-v1')}catch(e){}/* 3.1까지 있던 장날 게임 기록 */store();render();toast('처음 상태로 돌렸어요')})})}
+  function wipe(){confirmSheet('모든 기록을 지울까요?','모두 지우기',function(){confirmSheet('정말 지울까요? 되돌릴 수 없어요.','네, 지워요',function(){if(SY)SY.hold('모두 지우기');D=blank();if(KID)try{localStorage.removeItem('ydn-kids-game-v1');/* 3.1까지 있던 장날 게임 기록 */localStorage.removeItem(GKEY)}catch(e){}store();render();toast('처음 상태로 돌렸어요')})})}
   /* 부모님 번호가 있으면 번호를 넣어야 모두 지울 수 있음(지우고 번호를 새로 정하는 것을 막음) */
   $('wipe').onclick=function(){if(KID&&D.par.pin)pinAsk('모두 지우려면 부모님 번호가 필요해요',wipe);else wipe()};
   if(KID){
+    $('gmOpen').onclick=openGame;window.addEventListener('popstate',function(){closeGame(true)});
     $('spS').onclick=function(){var s={},t=0;M.acs.forEach(function(a){s[a.id]=num($('sp_'+a.id).value);t+=s[a.id]});if(t!==100){toast('더해서 100이 되게 해 주세요 (지금 '+t+')');return}D.split=s;store();toast('비율을 저장했어요')};
   }else{
     $('allowBtn').onclick=function(){var cs=cycleStartOf(D);D.recs.push({id:nid(),t:'in',a:D.allow.a,c:'allow',m:'',d:cs,ac:'inbox'});store();render();toast('용돈 '+won(D.allow.a)+' 기록했어요')};
