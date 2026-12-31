@@ -1,4 +1,4 @@
-const B='aec9f9e6c1',NEW='2027-01-02',P='mulumpyo-',SHELL=P+'shell-'+B,KEEP=P+'issues',FONT=P+'fonts-1',HOME=self.registration.scope;
+const B='8cccc3fa5a',NEW='2027-01-02',P='mulumpyo-',SHELL=P+'shell-'+B,KEEP=P+'issues',FONT=P+'fonts-1',HOME=self.registration.scope;
 const CORE=['./','manifest.webmanifest','search.json?v='+B,'icons/icon-192.png'],FIRST=['issue/'+NEW+'.html','art/'+NEW+'.svg'],FONTS=['fonts.css','dohyeon.woff2','noto-400.woff2','noto-700.woff2'].map(f=>'fonts/'+f);
 const fresh=l=>l.map(f=>new Request(f,{cache:'reload'}));
 self.addEventListener('install',e=>e.waitUntil((async()=>{
