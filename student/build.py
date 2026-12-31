@@ -38,9 +38,6 @@ HEAD = '''<!DOCTYPE html>
 </html>
 '''
 LINKS = '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<link rel="icon" href="icons/icon-192.png">\n'
-# 어린이(갤럭시): 카카오톡에서 부모님의 답을 이 앱으로 공유하면 서버로 보내지 않고 여기서 받아 # 뒤에 넣어 엶
-SHARE = '''
-  if(e.request.method==='POST'&&u===self.registration.scope+'share'){e.respondWith(e.request.formData().then(d=>(['title','text','url'].map(k=>d.get(k)||'').join(' ').match(/\\[유돈노미 [AR]\\.[^\\]]*\\]/g)||['-']).join('')).catch(()=>'-').then(t=>Response.redirect('./#ok='+encodeURIComponent(t),303)));return}'''
 SW_REG = "<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).catch(function(){})});</script>\n"
 SW = '''// {title}: 이 폴더({mode}/)만 맡는 서비스 워커. 유돈노미 원본(맨 위 sw.js)과 따로 움직입니다. student/build.py가 만듭니다.
 // 온라인이면 늘 새 버전을 받고, 인터넷이 없거나 3초 넘게 응답이 없으면 저장해 둔 것으로 엽니다.
@@ -56,7 +53,7 @@ const WAIT=3000;
 const shared=new Set(SHARED.concat(OPT).map(f=>new URL(f,self.registration.scope).href));
 const saved=q=>caches.match(q,{{ignoreSearch:true}}).then(r=>r||(q.mode==='navigate'?caches.match('./index.html'):undefined));
 self.addEventListener('fetch',e=>{{
-  const u=e.request.url.split('?')[0];{share}
+  const u=e.request.url.split('?')[0];
   if(e.request.method!=='GET'||!(u.startsWith(self.registration.scope)||shared.has(u)))return;
   let put;
   const net=fetch(e.request,{{cache:'no-cache'}}).then(r=>{{if(r.ok&&r.type==='basic'){{const c=r.clone();put=caches.open(CACHE).then(x=>x.put(e.request,c))}}return r}});
@@ -77,7 +74,7 @@ def main():
                            css='\n'.join('<link rel="stylesheet" href="../student/%s%s">' % (f, q) for f in css),
                            js='\n'.join('<script src="../student/%s%s"></script>' % (f, q) for f in js), sw=SW_REG)
         open(os.path.join(ROOT, mode, 'index.html'), 'w', encoding='utf-8').write(html)
-        open(os.path.join(ROOT, mode, 'sw.js'), 'w', encoding='utf-8').write(SW.format(title=title, mode=mode, ver=VER, share=SHARE if mode == 'kids' else '', shared=','.join("'../student/%s'" % f for f in js[::-1] + css)))
+        open(os.path.join(ROOT, mode, 'sw.js'), 'w', encoding='utf-8').write(SW.format(title=title, mode=mode, ver=VER, shared=','.join("'../student/%s'" % f for f in js[::-1] + css)))
         if out:
             one = HEAD.format(title=title, desc=desc, ver=VER, mode=mode, links='',
                               css='<style>\n' + '\n'.join(map(read, css)) + '</style>', js='\n'.join('<script>\n' + read(f).replace('</script', '<\\/script') + '</script>' for f in js), sw='')

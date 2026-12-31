@@ -13,7 +13,6 @@ const shared=new Set(SHARED.concat(OPT).map(f=>new URL(f,self.registration.scope
 const saved=q=>caches.match(q,{ignoreSearch:true}).then(r=>r||(q.mode==='navigate'?caches.match('./index.html'):undefined));
 self.addEventListener('fetch',e=>{
   const u=e.request.url.split('?')[0];
-  if(e.request.method==='POST'&&u===self.registration.scope+'share'){e.respondWith(e.request.formData().then(d=>(['title','text','url'].map(k=>d.get(k)||'').join(' ').match(/\[유돈노미 [AR]\.[^\]]*\]/g)||['-']).join('')).catch(()=>'-').then(t=>Response.redirect('./#ok='+encodeURIComponent(t),303)));return}
   if(e.request.method!=='GET'||!(u.startsWith(self.registration.scope)||shared.has(u)))return;
   let put;
   const net=fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok&&r.type==='basic'){const c=r.clone();put=caches.open(CACHE).then(x=>x.put(e.request,c))}return r});
