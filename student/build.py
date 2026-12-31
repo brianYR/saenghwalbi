@@ -5,7 +5,7 @@
 # 인자로 폴더를 주면 그 폴더에 css·js를 안에 넣은 한 파일짜리(미리 보기용)도 만듭니다: python3 student/build.py /tmp/out
 import os, sys, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = 'student-4.0'
+VER = 'student-4.1'
 APPS = {
     'kids': ('유돈노미 어린이', '12세 이하 어린이용 용돈 기록 앱입니다. 받은 용돈을 쓸 돈과 모을 돈 두 통에 나눠 넣고, 저금통 목표에 모읍니다. 매일 체크하고 부모님이 허락하는 상금·벌금 표, 부모님 보태기와 쿠폰, 짧은 게임, 돈을 모으면 자라는 생물이 있습니다.'),
     'teen': ('유돈노미 청소년', '18세 이하 청소년용 통장 쪼개기 가계부입니다. 받는·쓰는·고정 소비·모으는 통장으로 용돈을 나누고, 더 쓸 수 있는 돈과 하루 금액을 봅니다.'),
@@ -43,8 +43,8 @@ SW = '''// {title}: 이 폴더({mode}/)만 맡는 서비스 워커. 유돈노미
 // 온라인이면 늘 새 버전을 받고, 인터넷이 없거나 3초 넘게 응답이 없으면 저장해 둔 것으로 엽니다.
 const CACHE='ydn-{mode}-{ver}';
 const SHARED=[{shared}];
-// 앱 주인이 등록한 기기에서만 부르는 파일. 미리 받지 않고, 부른 적이 있는 기기에만 저장해 둠
-const OPT=['../student/sync.js'];
+// 앱 주인이 등록한 기기(sync)나 부모님 휴대폰과 연결한 휴대폰(fam·link)에서만 부르는 파일. 미리 받지 않고, 부른 적이 있는 기기에만 저장해 둠
+const OPT=['../student/sync.js','../student/fam.js','../student/link.js'];
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'].concat(SHARED);
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{{cache:'reload'}})))).then(()=>self.skipWaiting()))}});
 // 이 앱의 옛 캐시만 지웁니다(원본·다른 학생판 캐시는 건드리지 않음).
