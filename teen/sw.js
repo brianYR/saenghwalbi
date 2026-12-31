@@ -2,8 +2,8 @@
 // 온라인이면 늘 새 버전을 받고, 인터넷이 없거나 3초 넘게 응답이 없으면 저장해 둔 것으로 엽니다.
 const CACHE='ydn-teen-student-4.2';
 const SHARED=['../student/app.js','../student/app.css'];
-// 앱 주인이 등록한 기기(sync)나 부모님 휴대폰과 연결한 휴대폰(fam·link)에서만 부르는 파일. 미리 받지 않고, 부른 적이 있는 기기에만 저장해 둠
-const OPT=['../student/sync.js','../student/fam.js','../student/link.js'];
+// 앱 주인이 등록한 기기(sync)나 부모님을 등록한 휴대폰(okc·ask, QR을 쓸 때 jsqr·qr)에서만 부르는 파일. 미리 받지 않고, 부른 적이 있는 기기에만 저장해 둠
+const OPT=['../student/sync.js','../student/okc.js','../student/ask.js','../student/jsqr.js','../ok/qr.js'];
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'].concat(SHARED);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 // 이 앱의 옛 캐시만 지웁니다(원본·다른 학생판 캐시는 건드리지 않음).

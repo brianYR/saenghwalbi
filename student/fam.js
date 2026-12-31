@@ -26,8 +26,6 @@ async function open(e,s,ad){const r=unb(s);return JSON.parse(td.decode(await S()
 const EC=n=>({name:n,namedCurve:'P-256'});
 async function keys(ext){const s=await S().generateKey(EC('ECDSA'),!!ext,['sign','verify']),x=await S().generateKey(EC('ECDH'),!!ext,['deriveBits']);
  return{s:s.privateKey,x:x.privateKey,sp:b64(await S().exportKey('raw',s.publicKey)),xp:b64(await S().exportKey('raw',x.publicKey))}}
-/* 한 번 쓰는 번호 여섯 자리: 아이와 그 부모님 휴대폰만 아는 열쇠(pairKey)와 지금의 분으로 만듦. 인터넷이 없어도 양쪽이 같은 번호를 냄. 한 번 쓴 분(minute)과 그 앞의 것은 아이 앱이 다시 받지 않음(link.js) */
-const once=async(e,m)=>{const b=unb(await hkdf(unb(e),'yudonomi-fam-1','once|'+m));return String((b[0]*16777216+b[1]*65536+b[2]*256+b[3])%1000000).padStart(6,'0')},minute=t=>Math.floor((t||Date.now())/60000);
 const jwk=k=>S().exportKey('jwk',k),unjwk=j=>S().importKey('jwk',j,EC('ECDH'),false,['deriveBits']);
 /* 아이 c와 부모님 p 둘만 아는 열쇠 */
 const pairKey=async(priv,pub,c,p)=>hkdf(await S().deriveBits({name:'ECDH',public:await S().importKey('raw',unb(pub),EC('ECDH'),false,[])},priv,256),'yudonomi-fam-1','pair|'+c+'|'+p);
@@ -49,6 +47,6 @@ async function admit(P,me,z){const m=z.m,q=await P('add',{d:me.id,k:me.tk,q:z.K.
 /* 가족 만들기(주인의 열쇠). 이 휴대폰이 뿌리가 됨 */
 async function make(P,key,again){const k=await keys(),id=rid(),tk=rid(32),f=rid(),me={...k,id,tk,f,root:k.sp},c=await certify(me,f,{r:'p',id,s:k.sp,x:k.xp}),q=await P('make',{r:await regOf(key),id,h:await sha(tk),s:k.sp,x:k.xp,c,f,...(again?{again:1}:{})});return{s:q.s,me:{...me,c}}}
 const api=pu=>async(p,b)=>{const c=new AbortController,h=setTimeout(()=>c.abort(),20000);try{const r=await fetch(pu+'/f/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal});return{s:r.status,j:await r.json().catch(()=>({}))}}catch(_){throw Error('net')}finally{clearTimeout(h)}};
-const F={b64,unb,rid,sha,keyFix,regOf,codeNew,codeFix,codeShow,codeKeys,seal,open,keys,jwk,unjwk,once,minute,pairKey,sign,check,certify,trusted,answer,readAns,ask,asked,look,admit,make,api,FT:600000};
+const F={b64,unb,rid,sha,keyFix,regOf,codeNew,codeFix,codeShow,codeKeys,seal,open,keys,jwk,unjwk,pairKey,sign,check,certify,trusted,answer,readAns,ask,asked,look,admit,make,api,FT:600000};
 if(typeof module!=='undefined'&&module.exports)module.exports=F;else root.ydnFam=F;
 })(typeof window!=='undefined'?window:globalThis);
