@@ -1,4 +1,4 @@
-/* 아이 허락(push/worker.js의 /f/, student/fam.js)을 시험함. 쓰는 법: node test/family.js (Node 22.5 이상)
+/* 아이 확인(push/worker.js의 /f/, student/fam.js)을 시험함. 쓰는 법: node test/family.js (Node 22.5 이상)
    진짜 서버와 알림 창구에는 닿지 않음: D1은 메모리의 SQLite로, 알림은 가로채서 셈. 지어낸 열쇠와 기록만 씀 */
 const { DatabaseSync } = require('node:sqlite'), assert = require('assert'), fs = require('fs'), path = require('path');
 const F = require('../student/fam.js'), G = require('../sync.js');

@@ -25,8 +25,8 @@ self.addEventListener('push',e=>{
 // 알림을 누르면 열려 있는 앱을 앞으로 가져오고(적던 것 그대로), 없으면 지출 탭으로 엽니다.
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
-  // 아이 허락 알림이면 그 창까지 엶(index.html의 fmLoad)
-  const fam=(e.notification.data||{}).u==='fam',to=fam?'./?fam#home':'./#home';
+  // 아이 확인 알림이면 그 창까지 엶(index.html의 fmLoad)
+  const fam=(e.notification.data||{}).u==='fam',to=fam?'./?fam#month':'./#home';
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{
     const c=L.find(x=>x.url.startsWith(self.registration.scope));
     if(c&&fam)c.postMessage('fam');
