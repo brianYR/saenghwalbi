@@ -1,4 +1,4 @@
-const CACHE='saenghwalbi-v338';
+const CACHE='saenghwalbi-v339';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
 const FAQ='./faq.js';
 // '궁금하면'의 언어 모델(lm/ 폴더, 15MB)은 faq.js가 따로 받아 여기에 넣어 둡니다. 새 버전이 나와도 다시 받지 않게 지우지 않습니다.
@@ -20,17 +20,14 @@ function answer(e,go,ok){
 // 알림(push/worker.js가 보냄). 아이폰은 받은 알림을 화면에 띄우지 않으면 허용을 거두므로, 글을 읽지 못해도 꼭 띄웁니다.
 self.addEventListener('push',e=>{
   let d={};try{d=e.data.json()||{}}catch(_){}
-  e.waitUntil(self.registration.showNotification(d.t||'가계부 적을 시간입니다',{body:d.b||'쓰신 돈을 잠깐 적어 두세요.',icon:'./icons/icon-192.png',tag:d.u==='fam'?'yd-fam':'yd-note',renotify:true,lang:'ko',data:{u:d.u||''}}));
+  e.waitUntil(self.registration.showNotification(d.t||'가계부 적을 시간입니다',{body:d.b||'쓰신 돈을 잠깐 적어 두세요.',icon:'./icons/icon-192.png',tag:'yd-note',renotify:true,lang:'ko'}));
 });
 // 알림을 누르면 열려 있는 앱을 앞으로 가져오고(적던 것 그대로), 없으면 지출 탭으로 엽니다.
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
-  // 아이 확인 알림이면 그 창까지 엶(index.html의 fmLoad)
-  const fam=(e.notification.data||{}).u==='fam',to=fam?'./?fam#month':'./#home';
   e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(L=>{
     const c=L.find(x=>x.url.startsWith(self.registration.scope));
-    if(c&&fam)c.postMessage('fam');
-    return c?c.focus().catch(()=>self.clients.openWindow(to)):self.clients.openWindow(to)}));
+    return c?c.focus().catch(()=>self.clients.openWindow('./#home')):self.clients.openWindow('./#home')}));
 });
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);

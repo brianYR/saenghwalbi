@@ -252,6 +252,7 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .kid .kht h2{margin:0;flex:1;white-space:nowrap}
 .kpl{position:relative;flex:none;min-height:40px;margin:-7px 0;border:1px solid var(--altl);border-radius:99px;background:var(--alt);color:var(--ink);font-size:14.5px;font-weight:700;padding:4px 12px;white-space:nowrap}
 .kpl b{display:inline-block;min-width:20px;border-radius:99px;background:var(--inc);color:var(--bg);font-size:12.5px;line-height:20px;text-align:center;margin-left:5px;padding:0 5px}
+.qr{background:#fff;border-radius:16px;padding:10px;margin:10px auto;width:min(100%,290px)}.qr svg{display:block;width:100%;height:auto}.akl{line-height:1.7;max-height:17vh;overflow:auto}.akc{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:16px;background:#000;margin-top:10px}
 .lkc{margin:14px 0 4px;text-align:center;font-size:34px;font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 .rwb{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}
 .rwb>b,.rwb .khr>b{font-size:16.5px}
@@ -268,6 +269,7 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .cp .chip.y{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700}
 .cb2{display:flex;flex-direction:column;gap:6px;flex:none}
 .pin{text-align:center;font-size:24px;letter-spacing:.4em;-webkit-text-security:disc}
+.pin.one{letter-spacing:.2em;-webkit-text-security:none}
 .pin::placeholder{font-size:15px;letter-spacing:0}
 .pf{display:block;margin:8px auto 0;padding:0 10px}
 .kid .cpx .chip{min-height:38px;font-size:14px;padding:4px 10px}

@@ -26,9 +26,9 @@ const dvOf=T=>((T.d.ck||{}).it||[]).some(x=>x.h===2)?2:1;
 /* ══ 1. 합치기(화면과 상관없는 셈) ══ T = {d 기록(app.js의 D)} */
 const isO=v=>!!v&&typeof v==='object'&&!Array.isArray(v),A=Array.isArray,cp=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 const cj=v=>v===undefined?'u':v===null||typeof v!=='object'?JSON.stringify(v):A(v)?'['+v.map(cj).join()+']':'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+cj(v[k])).join()+'}';
-/* 이 기기만의 값(번호표 seq, 부모님 번호 틀린 횟수 bad)은 달라도 올리지 않고, 받은 기록을 넣을 때 이 기기 것을 지킴 */
-const plain=T=>{const d={...T.d};delete d.seq;if(isO(d.par)){d.par={...d.par};delete d.par.bad}return{d}},same=(a,b)=>cj(plain(a))===cj(plain(b));
-const mine=(M,L)=>{const o=cp({d:M.d});o.d.seq=Math.max(+M.d.seq||1,+L.d.seq||1);if(isO(o.d.par)&&isO(L.d.par))o.d.par.bad=cp(L.d.par.bad)||{n:0,t:0};return o};
+/* 이 기기만의 값(번호표 seq, 부모님 번호 틀린 횟수 bad, 등록한 부모님 kp)은 달라도 올리지 않고, 받은 기록을 넣을 때 이 기기 것을 지킴 */
+const plain=T=>{const d={...T.d};delete d.seq;if(isO(d.par)){d.par={...d.par};delete d.par.bad;delete d.par.kp}return{d}},same=(a,b)=>cj(plain(a))===cj(plain(b));
+const mine=(M,L)=>{const o=cp({d:M.d});o.d.seq=Math.max(+M.d.seq||1,+L.d.seq||1);if(isO(o.d.par)&&isO(L.d.par)){o.d.par.bad=cp(L.d.par.bad)||{n:0,t:0};if(L.d.par.kp)o.d.par.kp=cp(L.d.par.kp);else delete o.d.par.kp}return o};
 /* 새 번호: 시각으로 만듦(app.js의 nid와 같은 방법) */
 let last=0;const fresh=()=>last=Math.max(Date.now()*1000+Math.floor(Math.random()*1000),last+1);
 /* 저금통에 넣은 돈의 몫(app.js의 gPart와 같음) */
