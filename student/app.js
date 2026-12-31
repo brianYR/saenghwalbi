@@ -14,11 +14,12 @@
    - 3.8 어린이: 돈을 모으면 자라는 생물(student/pet/, 저금통 탭의 작은 창). 저금통에서 꺼내면 잠깐 시들고, 목표를 다 모아 꺼내면 시들지 않음(D.pet)
    - 3.9 어린이: 매일 체크의 금액 이름을 '○월 상금 − 벌금', '부모님께 받을 돈'으로(부모님 창에서는 '줄 돈'). 셈은 그대로
    - 4.0 어린이: 매일 체크에서 '외출했어요' 단추를 뺌(12-30 Brian). 우리 집 규칙은 부모님 확인 창에서 언제나 펼쳐 볼 수 있음. '줄 돈'에 준 금액을 적는 칸(일부만 줄 때)
-   - 4.2 어린이: 부모님이 '아이 허락' 화면에서 '확인'을 눌러 QR을 띄우면 아이가 찍고, 등록하면 부모님 번호를 없앰(student/okc.js · ask.js, 부모님 화면은 ok/). 서버를 거치지 않음. 부모님 휴대폰과 나눈 열쇠는 par.kp. 4.1의 서버로 허락하기는 없앰 */
+   - 4.2 어린이: 부모님이 '아이 허락' 화면에서 '확인'을 눌러 QR을 띄우면 아이가 찍고, 등록하면 부모님 번호를 없앰(student/okc.js · ask.js, 부모님 화면은 ok/). 서버를 거치지 않음. 부모님 휴대폰과 나눈 열쇠는 par.kp. 4.1의 서버로 허락하기는 없앰
+   - 4.3 어린이: 부모님 탭의 '앱 주소 보내기'와, 받은 휴대폰에서 주소를 열면 나오는 설치 안내(맨 아래 '설치' 묶음) */
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-4.2',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-4.3',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -243,7 +244,8 @@ function build(){
     /* 2.6: 한 화면에 들어가게 비율 칸과 저장 버튼, 파일 버튼 두 개를 한 줄로 */
     '<div class="f3 ksp">'+M.acs.map(function(a){return '<div><label for="sp_'+a.id+'">'+a.ic+' '+a.name+' %</label><input class="inp" id="sp_'+a.id+'" inputmode="numeric"></div>'}).join('')+'<button class="ghost" id="spS" type="button">비율 저장</button></div></div>'+
     '<div class="card"><b>기록 지키기</b><p class="note" id="bkN" style="margin-top:4px">기록은 이 휴대폰 안에만 있어요. 휴대폰을 바꾸거나 앱을 지우기 전에 파일로 저장해 두세요.</p><div class="rowb"><button class="ghost" id="bk" type="button">기록 파일로 저장하기</button><button class="ghost" id="rs" type="button">기록 파일 되살리기</button></div></div>'+
-    '<div class="card"><div class="khr"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모두 지우기</button></div><p class="note" style="margin-top:4px">기록, 저금통, 생물, 매일 체크, 보상, 게임을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p></div>'
+    '<div class="card kin"><div class="khr"><b>다른 휴대폰에 설치</b><button class="ghost" id="shA" type="button">앱 주소 보내기</button></div></div>'+
+    '<div class="card kin"><div class="khr"><b>처음부터 다시</b><button class="ghost" id="wipe" type="button">모두 지우기</button></div><p class="note" style="margin-top:4px">기록, 저금통, 생물, 매일 체크, 보상, 게임을 모두 지워요. 되돌릴 수 없으니 먼저 파일로 저장해 두세요.</p></div>'
    :'<h2>설정</h2><div class="card"><b>매달 받는 용돈</b><div class="f2"><input class="inp" id="alA" inputmode="numeric" placeholder="금액 (예: 100,000)"><input class="inp" id="alD" inputmode="numeric" placeholder="받는 날 (1~31)"></div><button class="ghost" id="alS" type="button">저장</button>'+
     '<p class="note">용돈은 📥 받는 통장으로 들어와요. 받는 날을 정하면 그날 옮길 돈을 알려 드리고, \'다음 용돈까지 하루 얼마\'로 보여 드려요.</p></div>'+
     '<div class="card"><b>내 통장</b><p class="note" style="margin-top:4px">통장이 실제로 따로 없어도 돼요. 앱 안에서 돈을 나눠 두는 칸으로 써도 됩니다. 이름을 실제 통장 이름으로 바꿔도 좋아요.</p><div id="acSet" style="margin-top:6px"></div></div>'+
@@ -1159,8 +1161,37 @@ function lkLoad(ok){
 function askOn(){
   if(D.par.kp){lkLoad(function(l){l.home()});return true}return false;
 }
+var came=/^#ok=/.test(location.hash);/* 부모님의 허락 QR로 열림 */
 if(KID&&SRC){try{localStorage.removeItem(KEY+'-fam');/* 4.1의 연결 정보 */if(D.par.kp)lkLoad();
   /* 휴대폰 기본 카메라로 부모님 QR을 찍음 */
-  if(/^#ok=/.test(location.hash)){var okT=decodeURIComponent(location.hash.slice(4));history.replaceState(null,'',location.pathname);lkLoad(function(l){l.come(okT)})}}catch(e){}}
+  if(came){var okT=decodeURIComponent(location.hash.slice(4));history.replaceState(null,'',location.pathname);lkLoad(function(l){l.come(okT)})}}catch(e){}}
+/* ── 어린이: 설치 (4.3) ── 원본의 '앱 주소 보내기'와 설치 안내(introTxt)를 어린이판에 맞춘 것. 원본의 휴대폰 메뉴 이름을 고치면 여기도 고침
+   보내는 것은 앱 주소가 든 글뿐이고 기록이나 열쇠는 넣지 않음. 안내는 설치하지 않은 휴대폰의 브라우저에서, 적은 것이 없을 때만 나옴 */
+if(KID){(function(){
+  var url=location.origin+location.pathname.replace(/index\.html$/,''),ios=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,and=/Android/.test(UA),
+    app=navigator.standalone===true||!!window.matchMedia&&matchMedia('(display-mode: standalone)').matches,kko=/KAKAOTALK/i.test(UA),inapp=kko||/NAVER\(|Instagram|FBAN|FBAV|\bLine\//i.test(UA),
+    saf=!inapp&&!/CriOS|FxiOS|EdgiOS|OPT\/|Whale|GSA\//.test(UA),iv=+(/Version\/(\d+)/.exec(UA)||[])[1]||0,ev=null;
+  function copy(t,ok){function no(){sheet('<h3>아래 글을 길게 눌러 복사해 주세요</h3><p class="inu">'+esc(t).replace(/\n/g,'<br>')+'</p><button class="ghost" type="button" id="inC">닫기</button>');$('inC').onclick=closeSheet}
+    try{navigator.clipboard.writeText(t).then(function(){toast(ok)},no)}catch(e){no()}}
+  $('shA').onclick=function(){var t='유돈노미 어린이\n용돈을 적고 저금통에 모으는 어린이 앱이에요. 아래 주소를 누르면 설치 방법이 나와요.\n'+url;
+    /* 글 하나로만 보냄: 주소를 따로 넘기면 받는 앱에 따라 글이나 주소 한쪽이 빠질 수 있음(원본과 같음) */
+    if(navigator.share)navigator.share({text:t}).catch(function(e){if(!e||e.name!=='AbortError')copy(t,'보내는 글을 복사했어요. 붙여넣어 보내 주세요')});else copy(t,'보내는 글을 복사했어요. 붙여넣어 보내 주세요')};
+  if(app||framed||!(ios||and)||came||syB().own())return;
+  function steps(l){return '<ol class="ins">'+l.map(function(x){return '<li><span>'+x[0]+(x[1]?'<small>'+x[1]+'</small>':'')+'</span></li>'}).join('')+'</ol>'}
+  function guide(){var h,br=ios?'Safari':'크롬';
+    if(kko)h='<h3>한 번만 더 누르면 돼요</h3><button class="go" type="button" data-in="out">설치하러 가기</button><p class="note">안 열리면 '+(ios?'오른쪽 아래 공유 버튼 → Safari를 눌러 주세요.':'오른쪽 아래 점 세 개(⋮) → \'다른 브라우저로 열기\'를 눌러 주세요.')+'</p>';
+    else if(inapp)h='<h3>먼저 '+br+'로 열어 주세요</h3><p class="note">주소를 복사해서 '+br+' 주소창에 붙여넣어 주세요.</p><button class="go" type="button" data-in="cp">앱 주소 복사</button>';
+    else if(ios)h='<h3>홈 화면에 앱을 설치해요</h3>'+steps((saf&&iv>=26&&/iPhone|iPod/.test(UA)?[['오른쪽 아래 <b>점 세 개</b>','없으면 다음부터 하세요']]:[]).concat([[saf?'<b>공유</b> 버튼 (네모에서 위로 나온 화살표)':'주소창 옆 <b>공유</b> 버튼'],['<b>홈 화면에 추가</b>','아래로 내리면 있어요'],['<b>추가</b>',iv>=26?'\'웹 앱으로 열기\'는 켜 둔 채로 눌러요':'']]));
+    else if(ev)h='<h3>홈 화면에 앱을 설치해요</h3><button class="go" type="button" data-in="inst">설치하기</button>';
+    else h='<h3>홈 화면에 앱을 설치해요</h3>'+steps(/SamsungBrowser/.test(UA)?[['오른쪽 아래 <b>메뉴</b> (줄 세 개)'],['<b>현재 페이지 추가</b> → <b>홈 화면</b>'],['<b>추가</b>']]:[['주소창 오른쪽 <b>점 세 개</b>'],['<b>설치 및 바로가기 만들기</b>','없으면 \'홈 화면에 추가\''],['<b>설치</b>']]);
+    sheet('<div id="insG">'+h+(inapp?'':'<p class="note"><b>기록은 홈 화면의 유돈노미 어린이에서 적어요.</b>'+(ios?' 여기에 적은 기록은 옮겨지지 않아요.':'')+'</p>')+'<button class="ghost" type="button" data-in="x">닫기</button></div>');
+    $('insG').onclick=function(e){var b=e.target.closest('[data-in]'),k=b&&b.dataset.in;if(k==='x')closeSheet();if(k==='cp')copy(url,'앱 주소를 복사했어요');if(k==='out')out();if(k==='inst'&&ev){var v=ev;ev=null;v.prompt();if($('insG'))guide()}}}
+  /* 카카오톡 → 휴대폰의 기본 브라우저. 안 넘어가면 안내 창의 버튼과 방법으로 */
+  function out(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url)}
+  window.addEventListener('beforeinstallprompt',function(e){ev=e;if($('insG'))guide()});
+  window.addEventListener('appinstalled',function(){ev=null;if($('insG'))closeSheet();toast('설치했어요. 홈 화면 아이콘으로 열어 주세요')});
+  guide();
+  if(kko){var g=0;try{if(!sessionStorage.getItem(KEY+'-out')){sessionStorage.setItem(KEY+'-out','1');g=1}}catch(e){}if(g)window.addEventListener('load',function(){setTimeout(out,100)})}
+})()}
 window.__ydn={LK:function(){return LK},famItems:famItems,SY:function(){return SY},D:function(){return D},bals:bals,monthStat:monthStat,tagged:tagged,matchNow:matchNow,saveNow:saveNow,ckDue:ckDue,ckSum:ckSum,mergeCk:mergeCk,fixCk:fixCk,mergePet:mergePet,fixPet:fixPet,petGet:petGet,pet:function(){return pet},spendable:spendable,render:render,freeSave:function(){return freeSave()},goalSaved:goalSaved,mode:MODE};
 })();

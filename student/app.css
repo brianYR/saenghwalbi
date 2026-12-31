@@ -352,3 +352,9 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .pcw .sbox{max-width:480px;border-radius:22px;max-height:88%}
 .pcw .toast{left:216px;bottom:28px}
 .pcw #v-chk{max-width:760px;margin:0}
+
+/* 어린이 4.3: 설치 안내. kin은 부모님 탭이 한 화면에 들어가게 위아래를 줄인 카드 */
+.kid #v-set .kin{padding-top:5px;padding-bottom:5px}
+.ins{margin:12px 0 0;padding:0;list-style:none;counter-reset:i}.ins li{counter-increment:i;display:flex;align-items:center;gap:12px;padding:9px 0;color:var(--ink);font-size:16px}.ins li+li{border-top:1px solid var(--altl)}
+.ins li:before{content:counter(i);flex:none;width:28px;height:28px;border-radius:50%;background:var(--btn);color:var(--onbtn);font-weight:700;line-height:28px;text-align:center}.ins small{display:block;font-size:13px;opacity:.8}
+.inu{user-select:text;-webkit-user-select:text;color:var(--ink);word-break:break-all}
