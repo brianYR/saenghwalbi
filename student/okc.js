@@ -26,8 +26,6 @@ const qr=t=>{const Q=root.qrcode;Q.stringToBytes=Q.stringToBytesFuncs['UTF-8'];c
 /* 붙여 넣은 글에서 답을 모두 찾음(여러 개를 한꺼번에 붙여도 됨) */
 const find=s=>[...String(s||'').matchAll(/\[유돈노미 ([AR])\.([\w-]+)\.([^\]]*)\]/g)].map(m=>{const p=m[3].split('.');return m[1]==='A'?{y:'A',r:m[2],x:p[0],g:p[1]||''}:{y:'R',r:m[2],s:p[0],t:+p[1],g:p[2]||''}});
 const okA=(s,a,h)=>check(s,a.g,TA(a.r,h,a.x)),okR=(a,h)=>check(a.s,a.g,TR(a.r,h,a.s,a.t)),vals=x=>x.split(',').map(n=>/^-?\d{1,9}$/.test(n)?+n:null);
-/* 두 화면이 같은 등록인지 눈으로 견주는 두 자리 */
-const two=async(h,s)=>String(unb(await sha('two|'+h+'|'+s)).slice(0,2).reduce((n,x)=>n*256+x,0)%100).padStart(2,'0');
-const F={rid,sha,pack,unpack,keys,answer,enroll,find,okA,okR,vals,two,show,seen,okQ,qr,tag:s=>s.slice(-10),TEN:600000,SKEW:120000,NEAR:60000};
+const F={rid,sha,pack,unpack,keys,answer,enroll,find,okA,okR,vals,show,seen,okQ,qr,tag:s=>s.slice(-10),TEN:600000,SKEW:120000,NEAR:60000};
 if(typeof module!=='undefined'&&module.exports)module.exports=F;else root.ydnOkc=F;
 })(typeof window!=='undefined'?window:globalThis);

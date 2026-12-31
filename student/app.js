@@ -14,8 +14,7 @@
    - 3.8 어린이: 돈을 모으면 자라는 생물(student/pet/, 저금통 탭의 작은 창). 저금통에서 꺼내면 잠깐 시들고, 목표를 다 모아 꺼내면 시들지 않음(D.pet)
    - 3.9 어린이: 매일 체크의 금액 이름을 '○월 상금 − 벌금', '부모님께 받을 돈'으로(부모님 창에서는 '줄 돈'). 셈은 그대로
    - 4.0 어린이: 매일 체크에서 '외출했어요' 단추를 뺌(12-30 Brian). 우리 집 규칙은 부모님 확인 창에서 언제나 펼쳐 볼 수 있음. '줄 돈'에 준 금액을 적는 칸(일부만 줄 때)
-   - 4.1 어린이: 부모님 휴대폰의 유돈노미에서 매일 체크와 쿠폰을 허락(student/fam.js · link.js, 부모님 창에서 연결한 휴대폰만). 부모님 번호는 그대로 쓸 수 있음
-   - 4.2 어린이: 부모님이 QR이나 카카오톡으로 허락하고, 등록하면 부모님 번호를 없앰(student/okc.js · ask.js, 부모님 화면은 ok/). 서버를 거치지 않음. 등록한 부모님은 par.kp. 4.1의 서버로 허락하기(link.js)는 아이 앱에서 뺌 */
+   - 4.2 어린이: 부모님이 QR이나 카카오톡으로 허락하고, 등록하면 부모님 번호를 없앰(student/okc.js · ask.js, 부모님 화면은 ok/). 서버를 거치지 않음. 등록한 부모님은 par.kp. 4.1의 서버로 허락하기는 없앰 */
 (function(){
 'use strict';
 var MODES={
@@ -559,7 +558,7 @@ function blankPar(){return{pin:null,on:false,rate:0,cap:0,lvl:0,log:[],cps:[],sv
 function fixPar(p){
   var b=blankPar(),n=function(v,mx){v=Math.floor(+v);return v>0?Math.min(v,mx):0},dt=function(d){return /^\d{4}-\d\d-\d\d$/.test(d)?d:''};if(!p||typeof p!=='object')return b;
   if(p.pin&&typeof p.pin.h==='string'&&typeof p.pin.s==='string')b.pin={h:p.pin.h,s:p.pin.s};
-  if(p.kp&&/^[\w-]{87}$/.test(p.kp.s)){b.kp={s:p.kp.s,t:n(p.kp.t,1e15),n:String(p.kp.n||'').slice(0,10),c:String(p.kp.c||'').slice(0,24)};b.pin=null} // 등록한 부모님. 있으면 번호가 없고, 기록 파일로 되살려도 남아서 아이가 번호를 새로 정할 수 없음
+  if(p.kp&&/^[\w-]{87}$/.test(p.kp.s)){b.kp={s:p.kp.s,t:n(p.kp.t,1e15),c:String(p.kp.c||'').slice(0,24)};b.pin=null} // 등록한 부모님. 있으면 번호가 없고, 기록 파일로 되살려도 남아서 아이가 번호를 새로 정할 수 없음
   b.rate=n(p.rate,100);b.cap=n(p.cap,1e6);b.on=!!p.on&&b.rate>0&&b.cap>0;b.lvl=n(p.lvl,1e12);
   if(Array.isArray(p.log))b.log=p.log.filter(function(x){return x&&dt(x.d)&&/^[msp]$/.test(x.k)}).map(function(x){return{u:String(x.u),k:x.k,a:n(x.a,1e6),b:n(x.b,1e12),d:x.d}});
   if(Array.isArray(p.cps))b.cps=p.cps.filter(function(x){return x&&CPS[x.s]!=null&&x.r}).map(function(x){var o={u:String(x.u),p:String(x.p||'').slice(0,60),r:String(x.r).slice(0,60),s:x.s,d:dt(x.d),e:dt(x.e)};if(x.k==='s'){o.k='s';o.a=n(x.a,1e9);if(o.s==='open')o.s='asked'}return o});
@@ -677,7 +676,7 @@ function parentHome(){
   var l=p.cps.filter(function(c){return c.s==='open'||c.s==='ready'});
   h+='<div class="rwb"><div class="khr"><b>🎟️ 돈을 모으면 쿠폰</b><button class="chip" type="button" data-p="sv">'+(p.sv.on?'고치기':'정하고 켜기')+'</button></div><p class="note">'+(p.sv.on?'저금통에 '+won(p.sv.a)+' 모을 때마다 "'+esc(p.sv.r)+'" 1장, 한 달에 '+p.sv.m+'장까지. 지금 '+won(saveNow().got)+' 모았고 이번 달에 '+saveNow().n+'장 나갔어요.':'꺼져 있어요. 금액과 쿠폰을 정하면 켜져요.')+'</p></div>';
   h+='<div class="rwb"><div class="khr"><b>🎟️ 약속을 지키면 쿠폰</b><button class="chip" type="button" data-p="new">+ 만들기</button></div>'+l.map(function(c){return '<div class="cp '+c.s+'"><span class="t"><b>'+esc(c.r)+'</b><small>'+(c.s==='ready'?'아이가 받았어요. 함께한 뒤 눌러 주세요.':'약속: '+esc(c.p||'없음'))+'</small></span>'+(c.s==='ready'?'<button class="chip y" type="button" data-p="used" data-u="'+esc(c.u)+'">함께했어요</button>':'')+'<button class="x" type="button" data-p="del" data-u="'+esc(c.u)+'" aria-label="쿠폰 지우기">✕</button></div>'}).join('')+(l.length?'':'<p class="note">약속과 함께할 일을 정해 주세요. 돈은 움직이지 않아요.</p>')+'</div>';
-  if(SRC)h+='<div class="rwb"><div class="khr"><b>📷 QR · 카카오톡으로 허락하기</b><button class="chip" type="button" data-p="kk">'+(p.kp?'보기':'시작하기')+'</button></div><p class="note">'+(p.kp&&LK?esc(LK.line()):'번호 대신 부모님 휴대폰의 QR이나 카카오톡으로 허락해요. 앱을 설치하지 않아도 돼요.')+'</p></div>';
+  if(SRC)h+='<div class="rwb"><div class="khr"><b>📷 QR · 카카오톡으로 허락하기</b><button class="chip" type="button" data-p="kk">'+(p.kp?'보기':'시작하기')+'</button></div><p class="note">'+(p.kp&&LK?esc(LK.line()):'번호 대신 부모님 휴대폰으로 허락해요.')+'</p></div>';
   h+='<div class="rowb"><button class="ghost" type="button" data-p="log">지난 일 보기</button>'+(p.kp?'':'<button class="ghost" type="button" data-p="pin">번호 바꾸기</button>')+'</div>';
   sheet(h);$('sbox').scrollTop=0;$('kwC').onclick=closeSheet;
   $('sbox').onclick=function(e){var b=e.target.closest('[data-p]');if(!b||!pOpen)return;var k=b.dataset.p,c=b.dataset.u?cpBy(b.dataset.u):null,a;
@@ -1152,7 +1151,7 @@ function lkB(){return{$:$,toast:toast,sheet:sheet,closeSheet:closeSheet,ask:pAsk
   reset:function(pre,done){pinReset(pre,done,null)},payKey:function(){return D.ck?'pay|'+D.ck.py.length:''},enter:function(w){pOpen=true;if(w==='wipe')WIPE();else if(w==='ck')ckParent();else parentHome()},
   adopt:function(kp){D.par.kp=kp;D.par.pin=null;D.par.bad={n:0,t:0};store();render()},
   unlink:function(done){if(!pOpen){closeSheet();return}pinNew(function(){delete D.par.kp;store();done();parentHome()});$('pC').onclick=parentHome},
-  more:function(){var r=D.par.log.filter(function(x){return x.k==='p'}).map(function(x){return x.d}).sort().pop()||'';return{nt:D.ck?D.ck.nt:'',due:ckDue(),rst:r&&daysBetween(r,today())<=31?r:''}}}}
+  due:ckDue}}
 function lkLoad(ok){
   if(LK){if(ok)ok(LK);return}
   (function next(l){if(!l.length){LK=LK||window.ydnAsk(lkB());if(ok)ok(LK);return}var s=document.createElement('script');s.src=SRC.replace('app.js',l[0]);s.onload=function(){next(l.slice(1))};s.onerror=function(){s.remove();if(ok)toast('인터넷에 연결한 뒤 다시 눌러 주세요')};document.head.appendChild(s)})(['okc.js','ask.js']);
@@ -1163,12 +1162,7 @@ function askOn(){
   if(g&&Math.abs(Date.now()-g.t)<600000){lkLoad(function(l){l.wait()});return true}
   if(D.par.kp){lkLoad(function(l){l.home()});return true}return false;
 }
-/* 4.1에서 서버로 연결했던 휴대폰: 서버에서 이 휴대폰을 한 번 빼고 남은 연결 정보를 지움. 인터넷이 없으면 다음에 열 때 다시. 부모님 번호는 그대로라서 그 번호로 새로 등록하면 됨 */
-function famOut(){
-  var k=KEY+'-fam',s=localStorage.getItem(k);if(!s)return;try{s=JSON.parse(s)}catch(e){s=null}if(!s||!s.d||!s.k){localStorage.removeItem(k);return}
-  fetch((CFG.pu||'https://yudonomi-push.yudonomi.workers.dev')+'/f/cut',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({d:s.d,k:s.k})}).then(function(r){if(r.ok||r.status===401||r.status===404)localStorage.removeItem(k)}).catch(function(){});
-}
-if(KID&&SRC){try{famOut();if(D.par.kp)lkLoad();
+if(KID&&SRC){try{localStorage.removeItem(KEY+'-fam');/* 4.1의 연결 정보 */if(D.par.kp)lkLoad();
   /* 갤럭시: 카카오톡의 답을 이 앱으로 공유하면 sw.js가 #ok= 뒤에 넣어 엶 */
   if(/^#ok=/.test(location.hash)){var okT=decodeURIComponent(location.hash.slice(4));history.replaceState(null,'',location.pathname);lkLoad(function(l){l.take(okT)})}}catch(e){}}
 window.__ydn={LK:function(){return LK},famItems:famItems,SY:function(){return SY},D:function(){return D},bals:bals,monthStat:monthStat,tagged:tagged,matchNow:matchNow,saveNow:saveNow,ckDue:ckDue,ckSum:ckSum,mergeCk:mergeCk,fixCk:fixCk,mergePet:mergePet,fixPet:fixPet,petGet:petGet,pet:function(){return pet},spendable:spendable,render:render,freeSave:function(){return freeSave()},goalSaved:goalSaved,mode:MODE};

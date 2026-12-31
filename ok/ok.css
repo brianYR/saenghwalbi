@@ -19,4 +19,5 @@ input{font:inherit;font-size:18px;width:100%;min-height:48px;border:1px solid va
 .n2{font-size:44px;font-weight:700;text-align:center;margin:4px 0;letter-spacing:.06em}
 .qr{background:#fff;border-radius:16px;padding:14px;margin:12px auto;width:min(100%,300px)}.qr svg{display:block;width:100%;height:auto}
 .warn{border-color:#d98a00}
-summary{min-height:44px;display:flex;align-items:center;color:var(--mut)}.rule{white-space:pre-wrap}
+summary{min-height:44px;display:flex;align-items:center;color:var(--mut)}
+.c{text-align:center;justify-content:center}input.l{text-align:left}label{display:block;margin-top:14px;font-weight:600}
