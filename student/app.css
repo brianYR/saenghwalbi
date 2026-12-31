@@ -299,6 +299,7 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .ckd{margin-top:12px;font-size:15px}.ckd small{display:block;color:var(--mut);font-size:12.5px;word-break:keep-all}.ckd small button{border:0;background:none;color:var(--btt);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:34px;padding:0 4px}
 .cka{display:flex;align-items:center;gap:8px;min-height:50px;border-top:1px solid var(--line)}
 .cka .ckb button{padding:2px 8px;font-size:14px}
+.cka.cn{flex-wrap:wrap;gap:0 8px;padding:6px 0}.cka.cn .t{flex-basis:100%}.cka.cn .ckb{flex:1;flex-wrap:wrap}.cka.cn .ckb button{flex:1 1 auto;padding:2px 4px;font-size:13.5px}
 .ckp{margin:6px 0 0;padding-left:0}
 .ckgv{display:flex;align-items:center;gap:8px;margin-top:6px}.ckgv .inp{flex:1;min-width:0;margin:0;min-height:46px;font-weight:700}.ckgv .chip{flex:none;min-height:46px}.ckgv .chip.y{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700}.ckgv .chip:disabled{opacity:.45}
 .ckdw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.kid .ckdw .chip{padding:0;min-height:44px}
