@@ -1142,6 +1142,8 @@ let FRZ=0,TAB=Date.now().toString(36)+Math.random().toString(36).slice(2,7);try{
 const DKY=/^sb-(state-v2|spend-v2|cats-v1)$/,tbOk=()=>{if(!TAB)return true;if(FRZ)return false;let t=null;try{t=localStorage.getItem('sb-tab')}catch(_){}if(t&&t!==TAB)FRZ=1;return!FRZ};
 /* 기기 간 동기화(sync.js). 앱 주인이 등록한 기기에서만 불러옴(syLoad). 등록하지 않은 기기에서는 늘 null이고 화면에 아무것도 나오지 않음 */
 let SY=null;
+/* 아이 확인(family.js). 우리 가족 휴대폰에서만 불러옴(fmLoad). 그 밖의 휴대폰에서는 늘 null이고 화면에 아무것도 나오지 않음 */
+let FM=null;
 /* 통째로 바꾼 뒤(초기화, 되살리기): 등록한 기기면 다른 기기로 그대로 퍼지지 않게 멈추고 물음. sync.js를 아직 못 불러왔으면 표시만 남김 */
 const syHold=j=>{if(SY){SY.hold(j);return}const s=load('sb-sync',null);if(s&&s.d&&load('sb-syncb',null))try{localStorage.setItem('sb-sync',JSON.stringify({...s,pz:'bulk'}))}catch(_){}};
 /* TUT: 따라 하기에서 연습하는 동안 1. 화면만 바뀌고 아무것도 저장하지 않음 */
@@ -1691,7 +1693,7 @@ function stat(){
    fx=sumA(FX),vs=sumA(VS),an=AM.done+AM.todo,xo=annXo(AM),done=fxD+vs+AM.done,all=fx+vs+an,sm=t=>` <small>(${t})</small>`,
    go=(k,n,a)=>`<button type="button" class="ir gl" data-so="${k}"><span>${n}${CHR}</span><span class="num">${f(a)}</span></button>`;
   const mv=pMv(),ex=[mv?`계좌끼리 옮기는 돈 ${won(mv)}`:'',(L=>L.length?`채움 ${won(sumA(L))}`:'')(fillsBy(C).filter(x=>!x.fx))].filter(Boolean),aN='연간 지출 '+(now?'소계':'합계');
-  $('outT').textContent=pn+' 지출 총합';$('outBox').style.setProperty('--w',`"${f(all)}"`);
+  if(FM)FM.card();$('outT').textContent=pn+' 지출 총합';$('outBox').style.setProperty('--w',`"${f(all)}"`);
   $('outBox').innerHTML=HP('out',`<p>${tn}에 나가는 돈을 모두 더한 표입니다. 줄을 누르면 그 안에 든 항목이 있는 곳으로 갑니다.</p><ul><li><b>① 고정지출</b>은 ${tn} 전체입니다. 누르면 유형별로 항목이 나옵니다.</li><li><b>② 수시지출</b>은 ${now?'오늘까지 ':''}적은 기록입니다. 지출 탭의 '유형별'에서 기록을 봅니다.</li><li><b>${an?'③ ':''}연간 지출</b>은 ${esc(AN())}에서 나가는 돈입니다. ${cu?'줄을 누르면 항목이 펼쳐집니다.':'연간 탭에서 항목을 봅니다.'}${now?'':' 기록이 없는 계획은 계획대로 나간 것으로 봅니다.'}</li>${ex.length?`<li>${ex.join('과 ')}은 쓴 돈이 아니라 뺐습니다.</li>`:''}${PL.length?`<li>지출 예정 ${won(sumA(PL))}은 아직 쓴 돈이 아니라 뺐습니다.</li>`:''}<li><b>지출 총합</b>은 위의 ${an?'세':'두'} 가지를 더한 돈입니다.</li>${xo?`<li>별도가 있으면 큰 금액은 <b>별도까지 모두 더한 금액</b>이고, 그 밑의 작은 '별도 빼고'는 별도를 뺀 금액입니다.</li>`:''}</ul>`)+
    go('f','① 고정지출 합계'+(now?sm((perOn()?'기간':'월')+' 전체'):''),fx)+go('v','② 수시지출 합계'+(now?sm('오늘까지'):''),vs)+
    (an?cu?`<details data-ok="an"${okOpen('outBox').has('an')?' open':''}><summary class="ir"><span class="m">③ ${aN}</span><span class="num">${f(an)}</span></summary><div class="od">${anRows(AM,{now,f})}</div></details>`:go('a','③ '+aN,an):'')+xsL(an,xo,f)+
@@ -4480,7 +4482,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-337';
+const VER='12.20-338';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4529,7 +4531,7 @@ async function pnUp(fresh){const r=await pnReg();
  throw Error('409')}
 const pnErr='알림 서버에 연결하지 못했습니다. 인터넷에 연결한 뒤 다시 눌러 주세요';
 /* 한 번에 하나씩. 단추에는 하고 있는 일을 적음 */
-async function pnDo(id,w,f){if(pnBusy||TUT)return;pnBusy=1;const b=id&&$(id);if(b){b.disabled=true;b.textContent=w}let m=pnErr;try{m=await f()}catch(e){console.log('알림',e)}pnBusy=0;pnDraw();if(m)toast(m);if(pnS().on&&pnS().y&&m!==pnErr)pnSave()}
+async function pnDo(id,w,f){if(pnBusy||TUT)return;pnBusy=1;const b=id&&$(id);if(b){b.disabled=true;b.textContent=w}let m=pnErr;try{m=await f()}catch(e){console.log('알림',e)}pnBusy=0;pnDraw();if(FM)FM.push();if(m)toast(m);if(pnS().on&&pnS().y&&m!==pnErr)pnSave()}
 const pnAsk=()=>pnDo('pnGo','켜는 중…',async()=>{const a=await Notification.requestPermission();if(a!=='granted')return a==='denied'?'알림이 허용되지 않았습니다':"알림을 받으려면 '허용'을 눌러 주세요";await pnUp();return'알림을 켰습니다'}),
  pnSave=()=>{clearTimeout(pnH);pnH=setTimeout(()=>{if(pnBusy)return pnSave();if(!pnS().on||!pnS().y)return;pnDo('','',async()=>{await pnUp();return'알림 시각을 바꿨습니다'})},900)},
  pnTimes=t=>{const on=pnS().on;pnSet({t:[...new Set(t)].sort((a,b)=>a-b),y:on?1:0});if(on)pnSave()};
@@ -4537,7 +4539,7 @@ $('pnBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(b.dataset.px){pnTimes(t.filter((_,i)=>i!==+b.dataset.px));pnDraw()}
  else if(b.id==='pnAdd'){const n=[480,1080,1320,720,900].find(x=>!t.includes(x));pnTimes([...t,n]);pnDraw();const i=$('pnI'+pnS().t.indexOf(n));if(i)i.focus({preventScroll:true})}
  else if(b.id==='pnGo')pnAsk();
- else if(b.id==='pnOff')pnDo('pnOff','끄는 중…',async()=>{clearTimeout(pnH);let s=null;try{s=await(await pnReg()).pushManager.getSubscription()}catch(_){}if(s){const ep=s.endpoint;await s.unsubscribe().catch(()=>{});pnPost('/off',{ep}).catch(()=>{})}pnSet({on:0,y:0,k:''});return'알림을 껐습니다'});
+ else if(b.id==='pnOff')pnDo('pnOff','끄는 중…',async()=>{clearTimeout(pnH);let s=null;try{s=await(await pnReg()).pushManager.getSubscription()}catch(_){}if(s){const ep=s.endpoint;if(!FM||!FM.on)/* 아이 알림이 같은 주소를 쓰고 있으면 주소는 그대로 둠 */await s.unsubscribe().catch(()=>{});pnPost('/off',{ep}).catch(()=>{})}pnSet({on:0,y:0,k:''});return'알림을 껐습니다'});
  else if(b.id==='pnTs')pnDo('pnTs','보내는 중…',async()=>{let s=await(await pnReg()).pushManager.getSubscription();if(!s)s=await pnUp();let q=await pnPost('/test',{ep:s.endpoint});if(q===404){s=await pnUp(1);q=await pnPost('/test',{ep:s.endpoint})}return q===200?'시험 알림을 보냈습니다. 잠시 뒤 도착합니다':q===429?'방금 보냈습니다. 10초 뒤에 다시 눌러 주세요':pnErr})});
 /* 시각은 다 고른 뒤(칸을 벗어날 때)에만 다시 그림. 고르는 동안 다시 그리면 휴대폰의 시각 고르는 창이 닫힘 */
 $('pnBox').addEventListener('change',e=>{const i=e.target.dataset.pt;if(i===undefined||TUT)return;const v=e.target.value,t=[...pnS().t],o=e.target.dataset.o===undefined?t[+i]:+e.target.dataset.o;if(!v){e.target.value=pnHM(o);return}
@@ -5490,6 +5492,14 @@ const syBz=t=>{const a=document.activeElement;return!!(sorting||t<1200||!$('pkL'
 let syP=null;const syLoad=()=>syP||(syP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='sync.js?v='+VER;s.onload=()=>{try{ok(SY=ydSync(syB()))}catch(e){no(e)}};s.onerror=no;document.head.append(s)}).catch(e=>{syP=null;throw e})),
  syUp=()=>{if(!SY&&load('sb-sync',null))syLoad().then(()=>ntView(),()=>{})};
 {let n=0,t=0;$('seVer').querySelector('summary').addEventListener('click',()=>{const w=performance.now();n=w-t<900?n+1:1;t=w;if(n===7&&!TUT){n=0;syLoad().then(y=>y.register(),()=>toast('인터넷에 연결한 뒤 다시 눌러 주세요'))}})}
+/* ── 아이 확인 (12.20-338) ── 사용자 요청 12-31. 아이 앱에서 체크한 것을 통계 탭 '요약' 아래에서 보고 허락함. 하는 일은 모두 family.js(암호는 student/fam.js)에 있음. 가계부 기록은 읽지도 고치지도 않음.
+   정착될 때까지 우리 가족에게만 보임(사용자 결정 12-31, 2월 초에 다시 정함): 앱 주인이 등록한 기기(RG)이거나 이 휴대폰에 sb-fam이 있을 때만 불러옴. 다른 가족 휴대폰은 설정의 '다른 사람과 함께 쓰기' 줄을 이어서 일곱 번 누르면 줄이 나옴. 누구나 볼 수는 있어도 주인의 열쇠나 이미 연결한 부모님 휴대폰이 없으면 연결되지 않음(막는 일은 서버가 함). 알림을 눌러 열면 주소에 ?fam이 붙음(sw.js) */
+let fmP=null;const fmJs=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u+'?v='+VER;s.onload=ok;s.onerror=()=>{s.remove();no(Error(u))};document.head.append(s)}),
+ fmLoad=()=>fmP||(fmP=fmJs('student/fam.js').then(()=>fmJs('family.js')).then(()=>FM=ydFamily(Object.defineProperties({seGo},Object.getOwnPropertyDescriptors(syB())))).catch(e=>{fmP=null;throw e}));
+{const q=/[?&]fam\b/.test(location.search),go=()=>fmLoad().then(f=>f.open(),()=>{});if(q)history.replaceState(history.state,'',location.pathname+location.hash);
+ if(RG||localStorage.getItem('sb-fam'))setTimeout(()=>q?go():fmLoad().catch(()=>{}),500);
+ navigator.serviceWorker?.addEventListener('message',e=>{if(e.data==='fam'&&localStorage.getItem('sb-fam'))go()});
+ let n=0,t=0;$('seSh').querySelector('summary').addEventListener('click',()=>{const w=performance.now();n=w-t<900?n+1:1;t=w;if(n===7&&!TUT){n=0;fmLoad().then(f=>f.show(),()=>toast('인터넷에 연결한 뒤 다시 눌러 주세요'))}})}
 /* ── 궁금한 것 물어보기 ── 묻고 답하는 화면(#help)과 자주 묻는 질문은 faq.js에 있음. 처음 누를 때 불러오고, 기록과 계산 함수(fqB)만 넘겨주므로 답에 나오는 숫자는 늘 화면과 같음.
    ★ 화면의 말이나 기능을 바꾸면 faq.js의 답도 함께 고칠 것. 다른 곳에서 열 때는 fqOpen({q:'물을 말'}), fqOpen({id:'질문 이름표'}), fqOpen({c:'분야'}), fqOpen({k:'설명의 키'})(그 설명과 따라 하기부터 보여 줌) */
 let FQ=null,fqP=null;
