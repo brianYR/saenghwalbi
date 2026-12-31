@@ -280,7 +280,7 @@ async function family(act, b, env) {
   }
   return [404, {}];
 }
-/* 1분마다: 저녁 알림(답을 기다리는 것이 있고, 그 목록이 사흘 안에 바뀐 때만)과 오래된 것 지우기 */
+/* 1분마다: 저녁 알림(답을 기다리는 것이 있고, 번호가 pay_로 시작하는 '줄 돈' 따위는 세지 않고, 그 목록이 사흘 안에 바뀐 때만)과 오래된 것 지우기 */
 async function ftick(env, ms) {
   if (!tok(String(env.OWNER || '').trim(), 43, 43)) return 0;
   await finit(env);
@@ -291,7 +291,7 @@ async function ftick(env, ms) {
   let n = 0; const V = await vapid(env);
   for (const r of L) {
     await DB.prepare('UPDATE fdev SET la=? WHERE id=?').bind(now, r.id).run();
-    if (!await DB.prepare('SELECT 1 y FROM freq q, json_each(q.k) k WHERE q.p=? AND q.t>? AND NOT EXISTS(SELECT 1 FROM fans a WHERE a.c=q.c AND a.i=k.value) LIMIT 1').bind(r.id, ms - 3 * D1).first()) continue;
+    if (!await DB.prepare('SELECT 1 y FROM freq q, json_each(q.k) k WHERE q.p=? AND q.t>? AND substr(k.value,1,4)<>\'pay_\' AND NOT EXISTS(SELECT 1 FROM fans a WHERE a.c=q.c AND a.i=k.value) LIMIT 1').bind(r.id, ms - 3 * D1).first()) continue;
     const s = await fsend(env, V, r, FMSG.eve); n++;
     if (s === 429 || s >= 500) await DB.prepare('UPDATE fdev SET la=? WHERE id=? AND la=?').bind(r.la, r.id, now).run();
   }

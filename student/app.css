@@ -268,6 +268,7 @@ h3{font-size:15px;margin:22px 0 10px;color:var(--mut)}
 .cp .chip.y{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:700}
 .cb2{display:flex;flex-direction:column;gap:6px;flex:none}
 .pin{text-align:center;font-size:24px;letter-spacing:.4em;-webkit-text-security:disc}
+.pin.one{letter-spacing:.2em;-webkit-text-security:none}
 .pin::placeholder{font-size:15px;letter-spacing:0}
 .pf{display:block;margin:8px auto 0;padding:0 10px}
 .kid .cpx .chip{min-height:38px;font-size:14px;padding:4px 10px}

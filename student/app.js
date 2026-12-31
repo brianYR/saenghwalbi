@@ -1,4 +1,4 @@
-/* 유돈노미 학생판 공통 코드 (student-4.1)
+/* 유돈노미 학생판 공통 코드 (student-4.2)
    어린이(kids/, 12세 이하)와 청소년(teen/, 18세 이하)이 이 파일 하나를 함께 씁니다. 두 판의 차이는 아래 MODES에만 둡니다.
    유돈노미 원본(맨 위 index.html)과 코드는 나누지 않고, 색과 '통장은 나누고 쓸 돈은 한 숫자로' 생각만 따릅니다.
    - 어린이: 통 2개(쓸 돈 · 모을 돈). 용돈을 받으면 정해 둔 비율로 나눠 넣음. 선물은 저금통 목표로 모아서 꺼내 씀
@@ -14,11 +14,12 @@
    - 3.8 어린이: 돈을 모으면 자라는 생물(student/pet/, 저금통 탭의 작은 창). 저금통에서 꺼내면 잠깐 시들고, 목표를 다 모아 꺼내면 시들지 않음(D.pet)
    - 3.9 어린이: 매일 체크의 금액 이름을 '○월 상금 − 벌금', '부모님께 받을 돈'으로(부모님 창에서는 '줄 돈'). 셈은 그대로
    - 4.0 어린이: 매일 체크에서 '외출했어요' 단추를 뺌(12-30 Brian). 우리 집 규칙은 부모님 확인 창에서 언제나 펼쳐 볼 수 있음. '줄 돈'에 준 금액을 적는 칸(일부만 줄 때)
-   - 4.1 어린이: 부모님 휴대폰의 유돈노미에서 매일 체크와 쿠폰을 허락(student/fam.js · link.js, 부모님 창에서 연결한 휴대폰만). 부모님 번호는 그대로 쓸 수 있음 */
+   - 4.1 어린이: 부모님 휴대폰의 유돈노미에서 매일 체크와 쿠폰을 허락(student/fam.js · link.js, 부모님 창에서 연결한 휴대폰만). 부모님 번호는 그대로 쓸 수 있음
+   - 4.2 어린이: 부모님 휴대폰과 연결하면 부모님 번호를 없앰(par.fm). 부모님 창은 부모님 휴대폰에 나온 한 번 쓰는 여섯 자리로 열고, '줬어요' · 보태기 · '함께했어요'는 부모님 휴대폰에서도 누름 */
 (function(){
 'use strict';
 var MODES={
-  kids:{key:'ydn-kids-v1',ver:'kids-4.1',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
+  kids:{key:'ydn-kids-v1',ver:'kids-4.2',title:'유돈노미 어린이',kid:true,file:'유돈노미어린이',
     acs:[{id:'spend',ic:'🛍️',name:'쓸 돈',role:'바로 쓰는 돈'},{id:'save',ic:'🐷',name:'모을 돈',role:'저금통에 모으는 돈'}],split:{spend:70,save:30},
     OUT:[['snack','🍪','간식'],['school','✏️','학용품'],['play','🎮','놀이'],['gift','🎁','선물'],['etc','📦','기타']],
     IN:[['allow','💰','용돈'],['present','🧧','세뱃돈·선물'],['help','👍','심부름'],['etc','📦','기타']],
@@ -558,6 +559,7 @@ function blankPar(){return{pin:null,on:false,rate:0,cap:0,lvl:0,log:[],cps:[],sv
 function fixPar(p){
   var b=blankPar(),n=function(v,mx){v=Math.floor(+v);return v>0?Math.min(v,mx):0},dt=function(d){return /^\d{4}-\d\d-\d\d$/.test(d)?d:''};if(!p||typeof p!=='object')return b;
   if(p.pin&&typeof p.pin.h==='string'&&typeof p.pin.s==='string')b.pin={h:p.pin.h,s:p.pin.s};
+  if(p.fm){b.fm=1;b.pin=null} // 부모님 휴대폰과 연결해 번호를 없앤 휴대폰. 연결이 끊겨도 남아서 아이가 번호를 새로 정할 수 없음
   b.rate=n(p.rate,100);b.cap=n(p.cap,1e6);b.on=!!p.on&&b.rate>0&&b.cap>0;b.lvl=n(p.lvl,1e12);
   if(Array.isArray(p.log))b.log=p.log.filter(function(x){return x&&dt(x.d)&&/^[msp]$/.test(x.k)}).map(function(x){return{u:String(x.u),k:x.k,a:n(x.a,1e6),b:n(x.b,1e12),d:x.d}});
   if(Array.isArray(p.cps))b.cps=p.cps.filter(function(x){return x&&CPS[x.s]!=null&&x.r}).map(function(x){var o={u:String(x.u),p:String(x.p||'').slice(0,60),r:String(x.r).slice(0,60),s:x.s,d:dt(x.d),e:dt(x.e)};if(x.k==='s'){o.k='s';o.a=n(x.a,1e9);if(o.s==='open')o.s='asked'}return o});
@@ -568,7 +570,7 @@ function fixPar(p){
 var CPS={open:0,asked:1,ready:2,used:3};
 /* 기록 파일을 되살릴 때: 이미 셈한 것·쓴 쿠폰이 되돌아오지 않게 둘을 합침. 이 휴대폰에 부모님 번호가 있으면 번호와 보태기 설정은 이 휴대폰 것 */
 function mergePar(c,f){
-  c=fixPar(c);f=fixPar(f);if(c.pin){f.pin=c.pin;f.on=c.on;f.rate=c.rate;f.cap=c.cap;f.bad=c.bad;var l=f.sv.lvl;f.sv=c.sv;c.sv={lvl:l}}
+  c=fixPar(c);f=fixPar(f);if(c.fm||f.fm){f.fm=1;f.pin=null}if(c.pin||c.fm){if(!f.fm)f.pin=c.pin;f.on=c.on;f.rate=c.rate;f.cap=c.cap;f.bad=c.bad;var l=f.sv.lvl;f.sv=c.sv;c.sv={lvl:l}}
   f.sv.lvl=Math.max(c.sv.lvl,f.sv.lvl);
   f.lvl=Math.max(c.lvl,f.lvl);
   c.log.forEach(function(x){if(!f.log.some(function(y){return y.u===x.u}))f.log.push(x)});
@@ -633,7 +635,7 @@ function cpBy(u){return D.par.cps.filter(function(c){return c.u===u})[0]}
 
 /* 부모님 창: 네 자리 번호를 넣어야 열리고, 닫거나 앱을 벗어나면 다시 잠김 */
 var pOpen=false;
-function parentReward(){pOpen=false;if(!D.par.pin)pinNew();else pinAsk('부모님 번호를 눌러 주세요',parentHome)}
+function parentReward(){pOpen=false;if(D.par.fm)famGate('부모님 창을 열까요?',parentHome);else if(!D.par.pin)pinNew();else pinAsk('부모님 번호를 눌러 주세요',parentHome)}
 function pinField(id,ph){return '<input class="inp pin" id="'+id+'" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="'+ph+'" aria-label="'+ph+'">'}
 function pinNew(ok){
   sheet('<h3>부모님 번호 정하기</h3><p class="note">부모님만 아는 숫자 네 자리를 정해 주세요. 보태 준 돈과 쿠폰, 매일 체크를 확인할 때 써요.<br>은행이나 휴대폰 잠금에 쓰는 번호는 쓰지 마세요.</p>'+pinField('pA','숫자 네 자리')+pinField('pB','한 번 더')+
@@ -650,7 +652,7 @@ function pinAsk(msg,ok){
   function wait(){var b=D.par.bad,s=Math.ceil((b.t-now().getTime())/1000);return b.n>=5&&s>0&&s<=60?s:0}
   if(wait())warn('여러 번 틀려서 '+wait()+'초 뒤에 다시 할 수 있어요.');
   $('pC').onclick=closeSheet;
-  $('pS').onclick=function(){var p=D.par,v=$('pA').value;if(wait()){warn('여러 번 틀려서 '+wait()+'초 뒤에 다시 할 수 있어요.');return}
+  $('pS').onclick=function(){var p=D.par,v=$('pA').value;if(!p.pin){closeSheet();return}if(wait()){warn('여러 번 틀려서 '+wait()+'초 뒤에 다시 할 수 있어요.');return}
     if(!/^\d{4}$/.test(v)){warn('숫자 네 자리를 넣어 주세요.');return}
     if(p.bad.n>=5)p.bad.n=0;
     if(pinHash(v,p.pin.s)!==p.pin.h){p.bad.n++;p.bad.t=now().getTime()+60000;store();$('pA').value='';warn(p.bad.n>=5?'다섯 번 틀렸어요. 60초 뒤에 다시 해 주세요.':'번호가 달라요.');return}
@@ -659,6 +661,20 @@ function pinAsk(msg,ok){
   $('pF').onclick=function(){confirmSheet('번호를 새로 정할까요?<br><small class="sub">보태기와 모으기 쿠폰이 꺼지고, 아직 안 쓴 쿠폰이 지워져요. 용돈 기록과 저금통은 그대로예요. 번호를 새로 정한 날은 지난 일에 남아요.</small>','새로 정하기',function(){
     var p=D.par;p.pin=null;p.on=false;p.rate=0;p.cap=0;p.sv.on=false;p.sv.lvl=Math.max(p.sv.lvl,tagged());p.cps=p.cps.filter(function(c){return c.s==='used'});p.lvl=Math.max(p.lvl,tagged());p.bad={n:0,t:0};plog('p');store();render();pinNew(ok===ckParent?ok:null)})};
 }
+/* 부모님 번호가 없는 휴대폰: 부모님 휴대폰(유돈노미의 '아이 확인')에 나온 한 번 쓰는 여섯 자리로 엶. 연결이 끊겼으면 다시 연결하는 길만 냄. 다섯 번 틀리면 1분, 그 뒤로는 다섯 번마다 10분 쉼 */
+function famGate(msg,ok){lkLoad(function(l){
+  if(l.lost){sheet('<h3>부모님 휴대폰과 연결이 끊겼어요</h3><p class="note">다시 연결할 때까지 부모님 창을 열 수 없어요. 용돈 기록과 체크는 그대로 할 수 있어요.</p><div class="rowb"><button class="ghost" type="button" id="pC">닫기</button><button class="go" type="button" id="pS">다시 연결하기</button></div>');$('pC').onclick=closeSheet;$('pS').onclick=function(){l.view()};return}
+  sheet('<h3>'+msg+'</h3><p class="note">부모님 휴대폰의 유돈노미에서 통계 탭 → 아이 확인 → 보기 → 번호 보기를 누르면 여섯 자리가 나와요. 한 번만 쓸 수 있는 번호예요. 번호 보기가 없으면 유돈노미를 닫았다가 다시 열어 주세요.</p><input class="inp pin one" id="pA" type="tel" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="숫자 여섯 자리" aria-label="숫자 여섯 자리"><p class="warn" id="pW" hidden></p><div class="rowb"><button class="ghost" type="button" id="pC">그만두기</button><button class="go" type="button" id="pS">열기</button></div>');
+  function warn(m){$('pW').textContent=m;$('pW').hidden=false}
+  function wait(){var b=D.par.bad,s=Math.ceil((b.t-now().getTime())/1000);return b.n>=5&&b.n%5===0&&s>0&&s<=600?s:0}
+  function tell(){var s=wait();warn('여러 번 틀려서 '+(s>60?Math.ceil(s/60)+'분':s+'초')+' 뒤에 다시 할 수 있어요.')}
+  if(wait())tell();$('pC').onclick=closeSheet;
+  $('pS').onclick=function(){var v=$('pA').value,me=this;if(wait()){tell();return}if(!/^\d{6}$/.test(v)){warn('숫자 여섯 자리를 넣어 주세요.');return}
+    me.disabled=true;l.code(v).then(function(r){if($('pS')!==me)return;me.disabled=false;var b=D.par.bad;
+      if(r===1){D.par.bad={n:0,t:0};store();l.pin('op',1);pOpen=true;ok();return}
+      $('pA').value='';if(r<0){warn('이미 쓴 번호예요. 부모님 휴대폰의 번호가 바뀌면 새 번호를 넣어 주세요.');return}
+      b.n++;b.t=now().getTime()+(b.n>5?600000:60000);store();if(wait())tell();else warn('번호가 달라요. 지금 나온 번호가 맞는지 봐 주세요.')},function(){me.disabled=false;warn('번호를 확인하지 못했어요. 다시 눌러 주세요.')})};
+  $('pA').onkeydown=function(e){if(e.key==='Enter')$('pS').click()}})}
 function pAsk(msg,btn,fn,to){to=to||parentHome;sheet('<h3>'+msg+'</h3><div class="rowb"><button class="ghost" type="button" id="cN">아니요</button><button class="go" type="button" id="cY">'+btn+'</button></div>');$('cN').onclick=to;$('cY').onclick=function(){fn();to()}}
 function parentHome(){
   if(!pOpen){closeSheet();return}
@@ -674,8 +690,8 @@ function parentHome(){
   var l=p.cps.filter(function(c){return c.s==='open'||c.s==='ready'});
   h+='<div class="rwb"><div class="khr"><b>🎟️ 돈을 모으면 쿠폰</b><button class="chip" type="button" data-p="sv">'+(p.sv.on?'고치기':'정하고 켜기')+'</button></div><p class="note">'+(p.sv.on?'저금통에 '+won(p.sv.a)+' 모을 때마다 "'+esc(p.sv.r)+'" 1장, 한 달에 '+p.sv.m+'장까지. 지금 '+won(saveNow().got)+' 모았고 이번 달에 '+saveNow().n+'장 나갔어요.':'꺼져 있어요. 금액과 쿠폰을 정하면 켜져요.')+'</p></div>';
   h+='<div class="rwb"><div class="khr"><b>🎟️ 약속을 지키면 쿠폰</b><button class="chip" type="button" data-p="new">+ 만들기</button></div>'+l.map(function(c){return '<div class="cp '+c.s+'"><span class="t"><b>'+esc(c.r)+'</b><small>'+(c.s==='ready'?'아이가 받았어요. 함께한 뒤 눌러 주세요.':'약속: '+esc(c.p||'없음'))+'</small></span>'+(c.s==='ready'?'<button class="chip y" type="button" data-p="used" data-u="'+esc(c.u)+'">함께했어요</button>':'')+'<button class="x" type="button" data-p="del" data-u="'+esc(c.u)+'" aria-label="쿠폰 지우기">✕</button></div>'}).join('')+(l.length?'':'<p class="note">약속과 함께할 일을 정해 주세요. 돈은 움직이지 않아요.</p>')+'</div>';
-  if(SRC)h+='<div class="rwb"><div class="khr"><b>📱 부모님 휴대폰으로 허락하기</b><button class="chip" type="button" data-p="fam">'+(LK&&LK.linked?'보기':'연결하기')+'</button></div><p class="note">'+(LK&&LK.linked?esc(LK.line()):'번호를 넣지 않고, 부모님 휴대폰의 유돈노미에서 보고 허락할 수 있어요.')+'</p></div>';
-  h+='<div class="rowb"><button class="ghost" type="button" data-p="log">지난 일 보기</button><button class="ghost" type="button" data-p="pin">번호 바꾸기</button></div>';
+  if(SRC)h+='<div class="rwb"><div class="khr"><b>📱 부모님 휴대폰으로 허락하기</b><button class="chip" type="button" data-p="fam">'+(LK&&LK.linked?'보기':'연결하기')+'</button></div><p class="note">'+(LK&&LK.linked?esc(LK.line()):'부모님 휴대폰의 유돈노미에서 보고 허락할 수 있어요. 연결하면 이 앱의 부모님 번호는 없어져요.')+'</p></div>';
+  h+='<div class="rowb"><button class="ghost" type="button" data-p="log">지난 일 보기</button>'+(p.fm?'':'<button class="ghost" type="button" data-p="pin">번호 바꾸기</button>')+'</div>';
   sheet(h);$('sbox').scrollTop=0;$('kwC').onclick=closeSheet;
   $('sbox').onclick=function(e){var b=e.target.closest('[data-p]');if(!b||!pOpen)return;var k=b.dataset.p,c=b.dataset.u?cpBy(b.dataset.u):null,a;
     if(k==='pay'){a=matchNow().a;pAsk(won(a)+'을 실제로 주셨나요?<br><small class="sub">네를 누르면 받은 돈으로 적고 저금통에 넣어요.</small>','네, 줬어요',function(){a=matchPay();render();toast(won(a)+'을 저금통에 넣었어요')})}
@@ -829,7 +845,7 @@ function ckTable(mo,ed){
 }
 
 /* 부모님: 번호를 넣은 뒤에만 열림(pOpen) */
-function ckGate(){pOpen=false;if(!D.par.pin)pinNew(ckParent);else pinAsk('부모님 번호를 눌러 주세요',ckParent)}
+function ckGate(){pOpen=false;if(D.par.fm)famGate('부모님 창을 열까요?',ckParent);else if(!D.par.pin)pinNew(ckParent);else pinAsk('부모님 번호를 눌러 주세요',ckParent)}
 function ckOpts(x,c){return x.k==='f'?[[0,'지킴'],[-c.a,'벌금 '+won(c.a)]]:[[c.a,won(c.a)]].concat((x.h||c.k===2)&&ckHalf(c.a)?[[ckHalf(c.a),won(ckHalf(c.a))]]:[],[[0,'안 됨']])}
 function ckWant(x,c){return x.k==='f'?(c.k===3?-c.a:0):c.k===2?ckHalf(c.a):c.k===1?c.a:0} // 아이가 적은 대로
 function ckParent(){
@@ -1066,11 +1082,11 @@ function bind(){
   $('rs').onclick=function(){$('rsF').value='';$('rsF').click()};
   $('rsF').onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();
     rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||!Array.isArray(d.recs)||(d.mode&&d.mode!==MODE))throw 0;
-      confirmSheet('파일의 기록 '+d.recs.length+'개로 바꿀까요?<br><small class="sub">지금 휴대폰의 기록은 없어져요.</small>','바꾸기',function(){if(SY)SY.hold('기록 파일 되살리기');var pr=D.par,pk=D.ck,pp=D.pet;delete d.game;/* 3.0·3.1 파일에 든 장날 게임 기록은 쓰지 않음 */if(KID){var fp=d.par;d.par=null;D=migrate(d);if(fp)D.par=mergePar(pr,fp);else{D.par=fixPar(pr);D.par.lvl=Math.max(D.par.lvl,tagged())}if(D.par.sv.on&&!(fp&&fp.sv&&fp.sv.on))D.par.sv.lvl=Math.max(D.par.sv.lvl,tagged());/* 되살리기만으로 쿠폰이 생기지 않게 */pk=pr.pin?mergeCk(pk,D.ck):mergeCk(D.ck,pk);if(pk)D.ck=pk;pp=mergePet(pp,D.pet);if(pp)D.pet=pp}else D=migrate(d);store();render();toast('기록을 되살렸어요')})
+      confirmSheet('파일의 기록 '+d.recs.length+'개로 바꿀까요?<br><small class="sub">지금 휴대폰의 기록은 없어져요.</small>','바꾸기',function(){if(SY)SY.hold('기록 파일 되살리기');var pr=D.par,pk=D.ck,pp=D.pet;delete d.game;/* 3.0·3.1 파일에 든 장날 게임 기록은 쓰지 않음 */if(KID){var fp=d.par;d.par=null;D=migrate(d);if(fp)D.par=mergePar(pr,fp);else{D.par=fixPar(pr);D.par.lvl=Math.max(D.par.lvl,tagged())}if(D.par.sv.on&&!(fp&&fp.sv&&fp.sv.on))D.par.sv.lvl=Math.max(D.par.sv.lvl,tagged());/* 되살리기만으로 쿠폰이 생기지 않게 */pk=pr.pin||pr.fm?mergeCk(pk,D.ck):mergeCk(D.ck,pk);if(pk)D.ck=pk;pp=mergePet(pp,D.pet);if(pp)D.pet=pp}else D=migrate(d);store();render();toast('기록을 되살렸어요')})
     }catch(e){toast(M.title+' 기록 파일이 아니에요')}};rd.readAsText(f)};
   function wipe(){confirmSheet('모든 기록을 지울까요?','모두 지우기',function(){confirmSheet('정말 지울까요? 되돌릴 수 없어요.','네, 지워요',function(){if(SY)SY.hold('모두 지우기');if(LK)LK.leave();D=blank();if(KID)try{localStorage.removeItem('ydn-kids-game-v1');/* 3.1까지 있던 장날 게임 기록 */localStorage.removeItem(GKEY)}catch(e){}store();render();toast('처음 상태로 돌렸어요')})})}
   /* 부모님 번호가 있으면 번호를 넣어야 모두 지울 수 있음(지우고 번호를 새로 정하는 것을 막음) */
-  $('wipe').onclick=function(){if(KID&&D.par.pin)pinAsk('모두 지우려면 부모님 번호가 필요해요',wipe);else wipe()};
+  $('wipe').onclick=function(){if(KID&&D.par.fm)famGate('모두 지우려면 부모님이 열어 주셔야 해요',wipe);else if(KID&&D.par.pin)pinAsk('모두 지우려면 부모님 번호가 필요해요',wipe);else wipe()};
   if(KID){
     $('gmOpen').onclick=openGame;window.addEventListener('popstate',function(){if(pet){if(pet.back())try{history.pushState({p:1},'')}catch(e){}else closePet(true);return}if(game&&game.back()){try{history.pushState({g:1},'')}catch(e){}return}closeGame(true)});
     $('spS').onclick=function(){var s={},t=0;M.acs.forEach(function(a){s[a.id]=num($('sp_'+a.id).value);t+=s[a.id]});if(t!==100){toast('더해서 100이 되게 해 주세요 (지금 '+t+')');return}D.split=s;store();toast('비율을 저장했어요')};
@@ -1112,7 +1128,7 @@ var UA=navigator.userAgent,PCU=!/Android|iPhone|iPad|iPod/i.test(UA)&&!(navigato
 function syB(){return{$:$,esc:esc,won:won,toast:toast,sheet:sheet,closeSheet:closeSheet,confirm:confirmSheet,render:render,key:KEY,app:MODE,sb:SB,pc:PCU,pu:CFG.pu||'https://yudonomi-push.yudonomi.workers.dev',norm:migrate,
   get D(){return D},set:function(d){D=d},ok:function(){return canSave},get reg(){return REG},setReg:function(){REG=regOn();wdSet()},
   tick:function(){if(!KID)return;var n=D.par.cps.length,p=JSON.stringify(D.pet);saveTick();petTick();if(D.par.cps.length>n||JSON.stringify(D.pet)!==p){store();render()}},
-  ckj:mergeCk,ptj:mergePet,own:function(){var p=D.par;return !!(D.ck||D.pet||D.recs.length||D.goals.length||D.fixed.length||D.allow.a>0||p&&(p.pin||p.on||p.cps.length))},
+  ckj:mergeCk,ptj:mergePet,own:function(){var p=D.par;return !!(D.ck||D.pet||D.recs.length||D.goals.length||D.fixed.length||D.allow.a>0||p&&(p.pin||p.fm||p.on||p.cps.length))},
   /* 등록을 끊은 뒤에는 다시 1씩 올라가는 번호를 씀. 지금 있는 번호보다 뒤에서 시작 */
   setSeq:function(){D.recs.concat(D.goals,D.fixed).forEach(function(x){if(x.id>=D.seq)D.seq=x.id+1});try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}},
   line:function(r){return mdy(r.d)+' '+(r.m||(r.t==='in'?find(INA,r.c)[2]:r.t==='out'?find(OUT,r.c)[2]:'옮긴 돈'))+' '+won(Math.abs(r.a))}}}
@@ -1125,17 +1141,28 @@ if(REG){wdSet();if(SRC)syLoad()}
 function famItems(){
   if(!KID)return[];
   return D.par.cps.filter(function(c){return c.s==='asked'}).map(function(c){return c.k==='s'?{key:'cp|'+c.u,y:'sv',d:c.d,p:c.p,r:c.r}:{key:'cp|'+c.u,y:'cp',d:c.d,p:c.p,r:c.r}}).concat(
-    ckWait().map(function(k){var d=k.slice(0,10),x=ckIt(k.slice(11)),c=D.ck.c[k];return{key:'ck|'+k+'|'+c.k+'|'+c.a+'|'+x.n,y:'ck',d:d,n:x.n,t:x.t&&!(x.m==='f'&&ckSkip(x,d))?x.t:'',k:x.k,q:c.k,a:c.a,o:ckOpts(x,c).map(function(o){return o[0]}),w:ckWant(x,c)}})).slice(0,200);
+    ckWait().map(function(k){var d=k.slice(0,10),x=ckIt(k.slice(11)),c=D.ck.c[k];return{key:'ck|'+k+'|'+c.k+'|'+c.a+'|'+x.n,y:'ck',d:d,n:x.n,t:x.t&&!(x.m==='f'&&ckSkip(x,d))?x.t:'',k:x.k,q:c.k,a:c.a,o:ckOpts(x,c).map(function(o){return o[0]}),w:ckWant(x,c)}})).slice(0,200).concat(famGive());
+}
+/* 부모님이 돈을 주거나 쿠폰을 함께 쓴 뒤에 누르는 것(4.2). 준 돈의 이름에는 지금까지 준 횟수가 들어 있어, 한 번 적으면 전의 답은 쓰이지 않음 */
+function famGive(){
+  var L=[],a=ckDue(),x=matchNow(),g;if(a>0)L.push({key:'pay|'+D.ck.py.length,y:'pay',a:a});
+  if(x.a>0){g=matchGoal();L.push({key:'mt|'+D.par.lvl+'|'+x.a,y:'mt',a:x.a,b:x.base,g:g?g.name:''})}
+  return L.concat(D.par.cps.filter(function(c){return c.s==='ready'}).slice(0,50).map(function(c){return{key:'us|'+c.u,y:'us',p:c.p,r:c.r}}));
 }
 /* 부모님의 답을 적음. 그사이 번호로 허락했거나 달라진 것은 건너뜀 */
 function famApply(L){
-  var n=0,I={};famItems().forEach(function(x){I[x.key]=x});
-  L.forEach(function(a){var x=I[a.key],c,v=a.v;if(!x)return;
+  var n=0,miss=0,I={};famItems().forEach(function(x){I[x.key]=x});
+  /* 허락을 먼저 적고 준 돈을 적음(허락하면 줄 돈이 달라지므로) */
+  L.sort(function(a,b){return (a.key.slice(0,2)==='pa')-(b.key.slice(0,2)==='pa')}).forEach(function(a){var x=I[a.key],c,v=a.v;if(!x)return;
+    if(x.y==='pay'){if(typeof v==='number'&&Math.floor(v)===v&&ckPay('',v))n++;else miss=1;return}
+    if(x.y==='mt'){if(matchNow().a!==x.a){miss=1;return}if(v===1)matchPay();else if(v===0)matchSkip();else return;n++;return}
+    if(x.y==='us'){c=cpBy(a.key.slice(3));if(v===1&&c&&c.s==='ready'){c.s='used';c.e=today();n++}return}
     if(x.y==='ck'){if(typeof v!=='number'||!isFinite(v))return;v=Math.round(v);c=D.ck.c[a.key.split('|').slice(1,3).join('|')];c.v=x.k==='f'?Math.max(-1e6,Math.min(0,v)):Math.max(0,Math.min(1e6,v));n++}
     else{c=cpBy(a.key.slice(3));if(v===1){c.s='ready';c.e=today()}else if(v===0){if(c.k==='s')D.par.cps=D.par.cps.filter(function(z){return z!==c});else c.s='open'}else return;n++}});
-  if(n){store();if(!canSave)return false;render();toast('부모님이 '+n+'개를 확인했어요')}return true;
+  if(n||miss){store();if(!canSave)return false;render();toast(n?'부모님이 '+n+'개를 확인했어요':'금액이 그사이 바뀌어서 부모님께 다시 여쭤봐요')}return true;
 }
-function lkB(){return{$:$,toast:toast,sheet:sheet,closeSheet:closeSheet,ask:pAsk,back:parentHome,key:KEY,pu:CFG.pu||'https://yudonomi-push.yudonomi.workers.dev',items:famItems,apply:famApply,open:function(){return pOpen},busy:function(){return !$('sheet').hidden||!!pet||!!game},
+function lkB(){return{$:$,toast:toast,sheet:sheet,closeSheet:closeSheet,ask:pAsk,back:parentHome,fm:function(){return !!D.par.fm},adopt:function(){D.par.fm=1;D.par.pin=null;D.par.bad={n:0,t:0};store();toast('이제 부모님 휴대폰에서 허락해요. 이 앱의 부모님 번호는 없앴어요')},
+  unlink:function(done){if(!pOpen){closeSheet();return}pinNew(function(){delete D.par.fm;store();done();parentHome()});$('pC').onclick=parentHome},key:KEY,pu:CFG.pu||'https://yudonomi-push.yudonomi.workers.dev',items:famItems,apply:famApply,open:function(){return pOpen},busy:function(){return !$('sheet').hidden||!!pet||!!game},
   more:function(){var r=D.par.log.filter(function(x){return x.k==='p'}).map(function(x){return x.d}).sort().pop()||'';return{nt:D.ck?D.ck.nt:'',due:ckDue(),tg:tagged(),rst:r&&daysBetween(r,today())<=31?r:''}}}}
 function lkLoad(ok){
   if(LK){if(ok)ok(LK);return}
