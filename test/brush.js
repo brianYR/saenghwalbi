@@ -16,17 +16,17 @@ const R=path.join(__dirname,'..'),O='https://brianyr.github.io',ok=(c,m)=>{if(!c
  await p.click('[data-cki=aa][data-ckv="1"]');ok((await cell(0)).q===1&&await on()==='1번','1번 누름');await p.click('[data-cki=aa][data-ckv="2"]');ok((await cell(0)).q===2&&await on()==='2번','나중에 2번으로 바꿈');await shot('1');
  await p.click('[data-cki=aa][data-ckv="2"]');ok(!await cell(0),'같은 것을 다시 누르면 지워짐');await p.click('[data-cki=aa][data-ckv="2"]');
  await p.reload();await p.click('nav [data-v=chk]');ok((await cell(0)).q===2,'앱을 다시 열어도 남음');
- const keys=await p.evaluate(()=>window.__ydn.famItems().filter(x=>x.y==='ck').map(x=>[x.n,x.w]));ok(JSON.stringify(keys)==='[["양치질",400],["양치질",200],["양치질 2번",270]]','QR 허락에 횟수와 금액이 넘어가고, 옛 기록은 옛 금액');
+ const keys=await p.evaluate(()=>window.__ydn.famItems().filter(x=>x.y==='ck').map(x=>[x.n,x.w]));ok(JSON.stringify(keys)==='[["양치질",400],["양치질",200],["양치질 2번",200]]','QR 허락에 횟수와 금액이 넘어가고, 옛 기록은 옛 금액');
  /* 부모님 창 */
  await p.click('nav [data-v=set]');await p.click('#rwPar');await p.fill('#pA','2580');await p.fill('#pB','2580');await p.click('#pS');await p.click('#kwC');await p.click('nav [data-v=chk]');await p.click('#ckPar');await p.fill('#pA','2580');await p.click('#pS');await p.waitForSelector('#ckY');
- const sel=await p.$$eval('.cka [aria-pressed=true]',l=>l.map(x=>x.textContent).join('|'));ok(sel==='3번 400원|반만 200원|2번 270원','부모님 창에 아이가 적은 대로 골라져 있음: '+sel);
+ const sel=await p.$$eval('.cka [aria-pressed=true]',l=>l.map(x=>x.textContent).join('|'));ok(sel==='3번 400원|2번 200원|2번 200원','부모님 창에 아이가 적은 대로 골라져 있음: '+sel);
  await shot('2');ok(await p.evaluate(()=>{const s=document.getElementById('sbox');return s.scrollWidth<=s.clientWidth}),'부모님 창이 가로로 넘치지 않음');
- await p.click('#ckY');ok((await cell(0)).v===270&&(await cell(0)).q===2&&(await cell(2)).v===400&&(await cell(1)).v===200,'허락한 금액');
+ await p.click('#ckY');ok((await cell(0)).v===200&&(await cell(0)).q===2&&(await cell(2)).v===400&&(await cell(1)).v===200,'허락한 금액');
  /* 한 칸 고치기 */
  await p.click('#ckE');await p.click('[data-ckc="'+day(0)+'|aa"]');await p.click('#ccQ [data-n="400"]');await p.click('#ccS');ok((await cell(0)).v===400&&(await cell(0)).q===2,'부모님이 금액을 고쳐도 아이가 적은 횟수는 남음');
- await p.click('[data-ckc="'+day(0)+'|aa"]');await p.click('#ccQ [data-n="270"]');await p.click('#ccS');await p.click('#ckB');
+ await p.click('[data-ckc="'+day(0)+'|aa"]');await p.click('#ccQ [data-n="200"]');await p.click('#ccS');await p.click('#ckB');
  /* 약속 고치기 */
  await p.click('#ckS');await p.click('[data-cke=aa]');ok(await p.isHidden('#cHb')&&await p.isVisible('#cQ1'),"양치 약속에는 '반만' 대신 횟수 설명");await shot('3');await p.click('#cC1');await p.click('[data-cke=bb]');ok(await p.isVisible('#cHb')&&await p.isHidden('#cQ1'),"다른 약속의 '반만'은 그대로");await p.click('#cC1');await p.click('#kwC');
- ok(/2번 했어요/.test(await p.textContent('#ck'))&&/270원/.test(await p.textContent('#ck')),'허락한 뒤 아이 화면에 2번, 270원');await shot('4');
+ ok(/2번 했어요/.test(await p.textContent('#ck'))&&/200원/.test(await p.textContent('#ck')),'허락한 뒤 아이 화면에 2번, 200원');await shot('4');
  ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=0,'가로로 넘치지 않음');
  console.log('오류',errs);await b.close();if(errs.length)process.exit(1)})().catch(e=>{console.error(String(e).slice(0,400));process.exit(1)});

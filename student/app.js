@@ -771,7 +771,7 @@ function dayAdd(d,k){var x=new Date(d+'T00:00:00');x.setDate(x.getDate()+k);retu
 function ckHalf(a){return Math.floor(a/20)*10}
 /* 양치질은 횟수로 적음(4.4, 12-31 Brian "양치를 했어요에서 1번 2번 3번으로 수정합니다"). 횟수마다의 금액은 ckPart 한 곳에서 정함 */
 function ckCnt(x){return x.k==='p'&&/양치/.test(x.n)}
-function ckPart(a,q){return q>=3?a:Math.round(a*q/30)*10}
+function ckPart(a,q){return q>=3?a:Math.max(10,q===2?ckHalf(a):Math.round(a/40)*10)} // 12-31 Brian "1번 100원 2번 200원 3번 400원": 넷 중 하나, 절반, 전부
 function ckDid(x,c){return x.k==='f'?(c.k===3?'못 지켰어요':'지켰어요'):c.q?c.q+'번':c.k===2?'반만':'했어요'} // 아이가 적은 말
 function ckIt(i){return D.ck.it.filter(function(x){return x.i===i})[0]}
 function ckLive(){return D.ck?D.ck.it.filter(function(x){return !x.x}):[]}
@@ -840,7 +840,7 @@ function ckTable(mo,ed){
 /* 부모님: 번호를 넣은 뒤에만 열림(pOpen) */
 function ckGate(){pOpen=false;if(askOn())return;if(!D.par.pin)pinNew(ckParent);else pinAsk('부모님 번호를 눌러 주세요',ckParent)}
 function ckOpts(x,c){
-  if(x.k==='p'&&(ckCnt(x)||c.q))return [1,2,3].map(function(q){return[ckPart(c.a,q),q+'번 '+won(ckPart(c.a,q))]}).concat(c.k===2&&ckHalf(c.a)?[[ckHalf(c.a),'반만 '+won(ckHalf(c.a))]]:[],[[0,'안 됨']]).filter(function(o,i,l){return !l.slice(i+1).some(function(z){return z[0]===o[0]})}); // 금액이 같아지면 하나만
+  if(x.k==='p'&&(ckCnt(x)||c.q))return [1,2,3].map(function(q){return[ckPart(c.a,q),q+'번 '+won(ckPart(c.a,q))]}).concat([[0,'안 됨']]).filter(function(o,i,l){return !l.slice(i+1).some(function(z){return z[0]===o[0]})}); // 금액이 같아지면 하나만
   return x.k==='f'?[[0,'지킴'],[-c.a,'벌금 '+won(c.a)]]:[[c.a,won(c.a)]].concat((x.h||c.k===2)&&ckHalf(c.a)?[[ckHalf(c.a),won(ckHalf(c.a))]]:[],[[0,'안 됨']])}
 function ckWant(x,c){return x.k==='f'?(c.k===3?-c.a:0):c.q?ckPart(c.a,c.q):c.k===2?ckHalf(c.a):c.k===1?c.a:0} // 아이가 적은 대로
 function ckParent(){
