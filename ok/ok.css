@@ -17,4 +17,6 @@ button{font:inherit;color:var(--ink);cursor:pointer}
 .go:disabled{opacity:.45}
 input{font:inherit;font-size:18px;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--s);color:var(--ink);padding:6px 12px;margin-top:8px;text-align:right}
 .qr{background:#fff;border-radius:16px;padding:14px;margin:12px auto;width:min(100%,340px)}.qr svg{display:block;width:100%;height:auto}
-
+label{display:block;margin-top:14px;font-weight:600}#nm{text-align:left}
+summary{min-height:44px;display:flex;align-items:center;color:var(--mut)}
+#t{text-align:center}

@@ -14,7 +14,7 @@
    - 3.8 어린이: 돈을 모으면 자라는 생물(student/pet/, 저금통 탭의 작은 창). 저금통에서 꺼내면 잠깐 시들고, 목표를 다 모아 꺼내면 시들지 않음(D.pet)
    - 3.9 어린이: 매일 체크의 금액 이름을 '○월 상금 − 벌금', '부모님께 받을 돈'으로(부모님 창에서는 '줄 돈'). 셈은 그대로
    - 4.0 어린이: 매일 체크에서 '외출했어요' 단추를 뺌(12-30 Brian). 우리 집 규칙은 부모님 확인 창에서 언제나 펼쳐 볼 수 있음. '줄 돈'에 준 금액을 적는 칸(일부만 줄 때)
-   - 4.2 어린이: 부모님이 휴대폰으로 QR을 찍어(멀리 있으면 카카오톡 링크) 얼굴이나 지문으로 허락하고, 등록하면 부모님 번호를 없앰(student/okc.js · ask.js, 부모님 화면은 ok/). 서버를 거치지 않음. 등록한 부모님 휴대폰은 par.kp. 4.1의 서버로 허락하기는 없앰 */
+   - 4.2 어린이: 부모님이 '아이 허락' 화면에서 얼굴이나 지문으로 QR을 띄우면 아이가 찍고(멀리 있으면 카카오톡 링크), 등록하면 부모님 번호를 없앰(student/okc.js · ask.js, 부모님 화면은 ok/). 서버를 거치지 않음. 등록한 부모님 휴대폰은 par.kp. 4.1의 서버로 허락하기는 없앰 */
 (function(){
 'use strict';
 var MODES={
@@ -1129,23 +1129,22 @@ function famItems(){
   return D.par.cps.filter(function(c){return c.s==='asked'}).map(function(c){return c.k==='s'?{key:'cp|'+c.u,y:'sv',d:c.d,p:c.p,r:c.r}:{key:'cp|'+c.u,y:'cp',d:c.d,p:c.p,r:c.r}}).concat(
     ckWait().map(function(k){var d=k.slice(0,10),x=ckIt(k.slice(11)),c=D.ck.c[k];return{key:'ck|'+k+'|'+c.k+'|'+c.a+'|'+x.n,y:'ck',d:d,n:x.n,t:x.t&&!(x.m==='f'&&ckSkip(x,d))?x.t:'',k:x.k,q:c.k,a:c.a,o:ckOpts(x,c).map(function(o){return o[0]}),w:ckWant(x,c)}})).slice(0,200).concat(famGive());
 }
-/* 부모님이 돈을 주거나 쿠폰을 함께 쓴 뒤에 누르는 것(4.2). 준 돈의 이름에는 지금까지 준 횟수가 들어 있어, 한 번 적으면 전의 답은 쓰이지 않음 */
+/* 부모님이 돈을 준 뒤에 누르는 것(4.2). 준 돈의 이름에는 지금까지 준 횟수가 들어 있어, 한 번 적으면 전의 답은 쓰이지 않음 */
 function famGive(){
   var L=[],a=ckDue(),x=matchNow(),g;if(a>0)L.push({key:'pay|'+D.ck.py.length,y:'pay',a:a});
   if(x.a>0){g=matchGoal();L.push({key:'mt|'+D.par.lvl+'|'+x.a,y:'mt',a:x.a,b:x.base,g:g?g.name:''})}
-  return L.concat(D.par.cps.filter(function(c){return c.s==='ready'}).slice(0,50).map(function(c){return{key:'us|'+c.u,y:'us',p:c.p,r:c.r}}));
+  return L;
 }
 /* 부모님의 답을 적음. 그사이 번호로 허락했거나 달라진 것은 건너뜀 */
-function famApply(L){
+function famApply(L,quiet){
   var n=0,miss=0,I={};famItems().forEach(function(x){I[x.key]=x});
   /* 허락을 먼저 적고 준 돈을 적음(허락하면 줄 돈이 달라지므로) */
   L.sort(function(a,b){return (a.key.slice(0,2)==='pa')-(b.key.slice(0,2)==='pa')}).forEach(function(a){var x=I[a.key],c,v=a.v;if(!x)return;
     if(x.y==='pay'){if(typeof v==='number'&&Math.floor(v)===v&&ckPay('',v))n++;else miss=1;return}
     if(x.y==='mt'){if(matchNow().a!==x.a){miss=1;return}if(v===1)matchPay();else if(v===0)matchSkip();else return;n++;return}
-    if(x.y==='us'){c=cpBy(a.key.slice(3));if(v===1&&c&&c.s==='ready'){c.s='used';c.e=today();n++}return}
     if(x.y==='ck'){if(typeof v!=='number'||!isFinite(v))return;v=Math.round(v);c=D.ck.c[a.key.split('|').slice(1,3).join('|')];c.v=x.k==='f'?Math.max(-1e6,Math.min(0,v)):Math.max(0,Math.min(1e6,v));n++}
     else{c=cpBy(a.key.slice(3));if(v===1){c.s='ready';c.e=today()}else if(v===0){if(c.k==='s')D.par.cps=D.par.cps.filter(function(z){return z!==c});else c.s='open'}else return;n++}});
-  if(n||miss){store();if(!canSave)return false;render();toast(n?'부모님이 '+n+'개를 확인했어요':'금액이 그사이 바뀌어서 부모님께 다시 여쭤봐요')}return true;
+  if(n||miss){store();if(!canSave)return false;render();if(!quiet)toast(n?'부모님이 '+n+'개를 확인했어요':'금액이 그사이 바뀌어서 부모님께 다시 여쭤봐요')}return true;
 }
 function lkB(){return{$:$,toast:toast,sheet:sheet,closeSheet:closeSheet,ask:pAsk,back:parentHome,esc:esc,won:won,src:SRC,key:KEY,items:famItems,apply:famApply,open:function(){return pOpen},shut:function(){pOpen=false},kp:function(){return D.par.kp||null},
   reset:function(pre,done){pinReset(pre,done,null)},payKey:function(){return D.ck?'pay|'+D.ck.py.length:''},enter:function(w){pOpen=true;if(w==='wipe')WIPE();else if(w==='ck')ckParent();else parentHome()},
@@ -1164,7 +1163,7 @@ function askOn(){
   if(D.par.kp){lkLoad(function(l){l.home()});return true}return false;
 }
 if(KID&&SRC){try{localStorage.removeItem(KEY+'-fam');/* 4.1의 연결 정보 */if(D.par.kp)lkLoad();
-  /* 갤럭시: 카카오톡의 답을 이 앱으로 공유하면 sw.js가 #ok= 뒤에 넣어 엶 */
-  if(/^#ok=/.test(location.hash)){var okT=decodeURIComponent(location.hash.slice(4));history.replaceState(null,'',location.pathname);lkLoad(function(l){l.take(okT)})}}catch(e){}}
+  /* 갤럭시에서 카카오톡의 답을 이 앱으로 공유했거나(sw.js가 #ok= 뒤에 넣음), 휴대폰 기본 카메라로 부모님 QR을 찍음 */
+  if(/^#ok=/.test(location.hash)){var okT=decodeURIComponent(location.hash.slice(4));history.replaceState(null,'',location.pathname);lkLoad(function(l){l.come(okT)})}}catch(e){}}
 window.__ydn={LK:function(){return LK},famItems:famItems,SY:function(){return SY},D:function(){return D},bals:bals,monthStat:monthStat,tagged:tagged,matchNow:matchNow,saveNow:saveNow,ckDue:ckDue,ckSum:ckSum,mergeCk:mergeCk,fixCk:fixCk,mergePet:mergePet,fixPet:fixPet,petGet:petGet,pet:function(){return pet},spendable:spendable,render:render,freeSave:function(){return freeSave()},goalSaved:goalSaved,mode:MODE};
 })();
