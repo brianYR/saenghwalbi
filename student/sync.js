@@ -20,9 +20,9 @@
    ★ 지킬 것: ① 기록을 먼저 저장하고 바탕을 나중에 ② 창(sheet)이 열려 있거나 적는 중이면 받은 기록을 넣지 않고 기다림 ③ 한꺼번에 많이 없어지는 일, 모두 지우기, 파일 되살리기는 묻기 전에 퍼뜨리지 않음 */
 (root=>{'use strict';
 /* 자료의 모양이 바뀌면 하나 올림: 더 큰 수를 받은 기기는 멈추고 새 버전을 받게 함 */
-const DV=2;
-/* 올리는 기록의 모양 번호. 2는 부모님이 '반만'을 켠 것(3.7의 h:2)이 있을 때만: 3.6은 그것을 1로 바꿔 적어 켠 것이 사라지게 하므로 멈추고 새 버전을 받게 함. 그 밖에는 1이라 옛 버전도 그대로 맞춤 */
-const dvOf=T=>((T.d.ck||{}).it||[]).some(x=>x.h===2)?2:1;
+const DV=3;
+/* 올리는 기록의 모양 번호. 2는 부모님이 '반만'을 켠 것(3.7의 h:2)이 있을 때만: 3.6은 그것을 1로 바꿔 적어 켠 것이 사라지게 하므로 멈추고 새 버전을 받게 함. 3은 양치 횟수(4.4의 칸 q)가 있을 때: 4.3은 그것을 지워 한 번도 세 번 금액으로 셈하게 되므로 같은 까닭으로 멈춤. 그 밖에는 1이라 옛 버전도 그대로 맞춤 */
+const dvOf=T=>{const c=T.d.ck||{};return Object.values(c.c||{}).some(x=>x.q)?3:(c.it||[]).some(x=>x.h===2)?2:1};
 /* ══ 1. 합치기(화면과 상관없는 셈) ══ T = {d 기록(app.js의 D)} */
 const isO=v=>!!v&&typeof v==='object'&&!Array.isArray(v),A=Array.isArray,cp=x=>x===undefined?x:JSON.parse(JSON.stringify(x));
 const cj=v=>v===undefined?'u':v===null||typeof v!=='object'?JSON.stringify(v):A(v)?'['+v.map(cj).join()+']':'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+cj(v[k])).join()+'}';
