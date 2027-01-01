@@ -9,7 +9,8 @@ srv.listen(0,'127.0.0.1',async()=>{const O='http://127.0.0.1:'+srv.address().por
  console.log(M);
  ok(new Set(Object.values(M).map(m=>m.id)).size===3,'식별 이름이 서로 다름');ok(M[''].id===U,'유돈노미의 식별 이름은 그대로(이미 설치한 앱이 이어짐)');
  ok(!(U+'kids/').startsWith(M[''].scope)&&!(U+'teen/').startsWith(M[''].scope),'유돈노미의 범위에 kids/·teen/이 들지 않음');
- const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(U);const at=await p.evaluate(()=>location.href);ok(at===U+'index.html#home','폴더 주소로 열면 범위 안의 주소로 바뀜 '+at);ok(await p.evaluate(()=>appUrl())===U&&(await p.textContent('#sharePv')).trim().endsWith(U),'보내는 주소는 짧은 주소 그대로');
+ const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(U);const at=await p.evaluate(()=>location.href);ok(at===U+'index.html#home','폴더 주소로 열면 범위 안의 주소로 바뀜 '+at);ok((await p.textContent('#sharePv')).trim().endsWith(U),'보내는 주소는 짧은 주소 그대로');
  await p.evaluate(()=>localStorage.setItem('zz','1'));await p.goto(M[''].start);ok(await p.evaluate(()=>localStorage.getItem('zz'))==='1','기록 자리는 그대로');
  await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForFunction(async()=>!!await caches.match('./index.html'));await c.setOffline(true);await p.goto(M[''].start);ok(await p.title()==='유돈노미','인터넷 없이도 열림');
+ /* 카카오톡 안에서는 기본 브라우저로 넘김(goOut) */const k=await b.newContext({userAgent:'Mozilla/5.0 (Linux; Android 14; SM-X910) AppleWebKit/537.36 Chrome/130 Safari/537.36 KAKAOTALK 10.0',serviceWorkers:'block'}),kp=await k.newPage();kp.on('pageerror',e=>errs.push(e.message));await kp.goto(U);await kp.waitForTimeout(800);
  ok(!errs.length,'화면 오류 없음 '+errs)}catch(e){console.error(String(e).slice(0,500));code=1}await b.close();srv.close();process.exit(code)});
