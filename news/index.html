@@ -12,6 +12,6 @@
 <style>:root{color-scheme:light dark}body{font:17px/1.7 sans-serif;margin:0;padding:40px 22px;text-align:center}</style>
 <script>
 // 가장 새 신문을 연다. 예전 주소(#i-날짜-자리, #note 등)도 이어 준다. 아래 날짜는 tools/add_issue.py 가 고친다
-const LATEST='2027-01-02',h=location.hash.slice(1),m=h.match(/^i-(\d{4}-\d\d-\d\d)(?:-(.+))?$/);
+const LATEST='2027-01-03',h=location.hash.slice(1),m=h.match(/^i-(\d{4}-\d\d-\d\d)(?:-(.+))?$/);
 location.replace('issue/'+(m?m[1]:LATEST)+'.html'+(m?(m[2]?'#'+m[2]:''):/^(note|words|about)$/.test(h)?'#'+h:''));
-</script></head><body><p><a id="go" href="issue/2027-01-02.html">가장 새 신문 열기</a></p></body></html>
+</script></head><body><p><a id="go" href="issue/2027-01-03.html">가장 새 신문 열기</a></p></body></html>
