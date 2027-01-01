@@ -1,4 +1,4 @@
-const CACHE='saenghwalbi-v343';
+const CACHE='saenghwalbi-v344';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
 const FAQ='./faq.js';
 // '아이 허락'이 쓰는 파일. '사용'을 고른 휴대폰이 업데이트 바로 뒤 인터넷 없이 열어도 되게 함께 받아 두고, 못 받아도 설치를 막지 않습니다.
