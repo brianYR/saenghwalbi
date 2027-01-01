@@ -3,7 +3,7 @@
   "short_name": "유돈노미 청소년",
   "description": "18세 이하 청소년용 용돈 가계부",
   "lang": "ko",
-  "id": "./",
+  "id": "/saenghwalbi/teen/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

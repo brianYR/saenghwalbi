@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#1b1526" id="tc">
-<script>if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and');/* 화면 모양 정하기(아래 'PC와 태블릿의 넓은 화면'). g 등록했는지 → w 나란히 놓는지, t 태블릿인지, l 메뉴가 왼쪽인지, c 붙일 이름, z 태블릿에서 키우는 배율.
+<script>/* 이 앱이 맡는 주소는 index.html 하나(manifest의 scope). kids/·teen/을 안드로이드가 이 앱의 화면으로 여기지 않게 함. 폴더 주소로 열리면 주소만 바꿈(12.20-359) */if(/\/saenghwalbi\/$/.test(location.pathname))history.replaceState(history.state,'','index.html'+location.search+location.hash);if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('and');/* 화면 모양 정하기(아래 'PC와 태블릿의 넓은 화면'). g 등록했는지 → w 나란히 놓는지, t 태블릿인지, l 메뉴가 왼쪽인지, c 붙일 이름, z 태블릿에서 키우는 배율.
    태블릿: 짧은 변이 600 이상인 터치 기기. 안드로이드 태블릿의 크롬은 처음부터 'PC 버전'으로 열려 자기를 X11 Linux라고 알리므로 그것도 셈. 가로인지는 글자판에 줄어드는 높이를 보지 않고 너비로만 정함. 가로에서는 적는 칸이 '기록하기'까지(750쯤) 한 화면에 들도록 덜 키움 */
 window.sbL=function(g){var n=navigator,u=n.userAgent,m=n.maxTouchPoints>1,S=Math.min(screen.width,screen.height),G=Math.max(screen.width,screen.height),w=document.documentElement.clientWidth||innerWidth,o={w:false,t:false,l:true,c:[],z:1,k:m&&S>=600&&(/Android|iPad/.test(u)||/Macintosh|X11; Linux/.test(u))};if(!g)return o;if(!o.k){o.w=matchMedia('(min-width:1000px)').matches;if(o.w)o.c=['pcw'];return o}if(w<560){o.l=false;return o}o.t=true;o.w=w>=700;o.l=o.w&&w>(S+G)/2;var a=w-44-(o.l?92:0),q=o.l&&a>=940?3:2,f=o.w?(a-18*(q-1))/q/325:1.15;if(o.l)f=Math.min(f,(S-50)/750);o.z=Math.round(Math.max(1,Math.min(1.2,f))*100)/100;o.c=['tbl'];if(o.w)o.c.push('pcw',o.l?'tbd':'tbp');if(q===3)o.c.push('tb3');return o};
 var sbL0={z:1};try{if((JSON.parse(localStorage.getItem('sb-sync'))||{}).d){sbL0=sbL(1);sbL0.c.forEach(function(x){document.documentElement.classList.add(x)});if(sbL0.k&&/X11; Linux/.test(navigator.userAgent))document.documentElement.classList.add('and');document.documentElement.style.setProperty('--z',sbL0.z)}}catch(e){}if(navigator.standalone===true)document.documentElement.classList.add('ios');try{var t=localStorage.getItem('sb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.mode=t;var z=+localStorage.getItem('sb-zoom');if(z>=80&&z<=130)document.documentElement.style.setProperty('--z',z/100*sbL0.z)}catch(e){}</script>
@@ -4676,12 +4676,13 @@ $('demoGo').addEventListener('click',()=>{const n=spends.filter(x=>!/^s\d+$/.tes
 if(window.IntersectionObserver){const f=$('ydBox').querySelector('.ydf'),o=new IntersectionObserver(L=>{if(L.some(e=>e.isIntersecting)){f.classList.remove('wt');o.disconnect()}},{threshold:.3});f.classList.add('wt');o.observe(f)}
 /* 앱 주소 보내기: 짧은 글 하나로만 보냄(주소를 따로 넘기면 받는 앱에 따라 글이나 주소 한쪽이 빠질 수 있음).
    설치 방법은 주소를 열면 휴대폰에 맞게 안내 창(introTxt)이 보여 주므로 글에는 적지 않음 */
+const appUrl=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 const shareText=()=>`내 통장이 말했다. "유돈노미?"
 
 통장 쪼개기로 낼 돈과 모을 돈을 먼저 빼고, 지금 더 쓸 수 있는 돈만 보여 주는 가계부입니다. 아래 주소를 누르면 설치할 수 있습니다.
-${location.origin+location.pathname}`;
+${appUrl()}`;
 $('sharePv').textContent=shareText();
-$('cpUrl').addEventListener('click',async()=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);toast('앱 주소를 복사했습니다')}catch(e){toast(u)}});
+$('cpUrl').addEventListener('click',async()=>{const u=appUrl();try{await navigator.clipboard.writeText(u);toast('앱 주소를 복사했습니다')}catch(e){toast(u)}});
 $('shareApp').addEventListener('click',async()=>{const text=shareText();
  try{if(navigator.share){await navigator.share({text});return}
   await navigator.clipboard.writeText(text);toast('보내는 글을 복사했습니다')}catch(e){if(e.name!=='AbortError')toast('보내지 못했습니다. 미리 보기의 글을 복사해 주세요')}});
@@ -4704,7 +4705,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-358';
+const VER='12.20-359';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4807,7 +4808,7 @@ const KKO=/KAKAOTALK/i.test(UA)&&inKey==='web',SAF=IOS&&!INAPP&&!/CriOS|FxiOS|Ed
 const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,
  SHR=ic('<path d="M12 15V3M8 7l4-4 4 4M8 11H5v10h14V11h-3"/>'),ADD=ic('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>'),DOT=ic('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/>');
 /* 카카오톡 → 휴대폰의 기본 브라우저. 카카오가 공식으로 약속한 기능은 아니라서 안내 창을 먼저 띄운 뒤 부름 */
-const goOut=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.origin+location.pathname)};
+const goOut=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(appUrl())};
 function introTxt(){const cp='<button type="button" class="ghost" data-in="cp">앱 주소 복사</button>';
  if(inKey==='app')return`<button type="button" class="go tugo" data-in="tut">${tuReal()?`${tuHas()?'이어서 하기':'따라 하며 시작하기'}<small>질문에 답하면서 사용 방법까지 배웁니다</small>`:'따라 하며 배우기<small>연습이라 내 기록은 바뀌지 않습니다</small>'}</button><button type="button" class="ghost" data-in="bk">전에 저장한 파일에서 되살리기</button><p class="rew"><b>기록은 이 휴대폰에만 저장됩니다.</b><br>앱을 지우면 사라집니다. 한 달에 한 번 설정 탭 → '앱'의 '기록 저장과 되살리기'에서 '기록을 파일로 저장'을 눌러 주세요.</p>`;
  const br=IOS?'사파리':'크롬',st=L=>'<ol class="ist">'+L.map(([ic,t,u])=>`<li><i aria-hidden="true">${ic}</i><span>${t}${u?`<small>${u}</small>`:''}</span></li>`).join('')+'</ol>';
