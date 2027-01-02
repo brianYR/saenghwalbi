@@ -121,8 +121,8 @@ const post=async(p,b,ka)=>{const s=st(),c=new AbortController,h=setTimeout(()=>c
 const deny=d=>{const s=st(),t=Date.now();if(!s.d||s.d!==d)throw Error('idle');const a=s.na&&s.na<=t?s.na:t,n=(s.nn||0)+1;if(isCut(a,n,t)){cutOff();return true}up({na:a,nn:n});throw Error('auth')};
 const ad=v=>'yd1|'+v,open=q=>unseal(st().e,q.b,ad(q.v)).catch(()=>{throw Error('lock')});
 const idle=()=>!reg()||st().m!=='on'||B.TUT||B.FRZ,/* 고르시기를 기다리며 멈춘 것인지. 기다리는(await) 사이에 멈출 수 있어 그때마다 다시 봄 */held=()=>{const z=st().pz;return!!z&&z!=='old'},vis=()=>document.visibilityState==='visible';
-/* 언제 다시 볼지: 바뀐 것이 있으면 곧(0.9초), 앱을 쓰는 중이면 25초, 두고만 있으면 2분, 가려져 있으면 다시 보일 때 */
-function plan(ms){clearTimeout(tm);if(!vis()||!reg()||st().m!=='on')return;if(idle()){/* 연습 중이거나 다른 창이 쓰는 중: 보내지 않고, 끝났는지만 봄 */tm=setTimeout(run,3000);return}tm=setTimeout(run,ms!==undefined?ms:err?30000:performance.now()-mv<180000?25000:120000)}
+/* 언제 다시 볼지: 바뀐 것이 있으면 곧(0.9초), 앱을 쓰는 중이면 5초, 두고만 있으면 15초(12.20-367. 전에는 25초와 2분이라 다른 기기에서 고친 것이 늦게 보였음), 가려져 있으면 다시 보일 때 */
+function plan(ms){clearTimeout(tm);if(!vis()||!reg()||st().m!=='on')return;if(idle()){/* 연습 중이거나 다른 창이 쓰는 중: 보내지 않고, 끝났는지만 봄 */tm=setTimeout(run,3000);return}tm=setTimeout(run,ms!==undefined?ms:err?30000:performance.now()-mv<180000?5000:15000)}
 async function run(q){if(idle()){plan();return}if(on1){again=1;return}if(bz&&B.busy(performance.now()-mv)){plan(1500);return}bz=0;on1=1;again=0;clearTimeout(tm);let nx;const e0=err;draw();
  try{if(B.bad())throw Error('quota');const b=base();/* 화면을 닫는 때(q)에는 받을 틈이 없으니 올리기만 함 */nx=await(q===1&&b&&!st().pz&&!rd('sb-synp')?push(b.v,0,1):step());err=''}catch(e){if(e.message!=='idle')err=['net','lock','closed','big','quota','srv','auth'].includes(e.message)?e.message:'srv';if(err==='srv'&&e.message!=='srv')console.warn('sync',e)}
  on1=0;draw();if(e0!==err)B.ntView();plan(again?300:nx)}
