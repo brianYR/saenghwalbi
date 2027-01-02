@@ -78,9 +78,10 @@ function join(L,R){const S=JSON.parse(JSON.stringify(R[0])),ct=[...R[2]],o={add:
  if(f.length||(S.fills||[]).length)S.fills=un(f,S.fills||[],x=>[day(x),E.get(x.from)||x.from,E.get(x.to)||x.to].join('|'),x=>{mp(x,'from');mp(x,'to');return x},['S','fills']);
  ['incX','annX'].forEach(k=>{if((L[0][k]||[]).length)S[k]=un(L[0][k],S[k]||[],x=>[day(x),x.n,x.in||0].join('|'),x=>{mp(x,'env');delete x.ap;return x},['S',k])});
  /* 메모장은 어느 쪽 글도 잃지 않게 이어 붙임 */const q=L[0].memo;if(q&&!(S.memo||'').includes(q))S.memo=S.memo?S.memo+'\n\n'+q:q;
+ /* 살 것 목록은 두 쪽을 합침(같은 이름과 금액은 하나로) */if((L[0].wish||[]).length)S.wish=un(L[0].wish,S.wish||[],x=>[x.n,x.a].join('|'),x=>x,['S','wish']);
  return{T:[S,sp,ct],...o}}
 /* a에서 b로 바뀔 때 없어지는 항목 수. isBulk = 평소에 하나씩 지우는 일로는 나오지 않을 만큼 한꺼번에 많이 없어짐(초기화, 옛 파일로 되살리기, 저장 공간이 지워짐) */
-const KS=['fills','fixed','income','annual','annX','incX','envs'],ids=T=>[...T[1].map(x=>'p'+x.id),...KS.flatMap(k=>(T[0][k]||[]).map(x=>k+x.id))];
+const KS=['fills','fixed','income','annual','annX','incX','envs','wish'],ids=T=>[...T[1].map(x=>'p'+x.id),...KS.flatMap(k=>(T[0][k]||[]).map(x=>k+x.id))];
 /* 앱이 화면을 그리며 스스로 적어 두는 값만 다르면 올리지 않음(두 기기가 서로의 것을 고쳐 쓰며 끝없이 올리는 일이 없게). 다음에 진짜로 바뀐 것과 함께 올라감 */
 const AUTO=['hist','annH','balH','gen','planV','annBase'],same=(a,b)=>{const z=T=>{const o={...T[0]};AUTO.forEach(k=>delete o[k]);return cj([o,T[1],T[2]])};return z(a)===z(b)};
 const gone=(a,b)=>{const z=new Set(ids(b)),L=ids(a);return{n:L.filter(k=>!z.has(k)).length,t:L.length}},isBulk=g=>g.n>=20||g.n>=5&&g.n>=g.t*.3;
@@ -160,10 +161,10 @@ const say=t=>{const L=lg();L.unshift({t:Date.now(),x:t});keepL(L);B.toast(t);B.n
 function cutOff(me){['sb-sync','sb-syncb','sb-synl','sb-synp','sb-synn'].forEach(k=>LS.removeItem(k));clearTimeout(tm);const e=$('seSy'),w=B.WD;if(e)e.remove();delete B.HX.sy;B.sfx();txt();B.ntView();if(!me)B.ask('이 기기의 등록이 끊겼습니다',`<p class="sub">다른 기기에서 이 기기의 등록을 끊었거나 서버의 열쇠가 바뀌었습니다. 지금까지의 기록은 이 기기에 그대로 있습니다.${w?' 넓은 화면은 꺼지고 휴대폰 모양으로 나옵니다.':''}</p>`,'확인',()=>{})}
 
 /* ── 다르게 고친 것 ── */
-const FN={a:'금액',t:'메모',c:'지출 유형',pm:'결제 방법',ac:'계좌',n:'이름',d:'날',날짜:'날짜',p:'지출 예정',env:'계좌',k:'역할',m:'달',in:'수입·지출',who:'누구 것인지',bn:'할인·덤',ue:'끝나는 달',ev:'주기',ef:'주기',from:'보내는 계좌',to:'받는 계좌',mv:'돈의 종류',fr:'보내는 계좌'},
- GN={fills:'채움',fixed:'고정지출',income:'월 수입',incM:'달별 수입',incX:'별도 수입',annual:'연간 항목',annX:'연간 별도 항목',envs:'계좌',bal:'기준일 통장에 있던 돈',per:'기간',payCr:'카드 결제일',payEnv:'결제 방법의 계좌',spX:'쓸 돈에 넣을 계좌',fxAm:'이 달 금액',fxOk:'나갔는지 표시',annDn:'다 냈음 표시',annFix:'실제 잔액과 맞춘 금액',memo:'메모장',fam:'가족',catWho:'유형마다 정한 사람',plan:'모으는 돈'};
+const FN={a:'금액',t:'메모',c:'지출 유형',pm:'결제 방법',ac:'계좌',n:'이름',d:'날',날짜:'날짜',p:'지출 예정',env:'계좌',k:'역할',m:'달',in:'수입·지출',who:'누구 것인지',bn:'할인·덤',ue:'끝나는 달',ev:'주기',ef:'주기',from:'보내는 계좌',to:'받는 계좌',mv:'돈의 종류',fr:'보내는 계좌',wg:'묶음',wo:'체크'},
+ GN={wish:'살 것 목록',fills:'채움',fixed:'고정지출',income:'월 수입',incM:'달별 수입',incX:'별도 수입',annual:'연간 항목',annX:'연간 별도 항목',envs:'계좌',bal:'기준일 통장에 있던 돈',per:'기간',payCr:'카드 결제일',payEnv:'결제 방법의 계좌',spX:'쓸 돈에 넣을 계좌',fxAm:'이 달 금액',fxOk:'나갔는지 표시',annDn:'다 냈음 표시',annFix:'실제 잔액과 맞춘 금액',memo:'메모장',fam:'가족',catWho:'유형마다 정한 사람',plan:'모으는 돈'};
 const nmOf=(p,M)=>{const g=p[0]==='sp'?'지출':GN[p[1]]||'설정',i=p.find(x=>typeof x==='object');if(!i)return g+(p[1]==='incM'?` ${p[2]}`:'');const x=(p[0]==='sp'?M[1]:M[0][p[1]]||[]).find(x=>x.id===i.i);return x?`${g} ${x.y?`${x.m}/${x.d} `:''}${x.n||x.t||x.c||''}${x.a&&p[p.length-1]!=='a'?' '+B.won(x.a):''}`:g},
- vl=(v,f)=>v===undefined||v===null||v===''?'없음':f==='날짜'?`${v.m}월 ${v.d}일`:typeof v==='number'&&/^(a|bn)$/.test(f)?B.won(v):typeof v==='object'?'':f==='memo'?(t=>t.length>20?t.slice(0,20)+'…':t)(v.trim().replace(/\s+/g,' '))||'없음':/^(ac|env|from|to|fr)$/.test(f)?B.envName(v)||'':String(v);
+ vl=(v,f)=>v===undefined||v===null||v===''?'없음':f==='날짜'?`${v.m}월 ${v.d}일`:typeof v==='number'&&/^(a|bn)$/.test(f)?B.won(v):typeof v==='object'?'':f==='memo'?(t=>t.length>20?t.slice(0,20)+'…':t)(v.trim().replace(/\s+/g,' '))||'없음':/^(ac|env|from|to|fr)$/.test(f)?B.envName(v)||'':f==='wg'?{b:'살 것',w:'사고 싶은 것',e:'그 밖에 쓸 돈'}[v]||'':f==='wo'?v?'체크함':'체크 안 함':String(v);
 function note(log,M){const L=lg();log.forEach(o=>{const f=o.p[o.p.length-1],n=nmOf(o.p,M);if(o.del)L.unshift({t:Date.now(),x:`${n}: 한쪽에서 지웠지만 다른 쪽에서 고쳐서 남겨 두었습니다.`,p:o.p,del:1,b:'지우기'});
   else{const F=typeof f==='string'&&o.p.some(x=>typeof x==='object')?FN[f]||'':'',num=o.p[1]==='incM'||o.p[1]==='fxAm'||o.p[1]==='plan'?'a':f,ok=v=>o.p[1]==='fxOk'&&v?v==='n'?'안 나갔음':v==='x'?'이번에는 안 나감':'나갔음':vl(v,num),z=ok(o.z),k=ok(o.k);L.unshift({t:Date.now(),x:`${n}: 두 기기에서 ${F?`${F}${B.josa(F,B.eul)} `:''}다르게 고쳐, 나중에 고친 ${k?`'${k}'${B.josa(k,B.ro)} `:'쪽으로 '}남겼습니다.${o.p[1]==='bal'||o.p[1]==='annFix'?" 통계 탭 '잔액·계좌'에서 실제 잔액과 맞는지 한 번 봐 주세요.":''}`,p:o.p,z:o.z,b:z?`'${z}'${B.josa(z,B.ro)} 바꾸기`:'다른 쪽 값으로 바꾸기'})}});
  keepL(L);B.ntView();draw()}
