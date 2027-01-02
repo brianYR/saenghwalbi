@@ -575,6 +575,11 @@ h2{font-size:23px;letter-spacing:-.02em}h3{font-size:17px;letter-spacing:-.01em;
 /* 합계 줄과 머리줄 */
 .eln.elt,.ir.it,.ir.ig,.pmg>.t,:is(#edit,#ivB,#popB) .eg .axh{border-top:1.5px solid var(--mid)}
 /* 글자를 넣는 칸: 연한 바탕만. 넣는 동안에는 흰 바탕에 버튼 색 테두리 */
+/* 살 것 목록(12.20-361): 적기 화면 맨 아래의 줄(#wlBtn)과 창 */
+.wlb{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;min-height:48px;padding:0 16px;border:0;border-radius:16px;background:var(--s1);box-shadow:var(--sh,0 1px 4px rgba(40,30,80,.08));color:var(--ink);font:inherit;font-size:15px;text-align:left}.wlb b{flex:none}.wlb>span{flex:1;min-width:0;text-align:right;font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wlb .chr{flex:none;width:16px;height:16px;color:var(--chc)}
+.wlt{padding:12px 14px;border-radius:14px;background:var(--s2)}#popB .wlt p{margin:0;font-size:13.5px;line-height:1.5;color:var(--mut);word-break:keep-all}#popB .wlt .wlv{display:block;margin:2px 0;font-size:22px;line-height:1.35;color:var(--ink)}.wlt .wlv .shb{vertical-align:3px}
+.wla{margin-top:12px}#popB .wgs{grid-template-columns:repeat(3,1fr)}#popB .wgs button{min-height:38px;white-space:nowrap;letter-spacing:-.03em;min-width:0}.wla{margin-bottom:16px}@media(max-width:340px){#popB .wgs{grid-template-columns:3fr 5fr 5fr}#popB .wgs button{font-size:13px;letter-spacing:-.06em}}.wli{display:grid;grid-template-columns:minmax(0,1fr) 104px auto;gap:6px}#popB .wli .memo{margin:0;min-width:0;height:40px}.wli .num{text-align:right}.svp .wli{grid-template-columns:minmax(0,1fr) 112px}#popB .svp .wli .memo{background:var(--s1)}.svp .salq .essb:not(.y){background:var(--s1)}
+#popB .svc>.ir>span:first-child{overflow-wrap:anywhere}#popB .wlg{display:flex;justify-content:space-between;gap:8px}.wlg .num{font-size:14px;white-space:nowrap}.wln{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 0;padding:6px 8px 6px 12px;border-radius:12px;background:var(--s2);font-size:13.5px;word-break:keep-all;overflow-wrap:anywhere}.wln[hidden]{display:none}.wln .essb{height:36px;padding:0 12px;font-size:13px}
 /* 통계 탭 메모장(12.20-356): 적는 칸(#stMm)과 똑같은 글을 담은 보이지 않는 칸(#stMmG)을 한 자리에 겹쳐 두어, 줄이 늘고 주는 만큼 높이가 저절로 맞음 */
 .mmo{display:grid}.mmo>*{grid-area:1/1;min-width:0;box-sizing:border-box;margin:0!important;padding:11px 14px!important;min-height:46px!important;border:1px solid transparent;font-size:15px!important;line-height:22px!important;letter-spacing:normal;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}.mmo>textarea{display:block;resize:none;overflow:hidden}.mmo>div{visibility:hidden;pointer-events:none}@supports(-webkit-touch-callout:none){/* 아이폰은 여러 줄 칸의 양옆에 3px을 스스로 더 둠 */.mmo>div{padding-inline:17px!important}}
 .memo,.f input,.ein,.fnd,.tua input,.tunm{border-color:transparent}
@@ -811,8 +816,10 @@ summary>.num.minus{margin-right:-6px}
     <div class="obn" id="spOb" hidden><span></span><button type="button" class="essb" id="spObG">갚았음</button></div>
     <div class="apb" id="spApB" hidden><span class="hbx"><span class="sub">연간 탭에 적을 곳</span><i class="hm" data-hb="ap" aria-hidden="true"></i></span><div class="pkw"><select id="spAp" aria-label="연간 탭에 적을 곳"></select></div><p class="note" id="spApN"></p></div>
     </div>
+    <div class="wln" id="wlN" hidden><span></span><button type="button" class="essb" id="wlNo">목록에 두기</button></div>
     <p class="gos" id="goS"></p><button class="go" id="spGo" type="submit" disabled>기록하기</button>
   </form>
+  <i class="hm" data-hb="wl" aria-hidden="true"></i><button type="button" class="wlb" id="wlBtn" aria-haspopup="dialog"></button>
 
   </div>
   <div class="mnav" id="hvNav" hidden>
@@ -1269,7 +1276,9 @@ function normFam(){S.fam=Array.isArray(S.fam)?S.fam.filter((f,i,A)=>f&&typeof f.
 function normSp(){const L=Object.entries(S.spX||{}).filter(([k,v])=>v===0||v===1);if(L.length)S.spX=Object.fromEntries(L);else delete S.spX}
 /* 통계 탭의 메모장(S.memo = 글 하나, 달이 바뀌어도 그대로). 빈 글이면 지움 */
 function normMm(){if(typeof S.memo!=='string'||!S.memo)delete S.memo}
-function norm(){normMm();normPer();normCr();normCl();normMo();normSp();S.fixed.forEach(normDh);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(normDh));S.fixed.concat(S.fills||[],...Object.values(S.balH||{}).map(h=>h&&Array.isArray(h.f)?h.f:[])).forEach(normBn);S.income.concat(S.fixed).forEach(normEv);S.fixed.forEach(normW);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(x=>x&&x.w&&normW(x)));S.fixed.forEach(normUe);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(normUe));normFam();if(!S.annBase)S.annBase=Y+'-'+M;S.incM=S.incM||{};S.incX=Array.isArray(S.incX)?S.incX:[];S.annX=Array.isArray(S.annX)?S.annX:[];
+/* 살 것 목록(S.wish, 12.20-361). {id, n 이름, a 금액(0이면 아직 모름), wg 묶음(WG의 열쇠), wo 1이면 '모두 쓰면 남는 돈'에 넣음}. 비어도 배열을 그대로 둠(지우면 다른 기기의 목록이 통째로 되살아남) */
+function normWl(){if(!Array.isArray(S.wish)){delete S.wish;return}S.wish=S.wish.filter(x=>x&&typeof x==='object'&&typeof x.id==='string'&&typeof x.n==='string'&&x.n.trim());S.wish.forEach(x=>{x.a=Math.max(0,Math.round(+x.a)||0);if(!['b','w','e'].includes(x.wg))x.wg='b';x.wo=x.wo?1:0})}
+function norm(){normMm();normWl();normPer();normCr();normCl();normMo();normSp();S.fixed.forEach(normDh);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(normDh));S.fixed.concat(S.fills||[],...Object.values(S.balH||{}).map(h=>h&&Array.isArray(h.f)?h.f:[])).forEach(normBn);S.income.concat(S.fixed).forEach(normEv);S.fixed.forEach(normW);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(x=>x&&x.w&&normW(x)));S.fixed.forEach(normUe);Object.values(S.balH||{}).forEach(h=>h&&Array.isArray(h.f)&&h.f.forEach(normUe));normFam();if(!S.annBase)S.annBase=Y+'-'+M;S.incM=S.incM||{};S.incX=Array.isArray(S.incX)?S.incX:[];S.annX=Array.isArray(S.annX)?S.annX:[];
  if(!S.envs){const p=S.plan||{};S.envs=[{id:'sal',n:'급여 계좌',k:'sal'},{id:'allow',n:'생활비 계좌',k:'allow',a:p.allow||0},{id:'save',n:'연간목돈계좌',k:'annual',a:p.save||0}]}
  S.ess=Array.isArray(S.ess)?S.ess:['식비','생활용품','교통','주유','의료','경조사'];
  S.ftypes=S.ftypes||['공과금','주거','통신','보험','구독','차량','기타'];
@@ -2883,7 +2892,7 @@ function NT(){const L=[],m=mvL(),c=cbNear(),k=lkL(),d=dueL(),q=clAsk(),b=bkMsg()
  if(!salEnv()&&S.envs.length)L.unshift(['급여 계좌 고르기','',1,salHtml,'급여 계좌를 골라 주세요']);
  return L}
 function ntView(){const L=NT(),b=$('ntBtn'),[t,v,c,,p]=L[0]||[],n=L.reduce((s,x)=>s+x[2],0)-(p?1:c);b.hidden=!L.length;
- b.innerHTML=L.length?`<span>${p||t}</span>${v?`<b class="num">${v}</b>`:''}${n?`<em>외 ${n}건</em>`:''}${CHR}`:'';ntFit();if(popK==='nt')ntDraw();if(popK==='cl')clDraw();if(popK==='lk')lkDraw()}
+ b.innerHTML=L.length?`<span>${p||t}</span>${v?`<b class="num">${v}</b>`:''}${n?`<em>외 ${n}건</em>`:''}${CHR}`:'';ntFit();if(popK==='nt')ntDraw();if(popK==='cl')clDraw();if(popK==='lk')lkDraw();wlView()}
 /* 오늘 적은 것과 한 줄에 다 들어가지 않으면 금액을 빼고, 그래도 모자라면 아랫줄로 내림 */
 /* '포함' 줄은 14px(12.20-321, 사용자 지정). 이름 넷이 다 있어 한 줄에 안 들어가면 13px까지만 줄이고, 그래도 모자라면 두 줄 */
 function inFit(){const e=$('spNote'),w=()=>e.offsetHeight>28;e.style.cssText='';if(w())for(const k of['letter-spacing:-.02em','letter-spacing:-.03em;font-size:13.5px','letter-spacing:-.02em;font-size:13px','']){e.style.cssText=k;if(!w())break}}
@@ -2960,7 +2969,7 @@ function bkMsg(){const R=spends.filter(x=>!/^s\d+$/.test(x.id)).map(x=>mkd(x.y,x
 /* ── 공용 창 (12.20-168) ── 옮길 돈과 '쓸 곳이 정해진 돈'이 함께 씀. popR = 연 단추(닫으면 초점이 돌아감), popK = 화면을 다시 그릴 때 함께 다시 그릴 내용(nt 알림, td 그날 기록, an 연간 항목, cl 한 달 마감, lk 모자라는 계좌, bd 계산 과정 한 줄의 세부 내용) */
 let popR='',popK='';
 /* 창마다 제목 옆 설명(b): 없으면 단추를 감춤. 열 때는 늘 접혀 있음 */
-const POPH={nt:'nt',td:'td',an:'an',cl:'cl',lk:'lk'};
+const POPH={nt:'nt',td:'td',an:'an',cl:'cl',lk:'lk',wl:'wl'};
 function openPop(t,h,r,k='',b=POPH[k]||''){$('popT').textContent=t;$('popB').innerHTML=dvT(h);popR=r;popK=k;$('popHb').hidden=!b;if(b)hbKey('popHb',b);$('pop').hidden=false;$('popBox').scrollTop=0;$('popBox').focus({preventScroll:true})}
 function closePop(){if($('pop').hidden)return;$('pop').hidden=true;$('popB').innerHTML='';dn=null;const b=$(popR);popR=popK='';if(b)b.focus({preventScroll:true})}
 $('popX').addEventListener('click',closePop);$('pop').addEventListener('click',e=>{if(e.target===$('pop'))closePop()});addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
@@ -3647,7 +3656,7 @@ const dayHd=(k,v)=>{const ds=dnS(k),t=NOW(),w=ds===t?'오늘':ds===addD(t,-1)?'�
 const outN=id=>id&&envName(id)?esc(envName(id))+'에서 나감':'',outL=x=>{if(!x.p&&obLt(x)){const m=(S.crPre||{})['s:'+x.id];return`<small class="oac${m?'':' own'}">${m?`${md1(m.d)} 갚음${m.e==='-'?'':' · '+esc(cpEn(m.e||spEnv(x)))}`:'아직 안 갚음'}</small>`}const n=outN(spEnv(x));return n?`<small class="oac${x.ac&&spEnv(x)===x.ac&&x.ac!==pmEnv(x.pm)?' own':''}">${n}</small>`:''};
 const spRow=(x,w)=>`<button type="button" class="li${x.p?' pl':isAnn(x)?' an':''}${nwR&&nwR.id===x.id?' nw':''}" data-r="${esc(x.id)}" data-sp="${esc(x.id)}">${w?`<div class="d">${x.m}월<b>${x.d}</b></div>`:''}<div class="t">${esc(x.c)}${x.p?' <span class="pill plan">예정</span>':''}${isAnn(x)&&!x.p?' <span class="pill xt">연간 탭에 적음</span>':''}<small>${esc(x.t||' ')}</small></div><div class="fr"><div class="a num">${x.p?'':'−'}${won(x.a)}</div><div class="fe">${x.pm?`<span class="pill">${esc(x.pm)}</span>`:''}</div>${outL(x)}</div></button>`;
 /* ── 채움: 고르기 표(보내는 계좌 | 받는 계좌), 안내 줄, 내역, 입력·수정 ── */
-let smode='spend',flSt=null,flSt2=null;
+let smode='spend',flSt=null,flSt2=null;/* 살 것 목록: wlG 새로 적을 묶음, wlX 펼친 항목, wlP 지출로 적으려고 적기 칸에 옮겨 온 항목 */let wlG='b',wlX='',wlP='';
 const flDef=()=>{const s=salEnv()||S.envs[0],ok=e=>e&&s&&e.id!==s.id,L=S.lastFill||{};
  const from=envById(L.from)?L.from:s?s.id:'',to=envById(L.to)&&L.to!==from?L.to:(S.envs.find(e=>ok(e)&&e.id!==from&&S.fixed.some(x=>envOf(x)===e.id&&isTr(x)))||S.envs.find(e=>e.id!==from)||{}).id||'';return{from,to}};
 /* 지워진 계좌를 고르고 있으면 다시 고름 */
@@ -3699,8 +3708,40 @@ let acPm={sp:null,ed:null};
 const payNew=pm=>!!pm&&!crOf(pm)&&!envById((S.payEnv||{})[pm])&&!spends.some(x=>x.pm===pm),payLearn=(pm,a)=>{if(payNew(pm)&&acOf(pm,a).ac){(S.payEnv=S.payEnv||{})[pm]=a;persist()}};
 /* 지금 고른 계좌. 결제 방법이 바뀌었는데 칸이 아직 따라오지 않았으면(코드로 값을 바꾼 바로 뒤) 그 방법의 계좌 */
 const acVal=k=>{const pm=$(k+'Pay').value;return acPm[k]===pm&&$(k+'Ac').value||pmEnv(pm)};
+/* ── 살 것 목록 ── (12.20-361, 사용자 요청 2027-01-02 "사고싶은 목록, 살 목록, 그외 지출할 목록을 적어 지출계획에 참고하게 하고 싶습니다")
+   적기 화면 맨 아래의 줄(#wlBtn) → 창. 적기만 해서는 어떤 계산도 바뀌지 않음. 체크한 것을 모두 쓰면 얼마가 남는지만 창 안에서 보여 줌(살 것·그 밖에 쓸 돈은 처음부터 체크, 사고 싶은 것은 체크하지 않음).
+   쓰기로 하면 '지출로 적기'(오늘)나 '지출 예정으로 적기'(내일부터)로 이름과 금액이 적기 칸에 들어가고, 기록하면 목록에서 빠짐(wlOf). 되돌리면 목록에도 돌아옴 */
+const WG=[['b','살 것'],['w','사고 싶은 것'],['e','그 밖에 쓸 돈']],wlL=()=>S.wish||[],wlAt=i=>wlL().find(x=>x.id===i),wlA=x=>x.a?won(x.a):'금액 모름',
+ wlSeg=(v,k)=>`<div class="mpk wgs" role="group" aria-label="어느 목록">${WG.map(([g,n])=>`<button type="button" data-${k}="${g}" aria-pressed="${g===v}">${n}</button>`).join('')}</div>`,
+ wlSum=()=>{const av=availNow(),C=wlL().filter(x=>x.wo),s=sumOf(C),v=av.lu-s,z=C.filter(x=>!x.a).length,tn=tNow(),d=x=>x>0&&restN()>1?'하루 약 '+dayWon(x):'';if(!av.inc&&!av.fx)return`<p>체크한 ${C.length}건을 모두 쓰면</p><b class="wlv num">${won(s)}</b><p>수입을 넣으시면 쓰고 나서 얼마가 남는지도 나옵니다.</p>`;
+  return`<p>${C.length?`체크한 ${C.length}건 ${won(s)}을 모두 쓰면`:`지금 ${tn} 더 쓸 수 있는 돈`}</p><b class="wlv num">${v<0?`<span class="shn"><span class="shb">모자람</span> ${won(-v)}</span>`:won(v)+(C.length?' 남음':'')}</b><p>${C.length?`지금 ${tn} 더 쓸 수 있는 돈은 ${av.lu<0?'모자람 '+won(-av.lu):won(av.lu)}입니다.${d(v)?` 쓰고 나면 ${d(v)}입니다.`:''}${z?` ${z}건은 금액을 몰라 세지 않았습니다.`:''}`:'아래에서 체크하시면 쓰고 나서 남을 돈이 나옵니다.'}</p>`},
+ wlRow=x=>{const on=wlX===x.id,i=esc(x.id);return`<button type="button" class="psc" id="wlc_${i}" data-wc="${i}" role="checkbox" aria-checked="${!!x.wo}" aria-label="${esc(x.n)} 쓴다고 셈하기"><span class="ck"></span></button><button type="button" class="ir" id="wlr_${i}" data-wr="${i}" aria-expanded="${on}"><span><span>${esc(x.n)}</span><i class="chv" aria-hidden="true">${CHV}</i></span><span class="num">${wlA(x)}</span></button>`+(on?`<div class="svp">${wlSeg(x.wg,'wm')}<div class="wli"><input class="memo" id="wlEn" value="${esc(x.n)}" maxlength="40" autocomplete="off" aria-label="이름"><input class="memo num money" id="wlEa" type="text" inputmode="numeric" autocomplete="off" value="${x.a?x.a.toLocaleString('ko-KR'):''}" placeholder="금액" aria-label="금액"></div><div class="salq" style="margin-top:8px"><button type="button" class="essb y" id="wlSp">지출로 적기</button><button type="button" class="essb y" id="wlPl">지출 예정으로 적기</button><button type="button" class="essb" id="wlDel">지우기</button></div></div>`:'')},
+ wlList=()=>wlL().length?WG.map(([g,n])=>{const L=wlL().filter(x=>x.wg===g);return L.length?`<h4 class="nth wlg"><span>${n} <small class="hsub">${L.length}건</small></span><span class="num" data-wt="${g}">${won(sumOf(L))}</span></h4><div class="olt bdt svl svc">${L.map(wlRow).join('')}</div>`:''}).join('')+`<p class="note" style="margin:12px 2px 0">체크는 남을 돈을 미리 보는 셈에만 쓰입니다. 줄을 누르면 고치거나 지출로 적을 수 있습니다.</p>`:`<p class="note" style="margin:12px 2px 0">아직 적은 것이 없습니다. 적어 두기만 해서는 '더 쓸 수 있는 돈'이 줄지 않습니다.</p>`,
+ wlDraw=()=>{if(!$('wlT'))return;$('wlT').innerHTML=wlSum();$('wlB').innerHTML=wlList()};
+function wlView(){const L=wlL();$('wlBtn').innerHTML=`<b>살 것 목록</b><span class="num">${L.length?`${L.length}건 ${won(sumOf(L))}`:'사고 싶은 것 적어 두기'}</span>${CHR}`;if(popK==='wl')wlDraw()}
+$('wlBtn').addEventListener('click',()=>{wlX='';openPop('살 것 목록',`<div class="wlt" id="wlT" aria-live="polite"></div><div class="wla"><div id="wlS">${wlSeg(wlG,'wg')}</div><div class="wli"><input class="memo" id="wlNm" maxlength="40" placeholder="이름" autocomplete="off" enterkeyhint="done" aria-label="이름"><input class="memo num money" id="wlAm" type="text" inputmode="numeric" placeholder="금액" autocomplete="off" aria-label="금액 (몰라도 됨)"><button type="button" class="addc" id="wlAdd">추가</button></div></div><div id="wlB"></div>`,'wlBtn','wl');wlDraw()});
+function wlAdd(){const n=$('wlNm').value.trim();if(!n){toast('이름을 적어 주세요');$('wlNm').focus();return}S.wish=wlL().concat({id:nid('w'),n,a:digits($('wlAm').value),wg:wlG,wo:wlG==='w'?0:1});persist();$('wlNm').value=$('wlAm').value='';wlView();$('wlNm').focus({preventScroll:true})}
+/* 적기 칸으로 옮김. 지출 예정이면 날짜를 내일로(날짜는 바꿀 수 있음). 지출 유형과 결제 방법은 직접 고르고 '기록하기'를 눌러야 적힘 */
+function wlGo(x,pl){/* 이 창은 적기 화면에서만 열리므로 탭을 옮기지 않음 */closePop();smode='spend';homeGo('w');fillView();resetDate();if(pl)$('spDate').value=addD(todayStr(),1);$('spMemo').value=x.n;wlP=x.id;setAmt(x.a);$('spForm').scrollIntoView({block:'start'});if(!x.a)$('spAmt').focus({preventScroll:true})}
+$('popB').addEventListener('click',e=>{if(popK!=='wl')return;const q=k=>{const b=e.target.closest(`[data-${k}]`);return b&&b.dataset[k]},i=e.target.id,g=q('wg'),m=q('wm'),c=q('wc'),r=q('wr'),x=wlAt(wlX),fo=i=>$(i)?.focus({preventScroll:true});
+ if(i==='wlAdd'){wlAdd();return}
+ if(g){wlG=g;$('wlS').innerHTML=wlSeg(wlG,'wg');$('wlS').querySelector('[aria-pressed=true]').focus({preventScroll:true});return}
+ if(c){const y=wlAt(c);if(!y)return;y.wo=y.wo?0:1;persist();wlDraw();fo('wlc_'+c);return}
+ if(r){wlX=wlX===r?'':r;wlDraw();fo('wlr_'+r);return}
+ if(!x)return;
+ if(m){if(x.wg!==m){x.wg=m;x.wo=m==='w'?0:1;persist();wlDraw()}document.querySelector(`#wlB [data-wm="${m}"]`)?.focus({preventScroll:true});return}
+ if(i==='wlSp'||i==='wlPl')wlGo(x,i==='wlPl');
+ else if(i==='wlDel'){const u=snap();S.wish=wlL().filter(y=>y!==x);wlX='';persist();wlView();$('popBox').focus({preventScroll:true});toast(`${eul(x.n)} 살 것 목록에서 지웠습니다`,undoTo(u))}});
+/* 펼친 항목의 이름과 금액은 적는 대로 저장. 적는 칸은 다시 그리지 않고 그 줄과 합계만 고침 */
+$('popB').addEventListener('input',e=>{if(popK!=='wl'||!/^wlE[na]$/.test(e.target.id))return;const x=wlAt(wlX);if(!x)return;if(e.target.id==='wlEa')x.a=digits(e.target.value);else{const n=e.target.value.trim();if(!n)return;x.n=n}
+ persist();const r=$('wlr_'+x.id);r.firstElementChild.firstElementChild.textContent=x.n;r.lastElementChild.textContent=wlA(x);document.querySelector(`#wlB [data-wt="${x.wg}"]`).textContent=won(sumOf(wlL().filter(y=>y.wg===x.wg)));$('wlT').innerHTML=wlSum();const L=wlL();$('wlBtn').querySelector('span').textContent=`${L.length}건 ${won(sumOf(L))}`});
+$('popB').addEventListener('keydown',e=>{if(popK!=='wl'||e.key!=='Enter'||e.isComposing)return;if(/^wl(Nm|Am)$/.test(e.target.id)){e.preventDefault();wlAdd()}else if(/^wlE/.test(e.target.id)){e.preventDefault();e.target.blur()}});
+/* 지금 적기 칸에 옮겨 와 있는 항목. 메모에서 이름을 지웠거나 채움으로 바꿨으면 다른 것을 적는 것으로 보고 목록은 그대로 둠 */
+const wlOf=()=>{const x=wlP&&smode==='spend'&&wlAt(wlP);return x&&$('spMemo').value.includes(x.n)?x:null},
+ wlNote=()=>{const x=wlOf();$('wlN').hidden=!x;if(x)$('wlN').firstElementChild.textContent=`기록하시면 살 것 목록에서 '${x.n}'${josa(x.n,iga)} 빠집니다`};
+$('wlNo').addEventListener('click',()=>{wlP='';goSync()});
 /* 금액 칸 위의 미리 보기, 기록하기 단추와 그 위 한 줄(무엇으로 적히는지). 단추는 제자리에만 있음(12.20-323). 앞으로의 날짜면 지출 예정으로 적음(채움은 오늘까지만) */
-function goSync(){if(smode==='fill'&&flSt)bnDraw('sp');const a=amtVal(),f=smode==='fill',ds=$('spDate').value||todayStr(),pl=!f&&ds>todayStr();
+function goSync(){wlNote();if(smode==='fill'&&flSt)bnDraw('sp');const a=amtVal(),f=smode==='fill',ds=$('spDate').value||todayStr(),pl=!f&&ds>todayStr();
  $('spFut').hidden=!pl;$('psBtn').hidden=a>0;
  $('goS').textContent=a?[...(f?[flOk(flSt)?'':flAsk(flSt)||'계좌를 골라 주세요',flMs&&flMs.dup&&flMs.a===a&&flMs.d===ds?'같은 날 같은 금액을 이미 채움으로 적으셨습니다':'']:[cat,$('spPay').value,...(acOf($('spPay').value,acVal('sp')).ac?[envName(acVal('sp'))]:[]),dayNm(ds)])].filter(Boolean).join(' · '):'';
  {const[t,m,s]=f?['']:goLeft(a,ds,$('spPay').value,acVal('sp')),L=$('goL');L.innerHTML=t?t+(s?`<small>${esc(s)}</small>`:''):'';L.classList.toggle('minus',!!m);L.hidden=!t;$('spQ').hidden=!!t}
@@ -3828,12 +3869,12 @@ const spMax=()=>{$('spDate').max=smode==='fill'?todayStr():''},resetDate=()=>{$(
 /* 날짜를 부르는 말: 오늘·어제·내일, 나머지는 '12월 21일 (월)' */
 const dayNm=ds=>{const t=NOW();return ds===t?'오늘':ds===addD(t,-1)?'어제':ds===addD(t,1)?'내일':`${+ds.slice(0,4)===Y?'':+ds.slice(0,4)+'년 '}${md2(ds)} (${'일월화수목금토'[new Date(ds.replace(/-/g,'/')).getDay()]})`};
 /* 방금 적은 것을 되돌리면 적던 칸도 그대로 채워 둠(잘못 고른 것만 고쳐 다시 적게) */
-const undoNew=b=>{const a=amtVal(),t=$('spMemo').value,ds=$('spDate').value,ap=$('spAp').value,bn=$('spBn').value,qs=$('spQs').checked,h=pmHand,k=hvD;return()=>{undoTo(b)();if(hv!=='w'&&!$('v-home').hidden)homeGo('w');hvD=k;$('spMemo').value=t;$('spDate').value=ds;$('spBn').value=bn;$('spQs').checked=qs;pmHand=h;apSync('sp',ap);setAmt(a)}};
+const undoNew=b=>{const a=amtVal(),t=$('spMemo').value,ds=$('spDate').value,ap=$('spAp').value,bn=$('spBn').value,qs=$('spQs').checked,h=pmHand,k=hvD,w=wlP;return()=>{undoTo(b)();wlP=w;if(hv!=='w'&&!$('v-home').hidden)homeGo('w');hvD=k;$('spMemo').value=t;$('spDate').value=ds;$('spBn').value=bn;$('spQs').checked=qs;pmHand=h;apSync('sp',ap);setAmt(a)}};
 $('spForm').addEventListener('submit',e=>{e.preventDefault();const a=amtVal();if(!a)return;if(smode==='fill'){addFill(a);return}
  if(cbStop(obPaid($('spMemo').value,$('spPay').value)?3:cpName($('spMemo').value)?2:cbName($('spMemo').value+' '+cat),'spForm',()=>{setAmt(0);$('spMemo').value=''}))return;
  const ds=$('spDate').value||todayStr(),{y,m,d}=ymd(ds),pl=ds>todayStr(),pm=$('spPay').value,u=undoNew(snap());
  if(!pl&&!isAnn({pm})){S.lastPm=pm;persist()}
- payLearn(pm,acVal('sp'));const x={id:nid('u'),y,m,d,c:cat,a,pm,...acOf(pm,acVal('sp')),...apOf('sp'),...(pl?{p:true}:{}),t:$('spMemo').value.trim(),o:topOf(dkS(ds)),...hmIf(ds)};spends.push(x);saveSp();
+ payLearn(pm,acVal('sp'));const x={id:nid('u'),y,m,d,c:cat,a,pm,...acOf(pm,acVal('sp')),...apOf('sp'),...(pl?{p:true}:{}),t:$('spMemo').value.trim(),o:topOf(dkS(ds)),...hmIf(ds)},wx=wlOf();wlP='';if(wx){S.wish=wlL().filter(y=>y!==wx);persist()}spends.push(x);saveSp();
  const inB=pl?'':balInMsg(x,'s',[spEnv(x)]),anR=isAnn(x),anP=annPlanOf(x),anL=anP&&!pl?(annMon(y,m).IT.find(o=>o.x.id===anP.id)||{}).left:0;if(anR){$('spAp').value='';$('spPay').value=pmFor(cat)}
  const bk=hvD===dk(x);hvD=0;pmHand=false;acPm.sp=null;goP(y,m,d);dsel=bk?dk(x):0;setAmt(0);$('spMemo').value='';resetDate();if(bk&&sel.size&&!sel.has(cat))sel=new Set();renderAll();nwOn('s',x);if(bk)homeGo('c');
  toast((ds===todayStr()?'':m+'월 '+d+'일 ')+cat+' '+won(a)+(pl?' 지출 예정으로 적었습니다':' 기록했습니다'+(inB||(anR?`. 연간 탭 ${m}월 ${anP?'계획으로':'별도지출로'} 적었습니다${anL?`. 계획에서 ${won(anL)} 남았습니다. 다 내셨으면 연간 탭에서 '다 냈음'을 눌러 주세요`:''}`:leftMsg(x)))),u)});
@@ -4705,7 +4746,7 @@ function ask(t,h,y,f,n,g){$('askT').textContent=t;$('askB').innerHTML=h;$('askY'
 function closeAsk(){$('ask').hidden=true;askF=askG=null}
 $('askY').addEventListener('click',()=>{const f=askF;closeAsk();if(f)f()});$('askN').addEventListener('click',()=>{const g=askG;closeAsk();if(g)g()});
 $('ask').addEventListener('click',e=>{if(e.target===$('ask'))closeAsk()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ask').hidden)closeAsk()});
-const VER='12.20-359';
+const VER='12.20-361';
 /* 화면 밝기 */
 const mq=matchMedia('(prefers-color-scheme: light)');
 function theme(){let t='auto';try{t=localStorage.getItem('sb-theme')||'auto'}catch(e){}
@@ -4890,12 +4931,12 @@ function sndSet(v){tu.snd=v;const o=load('sb-tut',null)||{};o.snd=v;save('sb-tut
 function sndView(){document.querySelectorAll('.tusd').forEach(b=>{b.hidden=!SS;b.innerHTML=tic(tu.snd?'spk':'mute')+'<span>소리</span>';b.setAttribute('aria-pressed',!!tu.snd);b.setAttribute('aria-label','소리로 듣기(읽는 글에 노란 표시)')})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')hush()});
 /* 처음 쓰는 상태인지: 예시 그대로이거나, 모두 지운 뒤라 아무것도 없음. 이때만 답을 실제로 저장함 */
-function blank(){const z=o=>Object.values(o||{}).every(v=>!v);return!spends.length&&!(S.fills||[]).length&&!S.fixed.length&&!S.annual.length&&!S.incX.length&&!S.annX.length&&!S.bal&&!S.memo&&S.income.every(x=>!x.a)&&Object.values(S.incM).every(z)}
+function blank(){const z=o=>Object.values(o||{}).every(v=>!v);return!spends.length&&!(S.fills||[]).length&&!S.fixed.length&&!S.annual.length&&!S.incX.length&&!S.annX.length&&!S.bal&&!S.memo&&!(S.wish||[]).length&&S.income.every(x=>!x.a)&&Object.values(S.incM).every(z)}
 function tuReal(){return!!S.demo||blank()}
 function tuHas(){const o=load('sb-tut',null);return!!(o&&o.d&&o.k&&tuReal())}
 const ownN=()=>spends.filter(x=>!/^s\d+$/.test(x.id)).length+(S.fills||[]).length;
 /* 예시 금액을 직접 고쳤는지 */
-const demoEd=()=>{const s=o=>JSON.stringify([o.income,o.fixed,o.annual,o.envs,[]].map(L=>L.map(({id,...x})=>x)));return s(S)!==s(DEF())||Object.keys(S.incM).length>0||S.incX.length>0||S.annX.length>0||!!S.bal||!!S.memo};
+const demoEd=()=>{const s=o=>JSON.stringify([o.income,o.fixed,o.annual,o.envs,[]].map(L=>L.map(({id,...x})=>x)));return s(S)!==s(DEF())||Object.keys(S.incM).length>0||S.incX.length>0||S.annX.length>0||!!S.bal||!!S.memo||(S.wish||[]).length>0};
 /* 버튼 글: 처음 쓰는 분은 실제로 시작하고, 이미 쓰는 분은 연습임 */
 function tuLab(){const r=tuReal(),h=tuHas();$('demoTu').textContent=h?'이어서 하기':'따라 하며 시작하기';$('tuAll').textContent=r?h?'이어서 하기':'따라 하며 시작하기':'처음부터 따라 하기';
  $('tuSub').textContent=r?'질문에 하나씩 답하시면 내 금액으로 바뀌고, 사용 방법까지 배웁니다.':'동그라미와 화살표가 가리키는 곳만 누르면서 배웁니다. 연습이라 내 기록은 바뀌지 않습니다.';
@@ -5172,6 +5213,15 @@ Object.assign(HX,{
  amt:{f:[['금액|~1만 원',AMW],['?날짜|오늘이 아닐 때','#spDate'],['?메모|적지 않아도 됨','#spMemo'],['지출 유형','#chips'],['결제 방법','#spPayW'],['!기록하기','#spGo'],['더 쓸 수 있는 돈 확인',HRO]],fc:[0,0,3,5,6],
   h:'쓴 돈 적는 칸',g:'home',v:'w',n:'쓴 돈 적기',m:1,
   d:`<p>쓴 금액을 넣고 '기록하기'를 누르면 끝입니다.</p><ul><li><b>+1만</b> 같은 버튼은 누를 때마다 더해집니다. 금액 칸을 눌러 바로 적어도 됩니다.</li><li>금액을 넣으면 쓰고 나서 얼마가 남는지 먼저 보여 줍니다.</li><li>날짜는 오늘로 되어 있습니다. 다른 날 쓴 돈이면 날짜 칸을 눌러 고르세요. 앞으로의 날짜를 고르면 '지출 예정'으로 적습니다.</li><li>날짜 옆의 메모는 적지 않아도 됩니다. 적어 두면 나중에 찾기 쉽습니다.</li><li>결제 문자나 앱 알림을 복사했으면 '문자·알림 붙여넣기'를 누르세요. 가게, 금액, 날짜를 읽어 드립니다.</li></ul>`,t:()=>stAdd},
+ wl:{f:[['살 것 목록','#wlBtn'],['어느 목록인지|살 것, 사고 싶은 것, 그 밖에 쓸 돈','#wlS'],['이름과 금액|~운동화 8만 원','#wlNm,#wlAm'],['추가','#wlAdd'],['쓰고 나서 남을 돈 보기|체크한 것만 셈','#wlT'],['?항목 누르기|고치거나 쓸 때','#wlB [data-wr]','#wlAdd','목록에 적은 것이 있어야 나오는 줄입니다'],['?지출로 적기|사셨을 때','#wlSp','#wlB [data-wr]','항목을 누르면 나오는 버튼입니다'],['!기록하기|목록에서 빠짐','#wlN,#spGo']],fc:[0,[1,3],4,5,6,7],
+  h:'살 것 목록',g:'home',v:'w',n:'살 것 목록 적기',m:1,
+  d:`<p>사고 싶은 것, 살 것, 그 밖에 쓸 돈을 적어 두고 다 쓰면 얼마가 남는지 미리 보는 곳입니다.</p><ul><li>적어 두기만 해서는 '더 쓸 수 있는 돈'이 줄지 않습니다.</li><li>앞의 네모를 체크한 것만 더해서, 맨 위에 모두 쓰고 나서 남을 돈을 보여 줍니다. '사고 싶은 것'은 처음에 체크되어 있지 않습니다.</li><li>사셨으면 그 줄을 눌러 '지출로 적기', 쓰기로 정하셨으면 '지출 예정으로 적기'를 누릅니다. 이름과 금액이 적는 칸에 들어가고, 기록하시면 목록에서 빠집니다.</li><li>금액을 모르면 비워 두셔도 됩니다.</li><li>다음 달이 되어도 목록은 그대로 남습니다. 남을 돈은 이번에 모두 쓴다고 보고 셉니다.</li></ul>`,
+  t:()=>[tap('home','#wlBtn',`${qE('살 것 목록',eul)} 눌러 보세요`,'사고 싶은 것이나 앞으로 쓸 돈을 적어 두는 곳입니다.',{til:()=>!!$('wlT')}),
+   tap(undefined,'#popB .wla','운동화를 산다고 해 보겠습니다',"제가 이름과 금액을 적었습니다. <b>'추가'</b>를 눌러 보세요.",{ok:'#wlAdd',pre(){typeIn('wlNm','운동화');typeIn('wlAm','80000')},til:()=>!$('wlNm').value&&wlL().length>0}),
+   look(undefined,'#wlT','다 쓰고 나서 남을 돈을 보여 줍니다','체크한 것만 셉니다. 적어 두기만 해서는 실제 쓸 돈이 줄지 않습니다.'),
+   tap(undefined,()=>$('wlr_'+(wlL()[wlL().length-1]||{}).id),'사셨으면 그 줄을 누릅니다','눌러 보세요.',{til:()=>!!wlX}),
+   tap(undefined,'#wlSp',`${qE('지출로 적기',eul)} 눌러 보세요`,'이름과 금액이 적는 칸에 저절로 들어갑니다.',{til:()=>$('pop').hidden}),
+   look('home','#wlN','기록하면 목록에서 빠집니다',"지출 유형과 결제 방법을 고르고 <b>'기록하기'</b>를 누르시면 됩니다.")]},
  ps:{f:[['결제 문자·알림 복사|문자나 카드 앱에서'],['문자·알림 붙여넣기','#psBtn'],['읽은 내용 확인|가게, 금액, 날짜','#popB .psr'],['!기록하기','#psGo'],['적힌 것 확인','#tdLine']],fc:[[0,1],2,3,4],
   h:'문자·알림 붙여넣기',g:'home',v:'w',n:'결제 문자·알림으로 적기',
   d:`<p>결제 문자나 앱 알림을 복사한 뒤 <b>문자·알림 붙여넣기</b>를 누르면 가게, 금액, 날짜, 카드를 저절로 읽어 줍니다.</p><ul><li>금액 칸에 바로 붙여넣으셔도 됩니다.</li><li>확인 창에서 맞는지 보고 '기록하기'를 누릅니다.</li><li>한 번 고른 지출 유형과 결제 방법은 다음부터 저절로 골라집니다.</li><li>내 계좌끼리 옮긴 돈을 알린 글은 '채움'을 누른 뒤에 붙여넣습니다.</li><li>붙여넣은 글은 이 휴대폰 안에서만 읽고 저장하지 않습니다.</li></ul>`,
@@ -5547,11 +5597,11 @@ const lsN=k=>HX[k].n||HX[k].h;
 /* ── 보던 자리 ── 연습을 시작하기 전의 자리(탭, 화면, 펼친 줄, 적던 칸, 열린 창, 내린 만큼)를 들고 있다가 그대로 되돌리는 함수를 돌려줌 */
 const plKey=e=>e.id||(Object.keys(e.dataset).length?JSON.stringify(e.dataset):''),plIn=()=>[...document.querySelectorAll('main,#sheet,#fxSheet')].flatMap(r=>[...r.querySelectorAll('input:not([type=file]),select,textarea')]);
 function plTake(){const m=$('main'),u=location.href,y=m.scrollTop,F=new Map(plIn().map(e=>[plKey(e),e.type==='checkbox'?e.checked:e.value])),D=[...m.querySelectorAll('details')].map(d=>d.open),ac=[...document.querySelectorAll('#acctBox .fdet:not([hidden])')].map(d=>d.dataset.acd),ae=document.activeElement&&document.activeElement.closest('[data-try]'),af=ae&&ae.dataset.try,
-  v={vp,sel:new Set(sel),mp,acV,stv,annPreOn,annFixOn,balFixOn,apM,apId,incEd,incNew,incArm,balDayOn,am,dsel,cseg,lsAll,hv,fv,edv,anv,yp,hvD,fq,fdAll,smode,flSt,flMs,pmHand,ey,em,bgOn,lwOn,gsS:new Set(gsS),alF:new Set(alF),cat,acPm:{...acPm},frMan,pmMan},oM=[...openM],cf=JSON.stringify(cy.fx),
+  v={vp,sel:new Set(sel),mp,acV,stv,annPreOn,annFixOn,balFixOn,apM,apId,incEd,incNew,incArm,balDayOn,am,dsel,cseg,lsAll,hv,fv,edv,anv,yp,hvD,fq,fdAll,smode,flSt,flMs,pmHand,ey,em,bgOn,lwOn,gsS:new Set(gsS),alF:new Set(alF),cat,acPm:{...acPm},frMan,pmMan,wlG,wlX,wlP},oM=[...openM],cf=JSON.stringify(cy.fx),
   pp=$('pop').hidden?null:{t:$('popT').innerHTML,n:[...$('popB').childNodes],r:popR,k:popK,b:$('popHb').hidden?'':$('popHb').dataset.hb,y:$('popBox').scrollTop,lk,cl,cs,cb,dn,tdPop,bdK,svO,apM,apId},
   ed=$('sheet').hidden?null:{id:edId,k:edKind,m:edMd,f:flSt2,y:$('edForm').scrollTop},fs=$('fxSheet').hidden?null:{id:fsId,c:JSON.stringify(cy.fs),y:$('fsForm').scrollTop};
  return()=>{/* 다시 그리는 동안 브라우저가 화면 자리를 스스로 옮기지 않게 */m.style.overflowAnchor='none';setTimeout(()=>{m.style.overflowAnchor=''},300);if(location.href!==u)history.replaceState(history.state,'',u);['catRows','ftRows','pyRows'].forEach(i=>{$(i).innerHTML=''});route();
-  ({vp,sel,mp,acV,stv,annPreOn,annFixOn,balFixOn,apM,apId,incEd,incNew,incArm,balDayOn,am,dsel,cseg,lsAll,hv,fv,edv,anv,yp,hvD,fq,fdAll,smode,flSt,flMs,pmHand,ey,em,bgOn,lwOn,gsS,alF,cat,acPm,frMan,pmMan}=v);acPm={...acPm};openM.clear();oM.forEach(k=>openM.add(k));
+  ({vp,sel,mp,acV,stv,annPreOn,annFixOn,balFixOn,apM,apId,incEd,incNew,incArm,balDayOn,am,dsel,cseg,lsAll,hv,fv,edv,anv,yp,hvD,fq,fdAll,smode,flSt,flMs,pmHand,ey,em,bgOn,lwOn,gsS,alF,cat,acPm,frMan,pmMan,wlG,wlX,wlP}=v);acPm={...acPm};openM.clear();oM.forEach(k=>openM.add(k));
   $('fdQ').value=fq;renderAll();
   if(ed&&ed.id){openEd(ed.id,ed.k);if($('sheet').hidden===false){flSt2=ed.f;edMode(ed.m)}}if(fs&&fs.id){openFs(fs.id);cy.fs=JSON.parse(fs.c)}cy.fx=JSON.parse(cf);
   const put=()=>plIn().forEach(e=>{const k=plKey(e);if(!k||!F.has(k))return;const x=F.get(k);if(e.type==='checkbox')e.checked=x;else if(e.value!==x)e.value=x});
@@ -5561,7 +5611,7 @@ function plTake(){const m=$('main'),u=location.href,y=m.scrollTop,F=new Map(plIn
   m.scrollTop=y;if(pp)$('popBox').scrollTop=pp.y;if(ed)$('edForm').scrollTop=ed.y;if(fs)$('fsForm').scrollTop=fs.y;
   const b=af&&[...document.querySelectorAll(`[data-try="${af}"]`)].find(e=>e.offsetWidth);if(b)b.focus({preventScroll:true})}}
 /* 연습은 늘 같은 모습에서 시작함: 고르거나 펼쳐 둔 것을 모두 처음으로 */
-function plZero(){lwOn=1;gsS=new Set();alF=new Set();vp=mp=cseg=yp=null;acV=0;acPm={sp:null,ed:null};annPreOn=annFixOn=balDayOn=lsAll=fdAll=false;balFixOn=incArm=apId='';apM=0;am=M;openM.clear();flSt=flMs=null;sel=new Set();
+function plZero(){lwOn=1;wlG='b';wlX=wlP='';gsS=new Set();alF=new Set();vp=mp=cseg=yp=null;acV=0;acPm={sp:null,ed:null};annPreOn=annFixOn=balDayOn=lsAll=fdAll=false;balFixOn=incArm=apId='';apM=0;am=M;openM.clear();flSt=flMs=null;sel=new Set();
  cyNew('fx');$('fixForm').reset();$('fxEnv').value=envOf({});$('fxMv').value='0';$('fxFr').value='';frMan=pmMan=false;envLab();document.querySelectorAll('.olt details,#months details,#v-edit details,#fixList details').forEach(d=>{d.open=false});document.querySelectorAll('#acctBox .fdet').forEach(d=>{d.hidden=true})}
 /* k 연습 하나를 함. 내 금액으로 할 수 있으면(m) 내 금액으로, 아니면 예시 금액으로. 어디서 눌렀든 끝나면 보던 자리로 돌아오고 back(끝까지 했는지)을 부름. 시작하지 못하면 false */
 function lesson(k,back){const K=lsK(k),x=HX[K];if(!x||!x.t||TUT||!$('coach').hidden||!$('tut').hidden)return false;
